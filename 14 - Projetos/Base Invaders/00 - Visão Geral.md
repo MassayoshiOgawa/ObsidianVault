@@ -1,0 +1,35 @@
+---
+tipo: projeto
+status: em-desenvolvimento
+verificacao: parcial
+criado: 2026-12-10
+atualizado: 2026-12-10
+tags: [roblox, projeto, base-invaders]
+---
+# Base Invaders: visão geral
+
+> **Jogo novo e principal do usuário, para publicar de verdade no Roblox.** É um projeto **completamente novo**, em outro lugar (place), **sem relação** com os testes anteriores. A única coisa que pode vir dos testes é a ideia da **grade de construção 4x4**, que o usuário vai pedir para implementar depois (ver [[14 - Projetos/Base Invaders/03 - Decisões]], D-002). Os testes antigos estão arquivados em [[99 - Arquivo/Place2 (fase de testes)/00 - Visão Geral]] e **não valem** para este jogo.
+
+## O que é
+Jogo de **invasão de bases com matchmaking** (conceito atualizado em 2026-12-10, D-006). O jogador clica para jogar, sozinho ou em **party**, e escolhe **atacar uma base** ou **hospedar/defender uma base**. Quem defende (se possível com amigos) é pareado pelo matchmaking com outros jogadores que querem atacá-la. A base tem blocos, armadilhas e armas defensivas; há granadas e flashbang; os atacantes vasculham a base para **coletar ou roubar** algo (o que, ainda não definido). O plano antigo (spawn central com bases em volta, estilo Tycoon) foi **descartado**. Detalhes e pontos em aberto: [[14 - Projetos/Base Invaders/04 - Design do Jogo]].
+
+## Sistemas
+Nenhum implementado ainda. Lista e dependências: [[14 - Projetos/Base Invaders/Sistemas/_Índice dos Sistemas]].
+
+## Onde continuar
+- Estado, pendências e próximos passos: [[14 - Projetos/Base Invaders/01 - Estado Atual]]
+- Como o lugar está organizado no Studio: [[14 - Projetos/Base Invaders/02 - Arquitetura]]
+- Decisões já tomadas: [[14 - Projetos/Base Invaders/03 - Decisões]]
+- Ideias do usuário: [[14 - Projetos/Base Invaders/Ideias/Ideias]]
+- Design do jogo: [[14 - Projetos/Base Invaders/04 - Design do Jogo]]
+- **Mapa do projeto (fases e próximo passo):** [[14 - Projetos/Base Invaders/05 - Mapa do Projeto]]
+
+## Informações do ambiente
+| Item | Valor |
+|---|---|
+| Lugar no Studio | Publicado no Roblox: placeId `78887852201083`, universeId `10784126123` (**confirmado pelo usuário**, D-004). Nome interno no Studio: `Place2`. Em 2026-12-10 estava **sem nenhum script** |
+| Rig dos personagens | **R6 para todos os jogadores**, configurado no Studio pelo usuário, não por script (D-003) |
+| Controle de versão (Rojo/Git) | Nenhum conhecido. O Vault não guarda cópia do código (regra geral D-013 dos testes; vale até o usuário dizer o contrário) |
+
+## Convenções do projeto
+Regras gerais do usuário (inglês, PC e celular, UI responsiva, servidor decide, configs em ModuleScript): [[00 - Guias/01 - Onboarding de IA]] e [[00 - Guias/07 - Convenções de Código]].
