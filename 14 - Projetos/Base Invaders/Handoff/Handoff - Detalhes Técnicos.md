@@ -3,13 +3,13 @@ tipo: handoff
 status: ativo
 verificacao: parcial (conferido no Studio em 2026-12-11; o Studio é a verdade se divergir)
 projeto: Base Invaders
-numero: 2
+numero: 3
 criado: 2026-12-11
 atualizado: 2026-12-11
 resumo: Parte 2 do handoff: mapa dos scripts e remotos do Studio, regras de validação, receitas de teste, armadilhas e fluxo de trabalho
 tags: [roblox, handoff, continuidade, base-invaders, técnico]
 ---
-# Handoff nº 2 · parte 2: detalhes técnicos · Base Invaders
+# Handoff nº 3 · parte 2: detalhes técnicos · Base Invaders
 
 Parte 1 (leia primeiro): [[14 - Projetos/Base Invaders/Handoff/Handoff]]. Esta parte existe para o chat novo **começar a mexer no Studio sem redescobrir nada**. Índice completo de scripts: [[14 - Projetos/Base Invaders/Sistemas/Mapa de Código]]. Se algo aqui divergir do Studio, **vale o Studio**; corrija o Vault.
 
@@ -75,3 +75,9 @@ Medidas em múltiplos de 4 (cada item tem a sua grade) · blocos de construção
 
 ## 8. Próximos passos do mapa (depois do 1.3 atual)
 1.3: novos tipos de bloco → bloco quebrável → bloco de luz → 1.4 fechamento da Fase 1 (teste PC e celular, documentação, validação do usuário). Depois **Fase 2** (porta funcional, mina, arame, torreta, luz). Mapa completo: [[14 - Projetos/Base Invaders/05 - Mapa do Projeto]].
+
+## 9. Porta e prompt (novo no handoff nº 3)
+- **Porta** (`DoorServer`, `DoorClient`, `ReplicatedStorage/Build/DoorConfig`; molde `Templates/Door`; tag `Door`): `Frame/DoorPivot` (+Z é a frente), `Leaf` (folha com `HingePivot`, `PromptOpen` tecla E e `PromptLock` tecla F). Atributos no modelo: `IsOpen`, `IsLocked`, `LockedSide`. O servidor decide tudo; o `DoorClient` decide texto e cor por jogador (atributo `AccentColor`, só no cliente). Nota: [[14 - Projetos/Base Invaders/Sistemas/Sistema - Porta]].
+- **Prompt principal** (`ReplicatedStorage/Prompt/PromptConfig` e `PromptTemplate`, `StarterPlayerScripts/PromptClient`): vale para todo `ProximityPrompt` com `Style = Custom`; atributos `PromptScale` e `AccentColor`. Nota: [[12 - Boas Práticas/Estilo do ProximityPrompt (Reticle)]]. Candidatos arquivados em `ServerStorage/PromptStyleCandidates`.
+- **Armadilha de teste:** o prompt só aparece se a peça estiver **na tela**. Com `execute_luau`, fixe a câmera: `cam.CameraType = Scriptable` e `RunService:BindToRenderStep("TestCam", Camera.Value + 1, ...)` (some quando o script termina; recrie a cada chamada). `screen_capture` no Play **não mostra a interface**; confira por `AbsoluteSize`, textos e cores.
+- Teste da porta: item `Door`, `PlaceItem:FireServer("Door", Vector3.new(-98, 6, -14), 0, 2)`; teclas reais com `user_keyboard_input` (keyDown, esperar 150 ms, keyUp).

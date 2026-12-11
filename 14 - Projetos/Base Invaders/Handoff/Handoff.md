@@ -3,58 +3,61 @@ tipo: handoff
 status: ativo
 verificacao: não-verificado
 projeto: Base Invaders
-numero: 2
+numero: 3
 criado: 2026-12-11
 atualizado: 2026-12-11
-resumo: Handoff nº 2 do Base Invaders: Move pronta, próximo passo são novos tipos de bloco; detalhes técnicos na parte 2
+resumo: Handoff nº 3 do Base Invaders: Fase 1 validada, porta funcional e estilo Reticle do prompt prontos; próximo passo é a mina (Fase 2); detalhes técnicos na parte 2
 tags: [roblox, handoff, continuidade, base-invaders]
 ---
-# Handoff atual · Base Invaders (nº 2)
+# Handoff atual · Base Invaders (nº 3)
 
-> **Se você é uma IA abrindo um chat novo:** esta nota resume as últimas conversas. Siga o [[00 - Guias/09 - Protocolo de Handoff]]: leia esta nota inteira, depois **a parte 2** ([[14 - Projetos/Base Invaders/Handoff/Handoff - Detalhes Técnicos]]: mapa dos scripts do Studio, remotos, regras de validação e armadilhas de teste; leia **antes de mexer no Studio**), **confira o Studio e o Git** (o que está aqui pode ter mudado) e responda ao usuário com um resumo curto do que entendeu e do próximo passo. **Não reabra decisões.** Skills prontas para usar: `vault-roblox` (procedimentos do Vault) e `roblox-implementar-testar` (roteiro de implementar e testar no Studio).
+> **Se você é uma IA abrindo um chat novo:** esta nota resume as últimas conversas. Siga o [[00 - Guias/09 - Protocolo de Handoff]]: leia esta nota inteira, depois **a parte 2** ([[14 - Projetos/Base Invaders/Handoff/Handoff - Detalhes Técnicos]]: scripts do Studio, remotos, regras de validação, armadilhas de teste; leia **antes de mexer no Studio**), **confira o Studio e o Git** (o que está aqui pode ter mudado) e responda ao usuário com um resumo curto do que entendeu e do próximo passo. **Não reabra decisões.** Skills prontas: `vault-roblox` e `roblox-implementar-testar`.
 
 ## Em uma frase
-**Fase 1 (construção)** quase fechada: colocar, apagar, esticar, limite de altura, limite por item, formatos (Shape), treliça e a ferramenta **Move** (mover e girar, com flutuar) funcionam. O usuário testou a Move no PC. **Próximo passo: 1.3, novos tipos de bloco** (depois bloco quebrável e bloco de luz).
+**Fase 1 (construção) validada pelo usuário em 2026-12-11.** Estamos na **Fase 2 (itens da base)**: a **porta funcional** e o **estilo principal do ProximityPrompt (Reticle)** estão prontos. **Próximo passo: a mina** (detectar pisada, explodir, dano, respawn).
 
 ## O que foi feito nesta rodada (mais recente primeiro)
-- **Move pode flutuar** (D-051): sem exigir apoio; só base, altura, grade e espaço livre. **Usuário confirmou que funciona.** Colocar continua exigindo apoio.
-- **Ferramenta Move** (D-049, D-050): modos Move e Rotate, contorno azul, setas e anéis, passo da grade do item, para no último válido, giro de 90° (horizontal e de cabeça para baixo), vale para itens esticados. Nota: [[14 - Projetos/Base Invaders/Sistemas/Construção - Ferramenta Mover e Girar]].
-- **Idioma:** varredura no Studio: todo texto do jogador em inglês. O "Excluir" e o "Mover" da barra eram **tradução automática do Roblox**; o usuário **desligou** (2026-12-11), falta confirmar que a barra voltou ao inglês (P-019). Nota: [[12 - Boas Práticas/Idioma dos Jogos (Tudo em Inglês)]].
-- **Treliça** (D-047, D-048): item `Truss` (`TrussPart` 2x4x2, grade 2, limite 10), escalável. **Formatos** (D-044 a D-046): ferramenta `Shape`, slab, rampa e escada em madeira, pedra e vidro. Nota: [[14 - Projetos/Base Invaders/Sistemas/Construção - Formatos e Ferramenta Shape]].
-- **Vault para escalar** (D-043; guia 10: buscar antes de ler). **Skills** criadas no PC do usuário: `vault-roblox` e `roblox-implementar-testar`. Nota nova: [[12 - Boas Práticas/Testar no Studio (Dicas e Armadilhas)]].
-- Antes: altura por plataforma (D-038), sistema de construção, ilha, árvores, arbustos, Vitrine de Modelos.
+- **Cores dos prompts da porta** (D-058): abrir/fechar branco; trancar verde quando o jogador pode usar, vermelho (com transição) quando está trancada do outro lado.
+- **Prompts da porta reposicionados** (D-057): trancar sobre a maçaneta e 30% menor (`PromptScale` 0,7); abrir 10% mais baixo.
+- **Estilo Reticle** (D-056): escolhido entre 13 candidatos; sem piscada branca; guardado em `ReplicatedStorage/Prompt` (`PromptConfig`, `PromptTemplate`), desenhado pelo `PromptClient`. Nota: [[12 - Boas Práticas/Estilo do ProximityPrompt (Reticle)]].
+- **Porta funcional** (D-055): E abre/fecha, F tranca/destranca só do mesmo lado, abre para um lado só, luz da trava. Nota: [[14 - Projetos/Base Invaders/Sistemas/Sistema - Porta]].
+- **Fase 1 validada** (2026-12-11): PC e celular ok; z-fighting das árvores resolvido; Shape e treliça ok.
+- **Adiados por pedido do usuário:** novos tipos de bloco (I-026), bloco quebrável e bloco de luz até existirem tiro e explosão (D-053), barra de Tools em inglês para antes do lançamento (D-054, Fase 11).
+- **Ideias novas:** I-026 mais blocos, I-027 bloco quebrável com estágios, I-028 arrombar porta, I-029 lockpick, I-030 sistema de passivas (só ideia).
 
-## Decisões novas deste handoff (D-049 a D-051; as anteriores estão no índice)
+## Decisões novas deste handoff (D-052 a D-058; as anteriores estão no índice)
 | ID | Resumo |
 |---|---|
-| D-051 | Move: o item pode flutuar (sem apoio); colocar continua exigindo apoio |
-| D-050 | Move implementada: modos Move/Rotate, setas e anéis, passo da grade, para no último válido |
-| D-049 | Giro horizontal e de cabeça para baixo; todos os itens do dono; esticados também |
+| D-058 | Cores dos prompts da porta (branco; verde ou vermelho) |
+| D-057 | Prompts da porta: trancar sobre a maçaneta e menor; abrir mais baixo |
+| D-056 | Estilo principal do prompt: Reticle, guardado em ReplicatedStorage/Prompt |
+| D-055 | Porta funcional |
+| D-054 | Barra de Tools em português: pendência para antes do lançamento |
+| D-053 | Bloco quebrável e de luz depois de tiro e explosão |
+| D-052 | Bloco quebrável: tiro e explosão, não estica, limitado por jogador, vida a decidir |
 Índice completo: [[14 - Projetos/Base Invaders/03 - Decisões]].
 
 ## Estado do Studio e do Git
-- **Studio:** lugar "Invasores da Base" (placeId 78887852201083), modo Edit. O usuário **salvou em 2026-12-11** depois da Move com flutuar. `studio_id` na hora do handoff: `2f855ba6-2fc1-4b02-a0b9-c627974e692e` (pode mudar: rodar `list_roblox_studios`). Itens de teste de Play somem sozinhos; **nada de teste ficou no Workspace**.
-- **Vault (Git):** commit e push feitos **depois** deste handoff (2026-12-11, a pedido do usuário). Conferir com `git log -3` e `git status`. Regra permanente: o usuário pede o commit; então `git add -A`, commit e `git push origin main` sem perguntar de novo.
+- **Studio:** lugar "Invasores da Base" (placeId 78887852201083), modo Edit. `studio_id` na hora: `3c6dc534-46d7-4cbc-9bfd-db9d078455b7` (pode mudar: `list_roblox_studios`). **O usuário precisa dar Ctrl+S** para guardar a porta, o `PromptClient` e o `PromptConfig` (eu nunca salvo). A **`porta exemplo`** do Workspace é do usuário e não funciona (sem as peças de prompt na folha); perguntar se apaga.
+- **Vault (Git):** commit `13ea8e2` enviado ao GitHub em 2026-12-11 (porta, Reticle, ideias). Este handoff vem **depois**: conferir `git status`. Regra permanente: o usuário pede o commit; então `git add -A`, commit e `git push origin main` sem perguntar de novo.
 
 ## O que o usuário precisa fazer
-- **Confirmar** que a barra de Tools voltou ao inglês (`Delete`, `Move`) depois de desligar a tradução (P-019).
-- **Olhar o z-fighting das árvores** da ilha (corrigi: 0 pares; falta o olho dele). Fecha a caixa "ancorados e sem z-fighting" do 1.2.
-- **Testar `Shape` e a treliça** no PC (escalar, empilhar, limite 10) e, quando tiver aparelho, **celular** (Shape, Stretch, Move, altura).
-- Responder, **só na hora de implementar**: P-014 (apagar devolve algo?), P-015 (teste de validação da base), P-016 (câmera), P-017 (números do limite por item).
+- **Olhar o visual** dos prompts da porta (as duas miras ficam perto, 1,1 studs) e dizer se afasta ou compacta.
+- **Testar a porta no celular** (prompts por toque) e decidir **som** da porta.
+- Responder, **só na hora de implementar**: P-014 a P-018 (apagar devolve algo? teste de validação da base, câmera, números dos limites, itens em cima de um item movido).
 
 ## Próximo passo imediato
-**1.3 · Novos tipos de bloco** (tijolo, metal etc.; **a lista é a escolher com o usuário**). Antes de implementar, perguntar o que não foi dito: quais tipos, material e cor, se têm vidro/transparência, se entram em Blocks (esticáveis) e se ganham formatos (slab, rampa, escada). Seguir o roteiro da skill `roblox-implementar-testar` e registrar com `vault-roblox`. Fonte: [[14 - Projetos/Base Invaders/05 - Mapa do Projeto]].
+**Mina** (Fase 2). Antes de implementar, perguntar o que não foi dito: como detecta (pisada, raio), tamanho da explosão e dano, quem ativa (só atacantes?), respawn do item, limite por jogador (grade 2, já no `BuildConfig`), som e visual. Seguir o roteiro `roblox-implementar-testar` e registrar com `vault-roblox`. Fonte: [[14 - Projetos/Base Invaders/05 - Mapa do Projeto]]. Depois: arame farpado, torreta, escuridão e luz, como o defensor compra os itens. O bloco quebrável entra **depois** da mina e do tiro (D-053).
 
 ## Cuidados deste momento
-- Responder **em português**; o usuário **dita por microfone** (palavras trocadas; ele chama a IA de Claude, Cláudia ou Cláudio).
+- Responder **em português**; o usuário **dita por microfone** (palavras trocadas; chama a IA de Claude, Cláudia ou Cláudio).
 - Texto que o jogador vê: **inglês**. Vault: **português**. Perguntas de detalhe só na hora de implementar.
-- **Nunca salvar nem publicar o lugar** (só o usuário, Ctrl+S). Não parar o Play que ele iniciou. Edição de script só em modo **Edit**.
-- Criações novas vão **em cima da Vitrine de Modelos** (ela é girada 90°; confirmar com raio). Conferir **z-fighting** em modelo novo.
-- Toda mecânica nova entra no Vault **no mesmo dia** (nota do sistema, Mapa de Código, decisão, mapa, estado, handoff) e a auditoria deve dar só os 2 achados do `README`.
-- Limites de tamanho de nota (guia 10): normal 16 KB, porta de entrada 8 KB. Em andamento: o Mapa do Projeto foi dividido para caber.
+- **Nunca salvar nem publicar o lugar.** Se o Studio estiver em **Play que o usuário iniciou**, não pare: peça que ele pare (script só se edita fora do Play). Eu paro só o que eu iniciei.
+- Novos prompts: clonar `ReplicatedStorage/Prompt/PromptTemplate` (mantém `Style = Custom`).
+- Mapa do Projeto está com 14,5 KB (limite 16 KB): dividir antes de crescer.
 
 ## Perguntas abertas
-P-014, P-015, P-016, P-017, P-018 (Move: se o item que sustenta outros leva os de cima; celular), P-019 (barra em inglês). Tudo em [[14 - Projetos/Base Invaders/Perguntas e Pendências]].
+P-014 a P-018 e P-019 (adiada). Tudo em [[14 - Projetos/Base Invaders/Perguntas e Pendências]].
 
 ## Leia depois (só se a tarefa pedir)
-[[14 - Projetos/Base Invaders/01 - Estado Atual]] · [[14 - Projetos/Base Invaders/Sistemas/Mapa de Código]] · [[14 - Projetos/Base Invaders/Sistemas/Sistema - Construção]] · [[00 - Guias/10 - Escala e Economia de Tokens]] · [[14 - Projetos/Base Invaders/Handoff/_Índice dos Handoffs]]
+[[14 - Projetos/Base Invaders/01 - Estado Atual]] · [[14 - Projetos/Base Invaders/Sistemas/Mapa de Código]] · [[14 - Projetos/Base Invaders/Sistemas/Sistema - Porta]] · [[12 - Boas Práticas/Estilo do ProximityPrompt (Reticle)]] · [[00 - Guias/10 - Escala e Economia de Tokens]] · [[14 - Projetos/Base Invaders/Handoff/_Índice dos Handoffs]]

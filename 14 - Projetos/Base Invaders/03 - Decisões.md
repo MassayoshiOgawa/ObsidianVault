@@ -73,5 +73,6 @@ tags: [roblox, decisões, base-invaders]
 | D-056 | 2026-12-11 | Estilo principal do ProximityPrompt: Reticle (nº 13), sem piscada branca; guardado em ReplicatedStorage/Prompt | [[14 - Projetos/Base Invaders/Decisões/Decisões D-041 a D-060\|D-041 a D-060]] |
 | D-057 | 2026-12-11 | Prompts da porta: trancar sobre a maçaneta e 30% menor; abrir 10% mais baixo | [[14 - Projetos/Base Invaders/Decisões/Decisões D-041 a D-060\|D-041 a D-060]] |
 | D-058 | 2026-12-11 | Cores dos prompts da porta: abrir branco; trancar verde ou vermelho (não pode) com transição | [[14 - Projetos/Base Invaders/Decisões/Decisões D-041 a D-060\|D-041 a D-060]] |
+| D-059 | 2026-12-11 | Mina: explode ao pisar, raio 18, dano 50 linear, raycast, quebra vidro, defensores levam 25% | [[14 - Projetos/Base Invaders/Decisões/Decisões D-041 a D-060\|D-041 a D-060]] |
 
 Relacionados: [[14 - Projetos/Base Invaders/05 - Mapa do Projeto]], [[14 - Projetos/Base Invaders/Perguntas e Pendências]]

@@ -72,11 +72,11 @@ Projeto novo, no começo: o conceito foi descrito (e mudou para **matchmaking** 
 ## Histórico
 | Data | O que mudou |
 |---|---|
+| 2026-12-11 | **Mina implementada (D-059):** explode ao pisar, raio 18, dano 50 linear com raycast, quebra o vidro do raio, defensor e dono levam 25%; `MineServer`, `MineBlast`, `MineConfig`. Nova ideia e passo no mapa: sistema de times e tela de Tab própria (I-031). Falta o usuário testar, som e visual |
 | 2026-12-11 | **Estilo do ProximityPrompt escolhido (D-056):** Reticle (nº 13), sem piscada; guardado em `ReplicatedStorage/Prompt`; porta usa; nota em Boas Práticas. Ideias novas: arrombar (I-028), lockpick (I-029), passivas (I-030) |
 | 2026-12-11 | **Porta funcional implementada (D-055):** prompts E (abrir/fechar) e F (trancar/destrancar), giro para um lado só, tranca por lado, luz da trava; `DoorServer`, `DoorConfig`, `DoorClient`. Testada por mim no PC; falta o usuário, o celular e o som. Nova ideia: arrombar (I-028) |
 | 2026-12-11 | **Fase 1 validada pelo usuário.** Testou no PC e no celular: tudo certo; z-fighting das árvores resolvido, treliça e Shape ok; sistemas conferidos. Adiados: novos tipos de bloco (I-026), bloco quebrável e de luz para depois de tiro e explosão (D-053), barra de Tools em inglês para antes do lançamento (D-054). **Próxima: Fase 2** |
 | 2026-12-11 | **Usuário testou a Move no PC:** flutuar funciona. Salvou o lugar e **desligou a tradução automática** (a barra mostrava "Excluir" e "Mover"). Falta: celular; confirmar a barra em inglês |
 | 2026-12-11 | **Move pode flutuar (D-051):** o item movido não exige mais apoio, só base, altura, grade e espaço livre. Varredura de idioma no Studio: nada em português para o jogador; dicas de `Shape` e `Move` viraram frases em inglês. Testado por mim no Play; falta o usuário testar |
-| 2026-12-11 | **Ferramenta Move implementada (D-049, D-050):** modos Move e Rotate no painel; contorno azul, setas e anéis; passo da grade do item; para no último válido; giro horizontal e de cabeça para baixo; vale para todos os itens do jogador. Testado por mim no Play (mouse real); falta o usuário testar. Nova nota de dicas de teste no Studio |
 
 Linhas mais antigas: [[14 - Projetos/Base Invaders/Histórico/Estado Atual - Histórico]]. Regra: aqui ficam só as 6 últimas.

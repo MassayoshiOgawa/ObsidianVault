@@ -30,6 +30,9 @@ tags: [roblox, arquitetura, mapa-de-código, consulta, base-invaders]
 | `ServerScriptService/DoorServer` | Script | Servidor | Porta funcional: prompts, abrir/fechar, trancar por lado, luz da trava, bloqueia fechar com jogador no vão | [[14 - Projetos/Base Invaders/Sistemas/Sistema - Porta]] |
 | `ReplicatedStorage/Build/DoorConfig` | ModuleScript | Ambos | **Só valores** da porta: ângulo, tempo, teclas, distâncias, textos (inglês), cores da luz | idem |
 | `StarterPlayer/StarterPlayerScripts/DoorClient` | LocalScript | Cliente | Troca só o texto do prompt de trancar para quem está do lado errado | idem |
+| `ServerScriptService/MineServer` | Script | Servidor | Mina: detecta o toque de um jogador nas peças do modelo com a tag `Landmine` e dispara a explosão uma vez | [[14 - Projetos/Base Invaders/Sistemas/Sistema - Mina]] |
+| `ServerScriptService/MineBlast` | ModuleScript | Servidor | A explosão: quebra vidro, raycast por parte do corpo, dano linear (defensor x0,25), destrói a mina | idem |
+| `ReplicatedStorage/Build/MineConfig` | ModuleScript | Ambos | **Só valores** da mina: raio 18, dano 50, multiplicador do defensor, ids de vidro | idem |
 | `StarterPlayer/StarterPlayerScripts/PromptClient` | LocalScript | Cliente | Desenha o **estilo principal** do `ProximityPrompt` ("Reticle", D-056) para todo prompt com `Style = Custom` | [[12 - Boas Práticas/Estilo do ProximityPrompt (Reticle)]] |
 | `ReplicatedStorage/Prompt/PromptConfig` | ModuleScript | Cliente | **Só valores** do estilo (cor, tamanhos, tempos); ao lado, `PromptTemplate` (peça com prompt pronto para clonar) | idem |
 | `ServerStorage/PromptStyleCandidates/PromptStyles_13Candidates` | LocalScript (desligado) | — | Arquivo dos 13 candidatos de estilo | idem |
@@ -68,7 +71,7 @@ O servidor sempre decide; o cliente só envia a intenção (regra geral, D-021).
 | `ServerStorage/Door_OriginalBackup`, `GrassGround_OriginalBackup` | Cópias de segurança de objetos antigos |
 
 ## Tags (CollectionService)
-`BuildBase` (4 peças, cada uma com o atributo `BaseSize` = `Small`, `Medium` ou `Big`, que define a altura máxima: `Workspace/Small` e as 3 de `BaseSizes`; só as do Workspace valem), `Door` (2: o molde em `Templates` e a porta de exemplo; só as do Workspace viram porta).
+`BuildBase` (4 peças, cada uma com o atributo `BaseSize` = `Small`, `Medium` ou `Big`, que define a altura máxima: `Workspace/Small` e as 3 de `BaseSizes`; só as do Workspace valem), `Door` (2: o molde em `Templates` e a porta de exemplo; só as do Workspace viram porta), `Landmine` (1: o molde; as minas colocadas herdam a tag).
 
 ## Regras que valem em todo o código
 Inglês para tudo que o jogador vê; PC e celular; UI em escala (nunca pixels) com `UIAspectRatioConstraint`; servidor decide; configurações em ModuleScript por sistema; blocos ancorados e sem z-fighting; medidas de construção em múltiplos de 4 ([[14 - Projetos/Base Invaders/03 - Decisões]]).

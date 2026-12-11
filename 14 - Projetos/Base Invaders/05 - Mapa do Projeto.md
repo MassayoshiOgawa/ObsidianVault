@@ -15,7 +15,7 @@ tags: [roblox, roadmap, base-invaders]
 | Item | Valor |
 |---|---|
 | **Fase atual** | **Fase 2 · Itens da base** (Fase 0 concluída em 2026-12-10; **Fase 1 validada pelo usuário em 2026-12-11**) |
-| **Próximo passo** | **Fase 2:** o usuário testa a porta (PC e celular); depois a **mina** (detectar pisada, explodir, dano, respawn). Perguntas de detalhe só na hora de implementar |
+| **Próximo passo** | **Fase 2:** o usuário testa a porta e a mina; depois o **arame farpado** (efeito ao encostar; a definir com o usuário), a torreta, a escuridão e a luz. O sistema de times entra na Fase 3 (I-031) |
 | Atualizado em | 2026-12-11 |
 
 ## Como usar e atualizar
@@ -72,7 +72,7 @@ Objetivo: o jogador consegue montar uma base com blocos em grade. Ideias: I-002,
 Objetivo: o que o defensor coloca na base funciona. Ideias: I-003, I-018, I-012, I-013.
 - [x] Perguntas P-007 respondidas *(2026-12-11, D-055; arrombar vira I-028)*
 - [x] **Porta funcional**: abrir/fechar com animação, trancar, luz da trava *(2026-12-11, feito; testado por mim no PC com teclado real; **o usuário e o celular ainda não testaram**; **sem som**; [[14 - Projetos/Base Invaders/Sistemas/Sistema - Porta]])*
-- [ ] **Mina**: detectar pisada, explodir, dano, respawn do item
+- [x] **Mina**: detectar pisada, explodir, dano, quebrar vidro *(2026-12-11, feito; testado por mim no Play; **o usuário, o visual, o som e o celular ainda não**; não renasce, D-059; [[14 - Projetos/Base Invaders/Sistemas/Sistema - Mina]])*
 - [ ] **Arame farpado**: efeito ao encostar (dano, lentidão, etc.; a definir)
 - [ ] **Torreta minigun**: mirar, atirar, dano, munição, alcance; **servidor decide**
 - [ ] **Escuridão e luz**: lâmpada que se destrói a tiros e visão noturna (I-013)
@@ -84,6 +84,7 @@ Objetivo: o que o defensor coloca na base funciona. Ideias: I-003, I-018, I-012,
 ## Fase 3 · Combate e invasão
 - [ ] **Câmera em primeira pessoa travada durante o ataque** (D-041): ao começar o ataque, todos (atacantes e defensor) em primeira pessoa sem poder sair; a terceira pessoa só no modo de construção/preparação. Perguntas P-016 antes de implementar
 Objetivo: atacar e defender é jogável. Ideias: I-004, I-005, I-007.
+- [ ] **Sistema de times: decidir como o jogo detecta defensor e atacante** e fazer uma **tela de Tab própria** (sem a lista padrão do Roblox); tem que ser bem feito (I-031, D-059). A mina já usa o dono + atributo `Role` até lá
 - [ ] Armas do atacante (quais, dano, munição) e **vida/morte/respawn**
 - [ ] Granadas e **flashbang** (I-005)
 - [ ] **Anti-exploit**: tudo que causa dano é validado no servidor ([[12 - Boas Práticas/Segurança e Anti-Exploit]])
