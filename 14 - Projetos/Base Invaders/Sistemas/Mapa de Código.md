@@ -14,16 +14,18 @@ tags: [roblox, arquitetura, mapa-de-código, consulta, base-invaders]
 ## Scripts (tudo o que roda)
 | Caminho no Studio | Tipo | Roda em | O que faz | Detalhe |
 |---|---|---|---|---|
-| `ServerScriptService/BuildServer` | Script | Servidor | Recebe `PlaceItem`, `RemoveItem` e `StretchItem`; valida tudo (alcance, grade, base, altura, dono, espaço, apoio, limite por item, fichas de limite de taxa) e cria, apaga ou estica os itens em `Workspace/PlacedItems` | [[14 - Projetos/Base Invaders/Sistemas/Sistema - Construção]] |
+| `ServerScriptService/BuildServer` | Script | Servidor | Recebe `PlaceItem`, `RemoveItem`, `StretchItem`, `MoveItem` e `RotateItem`; valida tudo (alcance, grade, base, altura, dono, espaço, apoio, limite por item, fichas de limite de taxa) e cria, apaga ou estica os itens em `Workspace/PlacedItems` | [[14 - Projetos/Base Invaders/Sistemas/Sistema - Construção]] |
 | `ReplicatedStorage/Build/BuildConfig` | ModuleScript | Ambos | **Só valores**: grade, alcance, limites provisórios (alcance, altura por plataforma, limite opcional por item), categorias, lista de itens, mensagens em inglês, parâmetros do esticar e do apagar | [[14 - Projetos/Base Invaders/Sistemas/Sistema - Construção]] |
 | `ReplicatedStorage/Build/BuildGrid` | ModuleScript | Ambos | Matemática da grade (centro, giro, pegada, altura `GridY`), `isOnBase`, **`isUnderHeightLimit` (altura máxima por plataforma)** e `validate` (regras de colocação) | [[14 - Projetos/Base Invaders/Sistemas/Sistema - Construção]] |
 | `ReplicatedStorage/Build/BuildState` | ModuleScript | Cliente | Estado da construção: item escolhido, ferramenta equipada (`getTool`/`setTool`), se está ativo | [[14 - Projetos/Base Invaders/Sistemas/Sistema - Construção]]; **`categoryBelongsToTool`** e troca de categoria ao equipar `Shape` |
 | `ReplicatedStorage/Build/BuildStretch` | ModuleScript | Ambos | Geometria e validação de esticar um bloco (eixo, sinal, comprimento, limites, obstáculos) | [[14 - Projetos/Base Invaders/Sistemas/Sistema - Construção]] |
+| `ReplicatedStorage/Build/BuildMove` | ModuleScript | Ambos | Regras de mover e girar: caixa depois do giro, passos inteiros da grade, pivô girado | [[14 - Projetos/Base Invaders/Sistemas/Construção - Ferramenta Mover e Girar]] |
 | `ReplicatedStorage/Build/BuildPick` | ModuleScript | Cliente | "Qual item está sob este ponto da tela?" (para Delete e Stretch) | [[14 - Projetos/Base Invaders/Sistemas/Sistema - Construção]] |
 | `ReplicatedStorage/Build/BuildTapDetector` | ModuleScript | Cliente | Distingue toque curto, arrasto e dois dedos | [[14 - Projetos/Base Invaders/Sistemas/Sistema - Construção]] |
 | `StarterPlayer/StarterPlayerScripts/BuildClient` | LocalScript | Cliente | Fantasma de colocação, entrada (mouse/toque), envio de `PlaceItem`, leitura da ferramenta equipada | [[14 - Projetos/Base Invaders/Sistemas/Sistema - Construção]] |
 | `StarterPlayer/StarterPlayerScripts/DeleteClient` | LocalScript | Cliente | Ferramenta Delete: contorno vermelho, clique (PC) ou dois toques (celular) | [[14 - Projetos/Base Invaders/Sistemas/Sistema - Construção]] |
 | `StarterPlayer/StarterPlayerScripts/StretchClient` | LocalScript | Cliente | Ferramenta Stretch: seleção, 6 bolinhas, arrasto ao vivo (mouse e toque), previsão local e envio de `StretchItem` | [[14 - Projetos/Base Invaders/Sistemas/Sistema - Construção]] |
+| `StarterPlayer/StarterPlayerScripts/MoveClient` | LocalScript | Cliente | Ferramenta Move: seleção com contorno azul, setas (modo Move) e anéis (modo Rotate), arrasto com validação local | [[14 - Projetos/Base Invaders/Sistemas/Construção - Ferramenta Mover e Girar]] |
 | `StarterGui/BuildGui/BuildGuiController` | LocalScript | Cliente | Menu de construção (painel vertical à esquerda, aparece com a ferramenta Build), categorias, botões de item, avisos (`Toast`) | [[14 - Projetos/Base Invaders/Sistemas/Sistema - Construção]]; **mostra só as categorias da ferramenta equipada** |
 | `ServerStorage/MapTools/IslandGenerator` | ModuleScript | Só na edição (ferramenta) | Gera a ilha flutuante de blocos; não roda no jogo | [[14 - Projetos/Base Invaders/Sistemas/Sistema - Mapa Ilha Flutuante]] |
 | `Workspace/Trees/*/LeafColor` e `Workspace/TreesAroundBig/*/LeafColor` (39) | Script | Servidor | Sorteia 1 a 100 e pinta as folhas da árvore | [[14 - Projetos/Base Invaders/Sistemas/Sistema - Árvores]] |
@@ -36,6 +38,8 @@ tags: [roblox, arquitetura, mapa-de-código, consulta, base-invaders]
 | `PlaceResult` | servidor -> cliente | `(ok, message)` | aviso de sucesso ou erro (toast) |
 | `RemoveItem` | cliente -> servidor | o item | apagar um item **do próprio jogador** |
 | `StretchItem` | cliente -> servidor | `(item, eixo 1..3, sinal ±1, comprimento inteiro)` | esticar um bloco **do próprio jogador** |
+| `MoveItem` | cliente -> servidor | `(item, novo centro)` | mover um item **do próprio jogador** em células inteiras da grade dele |
+| `RotateItem` | cliente -> servidor | `(item, eixo 1..3, sinal ±1)` | girar 90° um item **do próprio jogador** em torno do centro da caixa |
 O servidor sempre decide; o cliente só envia a intenção (regra geral, D-021).
 
 ## Pastas e objetos do jogo
@@ -43,13 +47,14 @@ O servidor sempre decide; o cliente só envia a intenção (regra geral, D-021).
 |---|---|
 | `ReplicatedStorage/Build/Templates` | **Moldes** clonados ao construir: `Door`, `TripodTurret`, `Landmine`, `BarbedWireBlock`, `Wood`, `Stone`, `Glass`, `BreakableBlock` `Truss` (`TrussPart` escalável, 2x4x2) e os formatos `WoodSlab`, `WoodRamp`, `WoodStairs` (e os mesmos em `Stone` e `Glass`) |
 | `ReplicatedStorage/BaseSizes` | As 3 plataformas de base modelo: `Small` 120x60, `Medium` 180x100, `Big` 220x160 (espessura 1) |
-| `StarterPack/Build`, `Delete`, `Stretch`, `Shape` | As 4 ferramentas (Tool sem Handle, atributo `BuildTool`); `Shape` coloca os formatos ([[14 - Projetos/Base Invaders/Sistemas/Construção - Formatos e Ferramenta Shape]]) |
+| `StarterPack/Build`, `Delete`, `Stretch`, `Shape`, `Move` | As 5 ferramentas (Tool sem Handle, atributo `BuildTool`); `Shape` coloca os formatos ([[14 - Projetos/Base Invaders/Sistemas/Construção - Formatos e Ferramenta Shape]]) |
 | `Workspace/PlacedItems` | Itens colocados pelos jogadores (atributos `ItemId`, `OwnerUserId`, `BoxCenter`, `BoxSize`, `GridY`) |
 | `Workspace/Small` | Única plataforma de base no mapa hoje (120x1x60, topo y = 2), marcada com a tag `BuildBase` |
 | `Workspace/MapIsland` | A ilha flutuante (grama, terra, pedra) e as ilhas menores |
 | `Workspace/Trees` (10) e `Workspace/TreesAroundBig` (21) | Árvores de blocos; 221 peças de tronco colidem, o resto não |
 | `Workspace/BushesAroundMap` | **87** arbustos espalhados (o usuário mexeu depois que coloquei 90; ver nota dos arbustos) |
 | `Workspace/Bushes` | **Vazia** hoje (os 5 moldes que ficavam na vitrine foram retirados pelo usuário) |
+| `Workspace/MoveTool` | Só no cliente, criada pelo `MoveClient`: a peça invisível `MoveProxy`, o contorno e os adornos das setas e anéis |
 | `Workspace/VitrineFormatos` | Pasta sobre a Vitrine com as 9 formas (`Showcase_...`) e a treliça (`Showcase_Truss`), só para ver |
 | `Workspace/Vitrine de Modelos` | Bloco onde o Claude coloca o que cria ([[14 - Projetos/Base Invaders/Sistemas/Vitrine de Modelos]]) |
 | `Workspace/SpawnLocation` | Ponto de nascimento |

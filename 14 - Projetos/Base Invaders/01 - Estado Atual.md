@@ -72,11 +72,11 @@ Projeto novo, no começo: o conceito foi descrito (e mudou para **matchmaking** 
 ## Histórico
 | Data | O que mudou |
 |---|---|
+| 2026-12-11 | **Ferramenta Move implementada (D-049, D-050):** modos Move e Rotate no painel; contorno azul, setas e anéis; passo da grade do item; para no último válido; giro horizontal e de cabeça para baixo; vale para todos os itens do jogador. Testado por mim no Play (mouse real); falta o usuário testar. Nova nota de dicas de teste no Studio |
 | 2026-12-11 | **Treliça escalável (D-048):** o molde virou `TrussPart` (dá para subir; testado no Play: estado `Climbing`) e o limite 10 foi confirmado; Vault enviado ao GitHub neste dia |
 | 2026-12-11 | **Treliça virou item separado (D-047):** 2x2x4, grade 2, limite provisório de 10 por jogador, categoria Utilities (Build); testado por mim no Play (grade, empilhar, desalinhado, limite). Visual de slab, rampa e escada aprovado pelo usuário. Candidatas removidas da Vitrine |
 | 2026-12-11 | **Formatos do bloco (1.3) implementados:** ferramenta `Shape`, slab, rampa e escada em madeira, pedra e vidro; slab segue a mira; menu separado por ferramenta; 3 treliças candidatas em `Workspace/VitrineFormatos` para o usuário escolher (D-046; [[14 - Projetos/Base Invaders/Sistemas/Construção - Formatos e Ferramenta Shape]]). Testado por mim no Play (PC); usuário ainda não testou |
 | 2026-12-11 | **Z-fighting das árvores corrigido** (672 pares coplanares em 39 árvores, agora 0; confirmação visual pelo usuário pendente) |
 | 2026-12-11 | **Mapa do projeto atualizado:** teste no celular feito pelo usuário (sem problemas relatados), três caixas do 1.2 marcadas; próximo passo é o 1.3 (formatos do bloco) |
-| 2026-12-11 | **Vault preparado para crescer (D-043):** decisões, ideias, histórico e a nota de construção divididos em índice + partes (nada perdido), guia 10 de escala e tokens, `resumo:` nas notas principais, auditoria de tamanho |
 
 Linhas mais antigas: [[14 - Projetos/Base Invaders/Histórico/Estado Atual - Histórico]]. Regra: aqui ficam só as 6 últimas.

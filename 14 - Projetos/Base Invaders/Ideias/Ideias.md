@@ -40,7 +40,7 @@ Legenda: 💡 ideia · 📌 planejada · 🛠️ em andamento · ✅ feita · �
 | I-021 | Ferramentas de construção (esticar blocos, pincel de cor, outras) | 🛠️ em andamento (esticar e apagar feitos em 2026-12-11; pincel e outras: ideia) | 2026-12-11 | |
 | I-022 | Área de base como efeito visual (no lugar das plataformas) | 💡 ideia | 2026-12-11 | |
 | I-024 | Cooldown de pulo durante a partida (jogadores que se enfrentam) | 💡 ideia | 2026-12-11 | |
-| I-025 | Ferramenta de mover e girar itens colocados | 📌 planejada (decidida em 2026-12-11, D-044) | 2026-12-11 | |
+| I-025 | Ferramenta de mover e girar itens colocados | ✅ implementada em 2026-12-11 (D-049, D-050); falta o usuário testar | 2026-12-11 | |
 
 ## Detalhes
 O texto completo de cada ideia fica em `Ideias/Detalhes/` (**15 ideias por arquivo**). **Ao registrar:** (1) linha nova na tabela acima; (2) bloco `### I-xxx · título` no arquivo da faixa do ID (crie `Ideias I-031 a I-045` quando passar de I-030, e assim por diante). Hoje: [[14 - Projetos/Base Invaders/Ideias/Detalhes/Ideias I-001 a I-015]] · [[14 - Projetos/Base Invaders/Ideias/Detalhes/Ideias I-016 a I-030]].

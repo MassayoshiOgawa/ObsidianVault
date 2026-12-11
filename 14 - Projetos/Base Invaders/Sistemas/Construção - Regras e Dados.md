@@ -34,7 +34,7 @@ Requisito do usuário: **salvar e carregar de forma completamente idêntica**; o
 | `v` | número da versão do formato | permite migrar saves antigos |
 | `id` | `ItemId` (ex.: `WoodBlock`) | se o item deixar de existir, o carregador pula e avisa |
 | `pos` | posição **relativa ao centro da plataforma** (x, y, z) | assim a base carrega em qualquer servidor e em qualquer plataforma |
-| `yaw` | giro 0 a 3 | |
+| `yaw` | giro 0 a 3 | **Insuficiente** desde a ferramenta Move (D-050): o item pode virar de cabeça para baixo; ao implementar o salvamento, guardar a **orientação inteira** (uma das 24 de 90°) |
 | `gy` | `GridY` | |
 | `size` | tamanho exato, só para blocos esticados (`BoxSize`) | o centro (`BoxCenter`) sai de `pos` e `size` |
 | `state` | estado do item (porta aberta/trancada etc.) | campo reservado; Fase 2 |

@@ -15,7 +15,7 @@ tags: [roblox, roadmap, base-invaders]
 | Item | Valor |
 |---|---|
 | **Fase atual** | **Fase 1 · Sistema de construção** (a Fase 0 foi concluída em 2026-12-10) |
-| **Próximo passo** | **O usuário testa `Shape` (slab, rampa, escada) e a treliça** (escalar, empilhar, limite 10); depois, **ferramenta de mover e girar** (I-025). Também: olhar z-fighting das árvores e salvar o lugar (Ctrl+S) |
+| **Próximo passo** | **O usuário testa a ferramenta `Move`** (setas, anéis, passo da grade, parar no último válido), a `Shape` e a treliça; depois, os **novos tipos de bloco** (1.3). Também: olhar z-fighting das árvores e salvar o lugar (Ctrl+S) |
 | Atualizado em | 2026-12-11 |
 
 ## Como usar e atualizar
@@ -65,7 +65,7 @@ Objetivo: o jogador consegue montar uma base com blocos em grade. Ideias: I-002,
 
 ### 1.3 Variedade
 - [ ] Formatos do bloco (I-017): ferramenta `Shape` com slab, rampa e escada em madeira, pedra e vidro; **treliça como item separado, escalável**, 2x2x4, limite 10 (D-044 a D-048). *(2026-12-11, feito, **não testado pelo usuário**; testado por mim no Play, PC; [[14 - Projetos/Base Invaders/Sistemas/Construção - Formatos e Ferramenta Shape]])*
-- [ ] **Ferramenta de mover e girar** itens colocados (I-025, D-044)
+- [ ] **Ferramenta de mover e girar** (I-025, D-049, D-050): ferramenta `Move`, modos Move e Rotate *(2026-12-11, feito, **não testado pelo usuário**; testado por mim no Play, PC; [[14 - Projetos/Base Invaders/Sistemas/Construção - Ferramenta Mover e Girar]])*
 - [ ] Novos tipos de bloco (tijolo, metal, etc.; lista a escolher com o usuário)
 - [ ] Bloco quebrável (`BreakableBlock`, já existe como Part)
 - [ ] Bloco de luz (lâmpada) destrutível (I-012)

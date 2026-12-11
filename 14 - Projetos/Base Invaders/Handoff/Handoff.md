@@ -17,6 +17,7 @@ tags: [roblox, handoff, continuidade, base-invaders]
 A **Fase 1 (construção)** está quase fechada: colocar, apagar, esticar, limite de altura e limite por item funcionam e foram testados no PC; o usuário testou a construção no celular e **manteve o mapa**. Falta o usuário olhar z-fighting e as pequenas conversas (P-014, P-017); o próximo passo é o 1.3 (formatos do bloco).
 
 ## O que foi feito nas últimas conversas (mais recente primeiro)
+- **Ferramenta Move** (mover e girar) implementada: modos Move e Rotate, contorno azul, setas e anéis, passo da grade, para no último válido, giro horizontal e de cabeça para baixo: D-049, D-050. Ver [[14 - Projetos/Base Invaders/Sistemas/Construção - Ferramenta Mover e Girar]]. Testado por mim no Play (mouse real); o usuário ainda não testou. Dicas de teste: [[12 - Boas Práticas/Testar no Studio (Dicas e Armadilhas)]].
 - **Treliça virou item separado e escalável** (D-047, D-048): `TrussPart` 2x2x4, grade 2, limite 10 (confirmado), categoria Utilities (ferramenta Build).
 - **Formatos do bloco (1.3)** implementados: ferramenta `Shape`, slab, rampa e escada em madeira, pedra e vidro (visual aprovado pelo usuário); slab segue a mira; menu mostra só as categorias da ferramenta equipada: D-044, D-045, D-046. Ver [[14 - Projetos/Base Invaders/Sistemas/Construção - Formatos e Ferramenta Shape]]. Testado por mim no Play (PC), **não** pelo usuário.
 - **Z-fighting das árvores** corrigido (0 pares coplanares medidos); o usuário ainda vai confirmar com os olhos.
@@ -34,6 +35,8 @@ A **Fase 1 (construção)** está quase fechada: colocar, apagar, esticar, limit
 ## Decisões novas (desde o handoff anterior: este é o nº 1)
 | ID | Resumo |
 |---|---|
+| D-050 | Ferramenta Move implementada (modos, setas e anéis, passo da grade, para no último válido) |
+| D-049 | Mover e girar: giro horizontal e de cabeça para baixo; todos os itens do dono; esticados também |
 | D-048 | Treliça escalável (`TrussPart`); limite 10 confirmado |
 | D-047 | Treliça é item separado 2x2x4, grade 2, com limite |
 | D-046 | Formatos implementados: `Shape`, categoria `Shapes`, slab/rampa/escada |
@@ -52,7 +55,7 @@ A **Fase 1 (construção)** está quase fechada: colocar, apagar, esticar, limit
 
 ## O que o usuário precisa fazer
 - Salvar o lugar no Studio (Ctrl+S): **altura, limite por item, árvores corrigidas e formatos/Shape ainda não estão salvos**.
-- **Testar a ferramenta Shape e a treliça** (escalar, empilhar, limite 10).
+- **Testar as ferramentas Shape e Move e a treliça** (escalar, empilhar, limite 10; mover e girar com setas e anéis; ver o visual das setas).
 - Confirmar no Studio que as árvores não piscam mais (corrigi o z-fighting delas em 2026-12-11); fecha a caixa "ancorados e sem z-fighting" do 1.2. Salvar o lugar (Ctrl+S) depois.
 - Responder P-014 e P-017 e, na hora de implementar, P-015 e P-016.
 
@@ -60,7 +63,7 @@ A **Fase 1 (construção)** está quase fechada: colocar, apagar, esticar, limit
 P-014 (apagar devolve algo?), P-015 (teste de validação da base), P-016 (câmera: detalhes), P-017 (números do limite por item). Tudo em [[14 - Projetos/Base Invaders/Perguntas e Pendências]] (as decisões estão no índice [[14 - Projetos/Base Invaders/03 - Decisões]]). Perguntar **só na hora de implementar** cada sistema.
 
 ## Próximo passo imediato
-**1.3 · restante:** o usuário testa `Shape` e treliça; depois a **ferramenta de mover e girar** (I-025; proponho o método mais simples), novos tipos de bloco, bloco quebrável e bloco de luz. O usuário já testou a construção no celular (sem problemas relatados), manteve o mapa e a altura está feita. Perguntas de implementação só na hora. Fonte: [[14 - Projetos/Base Invaders/05 - Mapa do Projeto]].
+**1.3 · restante:** o usuário testa `Shape`, `Move` e treliça; depois novos tipos de bloco, bloco quebrável e bloco de luz. O usuário já testou a construção no celular (sem problemas relatados), manteve o mapa e a altura está feita. Perguntas de implementação só na hora. Fonte: [[14 - Projetos/Base Invaders/05 - Mapa do Projeto]].
 
 ## Cuidados deste momento
 - Responder **em português**; o usuário **dita por microfone** (palavras podem vir trocadas; ele me chama de Claude, Cláudia ou Cláudio).
