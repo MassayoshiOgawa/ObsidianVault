@@ -28,7 +28,7 @@ A **Fase 1 (construção)** está quase fechada: colocar, apagar, esticar, limit
 - Passo 1.1 respondido: tamanho por progressão, formato de dados da base: D-036, D-037.
 - Antes disso: sistema de construção (colocar, apagar, esticar), ilha, árvores, arbustos (87) e Vitrine de Modelos.
 
-## Decisões novas (desde o commit a9e7b2b)
+## Decisões novas (desde o handoff anterior: este é o nº 1)
 | ID | Resumo |
 |---|---|
 | D-043 | Vault preparado para crescer: índice + partes, orçamento de tamanho, `resumo:` |
@@ -40,7 +40,7 @@ A **Fase 1 (construção)** está quase fechada: colocar, apagar, esticar, limit
 
 ## Estado do Studio e do Git
 - **Studio** (lugar "Invasores da Base"): o usuário salvou **antes** de eu implementar altura e limite por item. **Confirmar que ele salvou de novo (Ctrl+S).** Não testado: altura e limite por item no **celular**; plataformas Medium e Big (só existe a Small no mapa).
-- **Vault (Git):** último commit conhecido `a9e7b2b`. **Depois dele há mudanças sem commit** (D-038 a D-043, altura, limite por item, câmera, protocolo de handoff, reestruturação do Vault). Conferir com `git status`. Regra permanente: commit do Vault = `git add -A` + commit + `git push origin main`, **quando o usuário pedir**.
+- **Vault (Git):** enviado ao GitHub em 2026-12-11 (commit `4004012` e o seguinte, que só corrige esta linha); tudo até D-043 está no repositório. Conferir com `git log -3` e `git status`. Regra permanente: commit do Vault = `git add -A` + commit + `git push origin main`, **quando o usuário pedir**.
 
 ## O que o usuário precisa fazer
 - Salvar o lugar no Studio (Ctrl+S).
