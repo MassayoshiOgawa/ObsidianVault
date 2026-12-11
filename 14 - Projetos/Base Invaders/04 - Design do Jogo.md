@@ -38,7 +38,7 @@ Entrar em um lugar sabendo que **pode haver alguém mirando na porta** por onde 
 | Grade de construção 4x4 | Será pedida pelo usuário depois (D-002) | I-008 |
 | Bloco de luz e escuridão | Bloco de luz (lâmpada) que atacantes e defensores podem destruir a tiros, deixando tudo escuro | I-012 |
 | Óculos de visão noturna | Necessário no escuro; será adicionado mais para a frente | I-013 |
-| Classes e habilidades | Cada jogador tem **uma habilidade só** na partida. Exemplos: câmera que o vê é apagada em 1 s; drone controlável por alguns segundos | I-014, I-015, I-016 |
+| Classes e habilidades | Cada jogador tem **uma habilidade só** na partida. Exemplos: câmera que o vê é apagada em 1 s; drone controlável por alguns segundos; flashbang (desde 2026-12-11) | I-014, I-015, I-016, I-023 |
 | Formatos de bloco | No modo de construção, ferramentas para mudar o formato do bloco: slab, rampa, escada, treliça e outros (a discutir) | I-017 |
 | Porta funcional | Modelo de porta 4x8 preparado; o sistema (dobradiça, maçaneta, animação) será programado depois | I-018 |
 | Salvar e carregar bases | O jogador poderá **salvar as bases** (construções e tudo que construiu) e **carregá-las em outros servidores**. Só anotado, sem implementação por enquanto | I-009 |

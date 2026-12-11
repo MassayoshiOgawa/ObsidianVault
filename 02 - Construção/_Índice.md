@@ -12,6 +12,8 @@ Como montar mapas, cenários e construções.
 
 ## Notas
 - [[02 - Construção/Sistema de Construção em Grid]]
+- [[02 - Construção/Grade por Item e Orientação para o Jogador]]
+- [[02 - Construção/Terreno em Blocos por Colunas (Ilha Flutuante)]]
 - [[02 - Construção/Partes e Modelos]]
 - [[02 - Construção/Terreno]]
 - [[02 - Construção/Iluminação]]

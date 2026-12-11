@@ -13,8 +13,8 @@ tags: [roblox, roadmap, base-invaders]
 ## Onde estamos
 | Item | Valor |
 |---|---|
-| **Fase atual** | **Fase 0 · Fundação** (quase pronta), depois **Fase 1 · Sistema de construção** |
-| **Próximo passo** | Fase 0: **salvar o lugar no Studio** e **confirmar R6 em Game Settings**. Depois, Fase 1, passo 1.1: **responder as perguntas das medidas** (P-006) |
+| **Fase atual** | **Fase 1 · Sistema de construção** (a Fase 0 foi concluída em 2026-12-10) |
+| **Próximo passo** | Fase 1, passo 1.1: **definir o formato de dados da base** e **onde a base é construída e o limite de blocos** (P-008). Antes, o usuário deve **salvar o lugar**, **testar o sistema de construção** (PC e celular) e **olhar o mapa e as árvores**. A primeira versão do sistema já existe. Lista completa em [[14 - Projetos/Base Invaders/01 - Estado Atual]] ("O que falta") |
 | Atualizado em | 2026-12-10 |
 
 ## Como usar e atualizar
@@ -34,10 +34,10 @@ Objetivo: base do projeto organizada e segura.
 - [x] Lugar publicado confirmado: placeId `78887852201083` (D-004) (2026-12-10)
 - [x] Regras fixas registradas: medidas múltiplos de 4 (D-007), blocos ancorados (D-008), sem z-fighting (D-011) (2026-12-10)
 - [x] Modelos visuais prontos: torreta, mina, arame farpado, porta (sem script) (2026-12-10)
-- [ ] **Salvar o lugar no Studio** (nada do que foi construído foi salvo ainda)
-- [ ] **R6 para todos** configurado no Studio, em Game Settings > Avatar (o usuário fará, D-003)
-- [ ] **Backup/versão do lugar** (cópia do arquivo ou versão salva): o código do jogo só existe dentro do Studio
-- [ ] Definir a **estrutura de places** (D-012 pede decidir antes da Fase 5): um place só para base e ataque, com modos diferentes, ou places separados?
+- [x] **Salvar o lugar no Studio** (2026-12-10, informado pelo usuário; ele também **publicou** o jogo)
+- [x] **R6 para todos** configurado no Studio, em Game Settings > Avatar (2026-12-10, feito pelo usuário; D-003; não conferi eu mesmo)
+- [x] **Backup/versão do lugar** (2026-12-10, feito pelo usuário)
+- [x] Definir a **estrutura de places** (2026-12-10): **base e ataque no mesmo place**, com modos diferentes (D-013). O **lobby** continua sendo um place à parte (Fase 6)
 
 ---
 
@@ -46,18 +46,19 @@ Objetivo: o jogador consegue montar uma base com blocos em grade. Ideias: I-002,
 **Pré-requisito:** perguntas em [[14 - Projetos/Base Invaders/03 - Decisões]] (P-006).
 
 ### 1.1 Decidir antes de codar
-- [ ] Responder P-006: unidade das medidas, altura e **profundidade** do bloco padrão, medidas de parede, janela e escada
-- [ ] Definir o **formato de dados da base** (bloco, posição na grade, rotação, formato). Isso servirá ao salvamento (Fase 5) e ao carregamento no servidor de ataque (Fase 7)
-- [ ] Decidir onde a base é construída (área do jogador, tamanho do terreno) e o limite de blocos
-- [ ] Confirmar a **estrutura de pastas e scripts** em [[14 - Projetos/Base Invaders/02 - Arquitetura]]
+- [x] Responder P-006: unidade das medidas, altura e **profundidade** do bloco padrão, medidas de parede, janela e escada (2026-12-10: grade principal de 4 studs, blocos cubos 4x4x4, grade própria por item, D-014; **janela e escada** ficam para quando existirem)
+- [ ] Definir o **formato de dados da base** (bloco, posição na grade, rotação, formato). Isso servirá ao salvamento (Fase 5) e ao carregamento no servidor de ataque (Fase 7). *Proposta já em uso, falta confirmar:* cada item = `ItemId` + centro + giro (0 a 3) + `GridY` (atributos do modelo em `PlacedItems`)
+- [ ] Decidir onde a base é construída (área do jogador, tamanho do terreno) e o limite de blocos *(valores provisórios no `BuildConfig`; ver P-008, inclui as plataformas `BaseSizes`)*
+- [x] **Mapa visual:** ilha flutuante de blocos (grama, terra, pedra) em volta das plataformas `Small/Medium/Big`, com ilhas menores e montanhas (I-020, D-023; pedido do usuário em 2026-12-10) (2026-12-10: ilha gerada por [[14 - Projetos/Base Invaders/Sistemas/Sistema - Mapa Ilha Flutuante]]; testada por mim no Play: o personagem nasce, anda, constrói no plano e na montanha e sobe a montanha pulando; **o usuário ainda não viu o visual** (P-011); celular não testado)
+- [x] Confirmar a **estrutura de pastas e scripts** em [[14 - Projetos/Base Invaders/02 - Arquitetura]] (2026-12-10: criada e documentada; ver [[14 - Projetos/Base Invaders/Sistemas/Sistema - Construção]])
 
 ### 1.2 Núcleo
-- [ ] Grade de construção 4x4 (posicionar, girar, fantasma de pré-visualização)
-- [ ] Blocos iniciais: madeira, pedra, vidro (já existem como Parts 4x4x4 no Workspace)
-- [ ] Colocar e remover bloco, **validado no servidor** (cliente só envia a intenção)
-- [ ] Todos os blocos **ancorados** e sem z-fighting
-- [ ] Interface de escolha de bloco (inglês, PC e celular)
-- [ ] Entrada de controles PC **e** celular, sem quebrar um ao adaptar o outro ([[12 - Boas Práticas/Um Sistema, Vários Dispositivos (Mobile e PC)]])
+- [x] Grade de construção 4x4 (posicionar, girar, fantasma de pré-visualização) (2026-12-10; cada item com a própria grade, D-014 e D-018; girar é automático para o jogador, D-015; testado por mim no PC com mouse real; celular não testado)
+- [x] Blocos iniciais: madeira, pedra, vidro (já existem como Parts 4x4x4 no Workspace) (2026-12-10; também o `BreakableBlock`; os quatro foram colocados no teste)
+- [ ] Colocar e remover bloco, **validado no servidor** (cliente só envia a intenção) *(colocar: feito e testado; **remover: feito em 2026-12-11 com a ferramenta Delete (só do dono), testado por mim no PC, celular não testado**, P-009; esticar: feito, mesmo status)*
+- [ ] Todos os blocos **ancorados** e sem z-fighting *(ancorados: verificado, 0 peças soltas; sem z-fighting: o sistema não deixa sobrepor, falta o usuário olhar)*
+- [ ] Interface de escolha de bloco (inglês, PC e celular) *(feito, por categorias; PC testado; celular só por cálculo de layout, **não testado em aparelho**)*
+- [ ] Entrada de controles PC **e** celular, sem quebrar um ao adaptar o outro ([[12 - Boas Práticas/Um Sistema, Vários Dispositivos (Mobile e PC)]]) *(feito, **não testado no celular**; PC testado com mouse real; a lógica do toque foi testada por chamadas diretas)*
 
 ### 1.3 Variedade
 - [ ] Formatos do bloco: slab, rampa, escada, treliça (I-017)
@@ -180,4 +181,7 @@ Ver [[11 - Teste e Publicação/Checklist de Lançamento]].
 ## Histórico do mapa
 | Data | Mudança |
 |---|---|
+| 2026-12-10 | **Mapa: ilha flutuante** de blocos (grama, terra, pedra) em volta das plataformas, com montanhas e 13 ilhas menores (I-020). Gerada por ferramenta de edição; testada por mim no Play. Falta o usuário aprovar o visual (P-011) |
+| 2026-12-10 | **Sistema de construção (primeira versão):** interface por categorias, fantasma, grade própria por item, validação no servidor. Marcados 1.1 (P-006 e estrutura) e 1.2 (grade e blocos iniciais). Faltam: remover bloco, teste no celular, formato de dados, área da base (P-008) |
+| 2026-12-10 | **Fase 0 concluída.** Lugar salvo e publicado, R6 ativado, backup feito e estrutura de places decidida (D-013). Fase atual: 1 |
 | 2026-12-10 | Mapa criado a partir da conversa de planejamento (construção antes do lobby) |

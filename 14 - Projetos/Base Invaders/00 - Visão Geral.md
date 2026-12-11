@@ -28,7 +28,9 @@ Nenhum implementado ainda. Lista e dependências: [[14 - Projetos/Base Invaders/
 | Item | Valor |
 |---|---|
 | Lugar no Studio | Publicado no Roblox: placeId `78887852201083`, universeId `10784126123` (**confirmado pelo usuário**, D-004). Nome interno no Studio: `Place2`. Em 2026-12-10 estava **sem nenhum script** |
-| Rig dos personagens | **R6 para todos os jogadores**, configurado no Studio pelo usuário, não por script (D-003) |
+| Interface e dispositivos | **Toda UI com `Size` só em Scale (nunca Offset), `UIAspectRatioConstraint` e `AnchorPoint` correto.** O jogo é jogável em **celular e PC** e **todo sistema se adapta ao dispositivo** (`PreferredInput`). Reafirmado pelo usuário em 2026-12-10 (D-017) |
+| Rig dos personagens | **R6 para todos os jogadores**, configurado no Studio pelo usuário, não por script (D-003). Ativado em Game Settings em 2026-12-10 |
+| Estrutura de places | Base e ataque no **mesmo place**, em modos diferentes; o lobby é um place à parte (D-013) |
 | Controle de versão (Rojo/Git) | Nenhum conhecido. O Vault não guarda cópia do código (regra geral D-013 dos testes; vale até o usuário dizer o contrário) |
 
 ## Convenções do projeto

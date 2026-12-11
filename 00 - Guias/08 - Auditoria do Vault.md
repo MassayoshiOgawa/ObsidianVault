@@ -20,7 +20,7 @@ O caminho padrão do Vault é `C:\Users\psnna\OneDrive\Documentos\Obsidian\Claud
 
 | Verificação | O que significa |
 |---|---|
-| Links quebrados | `[[...]]` apontando para nota inexistente (o placeholder do template de print é conhecido) |
+| Links quebrados | `[[...]]` apontando para nota inexistente (o placeholder do template de print é conhecido; **imagens e outros anexos que existem no Vault contam como válidos**, ajustado em 2026-12-10) |
 | Notas órfãs | Nenhum link de entrada |
 | Notas sem links de saída | Isoladas |
 | Sem cabeçalho/`status`/`atualizado` | Fora do [[00 - Guias/03 - Padrão de Documentação]] |

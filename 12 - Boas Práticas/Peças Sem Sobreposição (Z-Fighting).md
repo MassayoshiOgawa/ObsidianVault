@@ -35,6 +35,11 @@ tags: [roblox, técnica, modelagem, z-fighting]
 - **Visualmente:** girar a câmera em volta do modelo e olhar as bordas (é o teste que o usuário usa).
 - **Por script (auxiliar):** para cada par de peças, achar **faces no mesmo plano, com a mesma direção e com área de sobreposição**. É isso que pisca. A simples interseção de caixas **não serve**: ela aponta como problema peças que estão só uma dentro da outra.
 
+> **Receita completa e automática para modelos gerados por código:** [[12 - Boas Práticas/Gerar Modelos por Código Sem Z-Fighting]].
+
+## Método que funcionou em modelos gerados por código (2026-12-11, arbustos)
+Remendar depois **não converge** (cada ajuste cria outro alinhamento). Funciona **construir já testando**: ao criar cada peça decorativa, testar contra todas as que já existem; se alguma face de mesma direção ficar a menos de **0,08 stud** de outra e se sobrepuser, **sortear de novo**; se não achar lugar, **não criar a peça**. Manter as peças pequenas **a pelo menos 0,15 stud das bordas** da face onde ficam e dar **profundidades diferentes**. Ignorar faces voltadas para baixo. Cuidado: o `LookVector` aponta para **-Z** local; ao mover uma face por um eixo, usar a direção real do eixo.
+
 ## Relacionados
 - [[14 - Projetos/Base Invaders/03 - Decisões]] (D-010 e D-011)
 - [[14 - Projetos/Base Invaders/02 - Arquitetura]]

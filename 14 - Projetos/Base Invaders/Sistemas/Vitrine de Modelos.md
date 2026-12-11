@@ -1,0 +1,41 @@
+---
+tipo: sistema
+status: implementado
+verificacao: parcial (criada e vista por captura no Studio em edição; o usuário vai avaliar o lugar e o tamanho)
+criado: 2026-12-11
+atualizado: 2026-12-11
+dependências: []
+tags: [roblox, sistema, vitrine, organização, base-invaders]
+---
+# Vitrine de Modelos
+
+## Resumo
+Um bloco no `Workspace` chamado **`Vitrine de Modelos`**. É onde o Claude coloca **tudo o que cria a pedido do usuário** (arbusto, árvore, casa, bloco, construção, modelo), para o usuário não precisar procurar. Pedido do usuário em 2026-12-11; decisão D-034 em [[14 - Projetos/Base Invaders/03 - Decisões]].
+
+## Regra (vale para as próximas sessões)
+- **Novas criações pequenas** vão **em cima da vitrine**, em fila e sem encostar umas nas outras. **Não** colocar ao redor do spawn como antes.
+- **Exceção:** coisas muito grandes (ex.: uma ilha inteira) não cabem; nesse caso o Claude avisa e escolhe o lugar.
+- Depois que o usuário aprovar um modelo, ele pode ser movido para o lugar definitivo (decisão do usuário, não minha).
+- A peça se chama exatamente `Vitrine de Modelos` (nome dado pelo usuário, em português, porque é ferramenta de desenvolvimento e não texto do jogo).
+
+## Como está hoje (lido no Studio, 2026-12-11)
+O usuário **mudou a posição e aumentou o tamanho** da vitrine depois que eu a criei (aprovou os arbustos em cima dela). Antes: 120 x 4 x 60 em (-92, 3, -84).
+| Item | Valor |
+|---|---|
+| Peça | `Part` ancorada, `SmoothPlastic`, cinza-claro |
+| Tamanho | **276 x 4 x 168** studs |
+| Posição | centro em **x 249, y 3, z -28**; topo em y = 5 (a leste da ilha principal) |
+| Conteúdo | os 5 modelos de arbusto (`Workspace/Bushes`), que servem de **moldes** para os 90 espalhados |
+
+A **primeira** versão (tamanho, cor e lugar) foi escolha minha; **a atual é do usuário**.
+
+## Para o Claude, ao colocar algo novo
+1. **Ler a posição e o tamanho atuais da vitrine no Studio** (o usuário pode mexer) e usar o topo dela (y = 5) como chão do modelo e conferir que a peça fica a pelo menos alguns studs da borda.
+2. Se a fila ficar cheia, **perguntar** ao usuário se amplia a vitrine ou cria outra (não ditado).
+3. Registrar no Vault o que foi colocado ali (nota do sistema correspondente).
+
+## Não testado / pendências
+- O usuário ainda vai ver o lugar e o tamanho.
+- A vitrine é uma peça **visível no jogo**; antes de publicar, decidir se fica, se vira área de testes escondida ou se é retirada (não ditado).
+
+Relacionados: [[14 - Projetos/Base Invaders/Sistemas/Sistema - Arbustos]], [[14 - Projetos/Base Invaders/Sistemas/Sistema - Árvores]]

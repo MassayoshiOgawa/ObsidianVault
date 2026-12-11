@@ -8,6 +8,7 @@ $todas = @(Get-ChildItem -LiteralPath $Raiz -Recurse -Filter *.md)
 $notas = @($todas | Where-Object { $_.FullName -notlike "*\_Templates\*" })
 $statusValidos = @("planejado","em-desenvolvimento","implementado","bloqueado","descontinuado","ativo","rascunho","desatualizado","arquivado")
 $linksConhecidos = @("nome-do-arquivo.png")
+$anexos = @(Get-ChildItem -LiteralPath $Raiz -Recurse -File | Where-Object { $_.Extension -ne ".md" } | ForEach-Object { $_.Name })
 $achados = 0
 
 function Titulo($t) { Write-Output ""; Write-Output "== $t" }
@@ -52,7 +53,7 @@ foreach ($f in $todas) {
     foreach ($l in $info[$f.FullName].Links) {
         $t = Resolve-Link $l
         if ($t) { if ($t -ne $f.FullName) { $entrada[$t]++ } }
-        elseif ($linksConhecidos -notcontains $l) { $quebrados += ("{0} -> {1}" -f (Rel $f), $l) }
+        elseif (($linksConhecidos -notcontains $l) -and ($anexos -notcontains $l)) { $quebrados += ("{0} -> {1}" -f (Rel $f), $l) }
     }
 }
 

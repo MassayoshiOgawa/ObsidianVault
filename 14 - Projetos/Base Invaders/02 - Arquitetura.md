@@ -3,26 +3,56 @@ tipo: sistema
 status: rascunho
 verificacao: n/a
 criado: 2026-12-10
-atualizado: 2026-12-10
+atualizado: 2026-12-11
 tags: [roblox, arquitetura, base-invaders]
 ---
 # Arquitetura · Base Invaders
 
-Mapa de como o lugar está organizado no Studio e quem fala com quem. **Ainda vazio:** o lugar não tem scripts (conferido em 2026-12-10). Preencher conforme os sistemas forem criados ([[00 - Guias/04 - Como Adicionar um Sistema]]).
+Mapa de como o lugar está organizado no Studio e quem fala com quem. Desde 2026-12-10 o lugar tem o **sistema de construção** ([[14 - Projetos/Base Invaders/Sistemas/Sistema - Construção]]); os modelos de porta, torreta, mina e arame ainda não têm script de comportamento. Preencher conforme os sistemas forem criados ([[00 - Guias/04 - Como Adicionar um Sistema]]).
 
 ## Mapa do Studio (conferido em 2026-12-10)
 ```
 Workspace
 ├─ Wood, Stone, Glass, BreakableBlock   ← blocos 4x4x4 do usuário (Parts simples)
+├─ Vitrine de Modelos                    ← bloco 120x4x60 onde o Claude coloca o que cria (2026-12-11, D-034)
+├─ Bushes                                ← 5 arbustos, em cima da vitrine
+├─ BushesAroundMap                       ← 90 arbustos espalhados pela ilha (2026-12-11, D-035)
 ├─ Door (Model)                         ← porta 4x8, preparada para o sistema de porta (ver abaixo)
 ├─ TripodTurret (Model, 23 Parts)       ← torreta de tripé com minigun, só visual
 ├─ Landmine (Model, 43 Parts)           ← mina terrestre, só visual
-└─ BarbedWireBlock (Model, 138 Parts)   ← bloco de arame farpado 4x4x1, só visual
+├─ BarbedWireBlock (Model, 138 Parts)   ← bloco de arame farpado 4x4x1, só visual
+├─ PlacedItems (Folder)                 ← itens colocados pelos jogadores (sistema de construção)
+└─ MapIsland (Folder, ~12 mil Parts)     ← a ilha flutuante: MainIsland + FloatingIslands (gerada pelo IslandGenerator; ver [[14 - Projetos/Base Invaders/Sistemas/Sistema - Mapa Ilha Flutuante]])
+
+ReplicatedStorage
+├─ Build (Folder)                       ← sistema de construção: BuildConfig, BuildGrid, BuildState, BuildTapDetector, BuildStretch, BuildPick,
+│   ├─ Templates (Wood, Stone, Glass, BreakableBlock, Door, TripodTurret, Landmine, BarbedWireBlock)   ← cópias dos modelos
+│   ├─ Remotes (PlaceItem, PlaceResult, RemoveItem, StretchItem)
+│   └─ BuildInput/BuildContext (InputContext: Place)
+└─ BaseSizes (Folder)                   ← 3 plataformas do usuário: Small 120x60, Medium 180x100, Big 220x160 (os 3 tamanhos de plataforma de base, D-024)
+
+ServerScriptService
+└─ BuildServer (Script)
+
+StarterPlayer/StarterPlayerScripts
+├─ BuildClient (LocalScript)
+├─ DeleteClient (LocalScript)
+└─ StretchClient (LocalScript)
+
+StarterPack
+└─ Build · Delete · Stretch (Tool, sem Handle, atributo BuildTool)   ← o modo de construção é a ferramenta equipada (D-031)
+
+StarterGui
+└─ BuildGui (ScreenGui) + BuildGuiController (LocalScript)
 
 ServerStorage
-└─ Door_OriginalBackup (Model)          ← a porta original do usuário (3 partes), guardada antes da reforma
+├─ Door_OriginalBackup (Model)          ← a porta original do usuário (3 partes), guardada antes da reforma
+├─ GrassGround_OriginalBackup (Model)  ← o chão plano antigo (2 Parts), guardado em 2026-12-10 ao gerar a ilha
+└─ MapTools/IslandGenerator (ModuleScript) ← gerador da ilha (só roda no Studio, nunca no jogo)
 ```
-(Também existem `Terrain`, `SpawnLocation`, `GrassGround` e `Small`, do cenário.)
+**Plataformas de base:** as peças `Small`, `Medium` e `Big` (as do Workspace e as cópias em `BaseSizes`) têm a tag `BuildBase`; só se constrói em cima delas (D-032).
+Os modelos originais continuam no Workspace como cenário (e **bloqueiam** a construção onde estão). Os templates em `ReplicatedStorage/Build/Templates` são cópias: mudar o original não muda o que é colocado.
+(Também existem `Terrain` (vazio), `SpawnLocation` e `Small`, do cenário. O antigo `GrassGround` foi **substituído** pela ilha em 2026-12-10 e está em `ServerStorage`.)
 
 ## Modelos de armas e armadilhas (só visuais, sem script)
 - **TripodTurret** (2026-12-10): tripé de 3 pernas com minigun de 6 canos. Cabe em **4 x 4 x 4** (medido 4.00 x 3.74 x 4.00). Frente = -Z. Partes principais: `Hub`, `Leg1..3`, `Foot1..3`, `Column`, `Cradle`, `GunBody`, `MuzzleHousing`, `Barrel1..6`, `BarrelRing`, `AmmoBox`, `AmmoFeed`, `GripBar`, `GripPostL/R`.

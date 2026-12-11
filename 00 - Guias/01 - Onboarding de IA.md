@@ -36,10 +36,10 @@ Leia nesta ordem:
 
 ## Passo 3: regras inegociáveis do projeto
 Cada regra vive em uma nota própria (fonte única). Leia a que se aplica:
-- **UI:** Scale em vez de Offset, `UIAspectRatioConstraint`, `AnchorPoint` 0.5,0.5 quando centralizado: [[03 - Interface (UI)/Regra de Ouro - Responsividade Mobile]].
+- **UI:** Scale em vez de Offset, `UIAspectRatioConstraint`, `AnchorPoint` 0.5,0.5 quando centralizado: [[03 - Interface (UI)/Regra de Ouro - Responsividade Mobile]]. Reafirmada pelo usuário como regra do jogo em 2026-12-10 (D-017): **o jogo é jogável em celular e PC, e todo sistema se adapta ao dispositivo.**
 - **Todo sistema funciona em PC e celular.** Ao adaptar um dispositivo, **não altere o fluxo que já funciona**; crie o novo ao lado e teste os dois: [[12 - Boas Práticas/Um Sistema, Vários Dispositivos (Mobile e PC)]].
 - **Todo jogo é 100% em inglês** (UI, itens, mensagens, tudo que o jogador vê). Português só se o usuário pedir uma tradução completa de um jogo terminado; o Vault e a conversa seguem em português: [[12 - Boas Práticas/Idioma dos Jogos (Tudo em Inglês)]].
-- **Sem z-fighting:** peça em cima de peça está **ok**; o problema é duas faces **alinhadas no mesmo plano** que **piscam** quando a câmera se mexe. Se aparecer, corrija (descolar a face ou mudar o tamanho): [[12 - Boas Práticas/Peças Sem Sobreposição (Z-Fighting)]].
+- **Sem z-fighting:** peça em cima de peça está **ok**; o problema é duas faces **alinhadas no mesmo plano** que **piscam** quando a câmera se mexe. Se aparecer, corrija (descolar a face ou mudar o tamanho): [[12 - Boas Práticas/Peças Sem Sobreposição (Z-Fighting)]]. **Ao gerar modelos por código, siga a receita [[12 - Boas Práticas/Gerar Modelos por Código Sem Z-Fighting]] sem esperar o usuário pedir.**
 - **Servidor decide** dano, colocação, validação. O cliente só envia intenção: [[06 - Código/Server Authority]], [[12 - Boas Práticas/Segurança e Anti-Exploit]].
 - **Todos os jogadores usam R6**, configurado no Studio pelo usuário, **nunca por script** (D-003 em [[14 - Projetos/Base Invaders/03 - Decisões]]).
 - **Animações não movem o corpo por código.** Código só toca animações publicadas: [[05 - Animação/Animações de Combate (KeyframeSequence, IDs e Marcadores)]].

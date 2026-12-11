@@ -13,6 +13,8 @@ atualizado: 2026-12-10
 > 2. Ter **Size** definido **somente com Scale** (Offset = 0).
 > 3. Usar **AnchorPoint = (0.5, 0.5)** quando for centralizado (ou outro ponto, se fizer sentido, ex.: canto).
 
+> **Regra do jogo Base Invaders (D-017, 2026-12-10):** pedido do usuário. Toda UI do jogo segue esta regra e o jogo é jogável em **celular e PC**; os sistemas também se adaptam ao dispositivo ([[12 - Boas Práticas/Um Sistema, Vários Dispositivos (Mobile e PC)]]). Exemplo aplicado: [[14 - Projetos/Base Invaders/Sistemas/Sistema - Construção]].
+
 ## Exemplo mínimo (Luau)
 ```lua
 local frame = Instance.new("Frame")

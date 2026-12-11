@@ -3,7 +3,7 @@ tipo: índice
 status: ativo
 verificacao: n/a
 criado: 2026-12-10
-atualizado: 2026-12-10
+atualizado: 2026-12-11
 tags: [roblox]
 ---
 # 12 · Boas Práticas
@@ -17,3 +17,4 @@ tags: [roblox]
 - [[12 - Boas Práticas/Versionamento e Backup]]
 - [[12 - Boas Práticas/Segurança e Anti-Exploit]]
 - [[12 - Boas Práticas/Peças Sem Sobreposição (Z-Fighting)]]
+- [[12 - Boas Práticas/Gerar Modelos por Código Sem Z-Fighting]]

@@ -12,4 +12,4 @@ tags: [roblox]
 - Mantenha a escala realista: 1 stud ≈ 28 cm (convenção comum do Roblox).
 - Coloque limites do mapa para evitar que jogadores caiam para fora.
 
-Relacionados: [[02 - Construção/_Índice]]
+Relacionados: [[02 - Construção/_Índice]], [[02 - Construção/Terreno em Blocos por Colunas (Ilha Flutuante)]] (terreno de blocos com Parts, usado no Base Invaders)
