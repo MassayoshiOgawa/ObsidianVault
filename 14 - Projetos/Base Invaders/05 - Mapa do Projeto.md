@@ -15,7 +15,7 @@ tags: [roblox, roadmap, base-invaders]
 | Item | Valor |
 |---|---|
 | **Fase atual** | **Fase 1 · Sistema de construção** (a Fase 0 foi concluída em 2026-12-10) |
-| **Próximo passo** | **O usuário testa a ferramenta `Move`** (setas, anéis, passo da grade, parar no último válido), a `Shape` e a treliça; depois, os **novos tipos de bloco** (1.3). Também: olhar z-fighting das árvores e salvar o lugar (Ctrl+S) |
+| **Próximo passo** | **Novos tipos de bloco** (1.3). Antes, o usuário ainda pode testar `Shape` e treliça e olhar o z-fighting das árvores; teste no celular das ferramentas Shape, Stretch e Move fica para quando houver aparelho |
 | Atualizado em | 2026-12-11 |
 
 ## Como usar e atualizar
@@ -28,17 +28,8 @@ tags: [roblox, roadmap, base-invaders]
 
 ---
 
-## Fase 0 · Fundação
-Objetivo: base do projeto organizada e segura.
-- [x] Vault organizado e projeto `Base Invaders` criado, testes antigos arquivados (2026-12-10)
-- [x] Conceito do jogo descrito pelo usuário e registrado ([[14 - Projetos/Base Invaders/04 - Design do Jogo]]) (2026-12-10)
-- [x] Lugar publicado confirmado: placeId `78887852201083` (D-004) (2026-12-10)
-- [x] Regras fixas registradas: medidas múltiplos de 4 (D-007), blocos ancorados (D-008), sem z-fighting (D-011) (2026-12-10)
-- [x] Modelos visuais prontos: torreta, mina, arame farpado, porta (sem script) (2026-12-10)
-- [x] **Salvar o lugar no Studio** (2026-12-10, informado pelo usuário; ele também **publicou** o jogo)
-- [x] **R6 para todos** configurado no Studio, em Game Settings > Avatar (2026-12-10, feito pelo usuário; D-003; não conferi eu mesmo)
-- [x] **Backup/versão do lugar** (2026-12-10, feito pelo usuário)
-- [x] Definir a **estrutura de places** (2026-12-10): **base e ataque no mesmo place**, com modos diferentes (D-013). O **lobby** continua sendo um place à parte (Fase 6)
+## Fase 0 · Fundação (concluída em 2026-12-10)
+Os passos da Fase 0, todos marcados `[x]`, estão em [[14 - Projetos/Base Invaders/05b - Mapa do Projeto - Fase 0 e Histórico]].
 
 ---
 
@@ -65,7 +56,7 @@ Objetivo: o jogador consegue montar uma base com blocos em grade. Ideias: I-002,
 
 ### 1.3 Variedade
 - [ ] Formatos do bloco (I-017): ferramenta `Shape` com slab, rampa e escada em madeira, pedra e vidro; **treliça como item separado, escalável**, 2x2x4, limite 10 (D-044 a D-048). *(2026-12-11, feito, **não testado pelo usuário**; testado por mim no Play, PC; [[14 - Projetos/Base Invaders/Sistemas/Construção - Formatos e Ferramenta Shape]])*
-- [ ] **Ferramenta de mover e girar** (I-025, D-049, D-050): ferramenta `Move`, modos Move e Rotate *(2026-12-11, feito, **não testado pelo usuário**; testado por mim no Play, PC; [[14 - Projetos/Base Invaders/Sistemas/Construção - Ferramenta Mover e Girar]])*
+- [x] **Ferramenta de mover e girar** (I-025, D-049, D-050, D-051): ferramenta `Move`, modos Move e Rotate, item pode flutuar *(2026-12-11, testado pelo usuário no PC: o flutuar funcionou e o lugar foi salvo; **celular não testado**; [[14 - Projetos/Base Invaders/Sistemas/Construção - Ferramenta Mover e Girar]])*
 - [ ] Novos tipos de bloco (tijolo, metal, etc.; lista a escolher com o usuário)
 - [ ] Bloco quebrável (`BreakableBlock`, já existe como Part)
 - [ ] Bloco de luz (lâmpada) destrutível (I-012)
@@ -196,12 +187,4 @@ Ver [[11 - Teste e Publicação/Checklist de Lançamento]].
 ---
 
 ## Histórico do mapa
-| Data | Mudança |
-|---|---|
-| 2026-12-11 | **Regra da câmera registrada (D-041):** ataque em primeira pessoa travada, terceira pessoa só na construção; novo passo na Fase 3 |
-| 2026-12-11 | **Fluxo do jogador registrado (D-039):** lobby é só uma tela (passo do mapa do lobby cancelado), novo **teste de validação da base (Fase 5B)**; alturas por plataforma decididas (D-038); regra de quantidade dos itens (D-040) |
-| 2026-12-11 | **Passo 1.1 respondido pelo usuário** (D-036, D-037): regras da base e formato de dados decididos; novo passo para os valores de altura (P-012) |
-| 2026-12-10 | **Mapa: ilha flutuante** de blocos (grama, terra, pedra) em volta das plataformas, com montanhas e 13 ilhas menores (I-020). Gerada por ferramenta de edição; testada por mim no Play. Falta o usuário aprovar o visual (P-011) |
-| 2026-12-10 | **Sistema de construção (primeira versão):** interface por categorias, fantasma, grade própria por item, validação no servidor. Marcados 1.1 (P-006 e estrutura) e 1.2 (grade e blocos iniciais). Faltam: remover bloco, teste no celular, formato de dados, área da base (P-008) |
-| 2026-12-10 | **Fase 0 concluída.** Lugar salvo e publicado, R6 ativado, backup feito e estrutura de places decidida (D-013). Fase atual: 1 |
-| 2026-12-10 | Mapa criado a partir da conversa de planejamento (construção antes do lobby) |
+Tabela de mudanças do mapa: [[14 - Projetos/Base Invaders/05b - Mapa do Projeto - Fase 0 e Histórico]]. Última mudança: 2026-12-11, Move concluída (D-049 a D-051) e Mapa dividido.

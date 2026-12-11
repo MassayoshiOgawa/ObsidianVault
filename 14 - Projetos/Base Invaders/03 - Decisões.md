@@ -65,5 +65,6 @@ tags: [roblox, decisões, base-invaders]
 | D-048 | 2026-12-11 | Treliça escalável (TrussPart); limite 10 por enquanto confirmado | [[14 - Projetos/Base Invaders/Decisões/Decisões D-041 a D-060\|D-041 a D-060]] |
 | D-049 | 2026-12-11 | Mover e girar: giro horizontal e de cabeça para baixo; todos os itens do jogador; esticados também; modo de mover por imagens (aguardando) | [[14 - Projetos/Base Invaders/Decisões/Decisões D-041 a D-060\|D-041 a D-060]] |
 | D-050 | 2026-12-11 | Ferramenta Move implementada: modos Move e Rotate, setas e alças, passo da grade, para no último válido | [[14 - Projetos/Base Invaders/Decisões/Decisões D-041 a D-060\|D-041 a D-060]] |
+| D-051 | 2026-12-11 | Move: o item pode flutuar (sem exigir apoio); colocar continua exigindo apoio | [[14 - Projetos/Base Invaders/Decisões/Decisões D-041 a D-060\|D-041 a D-060]] |
 
 Relacionados: [[14 - Projetos/Base Invaders/05 - Mapa do Projeto]], [[14 - Projetos/Base Invaders/Perguntas e Pendências]]

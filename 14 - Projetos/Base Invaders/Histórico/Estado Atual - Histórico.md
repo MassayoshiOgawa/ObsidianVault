@@ -13,6 +13,8 @@ Linhas que saíram da seção Histórico de [[14 - Projetos/Base Invaders/01 - E
 
 | Data | O que mudou |
 |---|---|
+| 2026-12-11 | **Z-fighting das árvores corrigido** (672 pares coplanares em 39 árvores, agora 0; confirmação visual pelo usuário pendente) |
+| 2026-12-11 | **Mapa do projeto atualizado:** teste no celular feito pelo usuário (sem problemas relatados), três caixas do 1.2 marcadas; próximo passo é o 1.3 (formatos do bloco) |
 | 2026-12-11 | **Vault preparado para crescer (D-043):** decisões, ideias, histórico e a nota de construção divididos em índice + partes (nada perdido), guia 10 de escala e tokens, `resumo:` nas notas principais, auditoria de tamanho |
 | 2026-12-11 | **Protocolo de handoff criado:** um handoff **por jogo** em `14 - Projetos/<Jogo>/Handoff/` (atual + histórico), guia 09, modelo, auditoria e índice dos projetos atualizados |
 | 2026-12-11 | **Sem limite de blocos (D-042):** removidos os limites globais 500 e 3000; preparado o limite por item (`MaxPerPlayer`, hoje sem valores) para torreta, mina, porta e arame; testado por mim no Play (PC) |
@@ -53,3 +55,12 @@ Linhas que saíram da seção Histórico de [[14 - Projetos/Base Invaders/01 - E
 | 2026-12-10 | Anotada a ideia de salvar bases e carregá-las em outros servidores (I-009), só para ciência; sem implementação |
 | 2026-12-10 | Usuário descreveu o conceito (Tycoon com invasão de bases), confirmou o place `78887852201083` e decidiu R6 via Studio. Registrados: D-003 a D-005, I-001 a I-008 e a nota de design |
 | 2026-12-10 | Projeto criado. O usuário esclareceu que o Base Invaders é um jogo novo, sem relação com os testes (`Place2`), que foram arquivados em [[99 - Arquivo/Place2 (fase de testes)/00 - Visão Geral]] |
+
+## Itens antigos retirados do Handoff em 2026-12-11 (para o Handoff caber em 8 KB)
+- **Protocolo de handoff** criado (este arquivo e o [[00 - Guias/09 - Protocolo de Handoff]]).
+- **Sem limite de blocos** e limite **por item** preparado no código (campo `MaxPerPlayer`; hoje sem valores): D-042. Ver [[14 - Projetos/Base Invaders/Sistemas/Sistema - Construção]].
+- **Regra da câmera:** ataque em primeira pessoa travada, terceira só na construção: D-041.
+- **Limite de altura** implementado e testado no Play (PC): Small 24, Medium 44, Big 56, do topo da plataforma: D-038.
+- **Fluxo do jogador** (lobby em tela, construir, salvar, teste de validação, hostear) e **quantidades dos itens** registrados: D-039, D-040; nova Fase 5B no mapa.
+- **Idioma:** Vault 100% em português, com checagem automática na auditoria ([[12 - Boas Práticas/Idioma do Vault (Somente Português)]]).
+- **Mapa de Código** (índice de todos os scripts, remotos, pastas e tags): [[14 - Projetos/Base Invaders/Sistemas/Mapa de Código]].

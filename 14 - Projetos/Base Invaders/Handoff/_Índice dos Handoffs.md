@@ -11,8 +11,9 @@ tags: [roblox, handoff, índice, base-invaders]
 
 > Este índice é **só deste jogo**. Cada jogo tem o seu: lista em [[14 - Projetos/_Índice]].
 
-O **atual** é [[14 - Projetos/Base Invaders/Handoff/Handoff]] (é o único que um chat novo lê). Os anteriores ficam em `Histórico/`. Como fazer: [[00 - Guias/09 - Protocolo de Handoff]].
+O **atual** é [[14 - Projetos/Base Invaders/Handoff/Handoff]] mais a parte 2 [[14 - Projetos/Base Invaders/Handoff/Handoff - Detalhes Técnicos]] (um chat novo lê só estes). Os anteriores ficam em `Histórico/`. Como fazer: [[00 - Guias/09 - Protocolo de Handoff]].
 
 | Nº | Data | Em uma frase | Arquivo |
 |---|---|---|---|
-| 001 | 2026-12-11 | Primeiro handoff: construção quase fechada (altura e limite por item), regras de câmera, idioma e fluxo do jogador registrados | atual (vira `Histórico/Handoff 001 - ...` quando o próximo for escrito) |
+| 001 | 2026-12-11 | Primeiro handoff: construção quase fechada (altura e limite por item), regras de câmera, idioma e fluxo do jogador registrados | [[14 - Projetos/Base Invaders/Handoff/Histórico/Handoff 001 - 2026-12-11 1039]] |
+| 002 | 2026-12-11 | Formatos (Shape), treliça e ferramenta Move (com flutuar) prontas; tradução automática desligada; próximo passo: novos tipos de bloco. Tem **parte 2** técnica | atual: [[14 - Projetos/Base Invaders/Handoff/Handoff]] e [[14 - Projetos/Base Invaders/Handoff/Handoff - Detalhes Técnicos]] |
