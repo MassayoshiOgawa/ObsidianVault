@@ -18,6 +18,7 @@ Registro de **todos** os sistemas do projeto. Regras para adicionar: [[00 - Guia
 | [[14 - Projetos/Base Invaders/Sistemas/Sistema - Árvores|Árvores]] | implementado (2026-12-10) | parcial (medidas e captura por mim; usuário vai avaliar) | 10 árvores de blocos (15 a 45 studs, largura 20 a 60, sem raízes), na margem norte da ilha; cor das folhas sorteada por script |
 | [[14 - Projetos/Base Invaders/Sistemas/Sistema - Arbustos|Arbustos]] | implementado (2026-12-11) | parcial (medidas e capturas por mim; usuário vai avaliar) | 5 modelos de arbusto de blocos (`Workspace/Bushes`, na vitrine) e 90 espalhados pela ilha (`Workspace/BushesAroundMap`); cor da flor sorteada por script (6 cores) |
 | [[14 - Projetos/Base Invaders/Sistemas/Vitrine de Modelos|Vitrine de Modelos]] | implementado (2026-12-11) | parcial (vista por captura; usuário vai avaliar) | Bloco no Workspace onde o Claude coloca tudo o que cria a pedido do usuário (D-034) |
+| [[14 - Projetos/Base Invaders/Sistemas/Mapa de Código|Mapa de Código]] | ativo (2026-12-11) | lido do Studio | **Consulta:** todo script, remoto, pasta e tag do projeto, com a nota de cada um |
 
 ## Planejado (ainda não implementado; vindo das ideias)
 Os sistemas abaixo saem das ideias do usuário; nenhum foi pedido ainda. Criar a nota de sistema só quando for implementar ([[00 - Guias/04 - Como Adicionar um Sistema]]).

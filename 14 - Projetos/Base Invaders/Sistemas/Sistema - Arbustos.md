@@ -41,6 +41,8 @@ Em cima da vitrine (topo em y = 5), em fila no eixo X, centro z = -84: Bush01 x 
 - **Peças:** 5817 peças nos arbustos espalhados (todas blocos, ancoradas), além das ~2500 das árvores. **Desempenho no celular não testado**; se pesar, fundir ou reduzir peças.
 - **Se faltar:** o usuário pede mais; o método aceita novo lote (`BushesAroundMap` guarda o raio de cada arbusto no atributo `Radius`).
 
+> **Estado lido no Studio em 2026-12-11 (depois do espalhamento):** `Workspace/BushesAroundMap` tem **87** arbustos (coloquei 90; o usuário mexeu) e `Workspace/Bushes` (os 5 moldes) está **vazia**. Para espalhar mais, usar como molde um arbusto de `BushesAroundMap` (os 5 tipos aparecem no prefixo do nome: `Bush01_`, `Bush02_`, ...).
+
 ## Correção do piscar (z-fighting, 2026-12-11, D-011)
 O usuário viu blocos piscando ao girar a câmera em volta dos arbustos. **Causa:** saliências e flores sorteadas caíam com a face **no mesmo plano** de outra peça (por exemplo, lado da saliência alinhado ao lado do corpo, ou duas flores na mesma altura sobre a mesma face).
 **O que fiz:** refiz os 5 arbustos com uma regra de construção, e não um remendo:

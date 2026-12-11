@@ -122,6 +122,31 @@ foreach ($f in $notas) {
     }
 }
 
+Titulo "Idioma (o Vault e em portugues; so nomes tecnicos ficam em ingles)"
+$outrosAlfabetos = '[\u3040-\u30FF\u3400-\u4DBF\u4E00-\u9FFF\uAC00-\uD7AF\u0400-\u04FF\u0600-\u06FF\u0E00-\u0E7F]'
+$enPal = '\b(the|and|is|are|with|this|that|should|will|when|from|which|have|has|be|not|of|to|in|for|on|it|as|an|you|your|can|if|or)\b'
+$ptPal = '\b(o|a|os|as|um|uma|de|do|da|dos|das|que|n\u00e3o|para|com|em|\u00e9|se|por|mais|como|no|na|ao|ou|e)\b'
+foreach ($f in $todas) {
+    $c = $info[$f.FullName].Conteudo
+    $mx = [regex]::Match($c, $outrosAlfabetos)
+    if ($mx.Success) { Achado ("{0}: caractere de outro alfabeto (chines, japones, coreano, russo, arabe ou tailandes): '{1}'" -f (Rel $f), $mx.Value) }
+    $mj = [regex]::Match($c, '\u00c3[\u0080-\u00bf]|\u00e2\u20ac|\ufffd')
+    if ($mj.Success) { Achado ("{0}: texto quebrado por codificacao (caracteres estranhos como o losango com interrogacao ou 'A com til' no lugar de acento)" -f (Rel $f)) }
+    $sem = SemCodigo $c
+    $sem = [regex]::Replace($sem, '\[\[[^\]]*\]\]|\[[^\]]*\]\([^)]*\)|https?://\S+', '')
+    $n = 0
+    foreach ($linha in ($sem -split "\r?\n")) {
+        $n++
+        if ($linha -cmatch '[\u00f1\u00bf\u00a1]') { Achado ("{0}: possivel espanhol (n com til, interrogacao ou exclamacao invertida): {1}" -f (Rel $f), $linha.Trim().Substring(0, [Math]::Min(80, $linha.Trim().Length))); continue }
+        $palavras = [regex]::Matches($linha, "[A-Za-z\u00c0-\u00ff']+").Count
+        if ($palavras -ge 6) {
+            $en = [regex]::Matches($linha, $enPal, 'IgnoreCase').Count
+            $pt = [regex]::Matches($linha, $ptPal, 'IgnoreCase').Count
+            if ($en -ge 3 -and $en -ge $pt) { Achado ("{0}: frase em ingles? {1}" -f (Rel $f), $linha.Trim().Substring(0, [Math]::Min(80, $linha.Trim().Length))) }
+        }
+    }
+}
+
 Titulo "Rascunhos / nao verificados (lembrete)"
 $n = @($notas | Where-Object { $info[$_.FullName].Meta["status"] -eq "rascunho" }).Count
 Write-Output "  $n notas com status rascunho"

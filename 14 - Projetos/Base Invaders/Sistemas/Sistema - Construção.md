@@ -70,6 +70,21 @@ Núcleo sem dispositivo (`BuildGrid`, `BuildState`, `BuildServer`) + dois fluxos
 ## Usado por (outros sistemas)
 Nenhum ainda. Os futuros sistemas de porta, mina, arame e torreta vão agir sobre os itens colocados (a tag `Door` já vem do modelo).
 
+## Formato de dados da base (decidido em 2026-12-11, D-037; ainda **não implementado**)
+Requisito do usuário: **salvar e carregar de forma completamente idêntica**; o formato foi escolha minha. Base para a Fase 5 (salvar) e a Fase 7 (carregar no servidor de ataque).
+| Campo | Conteúdo | Observação |
+|---|---|---|
+| `v` | número da versão do formato | permite migrar saves antigos |
+| `id` | `ItemId` (ex.: `WoodBlock`) | se o item deixar de existir, o carregador pula e avisa |
+| `pos` | posição **relativa ao centro da plataforma** (x, y, z) | assim a base carrega em qualquer servidor e em qualquer plataforma |
+| `yaw` | giro 0 a 3 | |
+| `gy` | `GridY` | |
+| `size` | tamanho exato, só para blocos esticados (`BoxSize`) | o centro (`BoxCenter`) sai de `pos` e `size` |
+| `state` | estado do item (porta aberta/trancada etc.) | campo reservado; Fase 2 |
+| `look` | cor e material | campo reservado; ferramenta de pincel (I-021) |
+Regras: números **exatos, sem arredondar** (o esticar pode sair da grade de 4); ordem estável (para comparar saves); o dono é **o dono do save**, não vai no item; ao carregar, o servidor **recria os itens sem passar pela validação de colocação** (que pode mudar com o tempo), só checando o **formato** e a **altura/plataforma** do que estiver salvo. Isso depende de P-012 (altura máxima).
+**A decidir ao implementar:** os limites técnicos do código (`500` itens por jogador e `3000` no total, provisórios, D-022) **entram em conflito com "sem limite de blocos" (D-036)**; sugestão minha: manter só um teto **técnico escondido** contra exploit e travamento, bem alto, e não mostrá-lo ao jogador. Perguntar ao usuário antes.
+
 ## Variáveis, atributos, tags, eventos e funções relevantes
 | Nome | Onde | Descrição |
 |---|---|---|

@@ -33,5 +33,8 @@ Nenhum implementado ainda. Lista e dependências: [[14 - Projetos/Base Invaders/
 | Estrutura de places | Base e ataque no **mesmo place**, em modos diferentes; o lobby é um place à parte (D-013) |
 | Controle de versão (Rojo/Git) | Nenhum conhecido. O Vault não guarda cópia do código (regra geral D-013 dos testes; vale até o usuário dizer o contrário) |
 
+## Consulta rápida do código
+Para saber **o que cada script, remoto, pasta ou mecânica faz**: [[14 - Projetos/Base Invaders/Sistemas/Mapa de Código]]. **Regra do usuário (2026-12-11): toda arquitetura, sistema e mecânica deve estar registrada no Vault**; ao criar ou mudar algo, atualizar o mapa e a nota do sistema no mesmo dia.
+
 ## Convenções do projeto
 Regras gerais do usuário (inglês, PC e celular, UI responsiva, servidor decide, configs em ModuleScript): [[00 - Guias/01 - Onboarding de IA]] e [[00 - Guias/07 - Convenções de Código]].

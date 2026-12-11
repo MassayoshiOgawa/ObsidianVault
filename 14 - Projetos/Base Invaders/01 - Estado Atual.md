@@ -32,7 +32,7 @@ Projeto novo, no começo: o conceito foi descrito (e mudou para **matchmaking** 
 1. **Salvar o lugar no Studio (Ctrl+S) e publicar.** Eu não salvei nada. Ficou só no Studio aberto: ilha sem montanhas, 10 árvores em `Workspace/Trees`, 23 em `Workspace/TreesAroundBig`, `ServerStorage/MapTools/IslandGenerator`, `Workspace/Big`. Se o Studio fechar sem salvar, perde. (Em 2026-12-10 o Studio chegou a desconectar; ao voltar, o conteúdo estava lá.)
 2. **Testar a construção no PC e no celular** (ou Device Emulator) e dizer o que ajustar.
 3. **Olhar o mapa e as árvores** e dizer o que manter/tirar (P-011). Árvores ruins: apagar a pasta ou a árvore avulsa.
-4. **Responder:** quem escolhe o tamanho da base (Small/Medium/Big) e como; se as três existem ao mesmo tempo; limite de blocos (P-008); como remover bloco (P-009); se o item pode ser colocado em cima/ao lado de qualquer outro (P-010); lago, nuvens, céu e neblina da referência (P-011).
+4. ~~Responder: tamanho da base, três plataformas, limite de blocos~~ (respondido em 2026-12-11, D-036). **Ainda aberto, para lembrar o usuário:** P-012 (valores da altura máxima por tamanho e como liberar cada tamanho); P-009 e a pergunta de colocar item em cima ou ao lado de outro (P-010).
 
 **Depois, comigo:**
 - **Mapa:** o `Big` (220x98x160) ficou como **bloco sólido** no Workspace, e `Small` está dentro dele; decidir se `Big` é a plataforma de base (hoje bloqueia a construção) ou só volume. Colocar `Medium` e `Big` como as plataformas de verdade (medidas: Small 120x60, Medium 180x100, Big 220x160, borda leste x = -46).
@@ -71,6 +71,8 @@ Projeto novo, no começo: o conceito foi descrito (e mudou para **matchmaking** 
 ## Histórico
 | Data | O que mudou |
 |---|---|
+| 2026-12-11 | Nova nota de consulta **Mapa de Código** (todos os scripts, remotos, pastas e tags, lidos do Studio) e regra do usuário: tudo deve estar registrado no Vault. Observado no Studio: itens de teste (porta, torreta, mina, arame e blocos) **não estão mais no Workspace** (só em `Build/Templates`), `Bushes` vazia e 87 arbustos |
+| 2026-12-11 | **Passo 1.1 do mapa respondido:** tamanho da base por progressão, só a plataforma do jogador, **sem limite de blocos, altura máxima 62 studs** (maior em plataformas maiores; valores a conversar depois, **P-012, lembrar o usuário**); formato de dados da base decidido (D-037) |
 | 2026-12-11 | **Mais 30 arbustos** espalhados (a pedido do usuário): `BushesAroundMap` agora tem **90**, 0 na área do `Big`, 0 sobreposições, 0 tronco, 0 piscar por código; 5817 peças (desempenho no celular não testado) |
 | 2026-12-11 | **60 arbustos espalhados** pela ilha principal em `Workspace/BushesAroundMap` (D-035), fora da área do `Big`, 0 sobreposições e 0 piscar por código; vitrine foi movida e aumentada pelo usuário (276x4x168). Aprendizado do overlap registrado em [[12 - Boas Práticas/Gerar Modelos por Código Sem Z-Fighting]] |
 | 2026-12-11 | **Vitrine de Modelos** criada em `Workspace` (D-034): toda criação nova vai em cima dela. Os 5 arbustos foram **refeitos sem faces sobrepostas** (piscar corrigido, 0 por código) e movidos para a vitrine |

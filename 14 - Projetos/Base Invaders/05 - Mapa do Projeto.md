@@ -3,7 +3,7 @@ tipo: roadmap
 status: ativo
 verificacao: n/a
 criado: 2026-12-10
-atualizado: 2026-12-10
+atualizado: 2026-12-11
 tags: [roblox, roadmap, base-invaders]
 ---
 # Mapa do projeto · Base Invaders
@@ -14,8 +14,8 @@ tags: [roblox, roadmap, base-invaders]
 | Item | Valor |
 |---|---|
 | **Fase atual** | **Fase 1 · Sistema de construção** (a Fase 0 foi concluída em 2026-12-10) |
-| **Próximo passo** | Fase 1, passo 1.1: **definir o formato de dados da base** e **onde a base é construída e o limite de blocos** (P-008). Antes, o usuário deve **salvar o lugar**, **testar o sistema de construção** (PC e celular) e **olhar o mapa e as árvores**. A primeira versão do sistema já existe. Lista completa em [[14 - Projetos/Base Invaders/01 - Estado Atual]] ("O que falta") |
-| Atualizado em | 2026-12-10 |
+| **Próximo passo** | **Pendente do usuário:** salvar o lugar, **testar a construção no celular** e olhar mapa e árvores. **Depois, comigo:** conversar o **P-012** (altura por tamanho e progressão) e implementar o limite de altura; só então fechar o 1.2 (remover/esticar validados) e seguir para 1.3. Lista completa em [[14 - Projetos/Base Invaders/01 - Estado Atual]] |
+| Atualizado em | 2026-12-11 |
 
 ## Como usar e atualizar
 1. **Ao terminar qualquer passo:** marque `[x]`, escreva a data entre parênteses e atualize a tabela "Onde estamos" e o [[14 - Projetos/Base Invaders/01 - Estado Atual]] ([[00 - Guias/05 - Como Atualizar a Documentação]]).
@@ -47,8 +47,9 @@ Objetivo: o jogador consegue montar uma base com blocos em grade. Ideias: I-002,
 
 ### 1.1 Decidir antes de codar
 - [x] Responder P-006: unidade das medidas, altura e **profundidade** do bloco padrão, medidas de parede, janela e escada (2026-12-10: grade principal de 4 studs, blocos cubos 4x4x4, grade própria por item, D-014; **janela e escada** ficam para quando existirem)
-- [ ] Definir o **formato de dados da base** (bloco, posição na grade, rotação, formato). Isso servirá ao salvamento (Fase 5) e ao carregamento no servidor de ataque (Fase 7). *Proposta já em uso, falta confirmar:* cada item = `ItemId` + centro + giro (0 a 3) + `GridY` (atributos do modelo em `PlacedItems`)
-- [ ] Decidir onde a base é construída (área do jogador, tamanho do terreno) e o limite de blocos *(valores provisórios no `BuildConfig`; ver P-008, inclui as plataformas `BaseSizes`)*
+- [x] Definir o **formato de dados da base** (bloco, posição na grade, rotação, formato). Serve ao salvamento (Fase 5) e ao carregamento no servidor de ataque (Fase 7). (2026-12-11: decidido, D-037: versão, `ItemId`, posição relativa à plataforma, giro, `GridY`, tamanho exato, estado e aparência; **ainda não implementado**)
+- [x] Decidir onde a base é construída (área do jogador, tamanho do terreno) e o limite de blocos (2026-12-11, D-036: só a plataforma do jogador; tamanho por progressão; **sem limite de blocos; altura máxima 62 studs**, maior em plataformas maiores)
+- [ ] **Definir os valores** de altura por tamanho de plataforma e **como o jogador libera** cada tamanho (P-012; o usuário pediu para lembrar e conversar depois), e depois **implementar o limite de altura** no servidor
 - [x] **Mapa visual:** ilha flutuante de blocos (grama, terra, pedra) em volta das plataformas `Small/Medium/Big`, com ilhas menores e montanhas (I-020, D-023; pedido do usuário em 2026-12-10) (2026-12-10: ilha gerada por [[14 - Projetos/Base Invaders/Sistemas/Sistema - Mapa Ilha Flutuante]]; testada por mim no Play: o personagem nasce, anda, constrói no plano e na montanha e sobe a montanha pulando; **o usuário ainda não viu o visual** (P-011); celular não testado)
 - [x] Confirmar a **estrutura de pastas e scripts** em [[14 - Projetos/Base Invaders/02 - Arquitetura]] (2026-12-10: criada e documentada; ver [[14 - Projetos/Base Invaders/Sistemas/Sistema - Construção]])
 
@@ -181,6 +182,7 @@ Ver [[11 - Teste e Publicação/Checklist de Lançamento]].
 ## Histórico do mapa
 | Data | Mudança |
 |---|---|
+| 2026-12-11 | **Passo 1.1 respondido pelo usuário** (D-036, D-037): regras da base e formato de dados decididos; novo passo para os valores de altura (P-012) |
 | 2026-12-10 | **Mapa: ilha flutuante** de blocos (grama, terra, pedra) em volta das plataformas, com montanhas e 13 ilhas menores (I-020). Gerada por ferramenta de edição; testada por mim no Play. Falta o usuário aprovar o visual (P-011) |
 | 2026-12-10 | **Sistema de construção (primeira versão):** interface por categorias, fantasma, grade própria por item, validação no servidor. Marcados 1.1 (P-006 e estrutura) e 1.2 (grade e blocos iniciais). Faltam: remover bloco, teste no celular, formato de dados, área da base (P-008) |
 | 2026-12-10 | **Fase 0 concluída.** Lugar salvo e publicado, R6 ativado, backup feito e estrutura de places decidida (D-013). Fase atual: 1 |

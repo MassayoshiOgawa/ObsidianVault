@@ -55,6 +55,7 @@ Entrar em um lugar sabendo que **pode haver alguém mirando na porta** por onde 
 - Inglês em tudo que o jogador vê (regra geral do usuário).
 - PC e celular: [[12 - Boas Práticas/Um Sistema, Vários Dispositivos (Mobile e PC)]].
 - Servidor decide dano e validações: [[12 - Boas Práticas/Segurança e Anti-Exploit]]. Em um jogo com invasão e roubo isso é central.
+- **Base do jogador (2026-12-11, D-036):** só a plataforma do próprio jogador existe no mapa; o tamanho (Small, Medium, Big) vem **por progressão**; **sem limite de blocos**; **altura máxima de construção 62 studs**, maior em plataformas maiores (valores por tamanho: P-012, a discutir).
 
 ## Marcos de produção
 | Marco | Status |

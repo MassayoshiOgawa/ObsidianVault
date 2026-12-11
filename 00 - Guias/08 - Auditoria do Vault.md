@@ -28,6 +28,7 @@ O caminho padrão do Vault é `C:\Users\psnna\OneDrive\Documentos\Obsidian\Claud
 | Sistemas fora do índice | Nota em `Sistemas/` sem linha em `_Índice dos Sistemas`, ou o contrário |
 | IDs de ideia duplicados / fora da tabela | Integridade de `Ideias.md` |
 | Notas paradas | `atualizado` com mais de 60 dias em notas de sistema e estado |
+| **Idioma** (2026-12-11) | Texto fora do português: chinês, japonês, coreano, russo, árabe ou tailandês; espanhol (`ñ`, `¿`, `¡`); frases em inglês; texto quebrado por codificação. Ver [[12 - Boas Práticas/Idioma do Vault (Somente Português)]] |
 
 ## Parte 2: auditoria de realidade (Studio × Vault)
 O script não enxerga o Studio. Faça isto à mão (ou peça à IA com o Studio aberto):
