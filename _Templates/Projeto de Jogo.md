@@ -1,6 +1,7 @@
 ---
 tipo: projeto
 status: ideia
+resumo: {{uma linha: do que trata esta nota}}
 tags: [roblox, projeto]
 data: {{date}}
 ---

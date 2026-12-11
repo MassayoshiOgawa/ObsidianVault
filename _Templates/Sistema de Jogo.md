@@ -5,6 +5,7 @@ verificacao: não-verificado
 criado: {{date}}
 atualizado: {{date}}
 dependências: []
+resumo: {{uma linha: do que trata esta nota}}
 tags: [roblox, sistema]
 ---
 # Sistema - {{title}}

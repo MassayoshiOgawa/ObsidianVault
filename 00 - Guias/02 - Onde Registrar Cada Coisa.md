@@ -4,9 +4,12 @@ status: ativo
 verificacao: n/a
 criado: 2026-12-10
 atualizado: 2026-12-10
+resumo: Árvore de decisão: em que pasta e nota registrar cada tipo de informação
 tags: [vault, guia, estrutura]
 ---
 # 02 · Onde registrar cada coisa
+
+> **Antes de criar qualquer pasta ou nota nova:** regras de tamanho, índice e `resumo:` em [[00 - Guias/10 - Escala e Economia de Tokens]].
 
 Árvore de decisão oficial. Se houver conflito com outra nota, **esta vale**. `<P>` = pasta do projeto, hoje `14 - Projetos/Base Invaders`.
 
@@ -22,11 +25,12 @@ tags: [vault, guia, estrutura]
 | Sistema existente foi alterado | A nota do sistema (seções afetadas + `atualizado`) | | `01 - Estado Atual`; notas que o listam em "Usado por" |
 | Bug ou problema encontrado e resolvido | Na seção **Problemas e soluções** da nota do sistema | | Se for lição geral, nota técnica em `12 - Boas Práticas` linkada |
 | Problema ainda aberto | Seção **Problemas conhecidos** em `01 - Estado Atual` e na nota do sistema | | |
-| Decisão arquitetural ou de design | `<P>/03 - Decisões.md` (nova linha, ID seguinte) | | Nota afetada linka o ID |
-| Ideia do usuário | `<P>/Ideias/Ideias.md` | [[00 - Guias/06 - Padrão de Ideias]] | Nada mais |
+| Decisão arquitetural ou de design | Linha completa no arquivo da faixa do ID em `<P>/Decisões/` (20 por arquivo) **e** uma linha no índice `<P>/03 - Decisões.md`; pergunta aberta: `<P>/Perguntas e Pendências.md` | | Nota afetada linka o ID |
+| Ideia do usuário | Linha na tabela de `<P>/Ideias/Ideias.md` **e** bloco no arquivo da faixa em `<P>/Ideias/Detalhes/` (15 por arquivo) | [[00 - Guias/06 - Padrão de Ideias]] | Nada mais |
 | Ideia concluída | Mesmo arquivo: mudar status e data, **nunca apagar** | | `01 - Estado Atual` se foi relevante |
 | O usuário validou algo | `verificacao` e data na nota do sistema | | `01 - Estado Atual` |
 | Concluiu (ou cancelou) um passo do mapa | `<P>/05 - Mapa do Projeto.md` (marcar `[x]` com a data e atualizar "Onde estamos") | | `01 - Estado Atual` |
+| O usuário pede o **handoff** (resumo para o próximo chat; **um por jogo**) | `<P>/Handoff/Handoff.md` do jogo do chat (arquivar o anterior em `Handoff/Histórico/`) | `_Templates/Handoff` | `_Índice dos Handoffs`; ver [[00 - Guias/09 - Protocolo de Handoff]] |
 | Mudou o estado do desenvolvimento | `<P>/01 - Estado Atual.md` | `_Templates/Estado Atual do Projeto` | |
 | Técnica reaproveitável | Seção temática `01` a `12` | `_Templates/Nota de Técnica` | Índice da seção |
 | Regra transversal de boa prática | `12 - Boas Práticas` | `_Templates/Nota de Técnica` | Índice `12` |
@@ -50,7 +54,7 @@ tags: [vault, guia, estrutura]
 ├─ 00 - Visão Geral.md
 ├─ 01 - Estado Atual.md
 ├─ 02 - Arquitetura.md
-├─ 03 - Decisões.md
+├─ 03 - Decisões.md (índice) · Decisões/ · Perguntas e Pendências.md · Histórico/
 ├─ Sistemas/   (_Índice dos Sistemas + uma nota por sistema)
-└─ Ideias/     (Ideias.md)
+└─ Ideias/     (Ideias.md + Detalhes/)
 ```

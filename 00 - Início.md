@@ -4,12 +4,14 @@ status: ativo
 verificacao: n/a
 criado: 2026-12-10
 atualizado: 2026-12-10
+resumo: Central de referência: links dos guias e das seções do Vault
 tags: [roblox]
 ---
 # Roblox Studio: Central de Referência
 
 Base de conhecimento para criar jogos no Roblox Studio. Use as seções abaixo como ponto de partida e adicione conteúdo sempre na seção correspondente.
 
+> **Chat novo?** leia primeiro o handoff do jogo (um por jogo, lista em [[14 - Projetos/_Índice]]; hoje [[14 - Projetos/Base Invaders/Handoff/Handoff]]).
 > **Se você é uma IA, comece por:** [[00 - Guias/01 - Onboarding de IA]] (e pelo [[README]]).
 > Regras gerais do cofre: [[_LEIA-PRIMEIRO - Regras do Cofre]]
 
@@ -22,6 +24,8 @@ Base de conhecimento para criar jogos no Roblox Studio. Use as seções abaixo c
 - [[00 - Guias/06 - Padrão de Ideias]]
 - [[00 - Guias/07 - Convenções de Código]]
 - [[00 - Guias/08 - Auditoria do Vault]]
+- [[00 - Guias/09 - Protocolo de Handoff]]
+- [[00 - Guias/10 - Escala e Economia de Tokens]]
 
 ## Seções
 - [[01 - Fundamentos/_Índice|01 · Fundamentos]]: interface, Explorer, atalhos e glossário

@@ -4,14 +4,16 @@ status: ativo
 verificacao: n/a
 criado: 2026-12-10
 atualizado: 2026-12-10
+resumo: Checklist de atualização do Vault ao terminar qualquer tarefa
 tags: [vault, guia, manutenção]
 ---
 # 05 · Como atualizar a documentação
 
 ## Ritual ao terminar qualquer tarefa
 - [ ] Os scripts e objetos mudados estão descritos na nota do sistema (`atualizado` com a data de hoje)?
-- [ ] O [[14 - Projetos/Base Invaders/01 - Estado Atual]] reflete o novo estado? Uma linha nova em **Histórico**.
-- [ ] Decisão tomada? Linha em [[14 - Projetos/Base Invaders/03 - Decisões]].
+- [ ] O [[14 - Projetos/Base Invaders/01 - Estado Atual]] reflete o novo estado? Uma linha nova em **Histórico** (o Estado Atual guarda só as 6 últimas; as antigas vão para `Histórico/Estado Atual - Histórico`).
+- [ ] Decisão tomada? Linha completa no arquivo da faixa em `Decisões/` **e** uma linha no índice [[14 - Projetos/Base Invaders/03 - Decisões]] (nova pergunta: [[14 - Projetos/Base Invaders/Perguntas e Pendências]]).
+- [ ] **Tamanho:** alguma nota que mexi passou de 12 KB? Dividir ([[00 - Guias/10 - Escala e Economia de Tokens]]). Nota nova tem `resumo:` e linha no `_Índice`?
 - [ ] Problema encontrado/resolvido? Na seção **Problemas e soluções** do sistema.
 - [ ] Algo ficou incompleto ou não testado? Está escrito (em **Estado Atual** e na nota).
 - [ ] O passo concluído foi marcado `[x]` com a data no [[14 - Projetos/Base Invaders/05 - Mapa do Projeto]], e a tabela "Onde estamos" foi atualizada?

@@ -1,5 +1,6 @@
 ---
 tipo: regras
+resumo: Regras gerais do cofre: onde colocar cada coisa e regras de ouro
 tags: [roblox, regras, leia-primeiro]
 status: ativo
 verificacao: n/a
@@ -23,6 +24,8 @@ Esta nota é a referência de como o cofre funciona. Quem for adicionar ou mudar
 | Código reutilizável já testado | `06 - Código/Snippets/` |
 | Algo de um jogo específico | `14 - Projetos/<Jogo>/` (ver guia 02) |
 | Conteúdo obsoleto | `99 - Arquivo/` (mover, nunca apagar) |
+
+> **Handoff:** o resumo das últimas conversas fica em `14 - Projetos/<Jogo>/Handoff/Handoff.md` (**um por jogo**); um chat novo lê o do seu jogo primeiro ([[00 - Guias/09 - Protocolo de Handoff]]).
 
 ## 2. Regras de ouro
 1. **Fonte única.** Cada regra existe em uma nota só. As outras notas apenas linkam para ela. A regra de UI está em [[03 - Interface (UI)/Regra de Ouro - Responsividade Mobile]].

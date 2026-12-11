@@ -2,6 +2,8 @@
 
 Memória técnica de longo prazo dos jogos Roblox do usuário. Serve a humanos e a IAs: uma IA **sem nenhum contexto anterior** deve conseguir assumir o desenvolvimento lendo apenas este repositório.
 
+> **Chat novo?** leia primeiro o **handoff do jogo** (um por jogo; lista em [14 - Projetos](14%20-%20Projetos/_%C3%8Dndice.md); hoje: [Base Invaders](14%20-%20Projetos/Base%20Invaders/Handoff/Handoff.md)).
+>
 > **Se você é uma IA:** comece por [Onboarding de IA](00%20-%20Guias/01%20-%20Onboarding%20de%20IA.md). É o único documento que você precisa abrir primeiro.
 
 ## Como o Vault está organizado
@@ -26,6 +28,8 @@ O Vault tem **duas camadas**:
 - [Padrão de Ideias](00%20-%20Guias/06%20-%20Padr%C3%A3o%20de%20Ideias.md)
 - [Convenções de Código](00%20-%20Guias/07%20-%20Conven%C3%A7%C3%B5es%20de%20C%C3%B3digo.md)
 - [Auditoria do Vault](00%20-%20Guias/08%20-%20Auditoria%20do%20Vault.md)
+- [Escala e Economia de Tokens](00%20-%20Guias/10%20-%20Escala%20e%20Economia%20de%20Tokens.md) (regras para o Vault crescer sem gastar tokens)
+- [Protocolo de Handoff](00%20-%20Guias/09%20-%20Protocolo%20de%20Handoff.md) (resumo para o próximo chat; **um handoff por jogo**, em `14 - Projetos/<Jogo>/Handoff/Handoff.md`)
 
 **Outros**
 - [Conhecimento geral de Roblox](00%20-%20In%C3%ADcio.md): mapa das seções 01 a 13

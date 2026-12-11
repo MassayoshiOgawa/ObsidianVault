@@ -5,6 +5,7 @@ verificacao: parcial (gerado e testado por mim no Play em PC; o usuário ainda n
 criado: 2026-12-10
 atualizado: 2026-12-10
 dependências: []
+resumo: Mapa: ilha flutuante de blocos com ilhas menores, gerada por ferramenta de edição
 tags: [roblox, sistema, mapa, terreno, ilha-flutuante, base-invaders]
 ---
 # Sistema - Mapa Ilha Flutuante

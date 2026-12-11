@@ -4,6 +4,7 @@ status: ativo
 verificacao: n/a
 criado: 2026-12-10
 atualizado: 2026-12-10
+resumo: Lista dos sistemas do Base Invaders, seus status e dependências
 tags: [roblox, sistemas, índice, base-invaders]
 ---
 # Índice dos sistemas · Base Invaders

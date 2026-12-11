@@ -4,6 +4,7 @@ status: em-desenvolvimento
 verificacao: parcial
 criado: 2026-12-10
 atualizado: 2026-12-10
+resumo: Apresentação do Base Invaders: o que é o jogo, links e convenções do projeto
 tags: [roblox, projeto, base-invaders]
 ---
 # Base Invaders: visão geral
@@ -32,6 +33,9 @@ Nenhum implementado ainda. Lista e dependências: [[14 - Projetos/Base Invaders/
 | Rig dos personagens | **R6 para todos os jogadores**, configurado no Studio pelo usuário, não por script (D-003). Ativado em Game Settings em 2026-12-10 |
 | Estrutura de places | Base e ataque no **mesmo place**, em modos diferentes; o lobby é um place à parte (D-013) |
 | Controle de versão (Rojo/Git) | Nenhum conhecido. O Vault não guarda cópia do código (regra geral D-013 dos testes; vale até o usuário dizer o contrário) |
+
+## Continuar de onde parou
+Resumo das últimas conversas, para um chat novo: [[14 - Projetos/Base Invaders/Handoff/Handoff]] (regras: [[00 - Guias/09 - Protocolo de Handoff]]).
 
 ## Consulta rápida do código
 Para saber **o que cada script, remoto, pasta ou mecânica faz**: [[14 - Projetos/Base Invaders/Sistemas/Mapa de Código]]. **Regra do usuário (2026-12-11): toda arquitetura, sistema e mecânica deve estar registrada no Vault**; ao criar ou mudar algo, atualizar o mapa e a nota do sistema no mesmo dia.

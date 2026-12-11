@@ -4,6 +4,7 @@ status: ativo
 verificacao: parcial (itens "observado" vêm do projeto; itens "recomendado" são decisões de padrão)
 criado: 2026-12-10
 atualizado: 2026-12-10
+resumo: Convenções de código Luau do projeto: nomes, módulos, configurações
 tags: [vault, guia, código, convenções]
 ---
 # 07 · Convenções de código

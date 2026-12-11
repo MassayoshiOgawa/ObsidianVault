@@ -4,6 +4,7 @@ status: ativo
 verificacao: n/a (descrito pelo usuário em 2026-12-10; nada implementado)
 criado: 2026-12-10
 atualizado: 2026-12-10
+resumo: Conceito, fluxo do jogador, recursos descritos e regras fixas do Base Invaders
 tags: [roblox, design, base-invaders]
 ---
 # Design do jogo · Base Invaders
@@ -43,19 +44,29 @@ Entrar em um lugar sabendo que **pode haver alguém mirando na porta** por onde 
 | Porta funcional | Modelo de porta 4x8 preparado; o sistema (dobradiça, maçaneta, animação) será programado depois | I-018 |
 | Salvar e carregar bases | O jogador poderá **salvar as bases** (construções e tudo que construiu) e **carregá-las em outros servidores**. Só anotado, sem implementação por enquanto | I-009 |
 
+## Fluxo do jogador (explicado pelo usuário em 2026-12-11, D-039)
+1. **Lobby = uma tela**, não um mapa: o jogador **não anda**. Nela está o botão de **matchmaking**, com duas escolhas: **atacar bases** ou **hostear uma base para ser atacada**.
+2. **Para ter uma base:** o jogador entra no **mapa que estamos construindo (a base dele)**, **constrói** e **salva**.
+3. **Teste de validação:** antes de poder hostear, ele **nasce no spawn, entra na própria base e chega a um ponto específico dentro de um tempo limite** (ponto e tempo: a definir, P-015). Serve para provar que a base é **possível e justa**.
+4. **Passou no teste:** pode **hostear** a base para ser atacada.
+5. **Ataque:** os atacantes entram na base de outro jogador para **roubar ou pegar algo** de dentro (o quê: não decidido, P-004).
+Notas: o lobby como tela contraria o item antigo "mapa do lobby" do roteiro (marcado como cancelado). Detalhes técnicos de places: D-013 (base e ataque no mesmo place; lobby à parte).
+
 ## Em aberto (o usuário ainda não definiu)
 - **O que os jogadores procuram nas bases** e qual a recompensa (valioso? outra coisa?). Será decidido depois ([[14 - Projetos/Base Invaders/03 - Decisões]], P-004).
 - Progressão, moedas, itens e monetização: a definir. Ver [[09 - Economia e Monetização/_Índice]].
-- Tamanho das partidas e das parties, quantos atacantes por base, duração da partida, o que acontece ao morrer, quando o defensor constrói a base, o que cada lado ganha, se o estilo Tycoon continua, se existe lobby: **não ditos**. Quantas bases cada jogador pode salvar e o que entra no salvamento (armadilhas, armas): **não dito** (I-009). Perguntar antes de assumir.
+- Tamanho das partidas e das parties, quantos atacantes por base, duração da partida, o que acontece ao morrer, quando o defensor constrói a base, o que cada lado ganha, se o estilo Tycoon continua: **não ditos** (o lobby existe, como tela: D-039). Quantas bases cada jogador pode salvar e o que entra no salvamento (armadilhas, armas): **não dito** (I-009). Perguntar antes de assumir.
 
 ## Regras fixas deste jogo
 - **Blocos ancorados (D-008):** todos os blocos de construção têm que estar **ancorados** (`Anchored`).
 - **Medidas de construção (D-007):** blocos em **múltiplos de 4**: bloco 4x4, porta 4x8 e por aí vai. Escala de referência: **Minecraft**. Unidade e demais medidas: não ditas (P-006).
 - **R6 para todos os jogadores**, configurado no Studio (não por script): D-003.
+- **Câmera (D-041, 2026-12-11):** no **ataque a uma base**, **todos em primeira pessoa e sem poder sair dela** (câmera travada, PC e celular). **Terceira pessoa só no modo de construção/preparação** da base. A construção atual (fantasma, ferramentas Build, Delete e Stretch) foi feita para o modo de preparação, então continua em terceira pessoa.
 - Inglês em tudo que o jogador vê (regra geral do usuário).
 - PC e celular: [[12 - Boas Práticas/Um Sistema, Vários Dispositivos (Mobile e PC)]].
 - Servidor decide dano e validações: [[12 - Boas Práticas/Segurança e Anti-Exploit]]. Em um jogo com invasão e roubo isso é central.
-- **Base do jogador (2026-12-11, D-036):** só a plataforma do próprio jogador existe no mapa; o tamanho (Small, Medium, Big) vem **por progressão**; **sem limite de blocos**; **altura máxima de construção 62 studs**, maior em plataformas maiores (valores por tamanho: P-012, a discutir).
+- **Base do jogador (2026-12-11, D-036 e D-038):** só a plataforma do próprio jogador existe no mapa; **começa na Small**; o tamanho (Small, Medium, Big) vem **por progressão** (Fase 9; por enquanto todos liberados para teste); **sem limite de blocos de construção**; **altura máxima, do topo da plataforma: Small 24, Medium 44, Big 56 studs**.
+- **Quantidades (D-040):** só torreta, mina, porta e arame farpado têm quantidade limitada; blocos de construção são livres; o `BreakableBlock` será comprado com dinheiro.
 
 ## Marcos de produção
 | Marco | Status |

@@ -4,6 +4,7 @@ status: ativo
 verificacao: n/a
 criado: {{date}}
 atualizado: {{date}}
+resumo: {{uma linha: do que trata esta nota}}
 tags: [roblox, ideias]
 ---
 # Ideias · {{title}}

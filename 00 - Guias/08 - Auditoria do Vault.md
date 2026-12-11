@@ -4,6 +4,7 @@ status: ativo
 verificacao: n/a
 criado: 2026-12-10
 atualizado: 2026-12-10
+resumo: Como auditar o Vault: script automático, realidade do Studio e conteúdo
 tags: [vault, guia, auditoria]
 ---
 # 08 · Auditoria do Vault
@@ -28,6 +29,7 @@ O caminho padrão do Vault é `C:\Users\psnna\OneDrive\Documentos\Obsidian\Claud
 | Sistemas fora do índice | Nota em `Sistemas/` sem linha em `_Índice dos Sistemas`, ou o contrário |
 | IDs de ideia duplicados / fora da tabela | Integridade de `Ideias.md` |
 | Notas paradas | `atualizado` com mais de 60 dias em notas de sistema e estado |
+| **Handoff** (2026-12-11) | Para **cada jogo** em `14 - Projetos/`: achado se faltar `Handoff/Handoff.md`; mostra número e data do handoff e a data do Estado Atual. Ver [[00 - Guias/09 - Protocolo de Handoff]] |
 | **Idioma** (2026-12-11) | Texto fora do português: chinês, japonês, coreano, russo, árabe ou tailandês; espanhol (`ñ`, `¿`, `¡`); frases em inglês; texto quebrado por codificação. Ver [[12 - Boas Práticas/Idioma do Vault (Somente Português)]] |
 
 ## Parte 2: auditoria de realidade (Studio × Vault)

@@ -4,6 +4,7 @@ status: ativo
 verificacao: lido diretamente do Studio em 2026-12-11 (lista de scripts, pastas, tags e remotos conferida por código)
 criado: 2026-12-11
 atualizado: 2026-12-11
+resumo: Índice de consulta: todo script, remoto, pasta e tag do Base Invaders e a nota de cada um
 tags: [roblox, arquitetura, mapa-de-código, consulta, base-invaders]
 ---
 # Mapa de código e objetos do Base Invaders (para consulta)
@@ -13,9 +14,9 @@ tags: [roblox, arquitetura, mapa-de-código, consulta, base-invaders]
 ## Scripts (tudo o que roda)
 | Caminho no Studio | Tipo | Roda em | O que faz | Detalhe |
 |---|---|---|---|---|
-| `ServerScriptService/BuildServer` | Script | Servidor | Recebe `PlaceItem`, `RemoveItem` e `StretchItem`; valida tudo (alcance, grade, base, dono, espaço, apoio, fichas de limite de taxa) e cria, apaga ou estica os itens em `Workspace/PlacedItems` | [[14 - Projetos/Base Invaders/Sistemas/Sistema - Construção]] |
-| `ReplicatedStorage/Build/BuildConfig` | ModuleScript | Ambos | **Só valores**: grade, alcance, limites provisórios, categorias, lista de itens, mensagens em inglês, parâmetros do esticar e do apagar | [[14 - Projetos/Base Invaders/Sistemas/Sistema - Construção]] |
-| `ReplicatedStorage/Build/BuildGrid` | ModuleScript | Ambos | Matemática da grade (centro, giro, pegada, altura `GridY`), `isOnBase` e `validate` (regras de colocação) | [[14 - Projetos/Base Invaders/Sistemas/Sistema - Construção]] |
+| `ServerScriptService/BuildServer` | Script | Servidor | Recebe `PlaceItem`, `RemoveItem` e `StretchItem`; valida tudo (alcance, grade, base, altura, dono, espaço, apoio, limite por item, fichas de limite de taxa) e cria, apaga ou estica os itens em `Workspace/PlacedItems` | [[14 - Projetos/Base Invaders/Sistemas/Sistema - Construção]] |
+| `ReplicatedStorage/Build/BuildConfig` | ModuleScript | Ambos | **Só valores**: grade, alcance, limites provisórios (alcance, altura por plataforma, limite opcional por item), categorias, lista de itens, mensagens em inglês, parâmetros do esticar e do apagar | [[14 - Projetos/Base Invaders/Sistemas/Sistema - Construção]] |
+| `ReplicatedStorage/Build/BuildGrid` | ModuleScript | Ambos | Matemática da grade (centro, giro, pegada, altura `GridY`), `isOnBase`, **`isUnderHeightLimit` (altura máxima por plataforma)** e `validate` (regras de colocação) | [[14 - Projetos/Base Invaders/Sistemas/Sistema - Construção]] |
 | `ReplicatedStorage/Build/BuildState` | ModuleScript | Cliente | Estado da construção: item escolhido, ferramenta equipada (`getTool`/`setTool`), se está ativo | [[14 - Projetos/Base Invaders/Sistemas/Sistema - Construção]] |
 | `ReplicatedStorage/Build/BuildStretch` | ModuleScript | Ambos | Geometria e validação de esticar um bloco (eixo, sinal, comprimento, limites, obstáculos) | [[14 - Projetos/Base Invaders/Sistemas/Sistema - Construção]] |
 | `ReplicatedStorage/Build/BuildPick` | ModuleScript | Cliente | "Qual item está sob este ponto da tela?" (para Delete e Stretch) | [[14 - Projetos/Base Invaders/Sistemas/Sistema - Construção]] |
@@ -54,7 +55,7 @@ O servidor sempre decide; o cliente só envia a intenção (regra geral, D-021).
 | `ServerStorage/Door_OriginalBackup`, `GrassGround_OriginalBackup` | Cópias de segurança de objetos antigos |
 
 ## Tags (CollectionService)
-`BuildBase` (4 peças: `Workspace/Small` e as 3 de `BaseSizes`; só as do Workspace valem), `Door` (1).
+`BuildBase` (4 peças, cada uma com o atributo `BaseSize` = `Small`, `Medium` ou `Big`, que define a altura máxima: `Workspace/Small` e as 3 de `BaseSizes`; só as do Workspace valem), `Door` (1).
 
 ## Regras que valem em todo o código
 Inglês para tudo que o jogador vê; PC e celular; UI em escala (nunca pixels) com `UIAspectRatioConstraint`; servidor decide; configurações em ModuleScript por sistema; blocos ancorados e sem z-fighting; medidas de construção em múltiplos de 4 ([[14 - Projetos/Base Invaders/03 - Decisões]]).

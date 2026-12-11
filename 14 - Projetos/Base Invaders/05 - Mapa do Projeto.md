@@ -4,6 +4,7 @@ status: ativo
 verificacao: n/a
 criado: 2026-12-10
 atualizado: 2026-12-11
+resumo: Roteiro linear das fases 0 a 11 até o lançamento, com o próximo passo
 tags: [roblox, roadmap, base-invaders]
 ---
 # Mapa do projeto · Base Invaders
@@ -49,7 +50,8 @@ Objetivo: o jogador consegue montar uma base com blocos em grade. Ideias: I-002,
 - [x] Responder P-006: unidade das medidas, altura e **profundidade** do bloco padrão, medidas de parede, janela e escada (2026-12-10: grade principal de 4 studs, blocos cubos 4x4x4, grade própria por item, D-014; **janela e escada** ficam para quando existirem)
 - [x] Definir o **formato de dados da base** (bloco, posição na grade, rotação, formato). Serve ao salvamento (Fase 5) e ao carregamento no servidor de ataque (Fase 7). (2026-12-11: decidido, D-037: versão, `ItemId`, posição relativa à plataforma, giro, `GridY`, tamanho exato, estado e aparência; **ainda não implementado**)
 - [x] Decidir onde a base é construída (área do jogador, tamanho do terreno) e o limite de blocos (2026-12-11, D-036: só a plataforma do jogador; tamanho por progressão; **sem limite de blocos; altura máxima 62 studs**, maior em plataformas maiores)
-- [ ] **Definir os valores** de altura por tamanho de plataforma e **como o jogador libera** cada tamanho (P-012; o usuário pediu para lembrar e conversar depois), e depois **implementar o limite de altura** no servidor
+- [x] **Definir os valores** de altura por tamanho de plataforma e a progressão (2026-12-11, D-038: Small 24, Medium 44, Big 56, do topo da plataforma; começa na Small; progressão na Fase 9, todos liberados para teste)
+- [x] **Implementar o limite de altura** no servidor e no fantasma do cliente, para colocar e para esticar (2026-12-11, D-038; testado por mim no Play, no PC; falta o usuário ver no celular e testar Medium e Big)
 - [x] **Mapa visual:** ilha flutuante de blocos (grama, terra, pedra) em volta das plataformas `Small/Medium/Big`, com ilhas menores e montanhas (I-020, D-023; pedido do usuário em 2026-12-10) (2026-12-10: ilha gerada por [[14 - Projetos/Base Invaders/Sistemas/Sistema - Mapa Ilha Flutuante]]; testada por mim no Play: o personagem nasce, anda, constrói no plano e na montanha e sobe a montanha pulando; **o usuário ainda não viu o visual** (P-011); celular não testado)
 - [x] Confirmar a **estrutura de pastas e scripts** em [[14 - Projetos/Base Invaders/02 - Arquitetura]] (2026-12-10: criada e documentada; ver [[14 - Projetos/Base Invaders/Sistemas/Sistema - Construção]])
 
@@ -88,6 +90,7 @@ Objetivo: o que o defensor coloca na base funciona. Ideias: I-003, I-018, I-012,
 ---
 
 ## Fase 3 · Combate e invasão
+- [ ] **Câmera em primeira pessoa travada durante o ataque** (D-041): ao começar o ataque, todos (atacantes e defensor) em primeira pessoa sem poder sair; a terceira pessoa só no modo de construção/preparação. Perguntas P-016 antes de implementar
 Objetivo: atacar e defender é jogável. Ideias: I-004, I-005, I-007.
 - [ ] Armas do atacante (quais, dano, munição) e **vida/morte/respawn**
 - [ ] Granadas e **flashbang** (I-005)
@@ -117,11 +120,21 @@ Ideia: I-009. Usa o formato de dados definido em 1.1.
 
 ---
 
+## Fase 5B · Teste de validação da base (novo em 2026-12-11, D-039)
+Objetivo: provar que a base salva é **possível e justa** antes de poder ser hospedada. Perguntas em aberto: P-015.
+- [ ] Perguntas P-015 respondidas (ponto de chegada, tempo limite, inimigos ou armadilhas durante o teste, refazer, servidor só do jogador)
+- [ ] **Ponto de chegada** definido na base (marcado pelo jogador ou pelo jogo) e **tempo limite** configurável (ModuleScript)
+- [ ] Fluxo: nascer no spawn, entrar na base e chegar ao ponto dentro do tempo; **o servidor decide** se passou
+- [ ] Só quem **passou no teste** pode hostear a base (guardar o resultado junto do salvamento)
+- [ ] Testado em PC e celular; o usuário validou
+
+---
+
 ## Fase 6 · Lobby
 Objetivo: o place inicial onde o jogador escolhe o que fazer. Ideias: I-006, I-011.
 - [ ] Place do lobby criado dentro da mesma experiência
-- [ ] Mapa do lobby, spawn e visual
-- [ ] Interface **JOGAR**: escolher **atacar** ou **defender** (inglês, PC e celular)
+- [-] ~~Mapa do lobby, spawn e visual~~ (cancelado em 2026-12-11, D-039: o lobby é só uma **tela**, o jogador não anda por um mapa)
+- [ ] Interface **JOGAR** (a **tela do lobby**, sem mapa): escolher **atacar** ou **hostear uma base** (inglês, PC e celular)
 - [ ] **Party**: formar grupo antes de buscar partida ([[12 - Boas Práticas/Um Sistema, Vários Dispositivos (Mobile e PC)]]; usar `Player.PartyId` e `SocialService`)
 - [ ] Ir para a **base própria** e construir (passa pela Fase 1)
 - [ ] Botão "estou pronto" para a base entrar na fila de defesa
@@ -156,6 +169,8 @@ Ideias: I-014, I-015, I-016.
 Pasta de apoio: [[09 - Economia e Monetização/_Índice]].
 - [ ] Definir moedas, recompensas e progressão
 - [ ] Loja de blocos e itens
+- [ ] **`BreakableBlock` comprado com dinheiro** (D-040) e quantidade limitada de torreta, mina, porta e arame (números a perguntar)
+- [ ] **Como se libera Medium e Big** (progressão da plataforma, D-038)
 - [ ] Monetização (gamepasses e produtos, se houver) sem pay-to-win injusto
 - [ ] Salvar progresso do jogador
 
@@ -182,6 +197,8 @@ Ver [[11 - Teste e Publicação/Checklist de Lançamento]].
 ## Histórico do mapa
 | Data | Mudança |
 |---|---|
+| 2026-12-11 | **Regra da câmera registrada (D-041):** ataque em primeira pessoa travada, terceira pessoa só na construção; novo passo na Fase 3 |
+| 2026-12-11 | **Fluxo do jogador registrado (D-039):** lobby é só uma tela (passo do mapa do lobby cancelado), novo **teste de validação da base (Fase 5B)**; alturas por plataforma decididas (D-038); regra de quantidade dos itens (D-040) |
 | 2026-12-11 | **Passo 1.1 respondido pelo usuário** (D-036, D-037): regras da base e formato de dados decididos; novo passo para os valores de altura (P-012) |
 | 2026-12-10 | **Mapa: ilha flutuante** de blocos (grama, terra, pedra) em volta das plataformas, com montanhas e 13 ilhas menores (I-020). Gerada por ferramenta de edição; testada por mim no Play. Falta o usuário aprovar o visual (P-011) |
 | 2026-12-10 | **Sistema de construção (primeira versão):** interface por categorias, fantasma, grade própria por item, validação no servidor. Marcados 1.1 (P-006 e estrutura) e 1.2 (grade e blocos iniciais). Faltam: remover bloco, teste no celular, formato de dados, área da base (P-008) |

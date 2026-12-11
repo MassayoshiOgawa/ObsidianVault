@@ -5,6 +5,7 @@ verificacao: parcial (criada e vista por captura no Studio em edição; o usuár
 criado: 2026-12-11
 atualizado: 2026-12-11
 dependências: []
+resumo: Bloco no Workspace onde o Claude coloca tudo o que cria para o usuário avaliar
 tags: [roblox, sistema, vitrine, organização, base-invaders]
 ---
 # Vitrine de Modelos

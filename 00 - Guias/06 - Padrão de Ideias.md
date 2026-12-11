@@ -4,11 +4,12 @@ status: ativo
 verificacao: n/a
 criado: 2026-12-10
 atualizado: 2026-12-10
+resumo: Como registrar, numerar e concluir ideias do usuário
 tags: [vault, guia, ideias]
 ---
 # 06 · Padrão de ideias
 
-Cada projeto tem **um arquivo de ideias**: `14 - Projetos/<Jogo>/Ideias/Ideias.md`. Ele é o backlog do usuário e **a memória de tudo que já foi pensado**.
+Cada projeto tem **uma tabela-resumo de ideias**: `14 - Projetos/<Jogo>/Ideias/Ideias.md`, e o **texto completo** de cada ideia em `Ideias/Detalhes/Ideias I-001 a I-015` (15 por arquivo; ao passar de I-030 criar `Ideias I-031 a I-045`, e assim por diante). Os blocos `### I-xxx · título` ficam **nos arquivos de detalhes**; a tabela-resumo tem uma linha para cada um. É o backlog do usuário e **a memória de tudo que já foi pensado**.
 
 ## Regras
 1. **Nunca apague uma ideia.** Nem a feita, nem a descartada. Só mude o status.

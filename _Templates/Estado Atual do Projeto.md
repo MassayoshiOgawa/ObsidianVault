@@ -4,6 +4,7 @@ status: ativo
 verificacao: não-verificado
 criado: {{date}}
 atualizado: {{date}}
+resumo: {{uma linha: do que trata esta nota}}
 tags: [roblox, estado, continuidade]
 ---
 # Estado atual · {{title}}

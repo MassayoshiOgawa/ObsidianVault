@@ -1,5 +1,6 @@
 ---
 tipo: checklist
+resumo: {{uma linha: do que trata esta nota}}
 tags: [roblox, revisão]
 ---
 # Revisão: {{title}}

@@ -5,6 +5,7 @@ verificacao: parcial (PC testado por mim no Studio com mouse real e RemoteEvent;
 criado: 2026-12-10
 atualizado: 2026-12-11
 dependências: [Input Action System]
+resumo: Sistema de construção do Base Invaders: colocar, apagar e esticar blocos na plataforma, grade, ferramentas, menu e validação no servidor
 tags: [roblox, sistema, construção, grade, base-invaders]
 ---
 # Sistema - Construção
@@ -70,20 +71,8 @@ Núcleo sem dispositivo (`BuildGrid`, `BuildState`, `BuildServer`) + dois fluxos
 ## Usado por (outros sistemas)
 Nenhum ainda. Os futuros sistemas de porta, mina, arame e torreta vão agir sobre os itens colocados (a tag `Door` já vem do modelo).
 
-## Formato de dados da base (decidido em 2026-12-11, D-037; ainda **não implementado**)
-Requisito do usuário: **salvar e carregar de forma completamente idêntica**; o formato foi escolha minha. Base para a Fase 5 (salvar) e a Fase 7 (carregar no servidor de ataque).
-| Campo | Conteúdo | Observação |
-|---|---|---|
-| `v` | número da versão do formato | permite migrar saves antigos |
-| `id` | `ItemId` (ex.: `WoodBlock`) | se o item deixar de existir, o carregador pula e avisa |
-| `pos` | posição **relativa ao centro da plataforma** (x, y, z) | assim a base carrega em qualquer servidor e em qualquer plataforma |
-| `yaw` | giro 0 a 3 | |
-| `gy` | `GridY` | |
-| `size` | tamanho exato, só para blocos esticados (`BoxSize`) | o centro (`BoxCenter`) sai de `pos` e `size` |
-| `state` | estado do item (porta aberta/trancada etc.) | campo reservado; Fase 2 |
-| `look` | cor e material | campo reservado; ferramenta de pincel (I-021) |
-Regras: números **exatos, sem arredondar** (o esticar pode sair da grade de 4); ordem estável (para comparar saves); o dono é **o dono do save**, não vai no item; ao carregar, o servidor **recria os itens sem passar pela validação de colocação** (que pode mudar com o tempo), só checando o **formato** e a **altura/plataforma** do que estiver salvo. Isso depende de P-012 (altura máxima).
-**A decidir ao implementar:** os limites técnicos do código (`500` itens por jogador e `3000` no total, provisórios, D-022) **entram em conflito com "sem limite de blocos" (D-036)**; sugestão minha: manter só um teto **técnico escondido** contra exploit e travamento, bem alto, e não mostrá-lo ao jogador. Perguntar ao usuário antes.
+## Regras e dados (nota própria)
+Altura máxima (Small 24, Medium 44, Big 56), limite por item (`MaxPerPlayer`) e formato de dados da base: [[14 - Projetos/Base Invaders/Sistemas/Construção - Regras e Dados]].
 
 ## Variáveis, atributos, tags, eventos e funções relevantes
 | Nome | Onde | Descrição |
@@ -111,12 +100,12 @@ Servidor: tipos -> cooldown -> limites -> personagem vivo -> fromCenter -> valid
 `PlaceItem(itemId: string, center: Vector3, yawIndex: 0..3, gridY: number)`. O servidor ignora tipos errados, NaN, giro diferente de 0 em item que não gira, e refaz **toda** a conta (o cliente não manda tamanho nem pivô). `PlaceResult(ok, message)` só serve para o toast.
 
 ## Configurações e parâmetros
-Tudo em `ReplicatedStorage/Build/BuildConfig`. Valores **provisórios** até P-008: `Reach = 60` (+ `ReachSlack = 12` no servidor), `WorldLimit = 1000`, `MaxPerPlayer = 500`, `MaxTotal = 3000`, `PlaceCooldown = 0.08`. Também: `GridOrigin = (0, 1, 0)` (X/Z da grade; Y só é o piso de reserva), `OverlapShrink = 0.2`, `SupportGrow = 0.2`, `TapDragThreshold = 12`, `TapMaxDuration = 0.6`, `StartEnabled = true`.
+Tudo em `ReplicatedStorage/Build/BuildConfig`. Valores **provisórios** até P-008: `Reach = 60` (+ `ReachSlack = 12` no servidor), `WorldLimit = 1000`, (sem limite global de blocos, D-042; limite opcional por item com o campo `MaxPerPlayer`), `PlaceCooldown = 0.08`. Também: `GridOrigin = (0, 1, 0)` (X/Z da grade; Y só é o piso de reserva), `OverlapShrink = 0.2`, `SupportGrow = 0.2`, `TapDragThreshold = 12`, `TapMaxDuration = 0.6`, `StartEnabled = true`.
 
 Itens atuais: `Wood`, `Stone`, `Glass`, `BreakableBlock` (categoria Blocks, grade 4); `Door` (Utilities, grade 4, gira, pegada 4x8x1); `TripodTurret` (Hostile, grade 4, gira); `Landmine` (Hostile, grade 2, escala 0.8); `BarbedWireBlock` (Hostile, grade 1, gira).
 
 ## Textos do jogo (em inglês)
-`BUILD: ON`, `BUILD: OFF`; categorias `Blocks`, `Utilities`, `Hostile`; itens `Wood Block`, `Stone Block`, `Glass Block`, `Breakable Block`, `Door`, `Tripod Turret`, `Landmine`, `Barbed Wire`; título `<nome> - <N>x<N> grid`; mensagens: `Something is in the way`, `A player is in the way`, `Needs a surface to attach to`, `Too far away`, `Outside the build area`, `Can't build here`, `Build limit reached`, `Slow down`, `You need a character to build`.
+`BUILD: ON`, `BUILD: OFF`; categorias `Blocks`, `Utilities`, `Hostile`; itens `Wood Block`, `Stone Block`, `Glass Block`, `Breakable Block`, `Door`, `Tripod Turret`, `Landmine`, `Barbed Wire`; título `<nome> - <N>x<N> grid`; mensagens: `Height limit reached`, `Limit reached for this item`, `Something is in the way`, `A player is in the way`, `Needs a surface to attach to`, `Too far away`, `Outside the build area`, `Can't build here`, `Build limit reached`, `Slow down`, `You need a character to build`.
 
 ## PC e celular
 - **UI** em Scale + `UIAspectRatioConstraint` ([[03 - Interface (UI)/Regra de Ouro - Responsividade Mobile]]). Em tela estreita (retrato) o painel fica mais largo e mais alto, longe do manche e do botão de pulo.
@@ -133,27 +122,8 @@ Itens atuais: `Wood`, `Stone`, `Glass`, `BreakableBlock` (categoria Blocks, grad
 - Os itens não são salvos (Fase 5).
 - A mina usa escala 0.8 (D-020, confirmada pelo usuário em 2026-12-10) e as maçanetas da porta passam 0.77 stud da pegada de 4x8x1.
 
-## Problemas e soluções
-| Problema | Causa | Solução |
-|---|---|---|
-| Botões de categoria e de item com tamanho 0 | `Size = (0, 1)` + `UIAspectRatioConstraint` não calcula a largura | `Size` com Scale nos dois eixos (0.3x1 e 0.25x1); a constraint só limita |
-| Mina "deitada" na medida | O pivô do `Landmine` está girado 90° em Z | Medir em eixos do **mundo** e guardar `pivotOffset = CFrame(centro):ToObjectSpace(pivô)` |
-| Porta medida com 2.54 de profundidade | Maçanetas saem de cada lado | `Footprint = 4x8x1` no `BuildConfig` |
-| Clique no painel construía no mundo | O Input Action não sabe se o ponteiro está sobre a UI | `MouseEnter/MouseLeave` em `Panel` e `ToggleButton` -> `BuildState.setPointerOverUI` |
+## Testes, problemas e melhorias (nota própria)
+Problemas e soluções, melhorias futuras e testes realizados: [[14 - Projetos/Base Invaders/Sistemas/Construção - Testes e Problemas]]. **Para registrar um teste ou problema novo, escreva lá.**
 
-## Melhorias futuras
-Remover bloco, formatos de bloco (I-017), gamepad, miniatura do item no botão, área de base e limite (P-008), salvar a base (Fase 5). Ideias: [[14 - Projetos/Base Invaders/Ideias/Ideias]] (I-002, I-008, I-019).
-
-## Testes realizados
-**Por mim, no Studio (PC):** botões de categoria e de item com tamanhos certos; troca de item e de categoria por clique real; clicar na UI **não** constrói; `BUILD: OFF` e tecla `B`; fantasma verde seguindo o mouse; **clique real** colocou bloco e mina (em cima de um bloco, grade 2); a porta virou para o jogador (giro de 90° quando o jogador está no lado +X); pelo RemoteEvent o servidor aceitou os 8 itens e **recusou**: duplicado (`Something is in the way`), flutuando (`Needs a surface...`), fora da grade, longe demais (`Too far away`), jogador no caminho, tipos inválidos, NaN e giro inválido; todas as peças colocadas ficam **ancoradas** (0 desancoradas); `BuildTapDetector` com 9 testes diretos (tap, arrasto, arrasto e volta, toque longo, pinça, cancelar). Console sem erros de script.
-**Não testado:** celular em aparelho ou Device Emulator; vários jogadores ao mesmo tempo; z-fighting visual entre peças colocadas; o usuário ainda não validou.
-
-**Ferramentas e base (2026-12-11), por mim no Play (PC, Studio):** mochila com Build, Delete e Stretch; equipar Build mostra o menu e guardar esconde; construir **na plataforma** funciona, **na grama** e **com metade para fora da borda** são recusados com `Build on a base platform`; esticar (Z+ até 7, X- até 30, Y reduzido a 3, Z até 32 chegando na borda da base), tamanho 33, comprimento 2.5 e eixo 4 recusados, crescer **por cima da borda** recusado, crescer **para dentro do vizinho** recusado (`Something is in the way`); item de **outro dono** não apaga nem estica (`That isn't yours`); item que não é bloco não estica; apagar o próprio funciona. **Com mouse de verdade** (entrada simulada): clicar no bloco mostrou o contorno e as 6 bolinhas, arrastar a bolinha mostrou a prévia verde de 4x4x7 e soltar fez o servidor aplicar 4x4x7; com Delete, o contorno vermelho marcou só o bloco e o clique apagou. Console sem erros. Corrigido no teste: um `Highlight` sem alvo marcava o mundo todo de vermelho.
-**Não testado nesta rodada:** **celular** (toque, bolinhas sob o dedo, câmera parada durante o arrasto) em aparelho ou emulador; dois jogadores ao mesmo tempo; o usuário ainda não viu.
-
-**Ajuste do menu (2026-12-11, segunda captura do usuário no celular): posição Y de 0,5 para 0,4 porque no meio ainda ficava baixo; não verificado visualmente em aparelho.**
-
-**Rodada de 2026-12-11 (depois do teste do usuário no celular), por mim no Play com mouse simulado:** com o botão ainda apertado o bloco já estava com 13 studs, no cliente e no servidor, e **não existe mais peça de prévia**; arrastando muito além da borda da base o bloco parou em 60 studs (borda da base em x = -48) no cliente e no servidor; arrastar de volta encolheu para 7 com a face oposta parada em x = -108. Console sem erros.
-**Não verificado:** o arrasto por **toque** (corrigido às cegas, ver acima) e o menu centralizado em aparelho ou emulador; parar no **primeiro obstáculo** (a mesma busca binária cobre, mas só testei a borda da base).
 
 Relacionados: [[00 - Guias/04 - Como Adicionar um Sistema]], [[99 - Arquivo/Place2 (fase de testes)/Sistemas/Sistema - Construção em Grid]] (referência antiga, não é este sistema)

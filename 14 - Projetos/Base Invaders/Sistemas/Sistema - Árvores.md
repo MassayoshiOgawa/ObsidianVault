@@ -5,6 +5,7 @@ verificacao: parcial (versão 2 medida e vista por captura; o script de cor foi 
 criado: 2026-12-10
 atualizado: 2026-12-10
 dependências: []
+resumo: Árvores de blocos com folhas de cor sorteada, espalhadas pela ilha
 tags: [roblox, sistema, árvores, cenário, base-invaders]
 ---
 # Sistema - Árvores

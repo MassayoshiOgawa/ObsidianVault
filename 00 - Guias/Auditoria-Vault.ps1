@@ -34,7 +34,7 @@ foreach ($f in $todas) {
         }
     }
     $links = @()
-    foreach ($m in [regex]::Matches((SemCodigo $c), '\[\[([^\]\|#]+)')) { $links += $m.Groups[1].Value.Trim() }
+    foreach ($m in [regex]::Matches((SemCodigo $c), '\[\[([^\]\|#]+)')) { $links += $m.Groups[1].Value.TrimEnd("\").Trim() }
     $info[$f.FullName] = @{ Conteudo = $c; Meta = $meta; Links = $links }
 }
 
@@ -104,6 +104,13 @@ Titulo "Ideias: IDs duplicados ou fora da tabela"
 foreach ($f in ($notas | Where-Object { $info[$_.FullName].Meta["tipo"] -eq "ideias" })) {
     $c = SemCodigo $info[$f.FullName].Conteudo
     $blocos = @([regex]::Matches($c, '(?m)^### (I-\d+)') | ForEach-Object { $_.Groups[1].Value })
+    $det = Join-Path $f.DirectoryName "Detalhes"
+    if (Test-Path -LiteralPath $det) {
+        foreach ($df in (Get-ChildItem -LiteralPath $det -Filter *.md)) {
+            $dc = SemCodigo ([IO.File]::ReadAllText($df.FullName, $enc))
+            $blocos += @([regex]::Matches($dc, '(?m)^### (I-\d+)') | ForEach-Object { $_.Groups[1].Value })
+        }
+    }
     $linhas = @([regex]::Matches($c, '(?m)^\| (I-\d+) \|') | ForEach-Object { $_.Groups[1].Value })
     $dup = $blocos | Group-Object | Where-Object { $_.Count -gt 1 }
     foreach ($d in $dup) { Achado ("{0}: ID duplicado {1}" -f (Rel $f), $d.Name) }
@@ -144,6 +151,40 @@ foreach ($f in $todas) {
             $pt = [regex]::Matches($linha, $ptPal, 'IgnoreCase').Count
             if ($en -ge 3 -and $en -ge $pt) { Achado ("{0}: frase em ingles? {1}" -f (Rel $f), $linha.Trim().Substring(0, [Math]::Min(80, $linha.Trim().Length))) }
         }
+    }
+}
+
+Titulo "Tamanho das notas e resumo (escala; guia 10)"
+$totalBytes = 0; $semResumo = 0; $semResumoNomes = @()
+$entrada8 = @("README.md", "01 - Onboarding de IA.md", "Handoff.md", "00 - Inicio.md", "00 - In*cio.md", "_LEIA-PRIMEIRO - Regras do Cofre.md")
+foreach ($f in $notas) {
+    $rel = Rel $f
+    $totalBytes += $f.Length
+    if ($rel -like "99 - Arquivo*") { continue }
+    $kb = [math]::Round($f.Length / 1024, 1)
+    if ($rel -like "*\Hist*rico\*") { continue }
+    $ehEntrada = $false
+    foreach ($e in $entrada8) { if ($f.Name -like $e) { $ehEntrada = $true } }
+    if ($ehEntrada -and $f.Length -gt 8192) { Achado ("{0}: {1} KB, porta de entrada acima de 8 KB (cortar; guia 10)" -f $rel, $kb) }
+    elseif ($f.Length -gt 16384) { Achado ("{0}: {1} KB, acima de 16 KB (dividir em indice e partes; guia 10)" -f $rel, $kb) }
+    elseif ($f.Length -gt 12288) { Write-Output ("  aviso: {0}: {1} KB (perto do maximo de 16 KB)" -f $rel, $kb) }
+    $m = $info[$f.FullName].Meta
+    if ($m.Count -gt 0 -and -not $m.ContainsKey("resumo")) { $semResumo++; $semResumoNomes += $f.Name }
+}
+Write-Output ("  Vault: {0} notas, {1} KB (cerca de {2} mil tokens se fosse lido inteiro)" -f $notas.Count, [math]::Round($totalBytes / 1024), [math]::Round($totalBytes / 3.5 / 1000))
+Write-Output ("  Notas com cabecalho e sem 'resumo:' (informativo; nota nova deve ter): {0}" -f $semResumo)
+
+Titulo "Handoff (um por jogo)"
+$pastaProjetos = Join-Path $Raiz "14 - Projetos"
+if (Test-Path -LiteralPath $pastaProjetos) {
+    foreach ($proj in (Get-ChildItem -LiteralPath $pastaProjetos -Directory)) {
+        $h = Join-Path $proj.FullName "Handoff\Handoff.md"
+        if (-not (Test-Path -LiteralPath $h)) { Achado ("Jogo sem handoff: 14 - Projetos/{0}/Handoff/Handoff.md" -f $proj.Name); continue }
+        $mh = $info[(Get-Item -LiteralPath $h).FullName].Meta
+        $ef = Join-Path $proj.FullName "01 - Estado Atual.md"
+        $dataEstado = ""
+        if (Test-Path -LiteralPath $ef) { $dataEstado = $info[(Get-Item -LiteralPath $ef).FullName].Meta["atualizado"] }
+        Write-Output ("  {0}: handoff n. {1}, atualizado em {2} (Estado Atual: {3})" -f $proj.Name, $mh["numero"], $mh["atualizado"], $dataEstado)
     }
 }
 

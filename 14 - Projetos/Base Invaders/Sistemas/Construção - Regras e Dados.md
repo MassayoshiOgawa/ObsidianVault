@@ -1,0 +1,43 @@
+---
+tipo: sistema-parte
+status: ativo
+verificacao: parcial
+criado: 2026-12-11
+atualizado: 2026-12-11
+resumo: Construção: regras de altura máxima, limite por item e formato de dados da base (D-037, D-038, D-042)
+tags: [roblox, sistema, construção, base-invaders]
+---
+# Construção · regras e dados · Base Invaders
+
+Parte da nota [[14 - Projetos/Base Invaders/Sistemas/Sistema - Construção]] (separada para não crescer demais).
+
+## Limite por item (preparado em 2026-12-11, D-042)
+- **Regra do usuário:** blocos de construção **sem limite**; **torreta, mina (landmine), porta e arame farpado vão ter limite**, mas os **números serão decididos depois**. O `BreakableBlock` será ligado à economia (D-040).
+- **Como funciona no código:** cada item em `BuildConfig.Items` aceita o campo opcional **`MaxPerPlayer = <número>`**; sem o campo, é ilimitado. Hoje **nenhum item tem o campo**, então nada é limitado. Para limitar, basta acrescentar o campo no item (exemplo: `Landmine ... MaxPerPlayer = 5`).
+- **Contagem:** `BuildServer` guarda `countByOwnerItem[userId][itemId]`, soma ao colocar e subtrai quando o item é destruído (`Destroying`), então **apagar devolve a vaga**. Itens sem limite não são barrados.
+- **Mensagem:** `ItemLimit` = `Limit reached for this item` (enviada por `PlaceResult`).
+- **Teste (Play, PC, 2026-12-11):** com `MaxPerPlayer = 2` temporário na mina: duas minas passaram, a terceira recebeu `Limit reached for this item`; cinco `Wood` passaram (sem limite); ao apagar uma mina, a próxima passou e a seguinte foi barrada. Depois **removi o valor de teste**.
+- **Pendências:** os números por item; mostrar a quantidade na interface (por exemplo "2/5"); se apagar devolve algo (P-014); e se a quantidade vem da economia (Fase 9).
+
+## Limite de altura (implementado em 2026-12-11, D-038)
+- **Regra:** o **topo** de qualquer item (colocado ou esticado) não pode passar de **topo da plataforma + altura máxima do tamanho**: **Small 24, Medium 44, Big 56 studs**. Exemplo na Small (topo em y = 2): o topo do bloco pode chegar a y = 26; acima disso o pedido é recusado.
+- **Onde fica:** valores em `BuildConfig` (`BaseMaxHeight` por tamanho, `BaseMaxHeightDefault = 24` para plataforma de tamanho desconhecido, mensagem `TooTall` = `Height limit reached`). A função é `BuildGrid.isUnderHeightLimit(center, size)`, chamada em `BuildGrid.validate` (colocar) e em `BuildStretch.validate` (esticar). Como cliente e servidor usam a mesma validação, o fantasma fica vermelho e o servidor recusa.
+- **Como acha o tamanho da plataforma:** pelo atributo `BaseSize` da peça com a tag `BuildBase` (`Small`, `Medium` ou `Big`); se faltar, usa o nome da peça. Atributo já posto nas 4 plataformas (Workspace/Small e as 3 de `ReplicatedStorage/BaseSizes`).
+- **Ordem das checagens:** fora do mundo, fora da base (`OffBase`), **altura (`TooTall`)**, alinhamento, alcance, espaço livre, apoio.
+- **Teste (Play, servidor, PC):** bloco 4x4x4 na Small com topo em y = 26 passa na altura; com topo em y = 28 e y = 30 recebe `TooTall`; esticar um bloco do chão: comprimento 24 passa, 25 recebe `TooTall`. Não testado em aparelho de celular e não testado com Medium e Big (só existe a Small no mapa).
+- **Pendência:** como se libera Medium e Big (Fase 9). Por enquanto, todos os tamanhos são só plataformas de modelo em `BaseSizes`.
+
+## Formato de dados da base (decidido em 2026-12-11, D-037; ainda **não implementado**)
+Requisito do usuário: **salvar e carregar de forma completamente idêntica**; o formato foi escolha minha. Base para a Fase 5 (salvar) e a Fase 7 (carregar no servidor de ataque).
+| Campo | Conteúdo | Observação |
+|---|---|---|
+| `v` | número da versão do formato | permite migrar saves antigos |
+| `id` | `ItemId` (ex.: `WoodBlock`) | se o item deixar de existir, o carregador pula e avisa |
+| `pos` | posição **relativa ao centro da plataforma** (x, y, z) | assim a base carrega em qualquer servidor e em qualquer plataforma |
+| `yaw` | giro 0 a 3 | |
+| `gy` | `GridY` | |
+| `size` | tamanho exato, só para blocos esticados (`BoxSize`) | o centro (`BoxCenter`) sai de `pos` e `size` |
+| `state` | estado do item (porta aberta/trancada etc.) | campo reservado; Fase 2 |
+| `look` | cor e material | campo reservado; ferramenta de pincel (I-021) |
+Regras: números **exatos, sem arredondar** (o esticar pode sair da grade de 4); ordem estável (para comparar saves); o dono é **o dono do save**, não vai no item; ao carregar, o servidor **recria os itens sem passar pela validação de colocação** (que pode mudar com o tempo), só checando o **formato** e a **altura/plataforma** do que estiver salvo. Isso depende de P-012 (altura máxima).
+**Resolvido em 2026-12-11 (D-042):** **não há limite de blocos de construção, nem teto técnico escondido**. Os antigos `MaxPerPlayer = 500` e `MaxTotal = 3000` foram **removidos** de `BuildConfig` e de `BuildServer`. O que continua protegendo o servidor: o intervalo mínimo entre colocações (`PlaceCooldown = 0.08` s, cerca de 12 por segundo por jogador) e a validação de tudo.

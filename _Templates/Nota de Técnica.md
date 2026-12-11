@@ -1,6 +1,7 @@
 ---
 tipo: técnica
 seção:
+resumo: {{uma linha: do que trata esta nota}}
 tags: [roblox, técnica]
 data: {{date}}
 ---

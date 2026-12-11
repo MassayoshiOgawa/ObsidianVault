@@ -4,6 +4,7 @@ status: rascunho
 verificacao: n/a
 criado: 2026-12-10
 atualizado: 2026-12-11
+resumo: Estrutura de pastas e scripts do Base Invaders no Studio e padrões de código
 tags: [roblox, arquitetura, base-invaders]
 ---
 # Arquitetura · Base Invaders

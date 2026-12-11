@@ -4,21 +4,24 @@ status: ativo
 verificacao: n/a
 criado: 2026-12-10
 atualizado: 2026-12-10
+resumo: Porta de entrada para IAs: o que ler, onde registrar e as regras do projeto
 tags: [vault, guia, onboarding, ia]
 ---
 # 01 · Onboarding de IA
 
 Documento de entrada. Depois dele você sabe **o que ler**, **onde registrar** e **o que atualizar**, sem o usuário precisar dizer a pasta.
 
-## Passo 1: entenda o contexto (5 min)
-Leia nesta ordem:
-1. [[README]]: o que é o Vault e como ele se divide.
-2. O projeto em que você vai trabalhar (hoje: [[14 - Projetos/Base Invaders/00 - Visão Geral]]).
-3. [[14 - Projetos/Base Invaders/01 - Estado Atual]]: o que está pronto, incompleto e o que vem a seguir.
-4. [[14 - Projetos/Base Invaders/03 - Decisões]]: o que já foi decidido e por quê. **Não reabra uma decisão sem o usuário pedir.**
-5. [[14 - Projetos/Base Invaders/Sistemas/_Índice dos Sistemas]]: lista de todos os sistemas e dependências.
+## Passo 0: é um chat novo? Leia o handoff
+Se o usuário abriu um **chat novo** e pediu para continuar (ou mandou qualquer mensagem sobre o jogo), **leia primeiro o handoff do jogo em questão** (cada jogo tem o seu; hoje: [[14 - Projetos/Base Invaders/Handoff/Handoff]]; a lista está em [[14 - Projetos/_Índice]]): é o resumo das últimas conversas, e ele diz o que ler depois. Se não souber de qual jogo o usuário fala, descubra como no [[00 - Guias/09 - Protocolo de Handoff]]. Regras completas em [[00 - Guias/09 - Protocolo de Handoff]]. **Quando o usuário pedir "faça o handoff"**, escreva um novo seguindo o mesmo guia.
 
-**Dica:** para saber **o que fazer agora**, leia o [[14 - Projetos/Base Invaders/05 - Mapa do Projeto]] (fase atual e próximo passo).
+## Passo 1: entenda o contexto (só o que a tarefa precisa)
+**Não leia o Vault inteiro** (são ~100 mil tokens e crescem). Regras de economia: [[00 - Guias/10 - Escala e Economia de Tokens]] (buscar antes de ler; ler só a seção).
+1. **Chat novo:** o handoff do jogo basta para se situar (Passo 0).
+2. **Precisa do estado detalhado** (o que está pronto, incompleto, problemas)? [[14 - Projetos/Base Invaders/01 - Estado Atual]], só quando o handoff não responder.
+3. **Precisa de uma decisão?** Procure o ID ou a palavra no **índice** [[14 - Projetos/Base Invaders/03 - Decisões]] e abra **só** o arquivo da faixa. **Não reabra uma decisão sem o usuário pedir.**
+4. **Precisa de um sistema?** [[14 - Projetos/Base Invaders/Sistemas/_Índice dos Sistemas]], depois a nota do sistema (só as seções necessárias). Para achar script, remoto ou tag: [[14 - Projetos/Base Invaders/Sistemas/Mapa de Código]].
+5. **O que fazer agora / próximo passo:** só o [[14 - Projetos/Base Invaders/05 - Mapa do Projeto]].
+6. Primeira vez no Vault (sem handoff): [[README]] e a [[14 - Projetos/Base Invaders/00 - Visão Geral]].
 
 ## Passo 2: o que ler conforme a tarefa
 | Sua tarefa | Leia antes |
@@ -32,6 +35,8 @@ Leia nesta ordem:
 | Registrar qualquer outra coisa | [[00 - Guias/02 - Onde Registrar Cada Coisa]] |
 | Escrever uma nota | [[00 - Guias/03 - Padrão de Documentação]] |
 | Terminar uma tarefa | [[00 - Guias/05 - Como Atualizar a Documentação]] |
+| Procurar algo no Vault (ID, script, palavra) | [[00 - Guias/10 - Escala e Economia de Tokens]] (regra 1) |
+| Abrir chat novo, ou o usuário pedir "handoff" | [[00 - Guias/09 - Protocolo de Handoff]] |
 | Suspeitar que o Vault está desatualizado | [[00 - Guias/08 - Auditoria do Vault]] |
 
 ## Passo 3: regras inegociáveis do projeto

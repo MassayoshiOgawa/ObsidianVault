@@ -4,6 +4,7 @@ status: ativo
 verificacao: n/a
 criado: 2026-12-10
 atualizado: 2026-12-10
+resumo: Cabeçalho, seções e estilo obrigatórios de toda nota do Vault
 tags: [vault, guia, padrão]
 ---
 # 03 · Padrão de documentação

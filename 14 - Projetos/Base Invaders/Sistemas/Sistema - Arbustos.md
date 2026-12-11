@@ -5,6 +5,7 @@ verificacao: parcial (espalhamento conferido por código e capturas; medidas, 0 
 criado: 2026-12-11
 atualizado: 2026-12-11
 dependências: []
+resumo: Arbustos de blocos com flores de cor sorteada, espalhados pelo mapa; e a correção do z-fighting
 tags: [roblox, sistema, arbustos, cenário, base-invaders]
 ---
 # Sistema - Arbustos

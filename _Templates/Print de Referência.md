@@ -3,6 +3,7 @@ tipo: referência-visual
 categoria:
 fonte:
 data-captura: {{date}}
+resumo: {{uma linha: do que trata esta nota}}
 tags: [roblox, referência]
 ---
 # {{title}}

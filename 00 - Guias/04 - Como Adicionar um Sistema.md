@@ -4,6 +4,7 @@ status: ativo
 verificacao: n/a
 criado: 2026-12-10
 atualizado: 2026-12-10
+resumo: Passo a passo para documentar um sistema novo do jogo
 tags: [vault, guia, sistemas]
 ---
 # 04 · Como adicionar um sistema
@@ -21,7 +22,7 @@ Um "sistema" é uma funcionalidade com scripts e/ou objetos próprios (construç
 2. Registre no [[14 - Projetos/Base Invaders/Sistemas/_Índice dos Sistemas]]: linha na tabela de sistemas e, se houver dependências, na tabela de dependências.
 3. Em **cada** sistema do qual o novo depende, adicione o novo em "Usado por".
 4. Atualize [[14 - Projetos/Base Invaders/01 - Estado Atual]]: o que foi feito, o que ficou incompleto, próximos passos.
-5. Se tomou decisão relevante (arquitetura, tecnologia, regra de design), adicione linha em [[14 - Projetos/Base Invaders/03 - Decisões]].
+5. Se tomou decisão relevante (arquitetura, tecnologia, regra de design), adicione a linha completa no arquivo da faixa em `Decisões/` e uma linha no índice [[14 - Projetos/Base Invaders/03 - Decisões]].
 6. Se ao final aprendeu algo reaproveitável em outros jogos, escreva uma nota técnica geral (ver [[00 - Guias/02 - Onde Registrar Cada Coisa]]) e linke a partir do sistema. Não copie o conteúdo.
 7. Se o sistema nasceu de uma ideia em `Ideias.md`, marque a ideia como ✅ feita e linke o sistema.
 8. Rode a [[00 - Guias/08 - Auditoria do Vault]].
