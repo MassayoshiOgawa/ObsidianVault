@@ -13,6 +13,12 @@ Linhas que saíram da seção Histórico de [[14 - Projetos/Base Invaders/01 - E
 
 | Data | O que mudou |
 |---|---|
+| 2026-12-11 | **Protocolo de handoff criado:** um handoff **por jogo** em `14 - Projetos/<Jogo>/Handoff/` (atual + histórico), guia 09, modelo, auditoria e índice dos projetos atualizados |
+| 2026-12-11 | **Sem limite de blocos (D-042):** removidos os limites globais 500 e 3000; preparado o limite por item (`MaxPerPlayer`, hoje sem valores) para torreta, mina, porta e arame; testado por mim no Play (PC) |
+| 2026-12-11 | **Regra da câmera registrada (D-041):** no ataque à base todos em primeira pessoa e sem sair dela; terceira pessoa só no modo de construção. Ainda não implementado. Detalhes em aberto: P-016 |
+| 2026-12-11 | **Limite de altura implementado** (Small 24, Medium 44, Big 56, do topo da plataforma): `BuildConfig`, `BuildGrid.isUnderHeightLimit`, `BuildStretch.validate`, atributo `BaseSize` nas plataformas; testado por mim no Play (PC) |
+| 2026-12-11 | **Usuário salvou o lugar e testou a construção no celular; manteve o mapa.** Decididos: alturas 24/44/56 (D-038), fluxo do jogador com lobby em tela e **teste de validação da base** (D-039), quantidade só nos itens especiais e `BreakableBlock` por dinheiro (D-040). Perguntas novas: P-013 (teto técnico, reformular), P-014, P-015 |
+| 2026-12-11 | Nova nota de consulta **Mapa de Código** (todos os scripts, remotos, pastas e tags, lidos do Studio) e regra do usuário: tudo deve estar registrado no Vault. Observado no Studio: itens de teste (porta, torreta, mina, arame e blocos) **não estão mais no Workspace** (só em `Build/Templates`), `Bushes` vazia e 87 arbustos |
 | 2026-12-11 | **Passo 1.1 do mapa respondido:** tamanho da base por progressão, só a plataforma do jogador, **sem limite de blocos, altura máxima 62 studs** (maior em plataformas maiores; valores a conversar depois, **P-012, lembrar o usuário**); formato de dados da base decidido (D-037) |
 | 2026-12-11 | **Mais 30 arbustos** espalhados (a pedido do usuário): `BushesAroundMap` agora tem **90**, 0 na área do `Big`, 0 sobreposições, 0 tronco, 0 piscar por código; 5817 peças (desempenho no celular não testado) |
 | 2026-12-11 | **60 arbustos espalhados** pela ilha principal em `Workspace/BushesAroundMap` (D-035), fora da área do `Big`, 0 sobreposições e 0 piscar por código; vitrine foi movida e aumentada pelo usuário (276x4x168). Aprendizado do overlap registrado em [[12 - Boas Práticas/Gerar Modelos por Código Sem Z-Fighting]] |

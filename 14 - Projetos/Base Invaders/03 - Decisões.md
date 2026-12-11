@@ -58,5 +58,10 @@ tags: [roblox, decisões, base-invaders]
 | D-041 | 2026-12-11 | Câmera do jogo (usuário) | [[14 - Projetos/Base Invaders/Decisões/Decisões D-041 a D-060\|D-041 a D-060]] |
 | D-042 | 2026-12-11 | Sem limite de blocos (resposta do usuário ao P-013) | [[14 - Projetos/Base Invaders/Decisões/Decisões D-041 a D-060\|D-041 a D-060]] |
 | D-043 | 2026-12-11 | Vault preparado para crescer: buscar antes de ler, tamanhos, índice + partes | [[14 - Projetos/Base Invaders/Decisões/Decisões D-041 a D-060\|D-041 a D-060]] |
+| D-044 | 2026-12-11 | Formatos do bloco (slab, rampa, escada, treliça) por ferramenta Shape; ferramenta de mover e girar | [[14 - Projetos/Base Invaders/Decisões/Decisões D-041 a D-060\|D-041 a D-060]] |
+| D-045 | 2026-12-11 | Shape coloca bloco novo; slab segue a mira; treliça escolhida entre modelos; mover/girar a definir | [[14 - Projetos/Base Invaders/Decisões/Decisões D-041 a D-060\|D-041 a D-060]] |
+| D-046 | 2026-12-11 | Formatos implementados: ferramenta Shape, categoria Shapes, slab/rampa/escada | [[14 - Projetos/Base Invaders/Decisões/Decisões D-041 a D-060\|D-041 a D-060]] |
+| D-047 | 2026-12-11 | Treliça é item separado 2x2x4, grade 2, com limite (provisório 10); visual dos formatos aprovado | [[14 - Projetos/Base Invaders/Decisões/Decisões D-041 a D-060\|D-041 a D-060]] |
+| D-048 | 2026-12-11 | Treliça escalável (TrussPart); limite 10 por enquanto confirmado | [[14 - Projetos/Base Invaders/Decisões/Decisões D-041 a D-060\|D-041 a D-060]] |
 
 Relacionados: [[14 - Projetos/Base Invaders/05 - Mapa do Projeto]], [[14 - Projetos/Base Invaders/Perguntas e Pendências]]

@@ -35,6 +35,11 @@ A **primeira** versão (tamanho, cor e lugar) foi escolha minha; **a atual é do
 2. Se a fila ficar cheia, **perguntar** ao usuário se amplia a vitrine ou cria outra (não ditado).
 3. Registrar no Vault o que foi colocado ali (nota do sistema correspondente).
 
+## Orientação e área útil (descoberto em 2026-12-11)
+O bloco está **girado 90 graus**: a medida X da peça (276) corre no eixo **Z** do mundo e a Z (168) no eixo **X**. Posição (249, 3, -28). **Área útil no mundo:** x de 165 a 333 e z de -166 a 110; topo em y = 5. Antes de colocar algo, **conferir por raio** que há a Vitrine embaixo (a primeira leva de formatos ficou parte fora e foi movida).
+
+**Conteúdo novo:** `Workspace/VitrineFormatos` (as 9 formas e a treliça do passo 1.3, em torno de x 175 a 251 e z -100 e -80), ver [[14 - Projetos/Base Invaders/Sistemas/Construção - Formatos e Ferramenta Shape]].
+
 ## Não testado / pendências
 - O usuário ainda vai ver o lugar e o tamanho.
 - A vitrine é uma peça **visível no jogo**; antes de publicar, decidir se fica, se vira área de testes escondida ou se é retirada (não ditado).

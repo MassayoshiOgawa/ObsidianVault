@@ -13,7 +13,7 @@ Parte da nota [[14 - Projetos/Base Invaders/Sistemas/Sistema - Construção]] (s
 
 ## Limite por item (preparado em 2026-12-11, D-042)
 - **Regra do usuário:** blocos de construção **sem limite**; **torreta, mina (landmine), porta e arame farpado vão ter limite**, mas os **números serão decididos depois**. O `BreakableBlock` será ligado à economia (D-040).
-- **Como funciona no código:** cada item em `BuildConfig.Items` aceita o campo opcional **`MaxPerPlayer = <número>`**; sem o campo, é ilimitado. Hoje **nenhum item tem o campo**, então nada é limitado. Para limitar, basta acrescentar o campo no item (exemplo: `Landmine ... MaxPerPlayer = 5`).
+- **Como funciona no código:** cada item em `BuildConfig.Items` aceita o campo opcional **`MaxPerPlayer = <número>`**; sem o campo, é ilimitado. Hoje **só a `Truss` tem o campo (`MaxPerPlayer = 10`, confirmado pelo usuário "por enquanto", D-047 e D-048)**; os demais são ilimitados. Para limitar, basta acrescentar o campo no item (exemplo: `Landmine ... MaxPerPlayer = 5`).
 - **Contagem:** `BuildServer` guarda `countByOwnerItem[userId][itemId]`, soma ao colocar e subtrai quando o item é destruído (`Destroying`), então **apagar devolve a vaga**. Itens sem limite não são barrados.
 - **Mensagem:** `ItemLimit` = `Limit reached for this item` (enviada por `PlaceResult`).
 - **Teste (Play, PC, 2026-12-11):** com `MaxPerPlayer = 2` temporário na mina: duas minas passaram, a terceira recebeu `Limit reached for this item`; cinco `Wood` passaram (sem limite); ao apagar uma mina, a próxima passou e a seguinte foi barrada. Depois **removi o valor de teste**.

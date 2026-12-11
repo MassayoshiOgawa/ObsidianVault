@@ -33,13 +33,14 @@ Legenda: 💡 ideia · 📌 planejada · 🛠️ em andamento · ✅ feita · �
 | I-015 | Habilidade: câmera que vê o jogador é apagada em 1 s | 💡 ideia | 2026-12-10 | |
 | I-016 | Habilidade: drone controlável por alguns segundos | 💡 ideia | 2026-12-10 | |
 | I-023 | Habilidade: flashbang | 💡 ideia | 2026-12-11 | |
-| I-017 | Ferramentas de formato do bloco no modo de construção | 💡 ideia | 2026-12-10 | |
+| I-017 | Ferramentas de formato do bloco no modo de construção | ✅ implementada em 2026-12-11 (slab, rampa e escada pela Shape; treliça como item separado, D-044 a D-047); falta o usuário testar | 2026-12-10 | |
 | I-018 | Sistema de porta (dobradiça, maçaneta, animação) | 📌 planejada | 2026-12-10 | |
 | I-019 | Interface de construção com categorias | 🛠️ em andamento (1ª versão feita, falta o usuário validar) | 2026-12-10 | |
 | I-020 | Mapa: ilha flutuante com ilhas menores e montanhas | 🛠️ em andamento (1ª versão feita, falta o usuário aprovar o visual) | 2026-12-10 | |
 | I-021 | Ferramentas de construção (esticar blocos, pincel de cor, outras) | 🛠️ em andamento (esticar e apagar feitos em 2026-12-11; pincel e outras: ideia) | 2026-12-11 | |
 | I-022 | Área de base como efeito visual (no lugar das plataformas) | 💡 ideia | 2026-12-11 | |
 | I-024 | Cooldown de pulo durante a partida (jogadores que se enfrentam) | 💡 ideia | 2026-12-11 | |
+| I-025 | Ferramenta de mover e girar itens colocados | 📌 planejada (decidida em 2026-12-11, D-044) | 2026-12-11 | |
 
 ## Detalhes
 O texto completo de cada ideia fica em `Ideias/Detalhes/` (**15 ideias por arquivo**). **Ao registrar:** (1) linha nova na tabela acima; (2) bloco `### I-xxx · título` no arquivo da faixa do ID (crie `Ideias I-031 a I-045` quando passar de I-030, e assim por diante). Hoje: [[14 - Projetos/Base Invaders/Ideias/Detalhes/Ideias I-001 a I-015]] · [[14 - Projetos/Base Invaders/Ideias/Detalhes/Ideias I-016 a I-030]].

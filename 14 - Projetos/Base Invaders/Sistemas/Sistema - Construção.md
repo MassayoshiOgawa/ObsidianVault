@@ -74,6 +74,8 @@ Nenhum ainda. Os futuros sistemas de porta, mina, arame e torreta vão agir sobr
 ## Regras e dados (nota própria)
 Altura máxima (Small 24, Medium 44, Big 56), limite por item (`MaxPerPlayer`) e formato de dados da base: [[14 - Projetos/Base Invaders/Sistemas/Construção - Regras e Dados]].
 
+Formatos (slab, rampa, escada), ferramenta `Shape` e treliças candidatas: [[14 - Projetos/Base Invaders/Sistemas/Construção - Formatos e Ferramenta Shape]].
+
 ## Variáveis, atributos, tags, eventos e funções relevantes
 | Nome | Onde | Descrição |
 |---|---|---|

@@ -72,12 +72,11 @@ Projeto novo, no começo: o conceito foi descrito (e mudou para **matchmaking** 
 ## Histórico
 | Data | O que mudou |
 |---|---|
+| 2026-12-11 | **Treliça escalável (D-048):** o molde virou `TrussPart` (dá para subir; testado no Play: estado `Climbing`) e o limite 10 foi confirmado; Vault enviado ao GitHub neste dia |
+| 2026-12-11 | **Treliça virou item separado (D-047):** 2x2x4, grade 2, limite provisório de 10 por jogador, categoria Utilities (Build); testado por mim no Play (grade, empilhar, desalinhado, limite). Visual de slab, rampa e escada aprovado pelo usuário. Candidatas removidas da Vitrine |
+| 2026-12-11 | **Formatos do bloco (1.3) implementados:** ferramenta `Shape`, slab, rampa e escada em madeira, pedra e vidro; slab segue a mira; menu separado por ferramenta; 3 treliças candidatas em `Workspace/VitrineFormatos` para o usuário escolher (D-046; [[14 - Projetos/Base Invaders/Sistemas/Construção - Formatos e Ferramenta Shape]]). Testado por mim no Play (PC); usuário ainda não testou |
+| 2026-12-11 | **Z-fighting das árvores corrigido** (672 pares coplanares em 39 árvores, agora 0; confirmação visual pelo usuário pendente) |
+| 2026-12-11 | **Mapa do projeto atualizado:** teste no celular feito pelo usuário (sem problemas relatados), três caixas do 1.2 marcadas; próximo passo é o 1.3 (formatos do bloco) |
 | 2026-12-11 | **Vault preparado para crescer (D-043):** decisões, ideias, histórico e a nota de construção divididos em índice + partes (nada perdido), guia 10 de escala e tokens, `resumo:` nas notas principais, auditoria de tamanho |
-| 2026-12-11 | **Protocolo de handoff criado:** um handoff **por jogo** em `14 - Projetos/<Jogo>/Handoff/` (atual + histórico), guia 09, modelo, auditoria e índice dos projetos atualizados |
-| 2026-12-11 | **Sem limite de blocos (D-042):** removidos os limites globais 500 e 3000; preparado o limite por item (`MaxPerPlayer`, hoje sem valores) para torreta, mina, porta e arame; testado por mim no Play (PC) |
-| 2026-12-11 | **Regra da câmera registrada (D-041):** no ataque à base todos em primeira pessoa e sem sair dela; terceira pessoa só no modo de construção. Ainda não implementado. Detalhes em aberto: P-016 |
-| 2026-12-11 | **Limite de altura implementado** (Small 24, Medium 44, Big 56, do topo da plataforma): `BuildConfig`, `BuildGrid.isUnderHeightLimit`, `BuildStretch.validate`, atributo `BaseSize` nas plataformas; testado por mim no Play (PC) |
-| 2026-12-11 | **Usuário salvou o lugar e testou a construção no celular; manteve o mapa.** Decididos: alturas 24/44/56 (D-038), fluxo do jogador com lobby em tela e **teste de validação da base** (D-039), quantidade só nos itens especiais e `BreakableBlock` por dinheiro (D-040). Perguntas novas: P-013 (teto técnico, reformular), P-014, P-015 |
-| 2026-12-11 | Nova nota de consulta **Mapa de Código** (todos os scripts, remotos, pastas e tags, lidos do Studio) e regra do usuário: tudo deve estar registrado no Vault. Observado no Studio: itens de teste (porta, torreta, mina, arame e blocos) **não estão mais no Workspace** (só em `Build/Templates`), `Bushes` vazia e 87 arbustos |
 
 Linhas mais antigas: [[14 - Projetos/Base Invaders/Histórico/Estado Atual - Histórico]]. Regra: aqui ficam só as 6 últimas.

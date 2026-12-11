@@ -28,7 +28,7 @@ Resumo de todas as ideias (ID, título, status): [[14 - Projetos/Base Invaders/I
 ### I-017 · Ferramentas de formato do bloco no modo de construção
 | Campo | Valor |
 |---|---|
-| Status | 💡 ideia |
+| Status | 📌 planejada (decidida em 2026-12-11, D-044) |
 | Origem | usuário |
 | Registrada | 2026-12-10 |
 | Concluída | |
@@ -128,3 +128,16 @@ Resumo de todas as ideias (ID, título, status): [[14 - Projetos/Base Invaders/I
 **Descrição:** Durante a partida, os jogadores que estão jogando **um contra o outro** terão um **cooldown de pulo**: o jogador só pode pular de novo **cerca de 1 segundo depois de ter pulado E ter tocado o chão** (exemplo dado pelo usuário: "1 segundo").
 
 **Notas:** 2026-12-11: só anotado como ideia, sem implementar. O "1 segundo" foi dado como exemplo, então o valor final está em aberto. **Não dito (perguntar só ao implementar):** se o tempo conta a partir do pouso ou do pulo; se vale para atacantes, defensores ou ambos; se vale só na fase de combate (e não ao construir); se há aviso na tela (barra ou ícone) e como fica no celular e no PC (regra geral: PC e celular). Ao implementar, o servidor deve decidir (D-021).
+
+### I-025 · Ferramenta de mover e girar itens colocados
+| Campo | Valor |
+|---|---|
+| Status | 📌 planejada (decidida em 2026-12-11, D-044) |
+| Origem | usuário |
+| Registrada | 2026-12-11 |
+| Concluída | |
+| Relacionada a | [[14 - Projetos/Base Invaders/Sistemas/Sistema - Construção]], I-017, I-021 |
+
+**Descrição:** Além das ferramentas Build, Delete e Stretch, haverá **uma ferramenta para movimentar e girar** os itens já colocados, e **outra (`Shape`) que coloca os formatos** (slab, rampa, escada, treliça: I-017).
+
+**Notas:** 2026-12-11: dito pelo usuário na conversa do passo 1.3. **Não dito (perguntado ao implementar, P-018):** como mover (arrastar, setas), passos de giro, quais itens, regras de validação (as mesmas da colocação).

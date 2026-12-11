@@ -15,7 +15,7 @@ tags: [roblox, roadmap, base-invaders]
 | Item | Valor |
 |---|---|
 | **Fase atual** | **Fase 1 · Sistema de construção** (a Fase 0 foi concluída em 2026-12-10) |
-| **Próximo passo** | **Pendente do usuário:** salvar o lugar, **testar a construção no celular** e olhar mapa e árvores. **Depois, comigo:** conversar o **P-012** (altura por tamanho e progressão) e implementar o limite de altura; só então fechar o 1.2 (remover/esticar validados) e seguir para 1.3. Lista completa em [[14 - Projetos/Base Invaders/01 - Estado Atual]] |
+| **Próximo passo** | **O usuário testa `Shape` (slab, rampa, escada) e a treliça** (escalar, empilhar, limite 10); depois, **ferramenta de mover e girar** (I-025). Também: olhar z-fighting das árvores e salvar o lugar (Ctrl+S) |
 | Atualizado em | 2026-12-11 |
 
 ## Como usar e atualizar
@@ -58,13 +58,14 @@ Objetivo: o jogador consegue montar uma base com blocos em grade. Ideias: I-002,
 ### 1.2 Núcleo
 - [x] Grade de construção 4x4 (posicionar, girar, fantasma de pré-visualização) (2026-12-10; cada item com a própria grade, D-014 e D-018; girar é automático para o jogador, D-015; testado por mim no PC com mouse real; celular não testado)
 - [x] Blocos iniciais: madeira, pedra, vidro (já existem como Parts 4x4x4 no Workspace) (2026-12-10; também o `BreakableBlock`; os quatro foram colocados no teste)
-- [ ] Colocar e remover bloco, **validado no servidor** (cliente só envia a intenção) *(colocar: feito e testado; **remover: feito em 2026-12-11 com a ferramenta Delete (só do dono), testado por mim no PC, celular não testado**, P-009; esticar: feito, mesmo status)*
-- [ ] Todos os blocos **ancorados** e sem z-fighting *(ancorados: verificado, 0 peças soltas; sem z-fighting: o sistema não deixa sobrepor, falta o usuário olhar)*
-- [ ] Interface de escolha de bloco (inglês, PC e celular) *(feito, por categorias; PC testado; celular só por cálculo de layout, **não testado em aparelho**)*
-- [ ] Entrada de controles PC **e** celular, sem quebrar um ao adaptar o outro ([[12 - Boas Práticas/Um Sistema, Vários Dispositivos (Mobile e PC)]]) *(feito, **não testado no celular**; PC testado com mouse real; a lógica do toque foi testada por chamadas diretas)*
+- [x] Colocar e remover bloco, **validado no servidor** (cliente só envia a intenção) *(colocar: feito e testado; **remover: feito em 2026-12-11 com a ferramenta Delete (só do dono), testado por mim no PC, celular não testado**, P-009; esticar: feito, mesmo status)* **[2026-12-11: o usuário testou a construção no celular e não relatou problemas; colocar, apagar e esticar; limite de altura implementado e testado por mim no PC]**
+- [ ] Todos os blocos **ancorados** e sem z-fighting *(ancorados: verificado, 0 peças soltas; **z-fighting: o usuário apontou as árvores ao redor da ilha e eu corrigi em 2026-12-11 (0 pares coplanares medidos); falta ele confirmar visualmente**)*
+- [x] Interface de escolha de bloco (inglês, PC e celular) *(feito, por categorias; PC testado; celular só por cálculo de layout, **não testado em aparelho**)* **[2026-12-11: o usuário testou a construção no celular e não relatou problemas; menu de itens]**
+- [x] Entrada de controles PC **e** celular, sem quebrar um ao adaptar o outro ([[12 - Boas Práticas/Um Sistema, Vários Dispositivos (Mobile e PC)]]) *(feito, **não testado no celular**; PC testado com mouse real; a lógica do toque foi testada por chamadas diretas)* **[2026-12-11: o usuário testou a construção no celular e não relatou problemas; toque]**
 
 ### 1.3 Variedade
-- [ ] Formatos do bloco: slab, rampa, escada, treliça (I-017)
+- [ ] Formatos do bloco (I-017): ferramenta `Shape` com slab, rampa e escada em madeira, pedra e vidro; **treliça como item separado, escalável**, 2x2x4, limite 10 (D-044 a D-048). *(2026-12-11, feito, **não testado pelo usuário**; testado por mim no Play, PC; [[14 - Projetos/Base Invaders/Sistemas/Construção - Formatos e Ferramenta Shape]])*
+- [ ] **Ferramenta de mover e girar** itens colocados (I-025, D-044)
 - [ ] Novos tipos de bloco (tijolo, metal, etc.; lista a escolher com o usuário)
 - [ ] Bloco quebrável (`BreakableBlock`, já existe como Part)
 - [ ] Bloco de luz (lâmpada) destrutível (I-012)

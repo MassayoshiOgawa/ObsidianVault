@@ -3,7 +3,7 @@ tipo: sistema
 status: implementado
 verificacao: parcial (versão 2 medida e vista por captura; o script de cor foi testado no Play na versão 1, e é o mesmo; o usuário vai analisar)
 criado: 2026-12-10
-atualizado: 2026-12-10
+atualizado: 2026-12-11
 dependências: []
 resumo: Árvores de blocos com folhas de cor sorteada, espalhadas pela ilha
 tags: [roblox, sistema, árvores, cenário, base-invaders]
@@ -53,6 +53,14 @@ Nenhum.
 
 ## PC e celular
 Cenário estático (47 a 82 peças por árvore, cerca de 640 no total). Desempenho no celular não testado.
+
+## Correção do z-fighting das árvores (2026-12-11)
+- **Problema (apontado pelo usuário):** árvores ao redor da ilha principal piscavam (z-fighting). Medi: **372 pares de faces coplanares** em `TreesAroundBig` (21 árvores) e **300** em `Trees` (18 árvores), todos **dentro da mesma árvore** (folhas com folhas, folhas com tronco); **0** entre árvores e **0** contra o mapa.
+- **Correção:** para cada par, a peça menor (folha primeiro) teve **uma face deslocada** (0,12 a 0,6 stud, para fora ou para dentro, mantendo a face oposta), escolhendo o primeiro deslocamento sem novo conflito, em até 12 passadas. Resultado: **0 conflitos** nas duas pastas; **0** entre árvores; **0** contra o mapa e outros objetos. Maior dimensão de peça: 24,5 studs (sem peças esticadas demais). Conferido por captura de tela: as árvores mantêm a forma.
+- **Como detecta** (mesma regra da [[12 - Boas Práticas/Gerar Modelos por Código Sem Z-Fighting]] e da [[12 - Boas Práticas/Peças Sem Sobreposição (Z-Fighting)]]): faces de mesma direção (produto escalar acima de 0,999), diferença de plano menor que 0,08 e retângulos sobrepostos (teste de eixos separadores, serve para peças giradas); faces voltadas para baixo são ignoradas.
+- **Desfazer:** a correção foi gravada como uma ação do Studio ("Fix tree z-fighting"); **Ctrl+Z** logo após desfaz (depois de salvar e reabrir não desfaz).
+- **Lição:** árvores geradas por escala e giro aleatórios **também** têm faces coplanares; ao gerar modelos por código, rodar a checagem antes de entregar.
+- **Não verificado:** o piscar de verdade só se vê movendo a câmera no jogo; o usuário confirma.
 
 ## Limitações conhecidas
 - As árvores têm o mesmo estilo (copa larga em blocos); muda tamanho, número de galhos e posição.
