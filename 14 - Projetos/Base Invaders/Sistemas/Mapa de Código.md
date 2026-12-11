@@ -27,6 +27,12 @@ tags: [roblox, arquitetura, mapa-de-código, consulta, base-invaders]
 | `StarterPlayer/StarterPlayerScripts/StretchClient` | LocalScript | Cliente | Ferramenta Stretch: seleção, 6 bolinhas, arrasto ao vivo (mouse e toque), previsão local e envio de `StretchItem` | [[14 - Projetos/Base Invaders/Sistemas/Sistema - Construção]] |
 | `StarterPlayer/StarterPlayerScripts/MoveClient` | LocalScript | Cliente | Ferramenta Move: seleção com contorno azul, setas (modo Move) e anéis (modo Rotate), arrasto com validação local | [[14 - Projetos/Base Invaders/Sistemas/Construção - Ferramenta Mover e Girar]] |
 | `StarterGui/BuildGui/BuildGuiController` | LocalScript | Cliente | Menu de construção (painel vertical à esquerda, aparece com a ferramenta Build), categorias, botões de item, avisos (`Toast`) | [[14 - Projetos/Base Invaders/Sistemas/Sistema - Construção]]; **mostra só as categorias da ferramenta equipada** |
+| `ServerScriptService/DoorServer` | Script | Servidor | Porta funcional: prompts, abrir/fechar, trancar por lado, luz da trava, bloqueia fechar com jogador no vão | [[14 - Projetos/Base Invaders/Sistemas/Sistema - Porta]] |
+| `ReplicatedStorage/Build/DoorConfig` | ModuleScript | Ambos | **Só valores** da porta: ângulo, tempo, teclas, distâncias, textos (inglês), cores da luz | idem |
+| `StarterPlayer/StarterPlayerScripts/DoorClient` | LocalScript | Cliente | Troca só o texto do prompt de trancar para quem está do lado errado | idem |
+| `StarterPlayer/StarterPlayerScripts/PromptClient` | LocalScript | Cliente | Desenha o **estilo principal** do `ProximityPrompt` ("Reticle", D-056) para todo prompt com `Style = Custom` | [[12 - Boas Práticas/Estilo do ProximityPrompt (Reticle)]] |
+| `ReplicatedStorage/Prompt/PromptConfig` | ModuleScript | Cliente | **Só valores** do estilo (cor, tamanhos, tempos); ao lado, `PromptTemplate` (peça com prompt pronto para clonar) | idem |
+| `ServerStorage/PromptStyleCandidates/PromptStyles_13Candidates` | LocalScript (desligado) | — | Arquivo dos 13 candidatos de estilo | idem |
 | `ServerStorage/MapTools/IslandGenerator` | ModuleScript | Só na edição (ferramenta) | Gera a ilha flutuante de blocos; não roda no jogo | [[14 - Projetos/Base Invaders/Sistemas/Sistema - Mapa Ilha Flutuante]] |
 | `Workspace/Trees/*/LeafColor` e `Workspace/TreesAroundBig/*/LeafColor` (39) | Script | Servidor | Sorteia 1 a 100 e pinta as folhas da árvore | [[14 - Projetos/Base Invaders/Sistemas/Sistema - Árvores]] |
 | `Workspace/BushesAroundMap/*/FlowerColor` (87) | Script | Servidor | Sorteia a cor das flores entre 6 cores | [[14 - Projetos/Base Invaders/Sistemas/Sistema - Arbustos]] |
@@ -43,6 +49,7 @@ tags: [roblox, arquitetura, mapa-de-código, consulta, base-invaders]
 O servidor sempre decide; o cliente só envia a intenção (regra geral, D-021).
 
 ## Pastas e objetos do jogo
+- `Workspace/PromptStyleTests` foi **apagada** (2026-12-11) depois da escolha do estilo.
 | Local | O que é |
 |---|---|
 | `ReplicatedStorage/Build/Templates` | **Moldes** clonados ao construir: `Door`, `TripodTurret`, `Landmine`, `BarbedWireBlock`, `Wood`, `Stone`, `Glass`, `BreakableBlock` `Truss` (`TrussPart` escalável, 2x4x2) e os formatos `WoodSlab`, `WoodRamp`, `WoodStairs` (e os mesmos em `Stone` e `Glass`) |
@@ -61,7 +68,7 @@ O servidor sempre decide; o cliente só envia a intenção (regra geral, D-021).
 | `ServerStorage/Door_OriginalBackup`, `GrassGround_OriginalBackup` | Cópias de segurança de objetos antigos |
 
 ## Tags (CollectionService)
-`BuildBase` (4 peças, cada uma com o atributo `BaseSize` = `Small`, `Medium` ou `Big`, que define a altura máxima: `Workspace/Small` e as 3 de `BaseSizes`; só as do Workspace valem), `Door` (1).
+`BuildBase` (4 peças, cada uma com o atributo `BaseSize` = `Small`, `Medium` ou `Big`, que define a altura máxima: `Workspace/Small` e as 3 de `BaseSizes`; só as do Workspace valem), `Door` (2: o molde em `Templates` e a porta de exemplo; só as do Workspace viram porta).
 
 ## Regras que valem em todo o código
 Inglês para tudo que o jogador vê; PC e celular; UI em escala (nunca pixels) com `UIAspectRatioConstraint`; servidor decide; configurações em ModuleScript por sistema; blocos ancorados e sem z-fighting; medidas de construção em múltiplos de 4 ([[14 - Projetos/Base Invaders/03 - Decisões]]).

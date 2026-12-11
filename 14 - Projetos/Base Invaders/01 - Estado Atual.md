@@ -72,11 +72,11 @@ Projeto novo, no começo: o conceito foi descrito (e mudou para **matchmaking** 
 ## Histórico
 | Data | O que mudou |
 |---|---|
+| 2026-12-11 | **Estilo do ProximityPrompt escolhido (D-056):** Reticle (nº 13), sem piscada; guardado em `ReplicatedStorage/Prompt`; porta usa; nota em Boas Práticas. Ideias novas: arrombar (I-028), lockpick (I-029), passivas (I-030) |
+| 2026-12-11 | **Porta funcional implementada (D-055):** prompts E (abrir/fechar) e F (trancar/destrancar), giro para um lado só, tranca por lado, luz da trava; `DoorServer`, `DoorConfig`, `DoorClient`. Testada por mim no PC; falta o usuário, o celular e o som. Nova ideia: arrombar (I-028) |
+| 2026-12-11 | **Fase 1 validada pelo usuário.** Testou no PC e no celular: tudo certo; z-fighting das árvores resolvido, treliça e Shape ok; sistemas conferidos. Adiados: novos tipos de bloco (I-026), bloco quebrável e de luz para depois de tiro e explosão (D-053), barra de Tools em inglês para antes do lançamento (D-054). **Próxima: Fase 2** |
 | 2026-12-11 | **Usuário testou a Move no PC:** flutuar funciona. Salvou o lugar e **desligou a tradução automática** (a barra mostrava "Excluir" e "Mover"). Falta: celular; confirmar a barra em inglês |
 | 2026-12-11 | **Move pode flutuar (D-051):** o item movido não exige mais apoio, só base, altura, grade e espaço livre. Varredura de idioma no Studio: nada em português para o jogador; dicas de `Shape` e `Move` viraram frases em inglês. Testado por mim no Play; falta o usuário testar |
 | 2026-12-11 | **Ferramenta Move implementada (D-049, D-050):** modos Move e Rotate no painel; contorno azul, setas e anéis; passo da grade do item; para no último válido; giro horizontal e de cabeça para baixo; vale para todos os itens do jogador. Testado por mim no Play (mouse real); falta o usuário testar. Nova nota de dicas de teste no Studio |
-| 2026-12-11 | **Treliça escalável (D-048):** o molde virou `TrussPart` (dá para subir; testado no Play: estado `Climbing`) e o limite 10 foi confirmado; Vault enviado ao GitHub neste dia |
-| 2026-12-11 | **Treliça virou item separado (D-047):** 2x2x4, grade 2, limite provisório de 10 por jogador, categoria Utilities (Build); testado por mim no Play (grade, empilhar, desalinhado, limite). Visual de slab, rampa e escada aprovado pelo usuário. Candidatas removidas da Vitrine |
-| 2026-12-11 | **Formatos do bloco (1.3) implementados:** ferramenta `Shape`, slab, rampa e escada em madeira, pedra e vidro; slab segue a mira; menu separado por ferramenta; 3 treliças candidatas em `Workspace/VitrineFormatos` para o usuário escolher (D-046; [[14 - Projetos/Base Invaders/Sistemas/Construção - Formatos e Ferramenta Shape]]). Testado por mim no Play (PC); usuário ainda não testou |
 
 Linhas mais antigas: [[14 - Projetos/Base Invaders/Histórico/Estado Atual - Histórico]]. Regra: aqui ficam só as 6 últimas.

@@ -14,8 +14,8 @@ tags: [roblox, roadmap, base-invaders]
 ## Onde estamos
 | Item | Valor |
 |---|---|
-| **Fase atual** | **Fase 1 · Sistema de construção** (a Fase 0 foi concluída em 2026-12-10) |
-| **Próximo passo** | **Novos tipos de bloco** (1.3). Antes, o usuário ainda pode testar `Shape` e treliça e olhar o z-fighting das árvores; teste no celular das ferramentas Shape, Stretch e Move fica para quando houver aparelho |
+| **Fase atual** | **Fase 2 · Itens da base** (Fase 0 concluída em 2026-12-10; **Fase 1 validada pelo usuário em 2026-12-11**) |
+| **Próximo passo** | **Fase 2:** o usuário testa a porta (PC e celular); depois a **mina** (detectar pisada, explodir, dano, respawn). Perguntas de detalhe só na hora de implementar |
 | Atualizado em | 2026-12-11 |
 
 ## Como usar e atualizar
@@ -50,28 +50,28 @@ Objetivo: o jogador consegue montar uma base com blocos em grade. Ideias: I-002,
 - [x] Grade de construção 4x4 (posicionar, girar, fantasma de pré-visualização) (2026-12-10; cada item com a própria grade, D-014 e D-018; girar é automático para o jogador, D-015; testado por mim no PC com mouse real; celular não testado)
 - [x] Blocos iniciais: madeira, pedra, vidro (já existem como Parts 4x4x4 no Workspace) (2026-12-10; também o `BreakableBlock`; os quatro foram colocados no teste)
 - [x] Colocar e remover bloco, **validado no servidor** (cliente só envia a intenção) *(colocar: feito e testado; **remover: feito em 2026-12-11 com a ferramenta Delete (só do dono), testado por mim no PC, celular não testado**, P-009; esticar: feito, mesmo status)* **[2026-12-11: o usuário testou a construção no celular e não relatou problemas; colocar, apagar e esticar; limite de altura implementado e testado por mim no PC]**
-- [ ] Todos os blocos **ancorados** e sem z-fighting *(ancorados: verificado, 0 peças soltas; **z-fighting: o usuário apontou as árvores ao redor da ilha e eu corrigi em 2026-12-11 (0 pares coplanares medidos); falta ele confirmar visualmente**)*
+- [x] Todos os blocos **ancorados** e sem z-fighting *(2026-12-11: o usuário confirmou no jogo que não há mais z-fighting nas árvores)* · histórico: *(ancorados: verificado, 0 peças soltas; **z-fighting: o usuário apontou as árvores ao redor da ilha e eu corrigi em 2026-12-11 (0 pares coplanares medidos); falta ele confirmar visualmente**)*
 - [x] Interface de escolha de bloco (inglês, PC e celular) *(feito, por categorias; PC testado; celular só por cálculo de layout, **não testado em aparelho**)* **[2026-12-11: o usuário testou a construção no celular e não relatou problemas; menu de itens]**
 - [x] Entrada de controles PC **e** celular, sem quebrar um ao adaptar o outro ([[12 - Boas Práticas/Um Sistema, Vários Dispositivos (Mobile e PC)]]) *(feito, **não testado no celular**; PC testado com mouse real; a lógica do toque foi testada por chamadas diretas)* **[2026-12-11: o usuário testou a construção no celular e não relatou problemas; toque]**
 
 ### 1.3 Variedade
-- [ ] Formatos do bloco (I-017): ferramenta `Shape` com slab, rampa e escada em madeira, pedra e vidro; **treliça como item separado, escalável**, 2x2x4, limite 10 (D-044 a D-048). *(2026-12-11, feito, **não testado pelo usuário**; testado por mim no Play, PC; [[14 - Projetos/Base Invaders/Sistemas/Construção - Formatos e Ferramenta Shape]])*
+- [x] Formatos do bloco (I-017): ferramenta `Shape` com slab, rampa e escada em madeira, pedra e vidro; **treliça como item separado, escalável**, 2x2x4, limite 10 (D-044 a D-048). *(2026-12-11, feito; **o usuário testou no PC em 2026-12-11 e disse que está tudo ok, treliça incluída**; celular não testado; [[14 - Projetos/Base Invaders/Sistemas/Construção - Formatos e Ferramenta Shape]])*
 - [x] **Ferramenta de mover e girar** (I-025, D-049, D-050, D-051): ferramenta `Move`, modos Move e Rotate, item pode flutuar *(2026-12-11, testado pelo usuário no PC: o flutuar funcionou e o lugar foi salvo; **celular não testado**; [[14 - Projetos/Base Invaders/Sistemas/Construção - Ferramenta Mover e Girar]])*
-- [ ] Novos tipos de bloco (tijolo, metal, etc.; lista a escolher com o usuário)
-- [ ] Bloco quebrável (`BreakableBlock`, já existe como Part)
-- [ ] Bloco de luz (lâmpada) destrutível (I-012)
+- [-] Novos tipos de bloco (tijolo, metal, etc.) *(2026-12-11: **adiado a pedido do usuário**; ele diz que os blocos atuais bastam; guardado como I-026)*
+- [ ] *(adiado: fazer depois de tiro e explosão da mina, Fases 2 e 3; D-053)* Bloco quebrável (`BreakableBlock`, já existe como Part). *Dito (D-052): quebra com tiro e explosão; não estica; limitado por jogador; estágios de rachadura (I-027). **A decidir ao implementar:** vida, número do limite, estágios e visual*
+- [ ] *(adiado: depende de tiro, D-053)* Bloco de luz (lâmpada) destrutível (I-012)
 
 ### 1.4 Fechamento da fase
-- [ ] Testado no Studio (PC) e conferido o fluxo no celular (Device Simulator)
-- [ ] Documentado em `Sistemas/` e [[14 - Projetos/Base Invaders/Sistemas/_Índice dos Sistemas]]
-- [ ] **O usuário validou**
+- [x] Testado no Studio (PC) e conferido o fluxo no celular *(2026-12-11, o usuário testou no celular e disse que está tudo certo)*
+- [x] Documentado *(2026-12-11, o usuário conferiu)* em `Sistemas/` e [[14 - Projetos/Base Invaders/Sistemas/_Índice dos Sistemas]]
+- [x] **O usuário validou** *(2026-12-11: Fase 1 validada; pendentes adiados: novos tipos de bloco I-026, bloco quebrável e bloco de luz D-053, barra em inglês D-054)*
 
 ---
 
 ## Fase 2 · Itens da base (porta, armadilhas, armas defensivas)
 Objetivo: o que o defensor coloca na base funciona. Ideias: I-003, I-018, I-012, I-013.
-- [ ] Perguntas P-007 respondidas (porta: quem abre e tranca, dois lados, arrombar)
-- [ ] **Porta funcional**: abrir/fechar com animação, trancar, luz da trava, som (arquitetura pronta, D-009)
+- [x] Perguntas P-007 respondidas *(2026-12-11, D-055; arrombar vira I-028)*
+- [x] **Porta funcional**: abrir/fechar com animação, trancar, luz da trava *(2026-12-11, feito; testado por mim no PC com teclado real; **o usuário e o celular ainda não testaram**; **sem som**; [[14 - Projetos/Base Invaders/Sistemas/Sistema - Porta]])*
 - [ ] **Mina**: detectar pisada, explodir, dano, respawn do item
 - [ ] **Arame farpado**: efeito ao encostar (dano, lentidão, etc.; a definir)
 - [ ] **Torreta minigun**: mirar, atirar, dano, munição, alcance; **servidor decide**
@@ -181,7 +181,7 @@ Pasta de apoio: [[09 - Economia e Monetização/_Índice]].
 Ver [[11 - Teste e Publicação/Checklist de Lançamento]].
 - [ ] Ícone, miniatura e descrição ([[11 - Teste e Publicação/Thumbnail e Descrição]])
 - [ ] Testes em dispositivos ([[11 - Teste e Publicação/Teste em Dispositivos]])
-- [ ] Textos do jogo conferidos: **tudo em inglês**
+- [ ] Textos do jogo conferidos: **tudo em inglês**. **Pendência (D-054, P-019): a barra de Tools ainda mostra `Excluir` e `Mover` em português (tradução automática do Roblox); o usuário adiou para o fim. Refazer antes do lançamento**
 - [ ] Publicar, observar os primeiros jogadores, corrigir o que aparecer
 
 ---

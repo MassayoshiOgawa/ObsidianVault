@@ -66,5 +66,12 @@ tags: [roblox, decisões, base-invaders]
 | D-049 | 2026-12-11 | Mover e girar: giro horizontal e de cabeça para baixo; todos os itens do jogador; esticados também; modo de mover por imagens (aguardando) | [[14 - Projetos/Base Invaders/Decisões/Decisões D-041 a D-060\|D-041 a D-060]] |
 | D-050 | 2026-12-11 | Ferramenta Move implementada: modos Move e Rotate, setas e alças, passo da grade, para no último válido | [[14 - Projetos/Base Invaders/Decisões/Decisões D-041 a D-060\|D-041 a D-060]] |
 | D-051 | 2026-12-11 | Move: o item pode flutuar (sem exigir apoio); colocar continua exigindo apoio | [[14 - Projetos/Base Invaders/Decisões/Decisões D-041 a D-060\|D-041 a D-060]] |
+| D-052 | 2026-12-11 | Bloco quebrável: quebra com tiro e explosão, não estica, limitado por jogador; vida a decidir | [[14 - Projetos/Base Invaders/Decisões/Decisões D-041 a D-060\|D-041 a D-060]] |
+| D-053 | 2026-12-11 | Bloco quebrável e bloco de luz adiados para depois de tiro e explosão da mina | [[14 - Projetos/Base Invaders/Decisões/Decisões D-041 a D-060\|D-041 a D-060]] |
+| D-054 | 2026-12-11 | Barra de Tools em português adiada; pendência para antes do lançamento (Fase 11) | [[14 - Projetos/Base Invaders/Decisões/Decisões D-041 a D-060\|D-041 a D-060]] |
+| D-055 | 2026-12-11 | Porta funcional: prompts de abrir e de trancar, destrancar só do mesmo lado, abre para um lado só | [[14 - Projetos/Base Invaders/Decisões/Decisões D-041 a D-060\|D-041 a D-060]] |
+| D-056 | 2026-12-11 | Estilo principal do ProximityPrompt: Reticle (nº 13), sem piscada branca; guardado em ReplicatedStorage/Prompt | [[14 - Projetos/Base Invaders/Decisões/Decisões D-041 a D-060\|D-041 a D-060]] |
+| D-057 | 2026-12-11 | Prompts da porta: trancar sobre a maçaneta e 30% menor; abrir 10% mais baixo | [[14 - Projetos/Base Invaders/Decisões/Decisões D-041 a D-060\|D-041 a D-060]] |
+| D-058 | 2026-12-11 | Cores dos prompts da porta: abrir branco; trancar verde ou vermelho (não pode) com transição | [[14 - Projetos/Base Invaders/Decisões/Decisões D-041 a D-060\|D-041 a D-060]] |
 
 Relacionados: [[14 - Projetos/Base Invaders/05 - Mapa do Projeto]], [[14 - Projetos/Base Invaders/Perguntas e Pendências]]

@@ -141,3 +141,70 @@ Resumo de todas as ideias (ID, título, status): [[14 - Projetos/Base Invaders/I
 **Descrição:** Além das ferramentas Build, Delete e Stretch, haverá **uma ferramenta para movimentar e girar** os itens já colocados, e **outra (`Shape`) que coloca os formatos** (slab, rampa, escada, treliça: I-017).
 
 **Notas:** 2026-12-11: dito pelo usuário na conversa do passo 1.3. **Não dito (perguntado ao implementar, P-018):** como mover (arrastar, setas), passos de giro, quais itens, regras de validação (as mesmas da colocação).
+
+### I-026 · Adicionar mais tipos de bloco
+| Campo | Valor |
+|---|---|
+| Status | 💡 ideia (adiada pelo usuário) |
+| Origem | usuário |
+| Registrada | 2026-12-11 |
+| Concluída | |
+| Relacionada a | [[14 - Projetos/Base Invaders/05 - Mapa do Projeto]], I-017 |
+
+**Descrição:** Mais tipos de bloco de construção (tijolo, metal etc.) além de madeira, pedra e vidro. O usuário disse que **por enquanto os blocos existentes bastam** e que ele mesmo vai inserir mais depois.
+
+**Notas:** 2026-12-11: o usuário mandou **pular o passo 1.3 "Novos tipos de bloco"** e deixar registrado para lembrar no futuro. **Não dito (perguntar só ao implementar):** quais tipos, material e cor, transparência, se entram em Blocks (esticáveis) e se ganham formatos (Shape).
+
+### I-027 · Bloco quebrável com estágios de rachadura
+| Campo | Valor |
+|---|---|
+| Status | 💡 ideia |
+| Origem | usuário |
+| Registrada | 2026-12-11 |
+| Concluída | |
+| Relacionada a | [[14 - Projetos/Base Invaders/05 - Mapa do Projeto]], I-012 |
+
+**Descrição:** O bloco quebrável (`BreakableBlock`) **não quebra de uma vez**: ele passa por **estágios de rachadura** conforme leva dano e, **ao chegar no estágio final, quebra**.
+
+**Notas:** 2026-12-11: o usuário achou boa a ideia e mandou registrar. **Não dito (perguntar só ao implementar):** quantos estágios, vida total, visual de cada estágio, som.
+
+### I-028 · Arrombar a porta
+| Campo | Valor |
+|---|---|
+| Status | 💡 ideia |
+| Origem | usuário |
+| Registrada | 2026-12-11 |
+| Concluída | |
+| Relacionada a | [[14 - Projetos/Base Invaders/Sistemas/Sistema - Porta]], I-012 |
+
+**Descrição:** Um **sistema de arrombamento de porta**: dá para arrombar ou destruir a porta (hoje ela só abre, fecha e tranca). O usuário disse que faremos isso no futuro.
+
+**Notas:** 2026-12-11: dito pelo usuário ao implementar a porta. **Não dito (perguntar só ao implementar):** como arromba (tiro, explosão, ferramenta, tempo), quanta vida a porta tem, se quebra de vez ou tem estágios, se o defensor pode consertar. Depende do sistema de tiros e explosão (D-053).
+
+### I-029 · Lockpick
+| Campo | Valor |
+|---|---|
+| Status | 💡 ideia |
+| Origem | usuário |
+| Registrada | 2026-12-11 |
+| Concluída | |
+| Relacionada a | [[14 - Projetos/Base Invaders/Sistemas/Sistema - Porta]], I-028, I-030 |
+
+**Descrição:** O conceito de **lockpick**: abrir uma porta trancada sem arrombá-la. Hoje a porta trancada só destranca do mesmo lado em que foi trancada (D-055); o lockpick seria um jeito de o outro lado abrir.
+
+**Notas:** 2026-12-11: dito pelo usuário. Uma **passiva** (I-030) poderia fazer o lockpick **não fazer barulho nenhum**, para o defensor da base não ouvir nada. **Não dito (perguntar só ao implementar):** quem usa, como funciona (tempo, minijogo), se faz barulho por padrão, se gasta, se o defensor percebe de outro jeito. Hoje a porta nem tem som.
+
+### I-030 · Sistema de passivas
+| Campo | Valor |
+|---|---|
+| Status | 💡 ideia (a desenvolver mais para a frente) |
+| Origem | usuário |
+| Registrada | 2026-12-11 |
+| Concluída | |
+| Relacionada a | I-029, [[14 - Projetos/Base Invaders/05 - Mapa do Projeto]] (Fase 8, classes e habilidades) |
+
+**Descrição:** Um **sistema de passivas**: habilidades que ficam ativas sem o jogador acionar. **Tanto o atacante quanto o defensor** podem ter passivas.
+
+**Exemplo dado pelo usuário:** usar o lockpick **sem fazer nenhum barulho**, para o defensor da base não escutar nada (I-029).
+
+**Notas:** 2026-12-11: o usuário pediu para registrar **só como ideia**; é um sistema para desenvolver bem mais para a frente. **Não dito:** quais passivas existem, quantas por jogador, como se ganha ou escolhe, se ligam às classes (Fase 8) ou à progressão (Fase 9).

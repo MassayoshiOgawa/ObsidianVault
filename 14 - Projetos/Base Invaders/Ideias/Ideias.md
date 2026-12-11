@@ -41,6 +41,11 @@ Legenda: 💡 ideia · 📌 planejada · 🛠️ em andamento · ✅ feita · �
 | I-022 | Área de base como efeito visual (no lugar das plataformas) | 💡 ideia | 2026-12-11 | |
 | I-024 | Cooldown de pulo durante a partida (jogadores que se enfrentam) | 💡 ideia | 2026-12-11 | |
 | I-025 | Ferramenta de mover e girar itens colocados | ✅ implementada em 2026-12-11 (D-049, D-050); falta o usuário testar | 2026-12-11 | |
+| I-026 | Adicionar mais tipos de bloco (tijolo, metal etc.) | 💡 ideia (adiada pelo usuário; pular o 1.3 por ora) | 2026-12-11 | |
+| I-027 | Bloco quebrável com estágios de rachadura (quebra no estágio final) | 💡 ideia | 2026-12-11 | |
+| I-028 | Arrombar a porta (sistema de arrombamento) | 💡 ideia | 2026-12-11 | |
+| I-029 | Lockpick (ferramenta para abrir portas trancadas) | 💡 ideia | 2026-12-11 | |
+| I-030 | Sistema de passivas (atacante e defensor) | 💡 ideia (a desenvolver mais para a frente) | 2026-12-11 | |
 
 ## Detalhes
 O texto completo de cada ideia fica em `Ideias/Detalhes/` (**15 ideias por arquivo**). **Ao registrar:** (1) linha nova na tabela acima; (2) bloco `### I-xxx · título` no arquivo da faixa do ID (crie `Ideias I-031 a I-045` quando passar de I-030, e assim por diante). Hoje: [[14 - Projetos/Base Invaders/Ideias/Detalhes/Ideias I-001 a I-015]] · [[14 - Projetos/Base Invaders/Ideias/Detalhes/Ideias I-016 a I-030]].
