@@ -33,9 +33,9 @@ powershell -ExecutionPolicy Bypass -File "<caminho do Vault>\Roblox Studio\00 - 
 | **Idioma** (2026-12-11) | Texto fora do português: chinês, japonês, coreano, russo, árabe ou tailandês; espanhol (`ñ`, `¿`, `¡`); frases em inglês; texto quebrado por codificação. Ver [[12 - Boas Práticas/Idioma do Vault (Somente Português)]] |
 
 ## Parte 2: auditoria de realidade (Studio × Vault)
-O script não enxerga o Studio. Faça isto à mão (ou peça à IA com o Studio aberto):
-1. **Scripts sem documentação:** liste todos os `LuaSourceContainer` do jogo (`ServerScriptService`, `ReplicatedStorage`, `StarterPlayer`, `StarterGui`, `StarterPack`). Cada um precisa aparecer em alguma nota de sistema ou em [[14 - Projetos/Base Invaders/02 - Arquitetura]].
-2. **Documentado mas inexistente:** cada caminho citado nas notas existe no Studio?
+O script de auditoria não enxerga o Studio. Com o Studio aberto, a skill `roblox-auditar-studio` faz os passos 1 e 2 em cerca de 3 mil tokens por place: o `inventario.luau` lista os scripts (cópias agrupadas) e o `vault conferir-studio ARQUIVO --sem Lobby` (ou `--notas Lobby`) compara com a **1ª coluna** das tabelas dos `Mapa de Código - <Área>`.
+1. **Scripts sem documentação:** cada script do Studio precisa de **linha** no Mapa de Código da área (`vault script CAMINHO Tipo "Roda em" "O que faz" --area <Área> --nota "Sistema - X"`); citar só em texto não conta.
+2. **Documentado mas inexistente:** renomeado ou apagado? Corrija a linha (`vault script ... --substituir`); se saiu do jogo, "(removido em DATA)" em vez de apagar.
 3. **Funcionalidades não registradas:** alguma pasta, tag, RemoteEvent ou objeto em `Workspace` que nenhuma nota explica?
 4. **Valores:** os valores do `Config` documentados batem com os reais?
 5. **Estado do lugar:** está salvo/publicado? Registrar em Estado Atual.

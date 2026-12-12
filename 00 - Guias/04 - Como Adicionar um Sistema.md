@@ -19,13 +19,14 @@ Um "sistema" é uma funcionalidade com scripts e/ou objetos próprios (construç
 
 ## Depois de implementar e testar
 1. Crie `14 - Projetos/<Jogo>/Sistemas/<Área>/Sistema - <Nome>.md` (`vault nova-nota "Sistemas/<Área>" "Sistema - <Nome>" --tipo sistema ...`) a partir de [[_Templates/Sistema de Jogo]]. Preencha **todas** as seções que se aplicam; escreva "Não se aplica" ou "Desconhecido" quando for o caso. Dados vêm do **Studio real** (caminhos, nomes, valores), não da memória.
-2. Registre no [[14 - Projetos/Base Invaders/Sistemas/_Índice dos Sistemas]]: linha na tabela de sistemas e, se houver dependências, na tabela de dependências.
+2. Registre no [[14 - Projetos/Base Invaders/Sistemas/_Índice dos Sistemas]]: linha na tabela de sistemas (o `vault nova-nota` já põe) e, se houver dependências, na tabela de dependências.
+2b. **Cada script novo ganha linha** no `Mapa de Código - <Área>`: `vault script CAMINHO Tipo "Roda em" "O que faz" --area <Área> --nota "Sistema - <Nome>"` (o `vault conferir-studio` confere por essas linhas).
 3. Em **cada** sistema do qual o novo depende, adicione o novo em "Usado por".
-4. Atualize [[14 - Projetos/Base Invaders/01 - Estado Atual]]: o que foi feito, o que ficou incompleto, próximos passos.
-5. Se tomou decisão relevante (arquitetura, tecnologia, regra de design), adicione a linha completa no arquivo da faixa em `Decisões/` e uma linha no índice [[14 - Projetos/Base Invaders/03 - Decisões]].
+4. Atualize [[14 - Projetos/Base Invaders/01 - Estado Atual]] com `vault estado "..."`: o que foi feito, o que ficou incompleto, próximos passos.
+5. Se tomou decisão relevante (arquitetura, tecnologia, regra de design): `vault decisao "título" -` (faixa em `Decisões/` e índice [[14 - Projetos/Base Invaders/03 - Decisões]] de uma vez).
 6. Se ao final aprendeu algo reaproveitável em outros jogos, escreva uma nota técnica geral (ver [[00 - Guias/02 - Onde Registrar Cada Coisa]]) e linke a partir do sistema. Não copie o conteúdo.
 7. Se o sistema nasceu de uma ideia em `Ideias.md`, marque a ideia como ✅ feita e linke o sistema.
-8. Rode a [[00 - Guias/08 - Auditoria do Vault]].
+8. Rode `vault auditar` ([[00 - Guias/08 - Auditoria do Vault]]).
 
 ## Status inicial
 - Sistema que só foi planejado: `status: planejado`. Nunca descreva o funcionamento como existente.

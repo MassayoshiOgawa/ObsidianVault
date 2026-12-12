@@ -20,6 +20,8 @@ Parte de [[14 - Projetos/Base Invaders/Sistemas/Mapa de Código]] (dividido por 
 | `ReplicatedStorage/Build/BuildState` | ModuleScript | Cliente | Estado da construção: item escolhido, ferramenta equipada (`getTool`/`setTool`), se está ativo | [[14 - Projetos/Base Invaders/Sistemas/Construção/Sistema - Construção]]; **`categoryBelongsToTool`** e troca de categoria ao equipar `Shape` |
 | `ReplicatedStorage/Build/BuildStretch` | ModuleScript | Ambos | Geometria e validação de esticar um bloco (eixo, sinal, comprimento, limites, obstáculos) | [[14 - Projetos/Base Invaders/Sistemas/Construção/Sistema - Construção]] |
 | `ReplicatedStorage/Build/BuildMove` | ModuleScript | Ambos | Regras de mover e girar: caixa depois do giro, passos inteiros da grade, pivô girado | [[14 - Projetos/Base Invaders/Sistemas/Construção/Construção - Ferramenta Mover e Girar]] |
+| `ReplicatedStorage/Build/BuildAccess` | ModuleScript | Ambos | Quem mexe em qual base: `baseOf(player)` (o dono da base, D-108) e `canDelete(player, item)` (o dono e a party apagam os blocos um do outro, D-139); usado pelo `BuildServer`, `BuildHistory` e `DeleteClient` | [[14 - Projetos/Base Invaders/Sistemas/Construção/Sistema - Construção]] |
+| `ServerScriptService/BuildHistory` | ModuleScript | Servidor | Desfazer e refazer da base (20 ações, por diferenças, D-141) e REMOVE ALL; remotos `Build/Remotes/HistoryRequest` (Undo, Redo, RemoveAll, Sync) e `HistoryState`; o `BuildServer` registra cada colocar, apagar, mover, girar e esticar; o `SaveServer` guarda o histórico no slot (campo `h`). Travado com `BuildLocked` ou `MatchPlaying` (D-149) | [[14 - Projetos/Base Invaders/Sistemas/Construção/Sistema - Construção]] |
 | `ReplicatedStorage/Build/BuildPick` | ModuleScript | Cliente | "Qual item está sob este ponto da tela?" (para Delete e Stretch) | [[14 - Projetos/Base Invaders/Sistemas/Construção/Sistema - Construção]] |
 | `ReplicatedStorage/Build/BuildTapDetector` | ModuleScript | Cliente | Distingue toque curto, arrasto e dois dedos | [[14 - Projetos/Base Invaders/Sistemas/Construção/Sistema - Construção]] |
 | `StarterPlayer/StarterPlayerScripts/BuildClient` | LocalScript | Cliente | Fantasma de colocação, entrada (mouse/toque), envio de `PlaceItem`, leitura da ferramenta equipada | [[14 - Projetos/Base Invaders/Sistemas/Construção/Sistema - Construção]] |
@@ -37,9 +39,7 @@ Parte de [[14 - Projetos/Base Invaders/Sistemas/Mapa de Código]] (dividido por 
 | `ServerStorage/OldBuildGui_Backup` (com `BuildGuiController_Old`, desligado) | Folder | (guardado) | A interface antiga (Panel, Toast, modelos de botão) e o script antigo desligado | idem |
 | `Workspace/VitrineCandidatos` | Folder | (só visual) | 75 modelos candidatos numerados de 1 a 15 por item, sem scripts nem tags | [[14 - Projetos/Base Invaders/Sistemas/Construção/Vitrine - Modelos Candidatos]] |
 
-Relacionados: [[14 - Projetos/Base Invaders/Sistemas/Mapa de Código]]
-
-- **Travas do teste (D-128):** `BuildServer` ignora colocar, apagar, esticar, mover e girar enquanto o jogador tem o atributo `InBaseTest`.
+- **Travas (D-128, corrigido em D-149):** `BuildServer` ignora colocar, apagar, esticar, mover e girar enquanto o jogador tem o atributo `BuildLocked` (teste da base, busca, contagem, partida) ou `MatchPlaying` está ligado; o `BuildHistory` (desfazer, refazer, REMOVE ALL) e o `SaveServer` (LOAD e NEW, mensagem `SaveConfig.Messages.Locked`) também. Até D-149 eles liam o nome antigo `InBaseTest`, que nada ligava. `BuildGuiController`: `buildLocked()` esconde a hotbar (`ToolBar`), ignora as teclas 1 a 9 e guarda a ferramenta de construção (`applyLock`, ouve `BuildLocked` e `MatchPlaying`).
 
 ## Famílias de blocos, sem Shapes e sem lajes (D-147)
 - `BuildConfig`: a categoria `Shapes` não tem mais aba nem ferramenta; rampas e escadas (`WoodRamp`, `WoodStairs`, e as de pedra e vidro) têm `Category = "Shapes"` e `Family = "<bloco>"`. As 3 lajes e o campo de uso `HalfSnap` saíram dos itens; os moldes `*Slab` e a ferramenta `Shape` foram apagados.
@@ -50,3 +50,5 @@ Relacionados: [[14 - Projetos/Base Invaders/Sistemas/Mapa de Código]]
 ## Tecla R, abas altas e ordem da hotbar (D-148)
 - `BuildState.yawOffset` (`getYawOffset`, `rotateYaw`, evento `"yaw"`): quartos de volta somados pelo jogador; volta a 0 ao trocar de item ou de ferramenta. `BuildGrid.compute` ganhou o parâmetro `yawOffset` e soma ao "virado para o jogador" só nos itens `Oriented`. `BuildClient`: tecla R (só PC, só ferramenta Build) chama `rotateYaw`; o servidor não mudou (`yawIndex` 0..3 já era aceito).
 - `BuildGuiController`: `TAB_H = 45` (abas e RETURN), `HudConfig.BuildPanelHeight = 441`, painel no PC deslocado 7,5 px para baixo para o topo não mexer; `TOOL_ORDER = Build, Delete, Move, Stretch`.
+
+Relacionados: [[14 - Projetos/Base Invaders/Sistemas/Mapa de Código]]

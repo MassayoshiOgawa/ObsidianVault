@@ -3,7 +3,7 @@ tipo: boas-práticas
 status: ativo
 verificacao: verificado (aprendido testando no Studio em 2026-12-11)
 criado: 2026-12-11
-atualizado: 2026-12-11
+atualizado: 2026-12-12
 resumo: Armadilhas ao testar no Studio com as ferramentas MCP: mouse com desvio de 58 px, require separado, captura sem adornos, sintaxe
 tags: [roblox, boas-práticas, testes, studio]
 ---
@@ -24,5 +24,7 @@ Descobertas ao testar o Base Invaders com as ferramentas do Studio (MCP). Leia a
 - **Bonecos de teste** (`Workspace/TestDummies`, tag `WeaponDummy`, renascem em 3 s) servem para armas e dano; **apagar antes de publicar**. Para testar sozinho como atacante: atributo `TestOwnerIsAttacker` no `ReplicatedStorage` (desligar antes de jogar de verdade).
 - **Ferramentas:** `script_grep` exige `query`; `script_read` por trecho exige a linha final; `screen_capture` funciona em Play e em Edit; avisos de versão do plugin Assistant no console são inofensivos.
 - **Depois de testar:** itens colocados em Play somem ao parar; arrume o que criou em Edit (pastas de teste, valores temporários).
+- **Proteger o save do usuário (2026-12-12):** o Studio tem acesso às APIs, então o autosave (60 s) e o salvar ao sair gravam no DataStore de verdade (já apagou o save 1 do usuário uma vez). Antes de mudar a base num teste, ligue em runtime no Servidor `ReplicatedStorage:SetAttribute("MatchDirty", true)` (o `SaveServer` não grava com ele); se o teste roda uma partida, a limpeza desliga o atributo, então religue com `GetAttributeChangedSignal("MatchDirty")` até parar o Play. Em Edit, confira que ficou `nil`.
+- **Fila sem validar a base de verdade:** em runtime no Servidor, `ServerStorage.BaseValidatedCheck.OnInvoke = function() return _G.__valid end` com `_G.__valid = true`; o `StartMatch` do Cliente começa a busca e `_G.__valid = false` simula "a base mudou" (D-150). Nada vai ao DataStore `BaseValidation`. Partida curta só com o dono defensor: `TestStartNow`, `TestKeepMatchOpen` e `TestMatchSeconds = 12`.
 
 Relacionadas: [[12 - Boas Práticas/Peças Sem Sobreposição (Z-Fighting)]], [[14 - Projetos/Base Invaders/Sistemas/Construção/Construção - Testes e Problemas]]

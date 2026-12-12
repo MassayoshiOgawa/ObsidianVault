@@ -13,6 +13,7 @@ Linhas que saíram da seção Histórico de [[14 - Projetos/Base Invaders/01 - E
 
 | Data | O que mudou |
 |---|---|
+| 2026-12-12 | D-139 e D-140 feitos no Studio (não publicados): partida completa com papéis, timer, diamante, vitória/derrota e volta ao Lobby; apagar blocos da party; save só criado pelo jogador; bonecos fora da base. |
 | 2026-12-12 | D-138: hold do prompt agora é o CHARGE GLOW (nº 14); candidatos arquivados no ServerStorage. |
 | 2026-12-12 | D-137: 15 candidatos de hold do prompt na Vitrine (escolher pelo número) e botões de arma do celular escondidos no PC (testado no Studio). |
 | 2026-12-12 | D-136: letras e botões maiores, MATCH SETUP 1,6x no PC, menu e MATCH SETUP se fecham (testado no Studio, não no celular). |

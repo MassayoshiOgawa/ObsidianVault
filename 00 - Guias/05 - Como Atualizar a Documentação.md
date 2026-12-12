@@ -3,7 +3,7 @@ tipo: guia
 status: ativo
 verificacao: n/a
 criado: 2026-12-10
-atualizado: 2026-12-11
+atualizado: 2026-12-12
 resumo: Checklist de atualização do Vault ao terminar qualquer tarefa
 tags: [vault, guia, manutenção]
 ---
@@ -11,7 +11,8 @@ tags: [vault, guia, manutenção]
 
 ## Ritual ao terminar qualquer tarefa
 Registre pelos comandos `vault` ([[00 - Guias/11 - Ferramenta do Vault]]): eles atualizam índice, faixa, histórico e data sozinhos. No fim: `vault auditar`.
-- [ ] Os scripts e objetos mudados estão descritos na nota do sistema (`atualizado` com a data de hoje)?
+- [ ] Os scripts e objetos mudados estão descritos na nota do sistema (`vault anexar NOTA "seção" -`; a data entra sozinha)?
+- [ ] **Script novo tem linha no Mapa de Código** da área (`vault script CAMINHO Tipo "Roda em" "O que faz" --area <Área> --nota "Sistema - X"`)? Script citado só em texto não conta: o `vault conferir-studio` lê a 1ª coluna das tabelas. Script mudado: `vault codigo Nome` mostra a linha atual; `--substituir` a troca.
 - [ ] O [[14 - Projetos/Base Invaders/01 - Estado Atual]] reflete o novo estado? Uma linha nova em **Histórico** (o Estado Atual guarda só as 6 últimas; as antigas vão para `Histórico/Estado Atual - Histórico`).
 - [ ] Decisão tomada? Linha completa no arquivo da faixa em `Decisões/` **e** uma linha no índice [[14 - Projetos/Base Invaders/03 - Decisões]] (nova pergunta: [[14 - Projetos/Base Invaders/Perguntas e Pendências]]).
 - [ ] **Tamanho:** alguma nota que mexi passou de 12 KB? Dividir ([[00 - Guias/10 - Escala e Economia de Tokens]]). Nota nova tem `resumo:` e linha no `_Índice`?
@@ -23,7 +24,7 @@ Registre pelos comandos `vault` ([[00 - Guias/11 - Ferramenta do Vault]]): eles 
 ## Qual evento atualiza o quê
 | Evento | Atualize |
 |---|---|
-| Criou/alterou/removeu script | Nota do sistema: scripts, fluxo, configuração |
+| Criou/alterou/removeu script | Nota do sistema: scripts, fluxo, configuração; linha no `Mapa de Código - <Área>` (`vault script`; removido: "(removido em DATA)" na linha, nunca apagar) |
 | Mudou estrutura de pastas do Studio | [[14 - Projetos/Base Invaders/02 - Arquitetura]] + notas afetadas |
 | Mudou dependência entre sistemas | "Dependências" e "Usado por" dos dois lados + índice dos sistemas |
 | Usuário validou/reprovou | `verificacao` e `atualizado`; Estado Atual |

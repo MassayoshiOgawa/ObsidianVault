@@ -39,7 +39,7 @@ Testado no Play (PC): todos os 15 desenham e respondem ao segurar; ver os estado
 ## Não dito
 Como o vencedor entra no jogo (substitui o giro do `PromptClient`, vale para todos os prompts), se algum candidato ganha ajustes de cor ou de tempo, e a hora de arquivar os outros 14.
 
-Relacionados: [[14 - Projetos/Base Invaders/Sistemas/_Índice dos Sistemas]]
-
 ## Resultado (2026-12-12, D-138)
 O usuário escolheu o **nº 14, CHARGE GLOW**. Está no `PromptClient` (valores no `PromptConfig`). Os 15 candidatos ficam arquivados em `ServerStorage/PromptStyleCandidates/HoldCandidates_15` (prompts desligados) e o script de desenho em `PromptHoldCandidates_Archive` (desligado). Testado no Play (PC) com um prompt temporário: cresce, muda de cor, brilha e volta ao soltar.
+
+Relacionados: [[14 - Projetos/Base Invaders/Sistemas/_Índice dos Sistemas]]

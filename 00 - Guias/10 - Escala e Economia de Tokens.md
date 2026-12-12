@@ -12,17 +12,17 @@ tags: [vault, guia, escala, tokens, ia]
 **Objetivo (pedido do usuário, 2026-12-11):** o Vault vai ficar **enorme**. Mesmo assim, para qualquer pedido a IA deve achar o que precisa lendo **pouco**, sem varrer arquivos à toa. Este guia é a regra; a [[00 - Guias/08 - Auditoria do Vault]] confere.
 
 ## Medida de 2026-12-11 (para comparar no futuro)
-**2026-12-12:** 177 notas, 680 KB de texto (~200 mil tokens se lido inteiro), 2,6 MB de mídia; ler todas as notas (o custo de cada `vault buscar`) leva **0,06 s** e o Python abrir leva 0,5 s. `vault saude` imprime essas medidas em toda auditoria.
+**2026-12-12 (fim do dia):** 184 notas, 771 KB (~226 mil tokens). **2026-12-12 (manhã):** 177 notas, 680 KB de texto (~200 mil tokens se lido inteiro), 2,6 MB de mídia; ler todas as notas (o custo de cada `vault buscar`) leva **0,06 s** e o Python abrir leva 0,5 s. `vault saude` imprime essas medidas em toda auditoria.
 Vault inteiro: cerca de **125 notas, 350 KB, ~100 mil tokens se fosse lido de uma vez** (no fim de 2026-12-11: **160 notas, 550 KB, ~160 mil tokens**; `vault saude` mede). **Nunca se lê inteiro.** Um chat novo gasta cerca de **3 mil tokens** para se situar (o [[14 - Projetos/Base Invaders/Handoff/Handoff]] mais o [[00 - Guias/01 - Onboarding de IA]]); cada tarefa soma só as notas que ela pede.
 
 ## Regra 1: buscar antes de ler (nesta ordem)
 0. **Use a ferramenta:** [[00 - Guias/11 - Ferramenta do Vault]] faz cada passo abaixo gastando pouco (`vault inicio`, `vault buscar`, `vault id`, `vault titulos`, `vault secao`).
-1. **Chat novo:** leia o handoff do jogo ([[00 - Guias/09 - Protocolo de Handoff]]). Ele basta para se situar.
+1. **Chat novo:** `vault inicio` e o handoff do jogo ([[00 - Guias/01 - Onboarding de IA]], Passo 0; [[00 - Guias/09 - Protocolo de Handoff]]).
 2. **Roteador:** a tabela "o que ler conforme a tarefa" do [[00 - Guias/01 - Onboarding de IA]] diz a nota certa para cada tipo de pedido.
-3. **Procurar, não abrir:** use busca por **ID** (`D-042`, `I-015`, `P-013`), por **nome de script** (`BuildServer`) ou por **palavra-chave** em `resumo:`, título e tags (`Grep` no Vault). Abra **só** os arquivos que aparecerem.
-4. **Ler só a seção:** em nota grande, liste os títulos (`Grep -n "^## "`) e leia só o trecho (`Read` com `offset` e `limit`).
+3. **Procurar, não abrir:** por **ID** (`vault id D-042 I-015 P-013`), por **nome de script ou remoto** (`vault codigo BuildServer`) ou por **palavra** (`vault buscar`, sem acento, com arquivo, linha e seção). Abra **só** o que aparecer.
+4. **Ler só a seção:** `vault titulos NOTA` (títulos com linha e tamanho) e `vault secao NOTA "título"`; ou `Read` com `offset` e `limit`.
    **Guarda automática (2026-12-12):** um hook do Claude Code (`~/.claude/hooks/vault_read_guard.py`, ligado em `~/.claude/settings.json`) **nega** ler inteiro um arquivo de texto do Vault com mais de 8 KB sem `offset`/`limit` e responde com o comando barato. Ler trecho continua livre; para ler inteiro de propósito, `offset` 1 e `limit` 2000.
-5. Para código de um sistema, comece pelo [[14 - Projetos/Base Invaders/Sistemas/Mapa de Código]] (diz o script, o remoto e a nota). **Nunca** abra `99 - Arquivo/` sem o usuário pedir.
+5. Para código de um sistema, comece por `vault codigo Nome` ou pelo [[14 - Projetos/Base Invaders/Sistemas/Mapa de Código]] (diz o script, o remoto e a nota). **Nunca** abra `99 - Arquivo/` sem o usuário pedir.
 
 ## Regra 2: orçamento de tamanho
 | Tipo de nota | Alvo | Máximo | O que fazer ao passar |

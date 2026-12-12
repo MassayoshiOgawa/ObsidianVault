@@ -11,8 +11,6 @@ tags: [roblox, sistema, base-invaders]
 
 Continuação do [[Mapa de Código - HUD e Partida]].
 
-Relacionados: [[14 - Projetos/Base Invaders/Sistemas/_Índice dos Sistemas]]
-
 ## Ajustes da lista de teste no celular (D-134, 2026-12-12; testado no Studio, celular ainda não)
 - `MenuShell`: a janela grande mora no ScreenGui novo `MenuWindowGui` (`ScreenInsets = None`), centrada no meio exato da tela; ao abrir o menu o `BuildGui` (hotbar) fica `Enabled = false`; `TouchEnded` zera o "ponteiro sobre a UI" (`BuildState.resetPointerOverUI`) para não travar Mover, Girar e Esticar no toque.
 - `MatchSetupClient`: janelas centradas (`SETUP`, `READY`, `BASE LOG`) em `MatchCenterGui` (sem insets); pop-up do topo com 96 de altura e texto 27 (2x a caixa, +50% as letras); botão temporário `INFO` (canto superior esquerdo) abre o `BASE LOG` quando a fila falha.
@@ -45,3 +43,5 @@ Relacionados: [[14 - Projetos/Base Invaders/Sistemas/_Índice dos Sistemas]]
 - `BuildConfig`: `HistoryMax`, `HistoryMergeSeconds`, `HistoryMaxRecords`, `HistoryCooldown`, itens `MainSpawn` e `MySpawn` (`PerPlayerLimit`), `BaseLimits.MainSpawn`.
 - `MatchQueueServer`: `checkEnd` só termina com todos os atacantes mortos; `defenderSpawnCFrame`; remoto `LeaveMatch`. `MatchClient`: botão `LeaveToLobby`. `BaseTestServer`: exige `MainSpawn`.
 - `StarterGui.ScreenOrientation = LandscapeSensor` nos dois lugares (celular só na horizontal).
+
+Relacionados: [[14 - Projetos/Base Invaders/Sistemas/_Índice dos Sistemas]]

@@ -21,6 +21,7 @@ Parte de [[14 - Projetos/Base Invaders/Sistemas/Mapa de Código]]. Área: organi
 | `ServerScriptService/MatchSetupServer` | Script | Servidor | Cria `ReplicatedStorage/MatchRemotes`. `RequestStart`: membro pede ao dono (intervalo de 10 s; avisa se o dono não está). `SaveSetup`: **só o dono** salva dia/noite e mínimo/máximo (confere e limita), guardados nos atributos `MatchNight`, `MatchMinAttackers`, `MatchMaxAttackers` | Sistema - Matchmaking (Pareamento) |
 | `ServerScriptService/BaseTestServer` | Script | Servidor | **Teste da base (START TEST, D-127 a D-129).** `StartTest`: só o dono, com Diamante colocado; dono e party vão ao `SpawnLocation` do Workspace, `ReplicatedStorage` ganha `TrapsLive` e `BaseTestActive` (todos atacantes), ninguém constrói (`InBaseTest`). Qualquer dano manda o jogador de volta ao spawn com vida cheia. Segurar o diamante (prompt `TakePrompt`, só habilitado no teste) valida: pop-up e, 1,5 s depois, todos ao spawn. 60 s sem ninguém pegar = base inválida. Ao fim restaura a base pelo texto do `BaseSerializer` (minas, vidros e lâmpadas somem nas explosões). A validação fica no DataStore `BaseValidation` como impressão digital do layout; atributo `BaseValidated` do jogador (liga e desliga sozinho: qualquer edição invalida) | Sistema - Matchmaking (Pareamento) |
 | `StarterPlayerScripts/MatchSetupClient` | LocalScript | Cliente | `MatchGui`: botão **START MATCH** (esquerda, meio, sempre visível desde D-123), janela **MATCH SETUP** (DAY/NIGHT, slider de duas alças 1 a 6, aviso de game pass, CANCEL, START TEST: salva e pede o teste ao servidor; contagem `BASE TEST 0:59` sob o pop-up; pop-ups BASE VALIDATED! e de base inválida; mostra "BASE VALIDATED" na janela; com a base validada o botão vira START MATCH; pop-up grande NOT NOW / START MATCH para o dono após validar, D-130) e pop-up no topo (dono: "X WANTS TO START THE MATCH" + OPEN; membro: respostas do servidor) | Sistema - Matchmaking (Pareamento) |
+| `StarterPlayer/StarterPlayerScripts/MatchClient` | LocalScript | Cliente | A partida na tela (D-140): timer e papel no topo, aviso do carregador do diamante, tela VICTORY/DEFEAT com a contagem (BACK TO THE LOBBY ou BACK TO YOUR BASE, D-151), espectador (NEXT), câmera livre, botão `LeaveToLobby` de quem morreu (D-142); esconde a hotbar e trava a primeira pessoa enquanto `MatchPlaying` | [[14 - Projetos/Base Invaders/Sistemas/HUD e Partida/Sistema - Partida (Papéis, Timer e Fim)]] |
 
 ## Remotos (`ReplicatedStorage/MatchRemotes`, criados pelo MatchSetupServer)
 | Remoto | Direção | Parâmetros | Para quê |
@@ -64,8 +65,6 @@ Remotos novos em `MatchRemotes`: `StartMatch` (cliente→servidor), `CancelMatch
 Atributos: `BuildLocked` (jogador; era `InBaseTest`, agora vale para teste, fila e partida), `MatchQueueActive` e `TrapsLive` (`ReplicatedStorage`), `MatchAttacker` (jogador). Teste no Studio: `ServerStorage/AttackerArrived` (BindableEvent) simula a chegada de um atacante.
 
 
-Relacionados: [[14 - Projetos/Base Invaders/Sistemas/Mapa de Código]]
-
 ## Ajustes da lista de teste no celular (D-134, 2026-12-12; testado no Studio, celular ainda não)
 
 Movido para [[14 - Projetos/Base Invaders/Sistemas/HUD e Partida/Mapa de Código - HUD e Partida (Ajustes de D-134 a D-137)]] em 2026-12-12.
@@ -77,3 +76,11 @@ Movido para [[14 - Projetos/Base Invaders/Sistemas/HUD e Partida/Mapa de Código
 ## Botões de arma só no celular e candidatos de hold (D-137, 2026-12-12)
 
 Movido para [[14 - Projetos/Base Invaders/Sistemas/HUD e Partida/Mapa de Código - HUD e Partida (Ajustes de D-134 a D-137)]] em 2026-12-12.
+
+## Trava na busca e fim da partida (D-149 a D-151, 2026-12-12)
+- `MatchQueueServer`: `putAwayBuildTools` (tira a ferramenta de construção da mão) em `lockParty` e `onAttacker`; o `loop` cancela a busca antes da contagem se `BaseValidatedCheck` disser que a base mudou (`MatchConfig.Texts.BaseChanged`); `sendToLobby()` manda **só os atacantes** (com novas tentativas); `cleanupMatch` mantém os atacantes travados fora do Studio e faz `LoadCharacter` de todos os defensores, levando cada um ao `defenderSpawnCFrame` (agora declarado antes, junto com `cleanupMatch`); `StartMatch` renova o código de acesso com `Queue.setCode`.
+- `BaseTestServer.begin`: guarda a ferramenta de construção dos participantes.
+- `MatchClient`: a contagem da tela de resultado usa `MatchConfig.Texts.BackToBase` para defensores e `BackToLobby` para atacantes.
+- `MatchConfig.Texts`: `BackToBase`, `BaseChanged`.
+
+Relacionados: [[14 - Projetos/Base Invaders/Sistemas/Mapa de Código]]

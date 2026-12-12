@@ -3,7 +3,7 @@ tipo: índice
 status: ativo
 verificacao: n/a
 criado: 2026-12-10
-atualizado: 2026-12-11
+atualizado: 2026-12-12
 resumo: Central de referência: links dos guias e das seções do Vault
 tags: [roblox]
 ---
@@ -11,7 +11,7 @@ tags: [roblox]
 
 Base de conhecimento para criar jogos no Roblox Studio. Use as seções abaixo como ponto de partida e adicione conteúdo sempre na seção correspondente.
 
-> **Chat novo?** leia primeiro o handoff do jogo (um por jogo, lista em [[14 - Projetos/_Índice]]; hoje [[14 - Projetos/Base Invaders/Handoff/Handoff]]).
+> **Chat novo?** rode `vault inicio` e leia o handoff do jogo (um por jogo, lista em [[14 - Projetos/_Índice]]; hoje [[14 - Projetos/Base Invaders/Handoff/Handoff]]).
 > **Se você é uma IA, comece por:** [[00 - Guias/01 - Onboarding de IA]] (e pelo [[README]]).
 > Regras gerais do cofre: [[_LEIA-PRIMEIRO - Regras do Cofre]]
 

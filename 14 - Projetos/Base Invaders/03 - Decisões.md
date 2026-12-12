@@ -45,5 +45,9 @@ tags: [roblox, decisões, base-invaders]
 | D-146 | 2026-12-12 | Grid 1x1 em todos os itens e botões maiores na aba SAVES | [[14 - Projetos/Base Invaders/Decisões/Decisões D-141 a D-150\|D-141 a D-150]] |
 | D-147 | 2026-12-12 | Painel de construção por famílias, sem a ferramenta Shapes e sem lajes | [[14 - Projetos/Base Invaders/Decisões/Decisões D-141 a D-150\|D-141 a D-150]] |
 | D-148 | 2026-12-12 | Abas mais altas, tecla R, nova ordem da hotbar | [[14 - Projetos/Base Invaders/Decisões/Decisões D-141 a D-150\|D-141 a D-150]] |
+| D-149 | 2026-12-12 | Construção travada na busca e no teste: hotbar escondida | [[14 - Projetos/Base Invaders/Decisões/Decisões D-141 a D-150\|D-141 a D-150]] |
+| D-150 | 2026-12-12 | Base alterada durante a busca cancela a busca | [[14 - Projetos/Base Invaders/Decisões/Decisões D-141 a D-150\|D-141 a D-150]] |
+| D-151 | 2026-12-12 | Fim da partida: atacantes ao Lobby, defensores ficam e voltam a construir | [[14 - Projetos/Base Invaders/Decisões/Decisões D-151 a D-160\|D-151 a D-160]] |
+| D-152 | 2026-12-12 | Vault: comandos de edição, codigo e chat novo alinhado | [[14 - Projetos/Base Invaders/Decisões/Decisões D-151 a D-160\|D-151 a D-160]] |
 
 Relacionados: [[14 - Projetos/Base Invaders/05 - Mapa do Projeto]], [[14 - Projetos/Base Invaders/Perguntas e Pendências]]

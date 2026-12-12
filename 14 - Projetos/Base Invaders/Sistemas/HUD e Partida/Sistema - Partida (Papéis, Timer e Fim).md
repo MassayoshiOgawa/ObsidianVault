@@ -36,10 +36,18 @@ Não testado: dois jogadores de verdade (tiros entre os times, pegar o diamante 
 ## Não dito e pendências
 Recompensas (P-004); dano menor das armas do defensor (I-043, só ideia); dia/noite da partida (`MatchNight`); tamanho de base refeito (I-066).
 
-Relacionados: [[14 - Projetos/Base Invaders/Sistemas/_Índice dos Sistemas]]
-
 ## Depois do primeiro teste online (D-142 e D-143, 2026-12-12)
 - **Fim:** matar todos os defensores não encerra mais a partida (muda o D-073); só o diamante no spawn, o tempo ou a morte de todos os atacantes.
 - **Botão BACK TO THE LOBBY** para quem morreu: na posição da hotbar, metade da largura; manda só aquele jogador ao Lobby (`MatchRemotes/LeaveMatch`); no Studio não faz nada. O espectador (NEXT) fica logo acima.
 - **Blocos de spawn (I-072, D-143):** `MainSpawn` (amarelo 6x1x6, 1 por base, obrigatório no START TEST) e `MySpawn` (azul 2x1x2, 1 por jogador, `PerPlayerLimit`); na partida cada defensor nasce no seu `MySpawn` ou no principal (`defenderSpawnCFrame` no `MatchQueueServer`); no teste da base nada muda. O bloco guarda `BuilderUserId`.
 - Testado no Studio sozinho: colocar, limites, cor e decal, defensor teleportado ao spawn pessoal. Não testado: dois jogadores, spawn destruído, celular.
+
+## Atacantes ao Lobby, defensores ficam (D-151, 2026-12-12; testado no Studio, sozinho, PC)
+- **Usuário disse:** ao fim da partida, ganhe quem ganhar, só os atacantes vão ao Lobby; os defensores ficam no mapa para mexer na base e no MATCH SETUP; a hotbar só volta quando a partida acaba. Muda o D-140 ("todos voltam ao Lobby").
+- **Não existe servidor de batalha separado (eu achei):** os atacantes são teleportados para o servidor reservado da base do dono; a partida acontece ali. Por isso basta não teleportar os defensores: o mesmo servidor volta a ser o de construção.
+- **Como ficou:** depois da tela de resultado (10 s), `sendToLobby` manda só os atacantes (e tenta de novo a cada 10 s, 6 vezes, se o teleporte falhar; enquanto isso continuam travados e sem ferramentas). A base volta ao layout do início (continua validada). **Todos os defensores**, vivos e mortos, renascem no próprio My Spawn ou no Main Spawn (sem bloco de spawn, no spawn normal), recebem as ferramentas e a construção destrava. A tela dos defensores diz **BACK TO YOUR BASE IN n** (atacantes: BACK TO THE LOBBY IN n). Ao começar uma busca, o código de acesso do servidor é renovado (12 h), para buscar de novo depois da partida.
+- No Studio (sem Lobby) o atacante de teste é solto como antes.
+- **Testado:** partida curta só com o dono (defensor): hotbar escondida na partida, VICTORY com BACK TO YOUR BASE, renascimento no spawn normal, 4 ferramentas de volta, hotbar visível, base com os mesmos 18 itens, console limpo. **Não testado:** atacante real indo ao Lobby (precisa publicar), renascimento no My Spawn/Main Spawn depois da partida (a base de teste não tinha bloco de spawn), 2 jogadores, celular.
+- **Causas dos erros (eu achei, 2026-12-12):** o convidado construía na busca porque o servidor lia `InBaseTest` em vez de `BuildLocked` (D-149).
+
+Relacionados: [[14 - Projetos/Base Invaders/Sistemas/_Índice dos Sistemas]]

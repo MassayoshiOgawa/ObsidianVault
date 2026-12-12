@@ -1121,6 +1121,11 @@ def cmd_saude(a, resumido=False):
             erros.append(f"{rel(p)}: {kb(s)} (máx. {mx // KB} KB): dividir. Maiores seções: {sugestao(p)}")
         elif s > av:
             avisos.append(f"{rel(p)}: {kb(s)}. Maiores seções: {sugestao(p)}")
+        # a linha de links fecha a nota; no meio, ela some entre seções acrescentadas depois (vault anexar já evita)
+        Lr = ler(p).rstrip("\n").split("\n")
+        rr = [i for i, l in enumerate(Lr) if _eh_rel(l)]
+        if rr and rr[-1] != _ultima_util(Lr, 0, len(Lr)) - 1:
+            info.append(f"{rel(p)}: linha 'Relacionados' no meio da nota (L{rr[-1] + 1}): levar para o fim")
     for dp, ds, fs in os.walk(RAIZ):
         ds[:] = [x for x in ds if x not in IGNORAR and x != FRIA]
         d = Path(dp)
@@ -1770,6 +1775,183 @@ def cmd_imagem(a):
     print(f"Embutir: ![[{dest.name}]]")
 
 
+# ======================================================= EDITAR NOTAS (2026-12-12)
+# O que antes eu fazia à mão (Python/Edit): acrescentar seção, trocar um trecho, pôr linha no Mapa de Código.
+# Todos datam a nota, avisam tamanho e respeitam --seco. Nenhum apaga texto (regra do Vault).
+def _ultima_util(L, ini, fim):
+    """Índice (exclusivo) logo depois da última linha com texto em L[ini:fim]."""
+    k = fim
+    while k > ini and not L[k - 1].strip():
+        k -= 1
+    return k
+
+
+def _eh_rel(l):
+    """Linha de links que fecha a nota: 'Relacionados:' ou 'Relacionadas:'."""
+    return l.startswith("Relacionad")
+
+
+def _tipo_linha(l):
+    l = l.lstrip()
+    return "lista" if re.match(r"^([-*+]|\d+\.)\s", l) else "tabela" if l.startswith("|") else "texto"
+
+
+def cmd_anexar(a):
+    """Acrescenta texto ao FIM de uma seção que já existe (mesmo título) ou cria a seção no fim da nota
+    (antes da linha 'Relacionados:' final, se houver)."""
+    p = achar_nota(a.nota)
+    L = ler(p).rstrip("\n").split("\n")
+    corpo = texto_arg(a.texto).strip("\n")
+    if not corpo.strip():
+        erro("texto vazio")
+    novas = corpo.split("\n")
+    exatas = [s for s in secoes(L) if norm(s[3]) == norm(a.titulo.lstrip("# "))]
+    if len(exatas) > 1 and not a.n:
+        erro("várias seções com esse título; use --n K:\n  " + "\n  ".join(f"{k + 1}) L{s[0] + 1} {s[3]}" for k, s in enumerate(exatas)))
+    if exatas and not a.nova:
+        i, f, n, t = exatas[(a.n or 1) - 1]
+        k = _ultima_util(L, i + 1, f)
+        if k > i + 1 and _eh_rel(L[k - 1]):  # a linha de links fica por último
+            k = _ultima_util(L, i + 1, k - 1)
+        junto = k > i + 1 and _tipo_linha(L[k - 1]) == _tipo_linha(novas[0]) != "texto"
+        bloco = ([] if junto else [""]) + novas
+        if k < len(L) and L[k].strip():
+            bloco += [""]
+        L[k:k] = bloco
+        onde = f"fim da seção '{t}' (L{k + 1 + (0 if junto else 1)})"
+    else:
+        nivel = "#" * max(1, min(a.nivel, 6))
+        k = _ultima_util(L, 0, len(L))
+        bloco = ["", f"{nivel} {a.titulo.lstrip('# ').strip()}", ""] + novas
+        if k and _eh_rel(L[k - 1]):
+            L[k - 1:k - 1] = bloco[1:] + [""]
+            onde = f"seção nova antes de 'Relacionados' (L{k + 1})"
+        else:
+            L[k:] = bloco
+            onde = f"seção nova no fim (L{k + 2})"
+    gravar(p, datar("\n".join(L) + "\n"))
+    print(f"{rel(p)}: {len(novas)} linha(s) · {onde}.")
+    aviso_tamanho(p)
+
+
+def cmd_trocar(a):
+    """Troca um trecho que aparece UMA vez (ou --todas). Não aceita texto novo vazio: o Vault não apaga."""
+    p = achar_nota(a.nota)
+    s = ler(p)
+    velho, novo = texto_arg(a.velho), texto_arg(a.novo)
+    if a.velho == "-" and a.novo == "-":
+        erro("só um dos dois textos pode vir da entrada ('-')")
+    if not novo.strip():
+        erro("texto novo vazio: o Vault não apaga conteúdo (risque com ~~texto~~, mude o status ou mova com mover-secao)")
+    n = s.count(velho)
+    if n == 0:
+        erro(f"o trecho não existe em {rel(p)} (espaços, acentos e crases contam; ache a linha com vault buscar)")
+    if n > 1 and not a.todas:
+        linhas = [str(i + 1) for i, l in enumerate(s.split("\n")) if velho in l][:10]
+        erro(f"o trecho aparece {n} vezes (linhas {', '.join(linhas)}); use mais texto ou --todas")
+    gravar(p, datar(s.replace(velho, novo)))
+    print(f"{rel(p)}: {n} troca(s).")
+    aviso_tamanho(p)
+
+
+def _coluna(nome_cab, valores):
+    """Valor de uma coluna do Mapa de Código pelo nome do cabeçalho."""
+    c = norm(nome_cab)
+    for chave, v in valores:
+        if c.startswith(chave):
+            return v
+    return ""
+
+
+def cmd_script(a):
+    """Linha na tabela de scripts do 'Mapa de Código - <Área>' (é a 1ª coluna que o conferir-studio confere)."""
+    j = jogo()
+    cam = a.caminho.strip().strip("`").strip("/")
+    if "/" not in cam and "." in cam:  # 'game.ServerScriptService.X' (como o Studio mostra) vira 'ServerScriptService/X'
+        cam = cam.replace(".", "/")
+    cam = re.sub(r"^game/", "", cam)
+    mapas = mapas_de_codigo(j)
+    alvo = [p for p in mapas if norm(p.stem) == norm("Mapa de Código - " + a.area)] \
+        or [p for p in mapas if norm(a.area) in norm(p.stem) and "(" not in p.stem]
+    if len(alvo) != 1:
+        erro(f"área '{a.area}' não achada ou ambígua. Mapas: " + "; ".join(p.stem for p in mapas))
+    alvo = alvo[0]
+    existe = []
+    for p in mapas:
+        for i, l in enumerate(ler(p).split("\n")):
+            if l.startswith("| `") and any(x.strip().strip("/") == cam for x in re.findall(r"`([^`]+)`", partes_linha(l)[0])):
+                existe.append((p, i))
+    if existe and not a.substituir:
+        erro(f"`{cam}` já tem linha em {existe[0][0].stem} L{existe[0][1] + 1} (use --substituir para trocar a linha)")
+    nota = link(achar_nota(a.nota)) if a.nota else ""
+    valores = [("caminho", f"`{cam}`"), ("tipo", celula(a.tipo)), ("roda", celula(a.roda)),
+               ("o que faz", celula(texto_arg(a.faz))), ("detalhe", nota), ("nota", nota)]
+    if existe:
+        p, i = existe[0]
+        L = ler(p).split("\n")
+        antigas = partes_linha(L[i])  # o que não foi passado agora (ex.: --nota) continua como estava
+        L[i] = montar_linha([_coluna(h, valores) or (antigas[k] if k < len(antigas) else "")
+                             for k, h in enumerate(cabecalho_de(L, i))])
+        gravar(p, datar("\n".join(L)))
+        print(f"Linha de `{cam}` trocada em {rel(p)} L{i + 1}.")
+        return
+    L = ler(alvo).split("\n")
+    tb = None
+    if a.tabela:
+        i, f, n, t = escolher_secao(L, a.tabela, None, rel(alvo))
+        tb = acha_tabela(L, lambda c: bool(c) and c[0].startswith("caminho"), i)
+        if tb and tb[0] >= f:
+            tb = None
+    else:
+        tb = acha_tabela(L, lambda c: bool(c) and c[0].startswith("caminho"))
+    if not tb:
+        erro(f"nenhuma tabela com a 1ª coluna 'Caminho' em {alvo.stem}" + (f", seção '{a.tabela}'" if a.tabela else ""))
+    cab, fim = tb
+    L.insert(fim + 1, montar_linha([_coluna(h, valores) for h in partes_linha(L[cab])]))
+    gravar(alvo, datar("\n".join(L)))
+    print(f"`{cam}` na tabela de {rel(alvo)} (L{fim + 2}).")
+    aviso_tamanho(alvo)
+
+
+def cmd_codigo(a):
+    """'O que o script X faz?' sem abrir nota: a linha dele nos Mapas de Código e onde mais é citado."""
+    j = jogo()
+    mapas = mapas_de_codigo(j)
+    for nome in a.nomes:
+        alvo = nome.strip().strip("`").strip("/")
+        na = norm(alvo)
+        print(f"== {alvo}")
+        achou = False
+        for p in mapas:
+            L = ler(p).split("\n")
+            for i, l in enumerate(L):
+                if not l.startswith("| `"):
+                    continue
+                c = partes_linha(l)
+                cams = [x.strip().strip("/") for x in re.findall(r"`([^`]+)`", c[0])]
+                if any(norm(x) == na or norm(x).endswith("/" + na) for x in cams):
+                    achou = True
+                    cab = [limpar(h) for h in cabecalho_de(L, i)]
+                    print(f"  {p.stem} L{i + 1}: {cams[0]}")
+                    for h, v in list(zip(cab, c))[1:]:
+                        if v.strip():
+                            print(f"    {h}: {cortar(limpar(v), a.largura)}")
+        if not achou:
+            print("  sem linha nos Mapas de Código (se for script, falta documentar: vault script ...)")
+        rx = re.compile(r"(?<!\w)" + re.escape(alvo.split("/")[-1]) + r"(?!\w)")
+        cont = []
+        for p in notas(RAIZ):
+            if em_historico(p) or "_Templates" in p.parts:
+                continue
+            k = sum(1 for l in ler(p).split("\n") if rx.search(l))
+            if k:
+                cont.append((k, p))
+        cont.sort(key=lambda x: (-x[0], x[1].stem))
+        if cont:
+            print("  citado em: " + " · ".join(f"{p.stem} ({k})" for k, p in cont[:a.max])
+                  + (f" · +{len(cont) - a.max} nota(s)" if len(cont) > a.max else ""))
+
+
 # ================================================================= AJUDA
 AJUDA = """vault · ferramenta do Vault (guia: 00 - Guias/11 - Ferramenta do Vault)
 NAVEGAR (gasta pouco; use antes de abrir nota)
@@ -1784,7 +1966,8 @@ NAVEGAR (gasta pouco; use antes de abrir nota)
   notas [PASTA] [-r]         notas da pasta com tamanho, status e resumo
   arvore [PASTA] [--nivel 2] pastas com quantidade e tamanho
   jogos · usar "NOME"        lista os jogos · escolhe o jogo padrão (quando houver mais de um)
-REGISTRAR (atualiza índice, faixa de 20/15 e data 'atualizado' sozinho; texto '-' = ler da entrada)
+  codigo NOME [NOME...]      o que um script/remoto faz: a linha dele nos Mapas de Código e onde mais é citado
+REGISTRAR (atualiza índice, faixa (decisões 10, ideias 15) e data 'atualizado' sozinho; texto '-' = ler da entrada)
   decisao "TÍTULO" "TEXTO" [--motivo Usuário] [--notas "Armas; Mapa do Projeto"]
   ideia "TÍTULO" "DESCRIÇÃO" [--status "💡 ideia"] [--rel "D-071"] [--notas "..."]
   ideia-status I-005 "📌 planejada" [--concluida DATA] [--nota "..."]
@@ -1794,6 +1977,12 @@ REGISTRAR (atualiza índice, faixa de 20/15 e data 'atualizado' sozinho; texto '
   passo "TEXTO" · fase "TEXTO"   (tabela 'Onde estamos' do Mapa)
   nova-nota PASTA "TÍTULO" --tipo sistema --resumo "..." [--corpo -]  (entra no _Índice)
   datar NOTA...              põe a data de hoje em 'atualizado:'
+EDITAR NOTAS (no lugar de editar à mão; datam a nota, avisam tamanho, nunca apagam)
+  anexar NOTA "TÍTULO" TEXTO|- [--nova] [--nivel 2] [--n K]
+                             texto no fim da seção com esse título; sem ela, seção nova no fim (antes de 'Relacionados')
+  trocar NOTA "VELHO" "NOVO"|- [--todas]   troca um trecho que aparece uma vez (novo vazio é recusado)
+  script CAMINHO TIPO "RODA EM" "O QUE FAZ"|- --area Construção [--nota "Sistema - X"] [--tabela "seção"] [--substituir]
+                             linha na tabela de scripts do 'Mapa de Código - <Área>' (recusa caminho já documentado)
 ORGANIZAR
   saude [-v]                 escala: tamanhos, pastas >15, índices, faixas, colunas, histórico
   auditar [-v]               auditoria PS resumida + saude
@@ -1866,6 +2055,15 @@ def main():
     p.add_argument("--status", default="ativo"); p.add_argument("--verificacao", default="n/a"); p.add_argument("--tags")
     p.add_argument("--corpo"); p.add_argument("--sem-indice", action="store_true")
     p = c("datar", cmd_datar); p.add_argument("notas", nargs="+"); p.add_argument("--data")
+    p = c("anexar", cmd_anexar, "acrescentar"); p.add_argument("nota"); p.add_argument("titulo"); p.add_argument("texto")
+    p.add_argument("--nova", action="store_true", help="sempre cria seção nova, mesmo que exista uma com o título")
+    p.add_argument("--nivel", type=int, default=2); p.add_argument("--n", type=int)
+    p = c("trocar", cmd_trocar, "substituir"); p.add_argument("nota"); p.add_argument("velho"); p.add_argument("novo")
+    p.add_argument("--todas", action="store_true")
+    p = c("script", cmd_script); p.add_argument("caminho"); p.add_argument("tipo"); p.add_argument("roda"); p.add_argument("faz")
+    p.add_argument("--area", required=True); p.add_argument("--nota"); p.add_argument("--tabela"); p.add_argument("--substituir", action="store_true")
+    p = c("codigo", cmd_codigo, "cod"); p.add_argument("nomes", nargs="+"); p.add_argument("--largura", type=int, default=300)
+    p.add_argument("--max", type=int, default=6)
     p = c("saude", cmd_saude, "escala"); p.add_argument("-v", action="store_true")
     p = c("auditar", cmd_auditar, "auditoria"); p.add_argument("-v", action="store_true")
     p = c("mover-secao", cmd_mover_secao); p.add_argument("nota"); p.add_argument("titulo"); p.add_argument("destino")
