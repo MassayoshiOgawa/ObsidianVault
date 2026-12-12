@@ -15,7 +15,7 @@ tags: [roblox, roadmap, base-invaders]
 | Item | Valor |
 |---|---|
 | **Fase atual** | **Fase 5 · Salvar e carregar bases** (Fases 0 a 3 fechadas em 2026-12-11; a Fase 4 espera a partida completa, D-077) |
-| **Próximo passo** | Fase 6 (lobby): a tela está pronta só como interface (D-093). Falta o usuário ver e validar, decidir se limpa o place do lobby (cópia das ilhas) e depois dar função aos botões (party, ATTACK, BUILD BASE) |
+| **Próximo passo** | Fase 6 (lobby): publicar os dois places e testar BUILD BASE, volta ao lobby e a party com 2 jogadores; depois opções do host (atacantes mín/máx, dia/noite da partida) e MaxPlayers 6 nas ilhas |
 | Atualizado em | 2026-12-12 |
 
 ## Como usar e atualizar

@@ -51,5 +51,20 @@ tags: [roblox, decisões, base-invaders]
 | D-092 | 2026-12-12 | Place do lobby criado na mesma experiência | [[14 - Projetos/Base Invaders/Decisões/Decisões D-091 a D-100\|D-091 a D-100]] |
 | D-093 | 2026-12-12 | Lobby: tela copiada da imagem de referência, com LOADOUT, só interface | [[14 - Projetos/Base Invaders/Decisões/Decisões D-091 a D-100\|D-091 a D-100]] |
 | D-094 | 2026-12-12 | Lobby: o usuário validou a tela e elogiou a réplica de UI | [[14 - Projetos/Base Invaders/Decisões/Decisões D-091 a D-100\|D-091 a D-100]] |
+| D-095 | 2026-12-12 | Lobby: sem personagem e sem joystick no celular | [[14 - Projetos/Base Invaders/Decisões/Decisões D-091 a D-100\|D-091 a D-100]] |
+| D-096 | 2026-12-12 | Lobby: limpar o place | [[14 - Projetos/Base Invaders/Decisões/Decisões D-091 a D-100\|D-091 a D-100]] |
+| D-097 | 2026-12-12 | Lobby: nome e foto reais, layout próprio de celular | [[14 - Projetos/Base Invaders/Decisões/Decisões D-091 a D-100\|D-091 a D-100]] |
+| D-098 | 2026-12-12 | Lobby: lista ONLINE, limite e BUILD BASE | [[14 - Projetos/Base Invaders/Decisões/Decisões D-091 a D-100\|D-091 a D-100]] |
+| D-099 | 2026-12-12 | Voltar ao lobby e dia/noite | [[14 - Projetos/Base Invaders/Decisões/Decisões D-091 a D-100\|D-091 a D-100]] |
+| D-100 | 2026-12-12 | Lobby: interface sobe atrás dos botões do Roblox; título no meio no celular | [[14 - Projetos/Base Invaders/Decisões/Decisões D-091 a D-100\|D-091 a D-100]] |
+| D-101 | 2026-12-12 | Party única: atacar, construir e defender | [[14 - Projetos/Base Invaders/Decisões/Decisões D-101 a D-110\|D-101 a D-110]] |
+| D-102 | 2026-12-12 | BUILD BASE carrega o save automático | [[14 - Projetos/Base Invaders/Decisões/Decisões D-101 a D-110\|D-101 a D-110]] |
+| D-103 | 2026-12-12 | Viagem entre servidores: loading e transição suave | [[14 - Projetos/Base Invaders/Decisões/Decisões D-101 a D-110\|D-101 a D-110]] |
+| D-104 | 2026-12-12 | Limite do servidor de construção = tamanho da party | [[14 - Projetos/Base Invaders/Decisões/Decisões D-101 a D-110\|D-101 a D-110]] |
+| D-105 | 2026-12-12 | Party: convite com aviso, só o líder convida e tira, líder passa ao mais antigo | [[14 - Projetos/Base Invaders/Decisões/Decisões D-101 a D-110\|D-101 a D-110]] |
+| D-106 | 2026-12-12 | Party: teste só depois de publicar | [[14 - Projetos/Base Invaders/Decisões/Decisões D-101 a D-110\|D-101 a D-110]] |
+| D-107 | 2026-12-12 | BUILD BASE: só o líder leva a party; loading no estilo do lobby | [[14 - Projetos/Base Invaders/Decisões/Decisões D-101 a D-110\|D-101 a D-110]] |
+| D-108 | 2026-12-12 | Base em party: itens da base, todos mexem; amigos salvam mas não carregam | [[14 - Projetos/Base Invaders/Decisões/Decisões D-101 a D-110\|D-101 a D-110]] |
+| D-109 | 2026-12-12 | Configurações no mapa: engrenagem com confirmação; todos voltam junto | [[14 - Projetos/Base Invaders/Decisões/Decisões D-101 a D-110\|D-101 a D-110]] |
 
 Relacionados: [[14 - Projetos/Base Invaders/05 - Mapa do Projeto]], [[14 - Projetos/Base Invaders/Perguntas e Pendências]]

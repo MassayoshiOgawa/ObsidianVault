@@ -72,11 +72,11 @@ Projeto novo, no começo: o conceito foi descrito (e mudou para **matchmaking** 
 ## Histórico
 | Data | O que mudou |
 |---|---|
+| 2026-12-12 | Engrenagem com BACK TO LOBBY e DAY/NIGHT de teste feita; base da party feita (dono da base, salvar pelo líder); lobby refaz a party na volta. Falta publicar os dois places e testar com 2 jogadores; falta o dia/noite e as opções do host na partida |
+| 2026-12-12 | BUILD BASE feito: loading no estilo do lobby, teleporte da party para servidor reservado das ilhas, save ativo do líder; testado só no Studio. Falta publicar os dois places para testar a chegada, construir na base do líder (membros) e o botão de voltar ao lobby |
+| 2026-12-12 | Lobby: party feita (convite, aceitar/recusar, KICK, LEAVE) e testada só com estados simulados; falta testar com 2 jogadores e fazer o BUILD BASE (teleporte, tela de loading, save automático) |
+| 2026-12-12 | Lobby: place limpo, sem personagem nem joystick, lista ONLINE real e layout de celular novo (D-095 a D-099); falta testar em celular de verdade, e as funções dos botões |
 | 2026-12-12 | Lobby: tela validada e elogiada pelo usuário (D-094); handoff nº 4 feito para continuar o lobby amanhã |
 | 2026-12-12 | Lobby: tela inicial montada no place do lobby, copiada da imagem de referência (D-093), com hover, entrada e layout de celular; só interface. Técnica de UI registrada em 03 - Interface (UI) |
-| 2026-12-12 | Place do lobby criado (placeId 104096778273519, mesma experiência, D-092). Falta: construir a tela do lobby e a party |
-| 2026-12-12 | Diamante usará a malha Diamond do Workspace (D-090, 8x8x8). Ideia I-055: baús de riqueza extras na base, estilo Clash of Clans |
-| 2026-12-12 | Diamante: invisível ao carregar e volta à posição original se cair no vazio (D-089); atenção ao limite de 500 studs de queda do Roblox |
-| 2026-12-12 | Diamante definido (D-088): um por base, limite 1, dropado fica até o fim da partida ou até coletarem. Ideias I-052 a I-054 (passiva do defensor, habilidades por lado, carregador mais lento) |
 
 Linhas mais antigas: [[14 - Projetos/Base Invaders/Histórico/Estado Atual - Histórico]]. Regra: aqui ficam só as 6 últimas.

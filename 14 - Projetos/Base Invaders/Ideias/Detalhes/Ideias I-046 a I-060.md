@@ -153,3 +153,55 @@ Resumo de todas as ideias (ID, título, status): [[14 - Projetos/Base Invaders/I
 **Descrição:** Uma ferramenta (tool) que muda a cor dos objetos e dos materiais construídos, incluindo variações do diamante.
 
 **Notas:** 2026-12-12: 2026-12-12: só conceito, não fazer agora. Relacionada com as skins do diamante (D-087) e com a cor e material dos itens (I-021). **Não dito:** quais itens aceitam cor, paleta, custo e se é por moeda do jogo.
+
+### I-057 · Tela de loading (tela inicial do lobby)
+| Campo | Valor |
+|---|---|
+| Status | Em andamento: a tela aparece na viagem lobby-base com transição suave (D-103) |
+| Origem | usuário |
+| Registrada | 2026-12-12 |
+| Concluída | |
+| Relacionada a | D-093, D-094 |
+
+**Descrição:** O usuário quer criar uma tela de loading, a tela inicial do lobby (a primeira que o jogador vê ao entrar).
+
+**Notas:** 2026-12-12: Não dito: o visual (copiar de imagem?), o que ela mostra (barra, dicas, logo), quando some, se também aparece na viagem lobby para partida. Perguntar só na hora de implementar.
+
+### I-058 · Ícone verde de amigo na lista ONLINE
+| Campo | Valor |
+|---|---|
+| Status | 💡 ideia |
+| Origem | usuário |
+| Registrada | 2026-12-12 |
+| Concluída | |
+| Relacionada a | D-093 |
+
+**Descrição:** Na aba ONLINE (jogadores do servidor do lobby), quando um jogador for amigo de quem olha, aparece um pequeno ícone verde de amigo ao lado do nome, para localizá-lo mais fácil.
+
+**Notas:** 2026-12-12: Não dito: se amigos sobem para o topo da lista; formato exato do ícone.
+
+### I-059 · Convidar no celular: tocar no jogador abre o botão CONVIDAR
+| Campo | Valor |
+|---|---|
+| Status | 💡 ideia |
+| Origem | usuário |
+| Registrada | 2026-12-12 |
+| Concluída | |
+| Relacionada a | D-097, D-098, I-058 |
+
+**Descrição:** No celular, na aba ONLINE, para convidar alguém o jogador toca na linha do jogador desejado. Um botão escrito CONVIDAR (texto do jogo em inglês: INVITE) aparece cobrindo toda a linha, isto é, a interface que mostra o nome do jogador. Se o jogador não tocar em CONVIDAR em 2 segundos, o botão some e a linha volta ao normal. Com animações e transições (entrada e saída do botão).
+
+**Notas:** 2026-12-12: Não dito: se vale também no PC (hoje há um INVITE fixo em cada linha); de que lado o botão entra; se tocar em outra linha troca o botão; o que acontece ao convidar (depende da party, Fase 6).
+
+### I-060 · Reconectar à base ou partida anterior
+| Campo | Valor |
+|---|---|
+| Status | 💡 ideia |
+| Origem | usuário |
+| Registrada | 2026-12-12 |
+| Concluída | |
+| Relacionada a | D-084, D-101, D-107 |
+
+**Descrição:** Se um jogador (membro ou o próprio líder) sair ou cair durante a construção, quem está na base pode convidá-lo de volta para reconectar. Se o dono da base cair, ao voltar ao servidor de construção ele volta a ser o dono. Quando o jogador sair de uma partida ou desconectar e entrar de novo no lobby, aparece um pop-up perguntando se quer se juntar à experiência anterior.
+
+**Notas:** 2026-12-12: Não dito: por quanto tempo a base espera o dono; se vale para ataque e defesa também; quem pode convidar de volta; o texto do pop-up. Por enquanto vale a opção A (todos voltam juntos).

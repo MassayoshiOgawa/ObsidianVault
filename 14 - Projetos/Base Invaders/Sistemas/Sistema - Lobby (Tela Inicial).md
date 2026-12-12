@@ -44,10 +44,27 @@ Em tela de toque com área útil abaixo de 560 pontos de altura: o diamante some
 - **Não testado:** celular de verdade (nem o emulador de dispositivos), tablet, telas ultralargas, o usuário ainda não viu.
 - Aviso no console no Play: `Font family Kanit failed to load: Temp read failed`, mas a fonte apareceu certa; ficar de olho.
 
+## Ajustes de 2026-12-12 (D-095 a D-099)
+- **Sem personagem e sem joystick:** o lobby não carrega personagem (`CharacterAutoLoads` desligado) e o movimento por toque e por teclado está desativado. Como o Roblox só copia a interface quando o personagem nasce, o script `LobbyServer` copia `StarterGui` para cada jogador.
+- **Lista ONLINE real:** mostra todos os jogadores do servidor (você primeiro, depois em ordem alfabética); título `ONLINE n/máximo`, com o máximo vindo de `Players.MaxPlayers` (o usuário vai configurar 25 nas configurações da experiência). INVITE ainda não faz nada.
+- **Nome e foto:** já mostram o nome real e a foto de perfil do jogador (conferido no Play).
+- **Layout de celular novo:** as abas saíram; PARTY (direita) e ONLINE (à esquerda) ficam altos, de cima a baixo. Valores em `LobbyUIConfig` (`PhonePanel*`). Altura de toque do KICK ainda ~19 pontos num celular pequeno: **não testado em celular de verdade**.
+- Place limpo (D-096).
+
+## Party (2026-12-12, D-101 e D-105)
+Feita no lobby: INVITE na lista ONLINE, aviso ACCEPT/DECLINE (15 s, com barra e animação), KICK e LEAVE PARTY, vagas e travadas por game pass, mensagens curtas. Só o líder convida e dá KICK; o líder que sai passa a vez ao membro mais antigo. **Testado:** a tela com estados simulados pelo servidor (um jogador só). **Não testado:** convidar, aceitar, kick e saída com **2 ou mais jogadores de verdade**. A party ainda **não viaja** com o jogador (falta o teleporte, BUILD BASE).
+
+## BUILD BASE e viagem (2026-12-12, D-102, D-103, D-107)
+- O líder (ou quem está sem party) aperta BUILD BASE: a tela de loading aparece com fade, e depois de 1,2 s o servidor cria um **servidor reservado** do place das ilhas e teleporta a party inteira (membro que aperta recebe `ONLY THE LEADER CAN START`). Uma cópia da mesma tela vai para `SetTeleportGui`, e o place das ilhas continua com a mesma tela (`ReplicatedFirst/LoadingScreen`) até a base do líder carregar (mínimo 2,5 s), para a troca de servidor não aparecer.
+- No place das ilhas, `SaveServer` carrega o **save ativo do líder** (D-102); quem chega como membro da party **não tem sessão de save** (nada dele é carregado nem sobrescrito).
+- **Testado no Studio:** o botão, o loading, o teleporte (a sessão de teste do Studio foi mesmo para o place das ilhas) e o jogo normal das ilhas sem erro.
+- **Não testado:** a tela de chegada nas ilhas e o carregamento do save do líder pela viagem (precisa **publicar os dois places**; o Studio usa a versão publicada das ilhas), party de 2 jogadores viajando, falha de teleporte real.
+- **Feito depois (D-108, D-109):** membros constroem na base do líder (itens do dono da base, limites pela base inteira), salvam pelo líder mas não carregam; engrenagem com BACK TO LOBBY (confirma, líder leva todos) e DAY/NIGHT de teste; a party se refaz no lobby; tela de chegada no lobby. Testado: engrenagem e painel (visual), envio do pedido de volta e loading; **não testado:** clique real na engrenagem (o mouse do teste não acertou), 2 jogadores, chegada de volta ao lobby e party refeita (precisam dos places publicados).
+- **Falta:** limite de jogadores do servidor igual à party (o servidor reservado só aceita quem recebeu o código, mas o `MaxPlayers` do place das ilhas deve ser pelo menos 6).
+
 ## Não dito e pendências
 - **Tamanho de toque no celular:** num celular deitado pequeno, KICK e INVITE ficam com uns 17 pontos de altura (o recomendado é 44); os 4 botões grandes passam de 50. Melhorar exige um layout próprio de celular.
 - O que cada botão faz (ATTACK, BUILD BASE, LOADOUT, RANKED, KICK, INVITE, LEAVE) vem com a lógica da Fase 6 e 7.
-- O place do lobby é **uma cópia inteira do place das ilhas** (mapa, scripts, BuildGui, SaveGui); falta decidir se limpo.
 - A ponta direita da faixa de listras é reta (na imagem é inclinada).
 
 ## Prompt usado (primeira versão, antes das formas de paralelogramo e do LOADOUT)

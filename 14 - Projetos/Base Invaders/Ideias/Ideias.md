@@ -72,6 +72,13 @@ Legenda: 💡 ideia · 📌 planejada · 🛠️ em andamento · ✅ feita · �
 | I-054 | Carregar o diamante deixa o atacante mais lento | 💡 ideia | 2026-12-12 |  |
 | I-055 | Riquezas extras na base (baús de recursos), estilo Clash of Clans | 💡 ideia | 2026-12-12 |  |
 | I-056 | Ferramenta para trocar a cor dos objetos | 💡 ideia | 2026-12-12 |  |
+| I-057 | Tela de loading (tela inicial do lobby) | Em andamento: a tela aparece na viagem lobby-base com transição suave (D-103) | 2026-12-12 |  |
+| I-058 | Ícone verde de amigo na lista ONLINE | 💡 ideia | 2026-12-12 |  |
+| I-059 | Convidar no celular: tocar no jogador abre o botão CONVIDAR | 💡 ideia | 2026-12-12 |  |
+| I-060 | Reconectar à base ou partida anterior | 💡 ideia | 2026-12-12 |  |
+| I-061 | Ferramenta de conexões (estilo redstone) | 💡 ideia | 2026-12-12 |  |
+| I-062 | Expandir o terreno com moedas move a base | 💡 ideia | 2026-12-12 |  |
+| I-063 | Diminuir o terreno move a base sozinha, ou bloqueia | 💡 ideia | 2026-12-12 |  |
 
 ## Detalhes
-O texto completo de cada ideia fica em `Ideias/Detalhes/` (**15 ideias por arquivo**). **Ao registrar:** (1) linha nova na tabela acima; (2) bloco `### I-xxx · título` no arquivo da faixa do ID (crie `Ideias I-031 a I-045` quando passar de I-030, e assim por diante). Hoje: [[14 - Projetos/Base Invaders/Ideias/Detalhes/Ideias I-001 a I-015]] · [[14 - Projetos/Base Invaders/Ideias/Detalhes/Ideias I-016 a I-030]] · [[14 - Projetos/Base Invaders/Ideias/Detalhes/Ideias I-031 a I-045]] · [[14 - Projetos/Base Invaders/Ideias/Detalhes/Ideias I-046 a I-060]].
+O texto completo de cada ideia fica em `Ideias/Detalhes/` (**15 ideias por arquivo**). **Ao registrar:** (1) linha nova na tabela acima; (2) bloco `### I-xxx · título` no arquivo da faixa do ID (crie `Ideias I-031 a I-045` quando passar de I-030, e assim por diante). Hoje: [[14 - Projetos/Base Invaders/Ideias/Detalhes/Ideias I-001 a I-015]] · [[14 - Projetos/Base Invaders/Ideias/Detalhes/Ideias I-016 a I-030]] · [[14 - Projetos/Base Invaders/Ideias/Detalhes/Ideias I-031 a I-045]] · [[14 - Projetos/Base Invaders/Ideias/Detalhes/Ideias I-046 a I-060]] · [[14 - Projetos/Base Invaders/Ideias/Detalhes/Ideias I-061 a I-075]].
