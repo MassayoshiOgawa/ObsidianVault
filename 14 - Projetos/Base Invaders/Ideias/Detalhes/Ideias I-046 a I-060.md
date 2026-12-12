@@ -3,7 +3,7 @@ tipo: ideias-detalhes
 status: ativo
 verificacao: n/a
 criado: 2026-12-11
-atualizado: 2026-12-11
+atualizado: 2026-12-12
 resumo: Texto completo das ideias I-046 a I-060 do Base Invaders (tabela de campos de cada uma)
 tags: [roblox, ideias, base-invaders]
 ---
@@ -37,3 +37,15 @@ Resumo de todas as ideias (ID, título, status): [[14 - Projetos/Base Invaders/I
 
 **Notas:** 2026-12-11: dito pelo usuário. "Saque" aqui é **equipar**, não atirar. **Não dito:** se vale também para recarga e inspeção, e como obter os modelos e animações (feitos por mim por código, ou animação autoral com a ferramenta de animação). Referência apenas visual: não copiar modelos ou arquivos do CS2.
 
+### I-048 · Ao entrar, carregar o último save em uso
+| Campo | Valor |
+|---|---|
+| Status | 💡 ideia |
+| Origem | usuário |
+| Registrada | 2026-12-12 |
+| Concluída | |
+| Relacionada a | Sistema - Salvar e Carregar Bases |
+
+**Descrição:** Ao entrar no jogo, a base volta sozinha com o último save que o jogador estava usando, em vez de começar com a plataforma vazia.
+
+**Notas:** 2026-12-12: 2026-12-12: o usuário achou a ideia interessante e pediu para anotar como ideia, para olharmos depois. **Atenção:** eu já tinha implementado isso como escolha minha na Fase 5 (D-082), antes de ele pedir para só anotar; hoje o jogo carrega o último save em uso ao entrar. **Não dito:** se ele quer manter assim, ou perguntar ao entrar (Continuar ou Começar uma nova), ou só carregar quando o jogador pedir. Decidir na próxima conversa; se ele não quiser, é só desligar a carga automática no `SaveServer` (a chamada a `loadSlot` em `onPlayer`).

@@ -3,7 +3,7 @@ tipo: índice
 status: ativo
 verificacao: n/a
 criado: 2026-12-10
-atualizado: 2026-12-10
+atualizado: 2026-12-12
 resumo: Lista dos sistemas do Base Invaders, seus status e dependências
 tags: [roblox, sistemas, índice, base-invaders]
 ---
@@ -28,6 +28,7 @@ Registro de **todos** os sistemas do projeto. Regras para adicionar: [[00 - Guia
 | [[14 - Projetos/Base Invaders/Sistemas/Sistema - Arbustos|Arbustos]] | implementado (2026-12-11) | parcial (medidas e capturas por mim; usuário vai avaliar) | 5 modelos de arbusto de blocos (`Workspace/Bushes`, na vitrine) e 90 espalhados pela ilha (`Workspace/BushesAroundMap`); cor da flor sorteada por script (6 cores) |
 | [[14 - Projetos/Base Invaders/Sistemas/Vitrine de Modelos|Vitrine de Modelos]] | implementado (2026-12-11) | parcial (vista por captura; usuário vai avaliar) | Bloco no Workspace onde o Claude coloca tudo o que cria a pedido do usuário (D-034) |
 | [[14 - Projetos/Base Invaders/Sistemas/Mapa de Código|Mapa de Código]] | ativo (2026-12-11) | lido do Studio | **Consulta:** todo script, remoto, pasta e tag do projeto, com a nota de cada um |
+| [[14 - Projetos/Base Invaders/Sistemas/Sistema - Salvar e Carregar Bases\|Salvar e Carregar Bases]] | implementado (2026-12-12) |  | Salvar e carregar bases (Fase 5): 5 saves por jogador com nome e cor, autosave, DataStore, janela SAVES, portas fechadas e armas recarregadas ao carregar |
 
 ## Planejado (ainda não implementado; vindo das ideias)
 Os sistemas abaixo saem das ideias do usuário; nenhum foi pedido ainda. Criar a nota de sistema só quando for implementar ([[00 - Guias/04 - Como Adicionar um Sistema]]).

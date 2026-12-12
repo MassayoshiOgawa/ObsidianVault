@@ -27,7 +27,8 @@ Parte da nota [[14 - Projetos/Base Invaders/Sistemas/Sistema - Construção]] (s
 - **Teste (Play, servidor, PC):** bloco 4x4x4 na Small com topo em y = 26 passa na altura; com topo em y = 28 e y = 30 recebe `TooTall`; esticar um bloco do chão: comprimento 24 passa, 25 recebe `TooTall`. Não testado em aparelho de celular e não testado com Medium e Big (só existe a Small no mapa).
 - **Pendência:** como se libera Medium e Big (Fase 9). Por enquanto, todos os tamanhos são só plataformas de modelo em `BaseSizes`.
 
-## Formato de dados da base (decidido em 2026-12-11, D-037; ainda **não implementado**)
+## Formato de dados da base (decidido em 2026-12-11, D-037; **implementado em 2026-12-12**: veja [[14 - Projetos/Base Invaders/Sistemas/Sistema - Salvar e Carregar Bases]])
+> O formato final difere da tabela abaixo: campos curtos (`i`, `c`, `s`, `g`, `p`, `o`, `m`), números a 0,001 stud (não "sem arredondar") e a orientação como um de 24 giros; `state` e `look` ainda não são guardados.
 Requisito do usuário: **salvar e carregar de forma completamente idêntica**; o formato foi escolha minha. Base para a Fase 5 (salvar) e a Fase 7 (carregar no servidor de ataque).
 | Campo | Conteúdo | Observação |
 |---|---|---|

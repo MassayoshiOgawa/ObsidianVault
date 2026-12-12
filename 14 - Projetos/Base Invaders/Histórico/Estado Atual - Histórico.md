@@ -3,7 +3,7 @@ tipo: histórico
 status: ativo
 verificacao: n/a
 criado: 2026-12-11
-atualizado: 2026-12-11
+atualizado: 2026-12-12
 resumo: Linhas antigas do histórico do Estado Atual do Base Invaders (mais recente em cima)
 tags: [roblox, estado, histórico, base-invaders]
 ---
@@ -13,6 +13,8 @@ Linhas que saíram da seção Histórico de [[14 - Projetos/Base Invaders/01 - E
 
 | Data | O que mudou |
 |---|---|
+| 2026-12-11 | **Armas (D-074):** pistola e rifle (J, K, L), 1ª pessoa com braços e arma, tiro automático com círculo no centro, recarga, 100 de vida sem regeneração; testado no Play com boneco. Falta: espectador, vitória/derrota, 2 jogadores, celular |
+| 2026-12-11 | D-073: botão de trocar de colega ao espectar; defensores perdem se todos morrem ou se um atacante leva o objeto valioso para fora da base |
 | 2026-12-11 | D-072: defensor morto vira espectador, espectador vê pelo colega, time morto = câmera livre atravessando blocos; teste de validação em 1ª pessoa; números das armas de amostra |
 | 2026-12-11 | **Commit 3958cc9 no GitHub.** Fase 3 respondida (D-071): só pistola e rifle, 100 de vida, morreu = espectador, sistema de partida no fim (Fase 7); ideia I-046 (arsenal) |
 | 2026-12-11 | **Torreta aprovada pelo usuário; arame farpado com o modelo 14 da Vitrine (D-070);** ideias I-044 (skins) e I-045 (decorações) registradas |

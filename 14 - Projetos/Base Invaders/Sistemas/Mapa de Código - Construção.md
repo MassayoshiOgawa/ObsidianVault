@@ -3,7 +3,7 @@ tipo: referência
 status: ativo
 verificacao: lido diretamente do Studio em 2026-12-11 (lista de scripts, pastas, tags e remotos conferida por código)
 criado: 2026-12-11
-atualizado: 2026-12-11
+atualizado: 2026-12-12
 resumo: Mapa de código, área Construção: BuildServer, módulos `Build*`, ferramentas (Build, Delete, Stretch, Move), interface e a Vitrine (caminho, tipo, onde roda, o que faz, nota)
 tags: [roblox, arquitetura, mapa-de-código, consulta, base-invaders]
 ---
@@ -27,6 +27,13 @@ Parte de [[14 - Projetos/Base Invaders/Sistemas/Mapa de Código]] (dividido por 
 | `StarterPlayer/StarterPlayerScripts/StretchClient` | LocalScript | Cliente | Ferramenta Stretch: seleção, 6 bolinhas, arrasto ao vivo (mouse e toque), previsão local e envio de `StretchItem` | [[14 - Projetos/Base Invaders/Sistemas/Sistema - Construção]] |
 | `StarterPlayer/StarterPlayerScripts/MoveClient` | LocalScript | Cliente | Ferramenta Move: seleção com contorno azul, setas (modo Move) e anéis (modo Rotate), arrasto com validação local | [[14 - Projetos/Base Invaders/Sistemas/Construção - Ferramenta Mover e Girar]] |
 | `StarterGui/BuildGui/BuildGuiController` | LocalScript | Cliente | **Interface das ferramentas (D-068; visual D-069: cantos quadrados, grafite e amarelo):** painel na borda esquerda com miniaturas 3D (ViewportFrame), abas laterais, etiqueta "2/5", barra de ferramentas própria (teclas 1 a 5, sem a mochila do Roblox), aviso; escala por `UIScale` | [[14 - Projetos/Base Invaders/Sistemas/Construção - Interface]] |
+| `ServerScriptService/SaveServer` | Script | Servidor | **Salvar e carregar bases (Fase 5, D-080/D-081):** DataStore `BaseSaves_v1`, autosave (60 s), salvar ao sair e ao fechar, ações da janela (Sync, New, Save, Load, Edit, Delete) com conferência e intervalo; modo memória só no Studio sem acesso às APIs | [[14 - Projetos/Base Invaders/Sistemas/Sistema - Salvar e Carregar Bases]] |
+| `ServerScriptService/BaseSerializer` | ModuleScript | Servidor | Itens do jogador para texto JSON (formato v1, 24 orientações) e de volta, em lotes; confere o formato ao carregar | [[14 - Projetos/Base Invaders/Sistemas/Sistema - Salvar e Carregar Bases]] |
+| `ReplicatedStorage/Build/SaveConfig` | ModuleScript | Ambos | **Só valores** do sistema de saves: 5 espaços, tempos, limite de tamanho, 8 cores, textos em inglês | [[14 - Projetos/Base Invaders/Sistemas/Sistema - Salvar e Carregar Bases]] |
+| `ReplicatedStorage/Save/Remotes` | Folder | Ambos | `SaveRequest` (cliente pede), `SaveState` (lista dos 5 saves) e `SaveMessage` (aviso curto) | [[14 - Projetos/Base Invaders/Sistemas/Sistema - Salvar e Carregar Bases]] |
+| `ServerStorage/RefillWeapons` | BindableEvent | Servidor | O `SaveServer` avisa o `WeaponServer` para encher os carregadores depois de carregar | [[14 - Projetos/Base Invaders/Sistemas/Sistema - Salvar e Carregar Bases]] |
+| `ReplicatedStorage/UI/UIStyle` | ModuleScript | Cliente | Estilo de interface aprovado (D-069): cores, fontes, painel, slot, escala automática (da skill `roblox-ui-estilo-usuario`) | [[14 - Projetos/Base Invaders/Sistemas/Sistema - Salvar e Carregar Bases]] |
+| `StarterGui/SaveGui/SaveGuiController` | LocalScript | Cliente | Botão SAVES e janela dos 5 saves (nome, cor, LOAD, SAVE, EDIT, DEL com confirmação) | [[14 - Projetos/Base Invaders/Sistemas/Sistema - Salvar e Carregar Bases]] |
 | `ServerStorage/OldBuildGui_Backup` | Folder | (guardado) | A interface antiga (Panel, Toast, modelos de botão) e o script antigo desligado | idem |
 | `Workspace/VitrineCandidatos` | Folder | (só visual) | 75 modelos candidatos numerados de 1 a 15 por item, sem scripts nem tags | [[14 - Projetos/Base Invaders/Sistemas/Vitrine - Modelos Candidatos]] |
 

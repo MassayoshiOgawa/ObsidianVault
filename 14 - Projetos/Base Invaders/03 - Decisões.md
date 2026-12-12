@@ -3,7 +3,7 @@ tipo: decisões
 status: ativo
 verificacao: n/a
 criado: 2026-12-10
-atualizado: 2026-12-11
+atualizado: 2026-12-12
 resumo: Índice das decisões D-001 em diante do Base Invaders (título, data e onde está o texto completo)
 tags: [roblox, decisões, base-invaders]
 ---
@@ -36,5 +36,8 @@ tags: [roblox, decisões, base-invaders]
 | D-077 | 2026-12-11 | Vida/morte, espectador, saque e vitória vão para a Fase 7B, depois do matchmaking | [[14 - Projetos/Base Invaders/Decisões/Decisões D-061 a D-080\|D-061 a D-080]] |
 | D-078 | 2026-12-11 | Granadas e flashbang vão para a Fase 8 (habilidades); Fase 3 fechada; próximo passo: Fase 5 (salvar bases) | [[14 - Projetos/Base Invaders/Decisões/Decisões D-061 a D-080\|D-061 a D-080]] |
 | D-079 | 2026-12-11 | Ferramenta do Vault e skills do projeto | [[14 - Projetos/Base Invaders/Decisões/Decisões D-061 a D-080\|D-061 a D-080]] |
+| D-080 | 2026-12-12 | Fase 5: regras de salvar e carregar bases (respostas do usuário) | [[14 - Projetos/Base Invaders/Decisões/Decisões D-061 a D-080\|D-061 a D-080]] |
+| D-081 | 2026-12-12 | Fase 5: limite de 5 bases, aba de Saves e regras do carregamento | [[14 - Projetos/Base Invaders/Decisões/Decisões D-081 a D-090\|D-081 a D-090]] |
+| D-082 | 2026-12-12 | Fase 5: como salvar e carregar foi construído | [[14 - Projetos/Base Invaders/Decisões/Decisões D-081 a D-090\|D-081 a D-090]] |
 
 Relacionados: [[14 - Projetos/Base Invaders/05 - Mapa do Projeto]], [[14 - Projetos/Base Invaders/Perguntas e Pendências]]

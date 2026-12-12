@@ -3,7 +3,7 @@ tipo: decisões
 status: ativo
 verificacao: n/a
 criado: 2026-12-11
-atualizado: 2026-12-11
+atualizado: 2026-12-12
 resumo: Perguntas e pendências de decisão do Base Invaders (P-001 em diante): abertas e respondidas
 tags: [roblox, decisões, perguntas, base-invaders]
 ---
@@ -34,3 +34,4 @@ Perguntas que dependem do usuário. **Pergunte só na hora de implementar** o si
 | P-019 | **Português na barra de Tools: causa achada (2026-12-11).** O usuário viu "Excluir" e "Mover" no lugar de `Delete` e `Move`. É a **tradução automática do Roblox** (idioma `pt-br`), não texto nosso. **O usuário desligou a tradução automática em 2026-12-11; falta confirmar que a barra voltou ao inglês.** O que ele desligou: **Use Translated Content** e o português na aba Languages (e a captura automática de texto) nas configurações de localização do jogo no Creator Hub; depois testar de novo. Detalhes em [[12 - Boas Práticas/Idioma dos Jogos (Tudo em Inglês)]]. Restam em português só `Vitrine de Modelos`, o nome do lugar e comentários do `IslandGenerator` **Atualização 2026-12-11: ainda em português no teste do usuário; adiado para antes do lançamento (D-054, Fase 11).** **Atualização 2026-12-11 (D-068):** a barra de Tools do Roblox foi **trocada por uma barra própria** com textos `AutoLocalize = false`; o português não deve mais aparecer. Falta o usuário confirmar |
 | P-020 | ~~Escolher o estilo do ProximityPrompt~~ **Resolvida em 2026-12-11:** o usuário escolheu o nº 13 (Reticle), sem o brilho branco (D-056). Nota: [[12 - Boas Práticas/Estilo do ProximityPrompt (Reticle)]] |
 | P-021 | Faces quase no mesmo plano (0,02 a 0,08 stud) nos moldes do jogo e nos 75 candidatos: limpar (afastar 0,15 a 0,4, como manda a receita) ao trocar os moldes pelos escolhidos? O detector novo (skill roblox-vitrine-modelos) achou 0 pares exatos; os 'quase' são Door 26, TripodTurret 11, Landmine 20, BarbedWireBlock 238 e 891 nos candidatos. Podem piscar só de longe. | Aberta (perguntar na hora de trocar os moldes) |
+| P-022 | Carregar o último save em uso ao entrar: manter como está (carrega sozinho), perguntar ao entrar (Continuar ou Começar uma nova) ou só carregar quando o jogador pedir? Hoje está carregando sozinho (D-082, ideia nova). | Aberta (o usuário quer olhar depois; ver a ideia nova) |

@@ -3,7 +3,7 @@ tipo: roadmap
 status: ativo
 verificacao: n/a
 criado: 2026-12-10
-atualizado: 2026-12-11
+atualizado: 2026-12-12
 resumo: Roteiro linear das fases 0 a 11 até o lançamento, com o próximo passo
 tags: [roblox, roadmap, base-invaders]
 ---
@@ -15,8 +15,8 @@ tags: [roblox, roadmap, base-invaders]
 | Item | Valor |
 |---|---|
 | **Fase atual** | **Fase 5 · Salvar e carregar bases** (Fases 0 a 3 fechadas em 2026-12-11; a Fase 4 espera a partida completa, D-077) |
-| **Próximo passo** | **Fase 5:** salvar a base do jogador (DataStore, chave pelo UserId, limites de tamanho) e carregá-la ao entrar. Depois: **Fase 6 (lobby)**, **Fase 7 (matchmaking e teleporte)** e **Fase 7B (partida completa)**. Ordem do usuário: primeiro montar, salvar, hostear, lobby e matchmaking; as habilidades (granadas etc.) ficam para depois (D-078) |
-| Atualizado em | 2026-12-11 |
+| **Próximo passo** | Fase 5 quase fechada: falta testar com o DataStore real (ligar o acesso às APIs no Studio), sair e voltar, e o usuário validar; depois Fase 5B ou Fase 6 (lobby) |
+| Atualizado em | 2026-12-12 |
 
 ## Como usar e atualizar
 1. **Ao terminar qualquer passo:** marque `[x]`, escreva a data entre parênteses e atualize a tabela "Onde estamos" e o [[14 - Projetos/Base Invaders/01 - Estado Atual]] ([[00 - Guias/05 - Como Atualizar a Documentação]]).
@@ -68,10 +68,10 @@ Objetivo: provar que é divertido **antes** de construir o matchmaking. **Ajuste
 
 ## Fase 5 · Salvar e carregar bases
 Ideia: I-009. Usa o formato de dados definido em 1.1.
-- [ ] Salvar a base do jogador (DataStore; chave pelo UserId; limites de tamanho)
-- [ ] Carregar a base ao entrar e no servidor de ataque
-- [ ] Várias bases salvas por jogador? (decidir); limite de blocos
-- [ ] Proteção contra perda de dados (tentativas, `pcall`, `BindToClose`)
+- [x] Salvar a base do jogador (DataStore; chave pelo UserId; limites de tamanho) *(2026-12-12, feito em 2026-12-12 (D-080, D-081); DataStore real ainda não testado: o Studio está com o acesso às APIs desligado)*
+- [ ] Carregar a base ao entrar e no servidor de ataque *(parcial, 2026-12-12: **ao entrar já carrega** o último save em uso, testado em memória; falta o servidor de ataque carregar a base do defensor, Fase 7)*
+- [x] Várias bases salvas por jogador? (decidir); limite de blocos *(2026-12-12, decidido: 5 saves, com nome e cor (D-081))*
+- [x] Proteção contra perda de dados (tentativas, `pcall`, `BindToClose`) *(2026-12-12, feito: tentativas, pcall, nada é escrito se não leu, BindToClose; BindToClose não testado)*
 - [ ] Testado com sair e voltar; o usuário validou
 
 ---
