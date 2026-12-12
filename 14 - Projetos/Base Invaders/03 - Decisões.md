@@ -46,5 +46,10 @@ tags: [roblox, decisões, base-invaders]
 | D-087 | 2026-12-12 | Fase 7: tempo da partida e o diamante (item valioso) | [[14 - Projetos/Base Invaders/Decisões/Decisões D-081 a D-090\|D-081 a D-090]] |
 | D-088 | 2026-12-12 | Diamante: um por base, fica no chão, limite 1 | [[14 - Projetos/Base Invaders/Decisões/Decisões D-081 a D-090\|D-081 a D-090]] |
 | D-089 | 2026-12-12 | Diamante: invisível ao carregar e volta à posição original se cair no vazio | [[14 - Projetos/Base Invaders/Decisões/Decisões D-081 a D-090\|D-081 a D-090]] |
+| D-090 | 2026-12-12 | Diamante: usar a malha Diamond do Workspace | [[14 - Projetos/Base Invaders/Decisões/Decisões D-081 a D-090\|D-081 a D-090]] |
+| D-091 | 2026-12-12 | Diamante mantém a cor ciana; baús ficam só como conceito | [[14 - Projetos/Base Invaders/Decisões/Decisões D-091 a D-100\|D-091 a D-100]] |
+| D-092 | 2026-12-12 | Place do lobby criado na mesma experiência | [[14 - Projetos/Base Invaders/Decisões/Decisões D-091 a D-100\|D-091 a D-100]] |
+| D-093 | 2026-12-12 | Lobby: tela copiada da imagem de referência, com LOADOUT, só interface | [[14 - Projetos/Base Invaders/Decisões/Decisões D-091 a D-100\|D-091 a D-100]] |
+| D-094 | 2026-12-12 | Lobby: o usuário validou a tela e elogiou a réplica de UI | [[14 - Projetos/Base Invaders/Decisões/Decisões D-091 a D-100\|D-091 a D-100]] |
 
 Relacionados: [[14 - Projetos/Base Invaders/05 - Mapa do Projeto]], [[14 - Projetos/Base Invaders/Perguntas e Pendências]]

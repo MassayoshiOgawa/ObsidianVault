@@ -3,7 +3,7 @@ tipo: índice
 status: ativo
 verificacao: n/a
 criado: 2026-12-11
-atualizado: 2026-12-11
+atualizado: 2026-12-12
 resumo: Lista dos handoffs do Base Invaders (o atual e o histórico)
 tags: [roblox, handoff, índice, base-invaders]
 ---
@@ -17,4 +17,5 @@ O **atual** é [[14 - Projetos/Base Invaders/Handoff/Handoff]] mais a parte 2 [[
 |---|---|---|---|
 | 001 | 2026-12-11 | Primeiro handoff: construção quase fechada (altura e limite por item), regras de câmera, idioma e fluxo do jogador registrados | [[14 - Projetos/Base Invaders/Handoff/Histórico/Handoff 001 - 2026-12-11 1039]] |
 | 002 | 2026-12-11 | Formatos (Shape), treliça e ferramenta Move (com flutuar) prontas; tradução automática desligada; próximo passo: novos tipos de bloco. Tem **parte 2** técnica | [[14 - Projetos/Base Invaders/Handoff/Histórico/Handoff 002 - 2026-12-11 1947]] e [[14 - Projetos/Base Invaders/Handoff/Handoff - Detalhes Técnicos]] |
-| 003 | 2026-12-11 | Fase 1 validada; porta funcional e estilo Reticle do prompt prontos (D-055 a D-058); próximo passo: mina. Tem **parte 2** técnica | atual: [[14 - Projetos/Base Invaders/Handoff/Handoff]] |
+| 003 | 2026-12-11 | Fase 1 validada; porta funcional e estilo Reticle do prompt prontos (D-055 a D-058); próximo passo: mina. Tem **parte 2** técnica | [[14 - Projetos/Base Invaders/Handoff/Histórico/Handoff 003 - 2026-12-12 0249]] |
+| 004 | 2026-12-12 | Fases 2, 3 e 5 fechadas; place do lobby criado e tela do lobby pronta e elogiada (D-093, D-094); próximo passo: dar função ao lobby. Tem **parte 2** técnica | atual: [[14 - Projetos/Base Invaders/Handoff/Handoff]] |

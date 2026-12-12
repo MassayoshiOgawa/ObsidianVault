@@ -29,6 +29,8 @@ Registro de **todos** os sistemas do projeto. Regras para adicionar: [[00 - Guia
 | [[14 - Projetos/Base Invaders/Sistemas/Vitrine de Modelos|Vitrine de Modelos]] | implementado (2026-12-11) | parcial (vista por captura; usuário vai avaliar) | Bloco no Workspace onde o Claude coloca tudo o que cria a pedido do usuário (D-034) |
 | [[14 - Projetos/Base Invaders/Sistemas/Mapa de Código|Mapa de Código]] | ativo (2026-12-11) | lido do Studio | **Consulta:** todo script, remoto, pasta e tag do projeto, com a nota de cada um |
 | [[14 - Projetos/Base Invaders/Sistemas/Sistema - Salvar e Carregar Bases\|Salvar e Carregar Bases]] | implementado (2026-12-12) |  | Salvar e carregar bases (Fase 5): 5 saves por jogador com nome e cor, autosave, DataStore, janela SAVES, portas fechadas e armas recarregadas ao carregar |
+| [[14 - Projetos/Base Invaders/Sistemas/Sistema - Lobby (Tela Inicial)\|Lobby (Tela Inicial)]] | implementado (2026-12-12) |  | Tela do lobby (só interface, sem funções): ATTACK, BUILD BASE, LOADOUT, RANKED, painel da party, lista de jogadores, barra de status; copiada da imagem de referência; hover, intro e layout de celular com abas |
+| [[14 - Projetos/Base Invaders/Sistemas/Mapa de Código - Lobby\|Mapa de Código - Lobby]] | ativo (2026-12-12) |  | Scripts e objetos do place do lobby (placeId 104096778273519): LobbyGui, LobbyBackground, LobbyUIConfig, LobbyUIController |
 
 ## Planejado (ainda não implementado; vindo das ideias)
 Os sistemas abaixo saem das ideias do usuário; nenhum foi pedido ainda. Criar a nota de sistema só quando for implementar ([[00 - Guias/04 - Como Adicionar um Sistema]]).

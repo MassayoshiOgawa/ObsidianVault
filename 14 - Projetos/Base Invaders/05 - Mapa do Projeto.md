@@ -15,7 +15,7 @@ tags: [roblox, roadmap, base-invaders]
 | Item | Valor |
 |---|---|
 | **Fase atual** | **Fase 5 · Salvar e carregar bases** (Fases 0 a 3 fechadas em 2026-12-11; a Fase 4 espera a partida completa, D-077) |
-| **Próximo passo** | Fase 5 concluída e validada pelo usuário (2026-12-12). A próxima etapa o usuário ainda vai escolher: Fase 5B (teste de validação da base), Fase 6 (lobby) ou escolher os modelos da Vitrine para trocar os moldes |
+| **Próximo passo** | Fase 6 (lobby): a tela está pronta só como interface (D-093). Falta o usuário ver e validar, decidir se limpa o place do lobby (cópia das ilhas) e depois dar função aos botões (party, ATTACK, BUILD BASE) |
 | Atualizado em | 2026-12-12 |
 
 ## Como usar e atualizar
@@ -90,7 +90,7 @@ Objetivo: provar que a base salva é **possível e justa** antes de poder ser ho
 Objetivo: o place inicial onde o jogador escolhe o que fazer. Ideias: I-006, I-011.
 - [ ] Place do lobby criado dentro da mesma experiência
 - [-] ~~Mapa do lobby, spawn e visual~~ (cancelado em 2026-12-11, D-039: o lobby é só uma **tela**, o jogador não anda por um mapa)
-- [ ] Interface **JOGAR** (a **tela do lobby**, sem mapa): escolher **atacar** ou **hostear uma base** (inglês, PC e celular)
+- [ ] Interface **JOGAR** (a **tela do lobby**, sem mapa): escolher **atacar** ou **hostear uma base** (inglês, PC e celular) *(parcial, 2026-12-12: **tela pronta só como interface** (D-093), copiada da imagem de referência, com LOADOUT; PC testado, celular testado só no Studio; os botões ainda não fazem nada; [[14 - Projetos/Base Invaders/Sistemas/Sistema - Lobby (Tela Inicial)]])*
 - [ ] **Party**: formar grupo antes de buscar partida ([[12 - Boas Práticas/Um Sistema, Vários Dispositivos (Mobile e PC)]]; usar `Player.PartyId` e `SocialService`)
 - [ ] Ir para a **base própria** e construir (passa pela Fase 1)
 - [ ] Botão "estou pronto" para a base entrar na fila de defesa

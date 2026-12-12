@@ -3,7 +3,7 @@ tipo: referência
 status: ativo
 verificacao: lido diretamente do Studio em 2026-12-11 (lista de scripts, pastas, tags e remotos conferida por código)
 criado: 2026-12-11
-atualizado: 2026-12-11
+atualizado: 2026-12-12
 resumo: Índice de consulta: todo script, remoto, pasta e tag do Base Invaders e a nota de cada um
 tags: [roblox, arquitetura, mapa-de-código, consulta, base-invaders]
 ---
@@ -16,6 +16,7 @@ Divididos por **área**, uma nota por área com a tabela completa (caminho, tipo
 - [[14 - Projetos/Base Invaders/Sistemas/Mapa de Código - Construção]]: BuildServer, módulos `Build*`, ferramentas (Build, Delete, Stretch, Move), interface e a Vitrine
 - [[14 - Projetos/Base Invaders/Sistemas/Mapa de Código - Itens e Combate]]: porta, mina, arame farpado, torreta, lâmpada, estilo do prompt e armas
 - [[14 - Projetos/Base Invaders/Sistemas/Mapa de Código - Mapa e Cenário]]: gerador da ilha, árvores e arbustos
+- [[14 - Projetos/Base Invaders/Sistemas/Mapa de Código - Lobby]]: o place do lobby (placeId 104096778273519), a tela inicial e o script de animação
 
 **Área nova** (salvamento, lobby, matchmaking, partida...): crie `Mapa de Código - <Área>` com a mesma tabela (`vault nova-nota Sistemas "Mapa de Código - <Área>" --tipo referência --resumo ...`) e acrescente a linha acima.
 

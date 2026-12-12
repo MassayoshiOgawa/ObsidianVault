@@ -13,6 +13,10 @@ Linhas que saíram da seção Histórico de [[14 - Projetos/Base Invaders/01 - E
 
 | Data | O que mudou |
 |---|---|
+| 2026-12-12 | Fase 7 esclarecida (D-087): tempo por tamanho (3, 4, 5 min), defensores vencem no tempo, item valioso é o diamante construível (8x8x8, 3 s no prompt, dropado 2x2x2). Ideias I-050 (ranqueado) e I-051 (apostas) |
+| 2026-12-12 | Fase 7 esclarecida (D-086): partida em servidor novo para todos, party de atacantes também até 4, partida com tempo máximo, quem sai conta como morto. P-023 respondida |
+| 2026-12-12 | Fase 6: usuário respondeu as perguntas da party (D-085): amigos constroem juntos no save do líder, party de 4, servidor privado de até 12, líder escolhe o save no servidor privado, partida acaba por morte de todos os atacantes ou saque levado ao spawn. Ideia I-049 (game pass para party de 6) |
+| 2026-12-12 | Fase 6 (lobby) começou: o usuário escolheu lobby em place separado (até 20 jogadores) e partidas e construção em servidores privados para a party (D-084); Fase 5B adiada por ele |
 | 2026-12-12 | Fase 5 validada pelo usuário (D-083): janela de Saves aprovada, carga ao entrar mantida, sair e voltar testado por ele. Próxima etapa: aguardando a decisão do usuário (Fase 5B, lobby ou modelos da Vitrine) |
 | 2026-12-12 | Fase 5 implementada (D-082): janela SAVES com 5 saves (nome e cor), autosave, salvar ao sair, carregar ao entrar; testada em memória no Studio; falta DataStore real e a validação do usuário |
 | 2026-12-12 | Fase 5 (salvar e carregar bases) começou: decisões D-080 e D-081 registradas (5 saves, nome e cor, salvar automático, portas fechadas e armas recarregadas ao carregar) |

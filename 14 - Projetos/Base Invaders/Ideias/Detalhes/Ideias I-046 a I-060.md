@@ -127,3 +127,29 @@ Resumo de todas as ideias (ID, título, status): [[14 - Projetos/Base Invaders/I
 **Descrição:** Uma opção de equilíbrio: quem carrega o diamante anda mais devagar.
 
 **Notas:** 2026-12-12: 2026-12-12: hoje decidido que NÃO fica mais lento. Só anotado como possibilidade para ajustar o equilíbrio. **Não dito:** quanto mais lento.
+
+### I-055 · Riquezas extras na base (baús de recursos), estilo Clash of Clans
+| Campo | Valor |
+|---|---|
+| Status | 💡 ideia |
+| Origem | usuário |
+| Registrada | 2026-12-12 |
+| Concluída | |
+| Relacionada a | Fase 9 · Economia e progressão |
+
+**Descrição:** Os defensores colocam na base outros itens de valor, como baús de riqueza, além do diamante. Como no Clash of Clans, a base mostra seus recursos e o defensor precisa protegê-los de serem roubados ou destruídos. O diamante é o mais precioso; os outros valem menos.
+
+**Notas:** 2026-12-12: 2026-12-12: dito pelo usuário como hipótese. **Não dito:** quantos baús, quanto valem, o que o atacante ganha ao roubar ou destruir, se contam no limite de itens da base, e se roubar só os baús já vale a vitória (hoje a vitória é só o diamante, D-087). 2026-12-12: 2026-12-12: o usuário decidiu deixar só como conceito para mais tarde; as 3 perguntas ficam sem resposta de propósito
+
+### I-056 · Ferramenta para trocar a cor dos objetos
+| Campo | Valor |
+|---|---|
+| Status | 💡 ideia |
+| Origem | usuário |
+| Registrada | 2026-12-12 |
+| Concluída | |
+| Relacionada a | 05 - Mapa do Projeto |
+
+**Descrição:** Uma ferramenta (tool) que muda a cor dos objetos e dos materiais construídos, incluindo variações do diamante.
+
+**Notas:** 2026-12-12: 2026-12-12: só conceito, não fazer agora. Relacionada com as skins do diamante (D-087) e com a cor e material dos itens (I-021). **Não dito:** quais itens aceitam cor, paleta, custo e se é por moeda do jogo.

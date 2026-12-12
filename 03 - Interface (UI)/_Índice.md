@@ -24,3 +24,4 @@ Telas, HUDs, menus e lojas.
 
 ## Prints
 Ver [[13 - Referências Visuais/Prints/UI/_Índice|prints de UI]].
+- [[03 - Interface (UI)/Técnica - Formas Inclinadas e Tela Única]]: copiar uma imagem de referência; paralelogramos, diamante, fontes itálicas, hover e celular (verificado no Studio, 2026-12-12)

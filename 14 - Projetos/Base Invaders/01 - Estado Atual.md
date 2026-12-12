@@ -72,11 +72,11 @@ Projeto novo, no começo: o conceito foi descrito (e mudou para **matchmaking** 
 ## Histórico
 | Data | O que mudou |
 |---|---|
+| 2026-12-12 | Lobby: tela validada e elogiada pelo usuário (D-094); handoff nº 4 feito para continuar o lobby amanhã |
+| 2026-12-12 | Lobby: tela inicial montada no place do lobby, copiada da imagem de referência (D-093), com hover, entrada e layout de celular; só interface. Técnica de UI registrada em 03 - Interface (UI) |
+| 2026-12-12 | Place do lobby criado (placeId 104096778273519, mesma experiência, D-092). Falta: construir a tela do lobby e a party |
+| 2026-12-12 | Diamante usará a malha Diamond do Workspace (D-090, 8x8x8). Ideia I-055: baús de riqueza extras na base, estilo Clash of Clans |
 | 2026-12-12 | Diamante: invisível ao carregar e volta à posição original se cair no vazio (D-089); atenção ao limite de 500 studs de queda do Roblox |
 | 2026-12-12 | Diamante definido (D-088): um por base, limite 1, dropado fica até o fim da partida ou até coletarem. Ideias I-052 a I-054 (passiva do defensor, habilidades por lado, carregador mais lento) |
-| 2026-12-12 | Fase 7 esclarecida (D-087): tempo por tamanho (3, 4, 5 min), defensores vencem no tempo, item valioso é o diamante construível (8x8x8, 3 s no prompt, dropado 2x2x2). Ideias I-050 (ranqueado) e I-051 (apostas) |
-| 2026-12-12 | Fase 7 esclarecida (D-086): partida em servidor novo para todos, party de atacantes também até 4, partida com tempo máximo, quem sai conta como morto. P-023 respondida |
-| 2026-12-12 | Fase 6: usuário respondeu as perguntas da party (D-085): amigos constroem juntos no save do líder, party de 4, servidor privado de até 12, líder escolhe o save no servidor privado, partida acaba por morte de todos os atacantes ou saque levado ao spawn. Ideia I-049 (game pass para party de 6) |
-| 2026-12-12 | Fase 6 (lobby) começou: o usuário escolheu lobby em place separado (até 20 jogadores) e partidas e construção em servidores privados para a party (D-084); Fase 5B adiada por ele |
 
 Linhas mais antigas: [[14 - Projetos/Base Invaders/Histórico/Estado Atual - Histórico]]. Regra: aqui ficam só as 6 últimas.

@@ -3,13 +3,13 @@ tipo: handoff
 status: ativo
 verificacao: parcial (conferido no Studio em 2026-12-11; o Studio é a verdade se divergir)
 projeto: Base Invaders
-numero: 3
+numero: 4
 criado: 2026-12-11
-atualizado: 2026-12-11
+atualizado: 2026-12-12
 resumo: Parte 2 do handoff: mapa dos scripts e remotos do Studio, regras de validação, receitas de teste, armadilhas e fluxo de trabalho
 tags: [roblox, handoff, continuidade, base-invaders, técnico]
 ---
-# Handoff nº 3 · parte 2: detalhes técnicos · Base Invaders
+# Handoff nº 4 · parte 2: detalhes técnicos · Base Invaders
 
 Parte 1 (leia primeiro): [[14 - Projetos/Base Invaders/Handoff/Handoff]]. Esta parte existe para o chat novo **começar a mexer no Studio sem redescobrir nada**. Índice completo de scripts: [[14 - Projetos/Base Invaders/Sistemas/Mapa de Código]]. Se algo aqui divergir do Studio, **vale o Studio**; corrija o Vault.
 
@@ -81,3 +81,11 @@ Medidas em múltiplos de 4 (cada item tem a sua grade) · blocos de construção
 - **Prompt principal** (`ReplicatedStorage/Prompt/PromptConfig` e `PromptTemplate`, `StarterPlayerScripts/PromptClient`): vale para todo `ProximityPrompt` com `Style = Custom`; atributos `PromptScale` e `AccentColor`. Nota: [[12 - Boas Práticas/Estilo do ProximityPrompt (Reticle)]]. Candidatos arquivados em `ServerStorage/PromptStyleCandidates`.
 - **Armadilha de teste:** o prompt só aparece se a peça estiver **na tela**. Com `execute_luau`, fixe a câmera: `cam.CameraType = Scriptable` e `RunService:BindToRenderStep("TestCam", Camera.Value + 1, ...)` (some quando o script termina; recrie a cada chamada). `screen_capture` no Play **não mostra a interface**; confira por `AbsoluteSize`, textos e cores.
 - Teste da porta: item `Door`, `PlaceItem:FireServer("Door", Vector3.new(-98, 6, -14), 0, 2)`; teclas reais com `user_keyboard_input` (keyDown, esperar 150 ms, keyUp).
+
+## 10. Novidades técnicas do handoff nº 4 (2026-12-12)
+- **Atenção:** as seções 7 e 8 acima estão **desatualizadas** (falam de antes da porta, mina, torreta, armas e saves). O estado de verdade está em `vault proximo`, no `05 - Mapa do Projeto` e nos mapas de código: [[14 - Projetos/Base Invaders/Sistemas/Mapa de Código]] (Construção, Itens e Combate, Mapa e Cenário, Lobby).
+- **Saves:** `SaveServer`, `BaseSerializer`, `ReplicatedStorage/Build/SaveConfig`, `ReplicatedStorage/Save/Remotes`, `ServerStorage/RefillWeapons`, `StarterGui/SaveGui`. Formato v1 e chaves do DataStore na nota do sistema. O Studio com acesso às APIs desligado cai num modo de memória. `ReplicatedStorage/UI/UIStyle` é o módulo de estilo D-069.
+- **Lobby (place `104096778273519`):** `StarterGui/LobbyBackground`, `LobbyGui` (`Canvas` 1672x941, `LobbyUIConfig`, `LobbyUIController`). Atributo `ForcePhone` no `LobbyGui` liga o layout de celular para teste no PC. Cada botão grande é `Shadow` + `Content` + `Hit`; ligar funções no `Hit.Activated`.
+- **Duas janelas do Studio:** sempre passar o `studio_id` certo. `open_place` abre um place numa janela vazia.
+- **Armadilhas novas:** `FontWeight.Black` não existe (use `Heavy`); `CanvasGroup` não recortou filhos girados, `Frame` com `ClipsDescendants` sim; um `TextLabel` chamado `Name` não é acessível por `.Name`; `ScrollingFrame.CanvasSize` em Scale é relativo ao pai; o hook do RTK pode condensar a saída de comandos (`rtk bypass <cmd>` se vier vazia ou estranha).
+- **Teste de UI:** `user_mouse_input` com `instance_path` `LocalPlayer.PlayerGui...` para hover e clique; as abas e a rolagem funcionaram.
