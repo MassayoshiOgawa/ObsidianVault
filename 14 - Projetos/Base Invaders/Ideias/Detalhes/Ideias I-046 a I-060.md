@@ -88,3 +88,42 @@ Resumo de todas as ideias (ID, título, status): [[14 - Projetos/Base Invaders/I
 **Descrição:** Os jogadores podem apostar dinheiro do jogo (moedas, não dinheiro real) nas partidas. Exemplo: cada atacante aposta 150 moedas e cada defensor também; quem ganha divide o total igualmente entre os vencedores.
 
 **Notas:** 2026-12-12: 2026-12-12: dito pelo usuário, só moeda do jogo. **Não dito:** valor mínimo e máximo, se é obrigatório ou opcional, o que acontece se os times tiverem tamanhos diferentes, se vale no ranqueado, e como evitar abuso (combinar derrota entre amigos).
+
+### I-052 · Passiva de defensor: pegar o diamante dropado
+| Campo | Valor |
+|---|---|
+| Status | 💡 ideia |
+| Origem | usuário |
+| Registrada | 2026-12-12 |
+| Concluída | |
+| Relacionada a | Fase 8 · Classes e habilidades |
+
+**Descrição:** Uma perk ou passiva em que o defensor pode pegar e ficar com o diamante, mas só o que foi dropado (um atacante o roubou e morreu), nunca o que está posicionado na base.
+
+**Notas:** 2026-12-12: 2026-12-12: dito pelo usuário como ideia de habilidade. Por padrão, só os atacantes pegam o diamante dropado. **Não dito:** o que o defensor faz com o diamante (devolve à base, carrega até onde), e como a passiva é ativada.
+
+### I-053 · Habilidades e passivas exclusivas de defensores e de atacantes
+| Campo | Valor |
+|---|---|
+| Status | 💡 ideia |
+| Origem | usuário |
+| Registrada | 2026-12-12 |
+| Concluída | |
+| Relacionada a | Fase 8 · Classes e habilidades |
+
+**Descrição:** Haverá habilidades e passivas só para defensores e só para atacantes, cada lado com as suas.
+
+**Notas:** 2026-12-12: 2026-12-12: dito pelo usuário, para registrar. Combina com as classes da Fase 8. **Não dito:** quais habilidades, como se obtêm e se trocam.
+
+### I-054 · Carregar o diamante deixa o atacante mais lento
+| Campo | Valor |
+|---|---|
+| Status | 💡 ideia |
+| Origem | usuário |
+| Registrada | 2026-12-12 |
+| Concluída | |
+| Relacionada a | 05 - Mapa do Projeto |
+
+**Descrição:** Uma opção de equilíbrio: quem carrega o diamante anda mais devagar.
+
+**Notas:** 2026-12-12: 2026-12-12: hoje decidido que NÃO fica mais lento. Só anotado como possibilidade para ajustar o equilíbrio. **Não dito:** quanto mais lento.
