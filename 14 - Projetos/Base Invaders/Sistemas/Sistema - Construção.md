@@ -57,8 +57,8 @@ Núcleo sem dispositivo (`BuildGrid`, `BuildState`, `BuildServer`) + dois fluxos
 | `ReplicatedStorage/Build/BuildInput/BuildContext` | InputContext | Cliente | Ação `Place` (botão esquerdo do mouse). A ação `Toggle` (tecla B) foi removida em 2026-12-11 |
 | `ServerScriptService/BuildServer` | Script | Servidor | Valida o pedido e cria o item |
 | `StarterPlayer/StarterPlayerScripts/BuildClient` | LocalScript | Cliente | Fantasma, mira, envio do pedido, fluxo de mouse e de toque, e detecta qual ferramenta está equipada |
-| `StarterGui/BuildGui` | ScreenGui (`ResetOnSpawn=false`) | Cliente | `Panel`, `ToggleButton`, `Toast` e dois modelos de botão, tudo em Scale |
-| `StarterGui/BuildGui/BuildGuiController` | LocalScript | Cliente | Gera os botões de categoria e de item, liga/desliga, toast, composição retrato x paisagem |
+| `StarterGui/BuildGui` | ScreenGui (`ResetOnSpawn=false`) | Cliente | **Refeita em 2026-12-11 (D-068):** tudo criado pelo script; ver [[14 - Projetos/Base Invaders/Sistemas/Construção - Interface]] |
+| `StarterGui/BuildGui/BuildGuiController` | LocalScript | Cliente | Painel com miniaturas 3D, barra de ferramentas própria, aviso (D-068) |
 | `Workspace/PlacedItems` | Folder | Servidor | Itens colocados (cada um com os atributos abaixo) |
 | `Workspace/BuildGhost` | Folder | Cliente (local) | Fantasma; não replica |
 

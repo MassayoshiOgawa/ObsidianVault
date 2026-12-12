@@ -26,7 +26,9 @@ tags: [roblox, arquitetura, mapa-de-código, consulta, base-invaders]
 | `StarterPlayer/StarterPlayerScripts/DeleteClient` | LocalScript | Cliente | Ferramenta Delete: contorno vermelho, clique (PC) ou dois toques (celular) | [[14 - Projetos/Base Invaders/Sistemas/Sistema - Construção]] |
 | `StarterPlayer/StarterPlayerScripts/StretchClient` | LocalScript | Cliente | Ferramenta Stretch: seleção, 6 bolinhas, arrasto ao vivo (mouse e toque), previsão local e envio de `StretchItem` | [[14 - Projetos/Base Invaders/Sistemas/Sistema - Construção]] |
 | `StarterPlayer/StarterPlayerScripts/MoveClient` | LocalScript | Cliente | Ferramenta Move: seleção com contorno azul, setas (modo Move) e anéis (modo Rotate), arrasto com validação local | [[14 - Projetos/Base Invaders/Sistemas/Construção - Ferramenta Mover e Girar]] |
-| `StarterGui/BuildGui/BuildGuiController` | LocalScript | Cliente | Menu de construção (painel vertical à esquerda, aparece com a ferramenta Build), categorias, botões de item, avisos (`Toast`) | [[14 - Projetos/Base Invaders/Sistemas/Sistema - Construção]]; **mostra só as categorias da ferramenta equipada** |
+| `StarterGui/BuildGui/BuildGuiController` | LocalScript | Cliente | **Interface das ferramentas (D-068; visual D-069: cantos quadrados, grafite e amarelo):** painel na borda esquerda com miniaturas 3D (ViewportFrame), abas laterais, etiqueta "2/5", barra de ferramentas própria (teclas 1 a 5, sem a mochila do Roblox), aviso; escala por `UIScale` | [[14 - Projetos/Base Invaders/Sistemas/Construção - Interface]] |
+| `ServerStorage/OldBuildGui_Backup` | Folder | (guardado) | A interface antiga (Panel, Toast, modelos de botão) e o script antigo desligado | idem |
+| `Workspace/VitrineCandidatos` | Folder | (só visual) | 75 modelos candidatos numerados de 1 a 15 por item, sem scripts nem tags | [[14 - Projetos/Base Invaders/Sistemas/Vitrine - Modelos Candidatos]] |
 | `ServerScriptService/DoorServer` | Script | Servidor | Porta funcional: prompts, abrir/fechar, trancar por lado, luz da trava, bloqueia fechar com jogador no vão | [[14 - Projetos/Base Invaders/Sistemas/Sistema - Porta]] |
 | `ReplicatedStorage/Build/DoorConfig` | ModuleScript | Ambos | **Só valores** da porta: ângulo, tempo, teclas, distâncias, textos (inglês), cores da luz | idem |
 | `StarterPlayer/StarterPlayerScripts/DoorClient` | LocalScript | Cliente | Troca só o texto do prompt de trancar para quem está do lado errado | idem |
@@ -61,7 +63,7 @@ O servidor sempre decide; o cliente só envia a intenção (regra geral, D-021).
 - `Workspace/PromptStyleTests` foi **apagada** (2026-12-11) depois da escolha do estilo.
 | Local | O que é |
 |---|---|
-| `ReplicatedStorage/Build/Templates` | **Moldes** clonados ao construir: `Door`, `TripodTurret`, `Landmine`, `BarbedWireBlock`, `Wood`, `Stone`, `Glass`, `BreakableBlock` `Truss` (`TrussPart` escalável, 2x4x2) e os formatos `WoodSlab`, `WoodRamp`, `WoodStairs` (e os mesmos em `Stone` e `Glass`) |
+| `ReplicatedStorage/Build/Templates` | **Moldes** clonados ao construir: `Door`, `TripodTurret`, `Landmine`, `BarbedWireBlock` (modelo 14 da Vitrine, D-070), `Wood`, `Stone`, `Glass`, `BreakableBlock` `Truss` (`TrussPart` escalável, 2x4x2) e os formatos `WoodSlab`, `WoodRamp`, `WoodStairs` (e os mesmos em `Stone` e `Glass`) |
 | `ReplicatedStorage/BaseSizes` | As 3 plataformas de base modelo: `Small` 120x60, `Medium` 180x100, `Big` 220x160 (espessura 1) |
 | `StarterPack/Build`, `Delete`, `Stretch`, `Shape`, `Move` | As 5 ferramentas (Tool sem Handle, atributo `BuildTool`); `Shape` coloca os formatos ([[14 - Projetos/Base Invaders/Sistemas/Construção - Formatos e Ferramenta Shape]]) |
 | `Workspace/PlacedItems` | Itens colocados pelos jogadores (atributos `ItemId`, `OwnerUserId`, `BoxCenter`, `BoxSize`, `GridY`) |

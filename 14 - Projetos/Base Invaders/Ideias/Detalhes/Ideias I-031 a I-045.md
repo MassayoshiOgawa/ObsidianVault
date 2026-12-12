@@ -22,7 +22,7 @@ Resumo de todas as ideias (ID, título, status): [[14 - Projetos/Base Invaders/I
 
 **Descrição:** O jogo precisa de **times** (atacantes e defensores), mas **sem** o sistema antigo de times do Roblox, com a lista de classificação que aparece ao apertar **Tab** (o usuário acha ruim e não quer usar). No lugar, uma **UI própria** ao apertar Tab. O usuário quer decidir **como o jogo detecta quem é defensor e quem é atacante**; esse sistema **tem que ser bem feito**.
 
-**Notas:** 2026-12-11: dito pelo usuário ao implementar a mina (que precisa saber quem é defensor). **Enquanto isso não existe**, a mina trata como defensor o **dono da mina** e quem tiver o atributo `Role = "Defender"` no jogador (D-059). **Não dito:** como se atribui o papel (o dono da base é o defensor? sorteio? lobby?), o que a tela de Tab mostra, se desliga a lista padrão do Roblox (`StarterGui:SetCoreGuiEnabled(PlayerList, false)`).
+**Notas:** 2026-12-11: dito pelo usuário ao implementar a mina (que precisa saber quem é defensor). **Papéis definidos em D-066 (2026-12-11)**: o host é sempre o defensor; o atacante é quem entra pelo matchmaking. **Enquanto isso não existe**, a mina trata como defensor o **dono da mina** e quem tiver o atributo `Role = "Defender"` no jogador (D-059). **Não dito:** como se atribui o papel (o dono da base é o defensor? sorteio? lobby?), o que a tela de Tab mostra, se desliga a lista padrão do Roblox (`StarterGui:SetCoreGuiEnabled(PlayerList, false)`).
 
 ### I-032 · VFX melhor para a explosão da mina
 | Campo | Valor |
@@ -153,3 +153,56 @@ Resumo de todas as ideias (ID, título, status): [[14 - Projetos/Base Invaders/I
 **Descrição:** Criar um **painel no modo de construção** para alterar algumas coisas **só como teste**. Uma das opções é deixar **de dia ou de noite**, para o jogador **ver como a base fica visualmente** nos dois casos.
 
 **Notas:** 2026-12-11: dito pelo usuário. **Não dito:** quais outras opções o painel terá, se o painel aparece junto do painel de itens, se o teste volta sozinho para o dia ao sair do modo de construção (pela D-064, sim).
+
+### I-042 · Mínimo e máximo de atacantes escolhidos pelo host
+| Campo | Valor |
+|---|---|
+| Status | 💡 ideia (futuro) |
+| Origem | usuário |
+| Registrada | 2026-12-11 |
+| Concluída | |
+| Relacionada a | D-066, I-040, I-011 |
+
+**Descrição:** O **host da base** poderá escolher a **quantidade mínima e máxima de jogadores** que quer para atacar a base dele. Os **atacantes** também poderão **filtrar** a quantidade de atacantes das bases que estão procurando.
+
+**Notas:** 2026-12-11: dito pelo usuário, para desenvolver depois. Provavelmente fica nas configurações da base (I-040) e no matchmaking (Fase 7). **Não dito:** os limites permitidos, o que acontece se faltar gente, tempo de espera.
+
+### I-043 · Defensores causam menos dano nos atacantes
+| Campo | Valor |
+|---|---|
+| Status | 💡 ideia |
+| Origem | usuário |
+| Registrada | 2026-12-11 |
+| Concluída | |
+| Relacionada a | D-066, I-004 |
+
+**Descrição:** Os **defensores causam menos dano** nos atacantes, para que **priorizem a arquitetura da base** (armadilhas, torretas, portas) e usem as armas só para **aparecer, dar uns tirinhos e se reposicionar**, um jogo mais **tático**.
+
+**Notas:** 2026-12-11: dito pelo usuário. Tanto atacantes quanto defensores terão **armas para atirar uns nos outros**. **Não dito:** quanto menos dano (percentual), se vale para todas as armas do defensor ou só as de mão, se a torreta (34 por segundo, D-061) também entra.
+
+### I-044 · Skins de blocos e itens
+| Campo | Valor |
+|---|---|
+| Status | 💡 ideia |
+| Origem | usuário |
+| Registrada | 2026-12-11 |
+| Concluída | |
+| Relacionada a | I-039, I-038 |
+
+**Descrição:** Haverá **skins para os blocos e itens da base**, para dar uma diferenciada: **skin de portas, skin de torretas** e coisas parecidas (minas, arames, lâmpadas, blocos).
+
+**Notas:** 2026-12-11: dito pelo usuário. Os 75 modelos candidatos da Vitrine (`Workspace/VitrineCandidatos`) já têm 5 formatos em 3 acabamentos por item e podem servir de ponto de partida. **Não dito:** como se ganha ou compra, se muda só o visual (sem efeito no jogo), se vale para quem vê a base (atacantes) ou só para o dono.
+
+### I-045 · Decorações para a base
+| Campo | Valor |
+|---|---|
+| Status | 💡 ideia |
+| Origem | usuário |
+| Registrada | 2026-12-11 |
+| Concluída | |
+| Relacionada a | I-044 |
+
+**Descrição:** Poder colocar **decorações** na base: **vasos de planta, quadros** e outras coisas do tipo.
+
+**Notas:** 2026-12-11: dito pelo usuário. **Não dito:** se contam no limite de itens da base (D-063), se o atacante pode destruí-las, se ocupam a grade ou ficam soltas, se ganham categoria própria na interface.
+

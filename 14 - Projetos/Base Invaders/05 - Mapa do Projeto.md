@@ -15,7 +15,7 @@ tags: [roblox, roadmap, base-invaders]
 | Item | Valor |
 |---|---|
 | **Fase atual** | **Fase 2 · Itens da base** (Fase 0 concluída em 2026-12-10; **Fase 1 validada pelo usuário em 2026-12-11**) |
-| **Próximo passo** | **Fase 2:** só falta o **usuário testar e validar a fase** (porta, mina, arame, torreta, lâmpada, limites por base). Depois, **Fase 3**: sistema de times (I-031), câmera em primeira pessoa (D-041), armas do atacante |
+| **Próximo passo** | **Fase 2:** porta, mina e arame validados (D-067); falta o usuário confirmar **torreta** (com o interruptor de teste) e lâmpada (agora 11/21/23) para fechar a fase. **Fase 3:** começa pelas **armas, vida/morte/respawn e a câmera em primeira pessoa** (os times e a Tab ficam para depois, D-066) |
 | Atualizado em | 2026-12-11 |
 
 ## Como usar e atualizar
@@ -47,10 +47,10 @@ Objetivo: o que o defensor coloca na base funciona. Ideias: I-003, I-018, I-012,
 ---
 
 ## Fase 3 · Combate e invasão
-- [ ] **Câmera em primeira pessoa travada durante o ataque** (D-041): ao começar o ataque, todos (atacantes e defensor) em primeira pessoa sem poder sair; a terceira pessoa só no modo de construção/preparação. Perguntas P-016 antes de implementar
+- [ ] **Câmera em primeira pessoa travada durante o ataque** (D-041, D-066): entra **junto das armas** (precisa de **animação de puxar a arma**); atacantes e defensores têm armas e atiram entre si (defensor com menos dano, I-043); a terceira pessoa só no modo de construção. Perguntas P-016 antes de implementar
 Objetivo: atacar e defender é jogável. Ideias: I-004, I-005, I-007.
-- [ ] **Sistema de times: decidir como o jogo detecta defensor e atacante** e fazer uma **tela de Tab própria** (sem a lista padrão do Roblox); tem que ser bem feito (I-031, D-059). A mina já usa o dono + atributo `Role` até lá
-- [ ] Armas do atacante (quais, dano, munição) e **vida/morte/respawn**
+- [ ] **Sistema de times**: papéis decididos em D-066 (host = defensor; atacante vem do matchmaking); a **detecção real** liga com o lobby e o matchmaking (Fases 6 e 7); a **tela de Tab própria** (I-031) fica para **depois de finalizar o projeto**. Até lá vale o provisório (dono e atributo `Role`)
+- [ ] **Armas** (de atacantes **e** defensores; câmera em primeira pessoa junto), dano, munição e **vida/morte/respawn** (sem regeneração, I-033; skins pré-definidas, I-039)
 - [ ] Granadas e **flashbang** (I-005)
 - [ ] **Anti-exploit**: tudo que causa dano é validado no servidor ([[12 - Boas Práticas/Segurança e Anti-Exploit]])
 - [ ] **Saque**: definir o que se procura nas bases e a recompensa (P-004, I-007); implementar

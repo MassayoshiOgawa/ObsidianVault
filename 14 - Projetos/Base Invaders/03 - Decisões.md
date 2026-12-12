@@ -80,5 +80,10 @@ tags: [roblox, decisões, base-invaders]
 | D-063 | 2026-12-11 | Limite dos itens especiais por base (tamanho da base), contador no botão, remover devolve | [[14 - Projetos/Base Invaders/Decisões/Decisões D-061 a D-080\|D-061 a D-080]] |
 | D-064 | 2026-12-11 | Construção sempre de dia; dia/noite do ataque nas configurações da base antes de hostear | [[14 - Projetos/Base Invaders/Decisões/Decisões D-061 a D-080\|D-061 a D-080]] |
 | D-065 | 2026-12-11 | Botão Dia/Noite removido do jogo; volta nas configurações da base (I-040) e no painel de teste (I-041) | [[14 - Projetos/Base Invaders/Decisões/Decisões D-061 a D-080\|D-061 a D-080]] |
+| D-066 | 2026-12-11 | Host é sempre o defensor, atacante vem do matchmaking; Tab e câmera em primeira pessoa depois, a câmera junto das armas | [[14 - Projetos/Base Invaders/Decisões/Decisões D-061 a D-080\|D-061 a D-080]] |
+| D-067 | 2026-12-11 | Fase 2: porta, mina e arame validados; +5 lâmpadas por base; interruptor de teste do dono como atacante | [[14 - Projetos/Base Invaders/Decisões/Decisões D-061 a D-080\|D-061 a D-080]] |
+| D-068 | 2026-12-11 | Revamp da interface das ferramentas: miniaturas 3D, barra de ferramentas própria, aviso | [[14 - Projetos/Base Invaders/Decisões/Decisões D-061 a D-080\|D-061 a D-080]] |
+| D-069 | 2026-12-11 | Visual novo da interface: cantos quadrados, grafite e amarelo, abas laterais, barra tipo inventário | [[14 - Projetos/Base Invaders/Decisões/Decisões D-061 a D-080\|D-061 a D-080]] |
+| D-070 | 2026-12-11 | Torreta aprovada; arame farpado passa a usar o modelo 14 da Vitrine | [[14 - Projetos/Base Invaders/Decisões/Decisões D-061 a D-080\|D-061 a D-080]] |
 
 Relacionados: [[14 - Projetos/Base Invaders/05 - Mapa do Projeto]], [[14 - Projetos/Base Invaders/Perguntas e Pendências]]

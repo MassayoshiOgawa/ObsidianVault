@@ -57,6 +57,10 @@ Legenda: 💡 ideia · 📌 planejada · 🛠️ em andamento · ✅ feita · �
 | I-039 | Skins pré-definidas para atacantes e defensores na partida (evitar skin preta invisível no escuro) | 💡 ideia | 2026-12-11 | |
 | I-040 | Configurações globais da base antes de hostear (incluindo dia ou noite do ataque) | 💡 ideia (futuro) | 2026-12-11 | |
 | I-041 | Painel de teste no modo de construção (incluindo ver a base de dia ou de noite) | 💡 ideia | 2026-12-11 | |
+| I-042 | O host define o mínimo e o máximo de atacantes; atacantes filtram partidas por quantidade | 💡 ideia (futuro) | 2026-12-11 | |
+| I-043 | Defensores causam menos dano nos atacantes (jogo tático: aparecer, dar tiros, reposicionar) | 💡 ideia | 2026-12-11 | |
+| I-044 | Skins de blocos e itens (portas, torretas, etc.) para diferenciar | 💡 ideia | 2026-12-11 | |
+| I-045 | Decorações para a base (vasos de planta, quadros, etc.) | 💡 ideia | 2026-12-11 | |
 
 ## Detalhes
 O texto completo de cada ideia fica em `Ideias/Detalhes/` (**15 ideias por arquivo**). **Ao registrar:** (1) linha nova na tabela acima; (2) bloco `### I-xxx · título` no arquivo da faixa do ID (crie `Ideias I-031 a I-045` quando passar de I-030, e assim por diante). Hoje: [[14 - Projetos/Base Invaders/Ideias/Detalhes/Ideias I-001 a I-015]] · [[14 - Projetos/Base Invaders/Ideias/Detalhes/Ideias I-016 a I-030]] · [[14 - Projetos/Base Invaders/Ideias/Detalhes/Ideias I-031 a I-045]].

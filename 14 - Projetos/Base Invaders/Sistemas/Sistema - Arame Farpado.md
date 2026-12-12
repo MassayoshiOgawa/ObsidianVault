@@ -19,7 +19,8 @@ Passo da Fase 2 do [[14 - Projetos/Base Invaders/05 - Mapa do Projeto]]. Decisã
 - Assim que entra, já **fica lento e leva o primeiro tique**; ao sair, a **velocidade volta ao normal na hora**.
 
 ## Como funciona
-- As 138 peças do molde `Templates/BarbedWireBlock` têm `CanCollide = false` (mas continuam selecionáveis pelas ferramentas Delete e Move).
+- **Modelo (D-070):** desde 2026-12-11 o molde é o **modelo 14 da Vitrine** (tela de alambrado militar escura, 60 peças; o antigo de 138 peças está em `ServerStorage/OldTemplates_Backup`). Como ele é fino, o item `BarbedWireBlock` em `BuildConfig` tem `Footprint = Vector3.new(4, 4, 1)`, e a caixa continua 4x4x1.
+- As peças do molde (antes 138) têm `CanCollide = false` (mas continuam selecionáveis pelas ferramentas Delete e Move).
 - `WireServer` (Script) roda a cada 0,1 s: para cada jogador vivo, vê se alguma parte do corpo está dentro da **caixa** (`BoxCenter` e `BoxSize`, já girada) de algum `BarbedWireBlock` em `PlacedItems`. Entrou: guarda a velocidade normal e põe `WalkSpeed x 0,3`; sai (ou morre): devolve a velocidade.
 - Dano: `Humanoid:TakeDamage(5)`, o primeiro ao entrar e depois a cada 1 s (o intervalo vale também para quem entra e sai rápido, para não dar dano em dobro). Defensor (dono ou `Role = "Defender"`, via `MineBlast.isDefender`) leva x0,25.
 - A caixa inteira vale, não só os fios: passar entre os fios também conta.

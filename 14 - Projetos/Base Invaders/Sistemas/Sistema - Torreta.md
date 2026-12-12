@@ -32,5 +32,8 @@ Giro 51,3°/s (esperado 51,4) · **dono** parado 9 s na frente: 0 de dano · **a
 ## Não dito (escolhas minhas, confirmar)
 Alcance 80; cone de ±10°; perde o alvo em 1 s; o cano **só gira na horizontal** (não inclina para cima nem para baixo); sem espalhamento nos tiros; sem som, sem faíscas, sem munição nem superaquecimento (tiro infinito); o dono e os defensores nunca são atingidos; **só mira jogadores** (não derruba bloco nem mina); uma torreta não vê a outra; vários atacantes: pega o primeiro que achar.
 
+## Interruptor de teste (D-067)
+O dono conta como defensor, então sozinho no Studio a torreta o ignora. O atributo **`TestOwnerIsAttacker`** em `ReplicatedStorage` (hoje **ligado**) faz o dono contar como atacante na torreta, na mina e no arame (`MineBlast.isDefender`). Teste com ele ligado: a torreta travou no dono e ele morreu 3 s depois do primeiro dano. **Desligue antes de jogar de verdade.**
+
 ## Pendências
 Sons (I-034), variação de ângulo fixo (I-035), inclinar o cano, muzzle flash, limite por jogador (P-017), teste no celular, visual conferido pelo usuário. Ao colocar, a grade é de 4 em X e Z (ex.: x -126 funcionou, -128 não).
