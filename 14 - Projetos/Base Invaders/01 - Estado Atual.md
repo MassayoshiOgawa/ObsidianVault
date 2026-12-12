@@ -72,11 +72,11 @@ Projeto novo, no começo: o conceito foi descrito (e mudou para **matchmaking** 
 ## Histórico
 | Data | O que mudou |
 |---|---|
+| 2026-12-11 | D-073: botão de trocar de colega ao espectar; defensores perdem se todos morrem ou se um atacante leva o objeto valioso para fora da base |
+| 2026-12-11 | D-072: defensor morto vira espectador, espectador vê pelo colega, time morto = câmera livre atravessando blocos; teste de validação em 1ª pessoa; números das armas de amostra |
+| 2026-12-11 | **Commit 3958cc9 no GitHub.** Fase 3 respondida (D-071): só pistola e rifle, 100 de vida, morreu = espectador, sistema de partida no fim (Fase 7); ideia I-046 (arsenal) |
 | 2026-12-11 | **Torreta aprovada pelo usuário; arame farpado com o modelo 14 da Vitrine (D-070);** ideias I-044 (skins) e I-045 (decorações) registradas |
 | 2026-12-11 | **Visual novo da interface das ferramentas (D-069):** cantos quadrados, grafite e amarelo, painel na borda esquerda com abas laterais, barra tipo inventário com ícones desenhados. Testado no Play (PC) e **aprovado pelo usuário**; falta testar no celular |
 | 2026-12-11 | **75 modelos candidatos na Vitrine** (`Workspace/VitrineCandidatos`): 15 portas, torretas, minas, arames e lâmpadas (sem luz), numerados; z-fighting 0. Falta o usuário escolher os modelos principais |
-| 2026-12-11 | **Interface das ferramentas refeita (D-068):** painel com miniaturas 3D sem texto, abas, selo "2/5", barra de ferramentas própria (teclas 1 a 5) no lugar da mochila do Roblox, aviso em pílula, escala por `UIScale`. Interface antiga em `ServerStorage/OldBuildGui_Backup`. Falta o usuário ver o visual e testar no celular |
-| 2026-12-11 | **Fase 2 quase validada (D-067):** porta, mina e arame ok; lâmpadas subiram para 11/21/23; interruptor `TestOwnerIsAttacker` (ligado) para testar a torreta sozinho. Falta o usuário confirmar a torreta e a lâmpada |
-| 2026-12-11 | **Papéis decididos (D-066):** o host da base é sempre o defensor e o atacante vem do matchmaking; Tab e câmera em primeira pessoa ficam para depois (a câmera junto das armas). Ideias novas: I-042 (mínimo e máximo de atacantes), I-043 (defensor com menos dano). Contador da treliça corrigido (limite por base, 10) |
 
 Linhas mais antigas: [[14 - Projetos/Base Invaders/Histórico/Estado Atual - Histórico]]. Regra: aqui ficam só as 6 últimas.

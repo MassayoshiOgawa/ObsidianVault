@@ -85,5 +85,8 @@ tags: [roblox, decisões, base-invaders]
 | D-068 | 2026-12-11 | Revamp da interface das ferramentas: miniaturas 3D, barra de ferramentas própria, aviso | [[14 - Projetos/Base Invaders/Decisões/Decisões D-061 a D-080\|D-061 a D-080]] |
 | D-069 | 2026-12-11 | Visual novo da interface: cantos quadrados, grafite e amarelo, abas laterais, barra tipo inventário | [[14 - Projetos/Base Invaders/Decisões/Decisões D-061 a D-080\|D-061 a D-080]] |
 | D-070 | 2026-12-11 | Torreta aprovada; arame farpado passa a usar o modelo 14 da Vitrine | [[14 - Projetos/Base Invaders/Decisões/Decisões D-061 a D-080\|D-061 a D-080]] |
+| D-071 | 2026-12-11 | Fase 3: só pistola e rifle; 100 de vida sem regeneração; morreu = espectador; vitória quando todos os atacantes morrem; sistema de partida no final; 1ª pessoa só braços e arma | [[14 - Projetos/Base Invaders/Decisões/Decisões D-061 a D-080\|D-061 a D-080]] |
+| D-072 | 2026-12-11 | Defensor morto também espectador; espectador vê pelo colega, time todo morto = câmera livre atravessando blocos; teste de validação em 1ª pessoa; números das armas de amostra | [[14 - Projetos/Base Invaders/Decisões/Decisões D-061 a D-080\|D-061 a D-080]] |
+| D-073 | 2026-12-11 | Botão de trocar de colega ao espectar; defensores perdem se todos morrem ou se um atacante leva o objeto valioso para fora da base | [[14 - Projetos/Base Invaders/Decisões/Decisões D-061 a D-080\|D-061 a D-080]] |
 
 Relacionados: [[14 - Projetos/Base Invaders/05 - Mapa do Projeto]], [[14 - Projetos/Base Invaders/Perguntas e Pendências]]

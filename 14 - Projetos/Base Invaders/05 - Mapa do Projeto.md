@@ -50,11 +50,11 @@ Objetivo: o que o defensor coloca na base funciona. Ideias: I-003, I-018, I-012,
 - [ ] **Câmera em primeira pessoa travada durante o ataque** (D-041, D-066): entra **junto das armas** (precisa de **animação de puxar a arma**); atacantes e defensores têm armas e atiram entre si (defensor com menos dano, I-043); a terceira pessoa só no modo de construção. Perguntas P-016 antes de implementar
 Objetivo: atacar e defender é jogável. Ideias: I-004, I-005, I-007.
 - [ ] **Sistema de times**: papéis decididos em D-066 (host = defensor; atacante vem do matchmaking); a **detecção real** liga com o lobby e o matchmaking (Fases 6 e 7); a **tela de Tab própria** (I-031) fica para **depois de finalizar o projeto**. Até lá vale o provisório (dono e atributo `Role`)
-- [ ] **Armas** (de atacantes **e** defensores; câmera em primeira pessoa junto), dano, munição e **vida/morte/respawn** (sem regeneração, I-033; skins pré-definidas, I-039)
+- [ ] **Armas** (D-071: **só pistola e rifle** por enquanto; atacantes **e** defensores; câmera em primeira pessoa junto, **só braços e arma**), dano, munição e **vida/morte** (100 de vida; morreu = espectador) (sem regeneração, I-033; skins pré-definidas, I-039)
 - [ ] Granadas e **flashbang** (I-005)
 - [ ] **Anti-exploit**: tudo que causa dano é validado no servidor ([[12 - Boas Práticas/Segurança e Anti-Exploit]])
-- [ ] **Saque**: definir o que se procura nas bases e a recompensa (P-004, I-007); implementar
-- [ ] Condições de vitória e derrota da invasão, e fim da partida
+- [ ] **Saque / objetivo** (D-073): os atacantes invadem para pegar **algo especial** e levar para **fora da base**; ao conseguir, a partida acaba e eles ganham. Definir o objeto, como se carrega e a recompensa (P-004, I-007); implementar
+- [ ] Condições de vitória e derrota da invasão, e fim da partida (**versão simples agora**; o sistema de partida completo vai na Fase 7, D-071; **espectador** pelo colega com botão de trocar, **câmera livre** se o time todo morrer, D-072 e D-073; os defensores perdem se todos morrerem ou se levarem o objeto para fora)
 - [ ] Testado e validado
 
 ---
@@ -107,6 +107,7 @@ Objetivo: parear atacantes com uma base que se defende. Ideias: I-010, I-011.
 - [ ] Parear e criar o servidor da partida (**servidor reservado**)
 - [ ] **Teleportar a party inteira** numa chamada só, mantendo o grupo no mesmo time
 - [ ] Carregar a base do defensor no servidor de ataque (usa Fase 5)
+- [ ] **Sistema de partida bem feito (D-071):** morreu vira **espectador**; quando **todos os atacantes morrem** aparece a **cena de vitória com recompensas**; fim da partida; condições de derrota
 - [ ] Voltar ao lobby ao terminar; pontuação e recompensas
 - [ ] Tratar falhas: jogador sai, fila vazia, teleporte que falha
 - [ ] Testado com vários jogadores (Party Simulator e teste real); o usuário validou
