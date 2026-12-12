@@ -39,5 +39,9 @@ tags: [roblox, decisões, base-invaders]
 | D-080 | 2026-12-12 | Fase 5: regras de salvar e carregar bases (respostas do usuário) | [[14 - Projetos/Base Invaders/Decisões/Decisões D-061 a D-080\|D-061 a D-080]] |
 | D-081 | 2026-12-12 | Fase 5: limite de 5 bases, aba de Saves e regras do carregamento | [[14 - Projetos/Base Invaders/Decisões/Decisões D-081 a D-090\|D-081 a D-090]] |
 | D-082 | 2026-12-12 | Fase 5: como salvar e carregar foi construído | [[14 - Projetos/Base Invaders/Decisões/Decisões D-081 a D-090\|D-081 a D-090]] |
+| D-083 | 2026-12-12 | Fase 5 validada pelo usuário | [[14 - Projetos/Base Invaders/Decisões/Decisões D-081 a D-090\|D-081 a D-090]] |
+| D-084 | 2026-12-12 | Fase 6: lobby em um place separado, partidas em servidores privados | [[14 - Projetos/Base Invaders/Decisões/Decisões D-081 a D-090\|D-081 a D-090]] |
+| D-085 | 2026-12-12 | Fase 6 e 7: party, servidor privado e fim da partida (respostas do usuário) | [[14 - Projetos/Base Invaders/Decisões/Decisões D-081 a D-090\|D-081 a D-090]] |
+| D-086 | 2026-12-12 | Fase 7: servidor da partida, limites e saída no meio | [[14 - Projetos/Base Invaders/Decisões/Decisões D-081 a D-090\|D-081 a D-090]] |
 
 Relacionados: [[14 - Projetos/Base Invaders/05 - Mapa do Projeto]], [[14 - Projetos/Base Invaders/Perguntas e Pendências]]

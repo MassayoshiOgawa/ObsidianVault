@@ -13,6 +13,10 @@ Linhas que saíram da seção Histórico de [[14 - Projetos/Base Invaders/01 - E
 
 | Data | O que mudou |
 |---|---|
+| 2026-12-11 | Ferramenta do Vault (comando `vault`, guia 11) e 4 skills do projeto criadas, instaladas e testadas (D-079): vault-roblox, roblox-implementar-testar, roblox-vitrine-modelos (lugar livre na Vitrine, detector de z-fighting) e roblox-ui-estilo-usuario (módulo UIStyle). Vault reorganizado: índice de decisões compactado, Mapa de Código e Construção divididos. P-021 aberta (faces 'quase' nos moldes) |
+| 2026-12-11 | **D-078:** granadas e flashbang vão para a Fase 8; **Fase 3 fechada**; próxima fase: **Fase 5 (salvar e carregar bases)** |
+| 2026-12-11 | **D-076 e D-077:** mira aprovada; visual das armas fica para o polimento; vida/morte, espectador, saque e vitória vão para a nova Fase 7B (depois do matchmaking) |
+| 2026-12-11 | **Mira (D-075):** círculo 20% menor, sem ponto central; qualquer parte do corpo no círculo atira no centro da parte mais coberta; 6 bonecos de teste na base pequena |
 | 2026-12-11 | **Armas (D-074):** pistola e rifle (J, K, L), 1ª pessoa com braços e arma, tiro automático com círculo no centro, recarga, 100 de vida sem regeneração; testado no Play com boneco. Falta: espectador, vitória/derrota, 2 jogadores, celular |
 | 2026-12-11 | D-073: botão de trocar de colega ao espectar; defensores perdem se todos morrem ou se um atacante leva o objeto valioso para fora da base |
 | 2026-12-11 | D-072: defensor morto vira espectador, espectador vê pelo colega, time morto = câmera livre atravessando blocos; teste de validação em 1ª pessoa; números das armas de amostra |

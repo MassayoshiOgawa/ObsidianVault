@@ -64,6 +64,7 @@ Legenda: 💡 ideia · 📌 planejada · 🛠️ em andamento · ✅ feita · �
 | I-046 | Arsenal customizável: vários tipos de arma, equipamentos e loadouts (hoje só pistola e rifle) | 💡 ideia (futuro) | 2026-12-11 | |
 | I-047 | Animações de saque das armas como no CS2 (pistola = Desert Eagle, rifle = AK-47) | 💡 ideia | 2026-12-11 | |
 | I-048 | Ao entrar, carregar o último save em uso | 💡 ideia | 2026-12-12 |  |
+| I-049 | Game pass para aumentar a party de 4 para 6 jogadores | 💡 ideia | 2026-12-12 |  |
 
 ## Detalhes
 O texto completo de cada ideia fica em `Ideias/Detalhes/` (**15 ideias por arquivo**). **Ao registrar:** (1) linha nova na tabela acima; (2) bloco `### I-xxx · título` no arquivo da faixa do ID (crie `Ideias I-031 a I-045` quando passar de I-030, e assim por diante). Hoje: [[14 - Projetos/Base Invaders/Ideias/Detalhes/Ideias I-001 a I-015]] · [[14 - Projetos/Base Invaders/Ideias/Detalhes/Ideias I-016 a I-030]] · [[14 - Projetos/Base Invaders/Ideias/Detalhes/Ideias I-031 a I-045]] · [[14 - Projetos/Base Invaders/Ideias/Detalhes/Ideias I-046 a I-060]].

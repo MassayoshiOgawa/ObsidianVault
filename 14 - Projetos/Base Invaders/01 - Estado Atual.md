@@ -72,11 +72,11 @@ Projeto novo, no começo: o conceito foi descrito (e mudou para **matchmaking** 
 ## Histórico
 | Data | O que mudou |
 |---|---|
+| 2026-12-12 | Fase 7 esclarecida (D-086): partida em servidor novo para todos, party de atacantes também até 4, partida com tempo máximo, quem sai conta como morto. P-023 respondida |
+| 2026-12-12 | Fase 6: usuário respondeu as perguntas da party (D-085): amigos constroem juntos no save do líder, party de 4, servidor privado de até 12, líder escolhe o save no servidor privado, partida acaba por morte de todos os atacantes ou saque levado ao spawn. Ideia I-049 (game pass para party de 6) |
+| 2026-12-12 | Fase 6 (lobby) começou: o usuário escolheu lobby em place separado (até 20 jogadores) e partidas e construção em servidores privados para a party (D-084); Fase 5B adiada por ele |
+| 2026-12-12 | Fase 5 validada pelo usuário (D-083): janela de Saves aprovada, carga ao entrar mantida, sair e voltar testado por ele. Próxima etapa: aguardando a decisão do usuário (Fase 5B, lobby ou modelos da Vitrine) |
 | 2026-12-12 | Fase 5 implementada (D-082): janela SAVES com 5 saves (nome e cor), autosave, salvar ao sair, carregar ao entrar; testada em memória no Studio; falta DataStore real e a validação do usuário |
 | 2026-12-12 | Fase 5 (salvar e carregar bases) começou: decisões D-080 e D-081 registradas (5 saves, nome e cor, salvar automático, portas fechadas e armas recarregadas ao carregar) |
-| 2026-12-11 | Ferramenta do Vault (comando `vault`, guia 11) e 4 skills do projeto criadas, instaladas e testadas (D-079): vault-roblox, roblox-implementar-testar, roblox-vitrine-modelos (lugar livre na Vitrine, detector de z-fighting) e roblox-ui-estilo-usuario (módulo UIStyle). Vault reorganizado: índice de decisões compactado, Mapa de Código e Construção divididos. P-021 aberta (faces 'quase' nos moldes) |
-| 2026-12-11 | **D-078:** granadas e flashbang vão para a Fase 8; **Fase 3 fechada**; próxima fase: **Fase 5 (salvar e carregar bases)** |
-| 2026-12-11 | **D-076 e D-077:** mira aprovada; visual das armas fica para o polimento; vida/morte, espectador, saque e vitória vão para a nova Fase 7B (depois do matchmaking) |
-| 2026-12-11 | **Mira (D-075):** círculo 20% menor, sem ponto central; qualquer parte do corpo no círculo atira no centro da parte mais coberta; 6 bonecos de teste na base pequena |
 
 Linhas mais antigas: [[14 - Projetos/Base Invaders/Histórico/Estado Atual - Histórico]]. Regra: aqui ficam só as 6 últimas.

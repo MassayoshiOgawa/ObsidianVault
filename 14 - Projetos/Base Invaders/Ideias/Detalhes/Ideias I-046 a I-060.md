@@ -48,4 +48,17 @@ Resumo de todas as ideias (ID, título, status): [[14 - Projetos/Base Invaders/I
 
 **Descrição:** Ao entrar no jogo, a base volta sozinha com o último save que o jogador estava usando, em vez de começar com a plataforma vazia.
 
-**Notas:** 2026-12-12: 2026-12-12: o usuário achou a ideia interessante e pediu para anotar como ideia, para olharmos depois. **Atenção:** eu já tinha implementado isso como escolha minha na Fase 5 (D-082), antes de ele pedir para só anotar; hoje o jogo carrega o último save em uso ao entrar. **Não dito:** se ele quer manter assim, ou perguntar ao entrar (Continuar ou Começar uma nova), ou só carregar quando o jogador pedir. Decidir na próxima conversa; se ele não quiser, é só desligar a carga automática no `SaveServer` (a chamada a `loadSlot` em `onPlayer`).
+**Notas:** 2026-12-12: 2026-12-12: o usuário achou a ideia interessante e pediu para anotar como ideia, para olharmos depois. **Atenção:** eu já tinha implementado isso como escolha minha na Fase 5 (D-082), antes de ele pedir para só anotar; hoje o jogo carrega o último save em uso ao entrar. **Não dito:** se ele quer manter assim, ou perguntar ao entrar (Continuar ou Começar uma nova), ou só carregar quando o jogador pedir. Decidir na próxima conversa; se ele não quiser, é só desligar a carga automática no `SaveServer` (a chamada a `loadSlot` em `onPlayer`). 2026-12-12: 2026-12-12: o usuário decidiu manter ligado por enquanto (está implementado); a pergunta P-022 segue aberta para decidir melhor depois
+
+### I-049 · Game pass para aumentar a party de 4 para 6 jogadores
+| Campo | Valor |
+|---|---|
+| Status | 💡 ideia |
+| Origem | usuário |
+| Registrada | 2026-12-12 |
+| Concluída | |
+| Relacionada a | 05 - Mapa do Projeto |
+
+**Descrição:** Uma game pass que aumenta o tamanho da party de 4 (padrão) para 6 jogadores. Com a game pass nos dois lados, o servidor privado chega a 12 jogadores (6 defensores e 6 atacantes).
+
+**Notas:** 2026-12-12: 2026-12-12: dito pelo usuário; para salvar como ideia, não é para implementar agora. **Não dito:** preço, se vale só para quem compra ou para a party inteira dele, se o líder precisa ter a game pass, e como o limite de itens da base se comporta com 6 construtores (decidido: continua o da base).

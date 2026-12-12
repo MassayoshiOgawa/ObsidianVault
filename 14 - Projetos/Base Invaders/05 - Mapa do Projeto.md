@@ -15,7 +15,7 @@ tags: [roblox, roadmap, base-invaders]
 | Item | Valor |
 |---|---|
 | **Fase atual** | **Fase 5 · Salvar e carregar bases** (Fases 0 a 3 fechadas em 2026-12-11; a Fase 4 espera a partida completa, D-077) |
-| **Próximo passo** | Fase 5 quase fechada: falta testar com o DataStore real (ligar o acesso às APIs no Studio), sair e voltar, e o usuário validar; depois Fase 5B ou Fase 6 (lobby) |
+| **Próximo passo** | Fase 5 concluída e validada pelo usuário (2026-12-12). A próxima etapa o usuário ainda vai escolher: Fase 5B (teste de validação da base), Fase 6 (lobby) ou escolher os modelos da Vitrine para trocar os moldes |
 | Atualizado em | 2026-12-12 |
 
 ## Como usar e atualizar
@@ -69,10 +69,10 @@ Objetivo: provar que é divertido **antes** de construir o matchmaking. **Ajuste
 ## Fase 5 · Salvar e carregar bases
 Ideia: I-009. Usa o formato de dados definido em 1.1.
 - [x] Salvar a base do jogador (DataStore; chave pelo UserId; limites de tamanho) *(2026-12-12, feito em 2026-12-12 (D-080, D-081); DataStore real ainda não testado: o Studio está com o acesso às APIs desligado)*
-- [ ] Carregar a base ao entrar e no servidor de ataque *(parcial, 2026-12-12: **ao entrar já carrega** o último save em uso, testado em memória; falta o servidor de ataque carregar a base do defensor, Fase 7)*
+- [-] Carregar a base ao entrar e no servidor de ataque *(parcial, 2026-12-12: **ao entrar já carrega** o último save em uso, testado em memória; falta o servidor de ataque carregar a base do defensor, Fase 7)* *(2026-12-12, ao entrar carrega o último save em uso (mantido pelo usuário, I-048); servidor de ataque na Fase 7)*
 - [x] Várias bases salvas por jogador? (decidir); limite de blocos *(2026-12-12, decidido: 5 saves, com nome e cor (D-081))*
 - [x] Proteção contra perda de dados (tentativas, `pcall`, `BindToClose`) *(2026-12-12, feito: tentativas, pcall, nada é escrito se não leu, BindToClose; BindToClose não testado)*
-- [ ] Testado com sair e voltar; o usuário validou
+- [x] Testado com sair e voltar; o usuário validou *(2026-12-12, o usuário testou e validou em 2026-12-12: funciona perfeitamente)*
 
 ---
 
