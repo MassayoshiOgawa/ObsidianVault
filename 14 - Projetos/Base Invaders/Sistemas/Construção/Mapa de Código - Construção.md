@@ -40,3 +40,13 @@ Parte de [[14 - Projetos/Base Invaders/Sistemas/Mapa de Código]] (dividido por 
 Relacionados: [[14 - Projetos/Base Invaders/Sistemas/Mapa de Código]]
 
 - **Travas do teste (D-128):** `BuildServer` ignora colocar, apagar, esticar, mover e girar enquanto o jogador tem o atributo `InBaseTest`.
+
+## Famílias de blocos, sem Shapes e sem lajes (D-147)
+- `BuildConfig`: a categoria `Shapes` não tem mais aba nem ferramenta; rampas e escadas (`WoodRamp`, `WoodStairs`, e as de pedra e vidro) têm `Category = "Shapes"` e `Family = "<bloco>"`. As 3 lajes e o campo de uso `HalfSnap` saíram dos itens; os moldes `*Slab` e a ferramenta `Shape` foram apagados.
+- `BuildState`: `familyId`, `getFamily`, `setFamily` e `familyMembers(headId)`; trocar de aba ou de ferramenta fecha a família. Evento novo `"family"`.
+- `BuildGuiController`: `TOOL_ORDER` com 4 ferramentas; clicar num bloco que tem variantes abre a família (bloco, rampa, escada) e a linha de abas vira o botão RETURN; o bloco acende na lista se uma variante dele estiver escolhida; botão X (`TitleBar/Close`) no lugar das listras chama `Humanoid:UnequipTools()`.
+- Esticar continua só para a categoria `Blocks` (`StretchCategory`), então rampas e escadas não esticam. Lajes de saves antigos são puladas pelo `BaseSerializer` ("unknown item") e contadas como não carregadas.
+
+## Tecla R, abas altas e ordem da hotbar (D-148)
+- `BuildState.yawOffset` (`getYawOffset`, `rotateYaw`, evento `"yaw"`): quartos de volta somados pelo jogador; volta a 0 ao trocar de item ou de ferramenta. `BuildGrid.compute` ganhou o parâmetro `yawOffset` e soma ao "virado para o jogador" só nos itens `Oriented`. `BuildClient`: tecla R (só PC, só ferramenta Build) chama `rotateYaw`; o servidor não mudou (`yawIndex` 0..3 já era aceito).
+- `BuildGuiController`: `TAB_H = 45` (abas e RETURN), `HudConfig.BuildPanelHeight = 441`, painel no PC deslocado 7,5 px para baixo para o topo não mexer; `TOOL_ORDER = Build, Delete, Move, Stretch`.

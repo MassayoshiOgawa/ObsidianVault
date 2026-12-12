@@ -37,5 +37,13 @@ tags: [roblox, decisões, base-invaders]
 | D-138 | 2026-12-12 | Hold do prompt: CHARGE GLOW (nº 14) | [[14 - Projetos/Base Invaders/Decisões/Decisões D-131 a D-140\|D-131 a D-140]] |
 | D-139 | 2026-12-12 | Apagar blocos da party, save só do jogador, bonecos fora da base | [[14 - Projetos/Base Invaders/Decisões/Decisões D-131 a D-140\|D-131 a D-140]] |
 | D-140 | 2026-12-12 | Partida completa: papéis, timer, diamante e fim (Fase 7B) | [[14 - Projetos/Base Invaders/Decisões/Decisões D-131 a D-140\|D-131 a D-140]] |
+| D-141 | 2026-12-12 | Desfazer, refazer e REMOVE ALL no painel do Delete | [[14 - Projetos/Base Invaders/Decisões/Decisões D-141 a D-150\|D-141 a D-150]] |
+| D-142 | 2026-12-12 | Fim da partida só pelo diamante, botão de voltar ao Lobby e tela horizontal | [[14 - Projetos/Base Invaders/Decisões/Decisões D-141 a D-150\|D-141 a D-150]] |
+| D-143 | 2026-12-12 | Blocos de spawn: principal da base e pessoal de cada defensor | [[14 - Projetos/Base Invaders/Decisões/Decisões D-141 a D-150\|D-141 a D-150]] |
+| D-144 | 2026-12-12 | Blocos de construção com grid 1x1 | [[14 - Projetos/Base Invaders/Decisões/Decisões D-141 a D-150\|D-141 a D-150]] |
+| D-145 | 2026-12-12 | Sem pulo durante a partida | [[14 - Projetos/Base Invaders/Decisões/Decisões D-141 a D-150\|D-141 a D-150]] |
+| D-146 | 2026-12-12 | Grid 1x1 em todos os itens e botões maiores na aba SAVES | [[14 - Projetos/Base Invaders/Decisões/Decisões D-141 a D-150\|D-141 a D-150]] |
+| D-147 | 2026-12-12 | Painel de construção por famílias, sem a ferramenta Shapes e sem lajes | [[14 - Projetos/Base Invaders/Decisões/Decisões D-141 a D-150\|D-141 a D-150]] |
+| D-148 | 2026-12-12 | Abas mais altas, tecla R, nova ordem da hotbar | [[14 - Projetos/Base Invaders/Decisões/Decisões D-141 a D-150\|D-141 a D-150]] |
 
 Relacionados: [[14 - Projetos/Base Invaders/05 - Mapa do Projeto]], [[14 - Projetos/Base Invaders/Perguntas e Pendências]]

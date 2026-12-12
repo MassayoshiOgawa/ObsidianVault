@@ -72,11 +72,11 @@ Projeto novo, no começo: o conceito foi descrito (e mudou para **matchmaking** 
 ## Histórico
 | Data | O que mudou |
 |---|---|
+| 2026-12-12 | Handoff nº 5 escrito (D-095 a D-148); Vault com mudanças sem commit desde 790643f. |
+| 2026-12-12 | D-148 implementado e testado no PC: abas e RETURN 45 px (painel +15), R gira a rampa 90 graus por toque (4 toques fecham a volta), hotbar Build, Delete, Move, Stretch. Ideias I-081, I-082 e I-083 anotadas. Falta testar: R com porta, lâmpada e torreta, e a volta zerar ao trocar de item. |
+| 2026-12-12 | D-147 implementado e testado no Studio (PC): Shapes e lajes removidas, painel de famílias com RETURN, X para desselecionar a ferramenta. Falta testar: colocar rampa/escada no mundo, celular, esticar bloco. |
+| 2026-12-12 | D-147 combinado (ainda não implementado): famílias de blocos (Wood abre bloco, rampa e escada), RETURN, ferramenta Shapes e lajes removidas, X para desselecionar a ferramenta. |
+| 2026-12-12 | D-141 a D-143 feitos no Studio (não publicados): desfazer/refazer/REMOVE ALL no Delete, fim da partida só pelo diamante, botão de voltar ao Lobby para mortos, blocos de spawn, celular só horizontal. |
 | 2026-12-12 | D-139 e D-140 feitos no Studio (não publicados): partida completa com papéis, timer, diamante, vitória/derrota e volta ao Lobby; apagar blocos da party; save só criado pelo jogador; bonecos fora da base. |
-| 2026-12-12 | D-138: hold do prompt agora é o CHARGE GLOW (nº 14); candidatos arquivados no ServerStorage. |
-| 2026-12-12 | D-137: 15 candidatos de hold do prompt na Vitrine (escolher pelo número) e botões de arma do celular escondidos no PC (testado no Studio). |
-| 2026-12-12 | D-136: letras e botões maiores, MATCH SETUP 1,6x no PC, menu e MATCH SETUP se fecham (testado no Studio, não no celular). |
-| 2026-12-12 | D-134 implementado no Studio (não publicado): botão INFO com log, atraso de 1 s da arma, saves próprios por membro da party, menu e MATCH SETUP centralizados, hotbar some com o menu, pop-ups 2x, botões 1,3x, hotbar 1,2x, arrastar no celular (reset do ponteiro). Falta testar no celular. |
-| 2026-12-12 | Fase 7: fila de pareamento implementada (D-131 a D-133) e testada no Studio (reservas, contagem, cancelar, chegada do atacante). Falta testar publicado: teleporte real entre lugares, vários servidores, celular. O usuário publica os dois lugares e confere o limite de jogadores das Ilhas |
 
 Linhas mais antigas: [[14 - Projetos/Base Invaders/Histórico/Estado Atual - Histórico]]. Regra: aqui ficam só as 6 últimas.

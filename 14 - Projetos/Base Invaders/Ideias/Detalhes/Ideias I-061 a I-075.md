@@ -157,10 +157,10 @@ Resumo de todas as ideias (ID, título, status): [[14 - Projetos/Base Invaders/I
 ### I-072 · Blocos de spawn: principal da base e pessoal de cada defensor
 | Campo | Valor |
 |---|---|
-| Status | 💡 ideia (usuário reafirmou em 2026-12-12: deixar para depois do teste da base) |
+| Status | ✅ feita (D-143), testada no Studio |
 | Origem | usuário |
 | Registrada | 2026-12-12 |
-| Concluída | |
+| Concluída | 2026-12-12 |
 | Relacionada a | D-117, D-086 |
 
 **Descrição:** No modo de construção, os defensores colocam um bloco de spawn para escolher onde nascem na partida. Quem não colocar o seu nasce no spawn principal, outro bloco. Limites separados: o spawn principal tem limite de 1 (por base) e cada jogador tem limite de 1 spawn pessoal (o limite é por jogador, não conta no total).

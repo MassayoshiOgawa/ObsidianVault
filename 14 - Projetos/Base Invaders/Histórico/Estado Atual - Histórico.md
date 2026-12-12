@@ -13,6 +13,11 @@ Linhas que saíram da seção Histórico de [[14 - Projetos/Base Invaders/01 - E
 
 | Data | O que mudou |
 |---|---|
+| 2026-12-12 | D-138: hold do prompt agora é o CHARGE GLOW (nº 14); candidatos arquivados no ServerStorage. |
+| 2026-12-12 | D-137: 15 candidatos de hold do prompt na Vitrine (escolher pelo número) e botões de arma do celular escondidos no PC (testado no Studio). |
+| 2026-12-12 | D-136: letras e botões maiores, MATCH SETUP 1,6x no PC, menu e MATCH SETUP se fecham (testado no Studio, não no celular). |
+| 2026-12-12 | D-134 implementado no Studio (não publicado): botão INFO com log, atraso de 1 s da arma, saves próprios por membro da party, menu e MATCH SETUP centralizados, hotbar some com o menu, pop-ups 2x, botões 1,3x, hotbar 1,2x, arrastar no celular (reset do ponteiro). Falta testar no celular. |
+| 2026-12-12 | Fase 7: fila de pareamento implementada (D-131 a D-133) e testada no Studio (reservas, contagem, cancelar, chegada do atacante). Falta testar publicado: teleporte real entre lugares, vários servidores, celular. O usuário publica os dois lugares e confere o limite de jogadores das Ilhas |
 | 2026-12-12 | Fase 5B: pop-up pós-validação (NOT NOW / START MATCH) e botão START MATCH com base validada implementados e testados no Play (D-130). START MATCH mostra 'coming soon' até a fila (Fase 7). Falta: exigir base validada para hospedar, celular e 2 jogadores |
 | 2026-12-12 | Fase 5B: START TEST implementado e testado no Play (D-127 a D-129): dono e party ao spawn, armadilhas só vivas no teste, dano devolve ao spawn, diamante 3 s valida, 60 s falha, base restaurada, validação salva e some ao editar. Falta testar no celular e com 2 jogadores; o usuário precisa validar |
 | 2026-12-12 | Fase 7: diamante (8x8x8, grade 2, 1 por base, prompt Reticle de 3 s) já entra na construção; painel de construção na direita, MENU some com ferramenta, hotbar mais baixa no celular, aviso de game pass só em 5-6 (D-123). Testado no Play (PC e emulador de celular). |

@@ -75,3 +75,42 @@ Resumo de todas as ideias (ID, título, status): [[14 - Projetos/Base Invaders/I
 **Descrição:** Quando um defensor cria e valida a base e quer, por exemplo, 6 atacantes, o matchmaking do lobby busca 6 jogadores, sozinhos ou em party, e os junta num time de jogadores aleatórios que ataca a base daquele defensor, como num matchmaking de verdade. Os atacantes se juntam numa party e atacam juntos.
 
 **Notas:** 2026-12-12: Dito pelo usuário em 2026-12-12; por enquanto só ideia, a elaborar depois. Não dito: se a party formada é só para a partida ou continua depois, como se completa o time quando faltam jogadores (mínimo e máximo), se parties prontas têm prioridade, como se ajusta o limite de 4 ou 6 da party (D-086).
+
+### I-081 · Botão de girar no celular (equivalente ao R)
+| Campo | Valor |
+|---|---|
+| Status | 💡 ideia |
+| Origem | usuário |
+| Registrada | 2026-12-12 |
+| Concluída | |
+| Relacionada a | D-148 |
+
+**Descrição:** Usuário pediu (2026-12-12): no celular, criar um botão de interface que faça o mesmo que apertar R no modo de construção (girar o bloco que está sendo colocado), já que o celular não tem teclado.
+
+**Notas:** 2026-12-12: Não dito: onde fica o botão na tela, tamanho, se aparece só com um item que gira selecionado.
+
+### I-082 · Gaveta lateral direita no celular durante a partida
+| Campo | Valor |
+|---|---|
+| Status | 💡 ideia |
+| Origem | usuário |
+| Registrada | 2026-12-12 |
+| Concluída | |
+| Relacionada a |  |
+
+**Descrição:** Usuário pediu (2026-12-12): no celular, no meio da partida, uma interface na lateral direita que se abre arrastando de fora para dentro da tela. Ela abre uma aba onde o jogador troca a arma, usa alguma opção especial ou pega algum recurso, para facilitar o manuseio do equipamento durante a partida.
+
+**Notas:** 2026-12-12: Não dito: quais opções vão nela, tamanho da aba, se fecha sozinha, como convive com a mira e o botão de tiro.
+
+### I-083 · Limite de atacantes para quem monta a base sozinho
+| Campo | Valor |
+|---|---|
+| Status | 💡 ideia |
+| Origem | usuário |
+| Registrada | 2026-12-12 |
+| Concluída | |
+| Relacionada a | I-080 |
+
+**Descrição:** Usuário pediu (2026-12-12): no matchmaking, se o jogador está montando a base sozinho, sem amigo nem companhia, ele não pode escolher 3 ou mais atacantes como filtro no Match Setup, porque a partida fica totalmente desbalanceada e ele começa só para perder. Em grande escala, com servidores cheios, isso seria um problema grande. Elaborar mais tarde.
+
+**Notas:** 2026-12-12: Não dito: o limite exato para quem está sozinho, o que acontece com grupo de 2 ou mais, se a interface bloqueia a opção ou só avisa, e como conta defensores que entram depois.

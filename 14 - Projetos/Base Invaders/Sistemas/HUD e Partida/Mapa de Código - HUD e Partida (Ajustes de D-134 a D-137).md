@@ -38,3 +38,10 @@ Relacionados: [[14 - Projetos/Base Invaders/Sistemas/_Índice dos Sistemas]]
 - `BuildAccess` (`ReplicatedStorage/Build`, novo): quem apaga o quê (D-139); usado pelo `BuildServer` e pelo `DeleteClient`.
 - `SaveServer.persist`: nunca cria slot; pausa com `MatchDirty`.
 - Chaves de teste em `ReplicatedStorage` (ligar só em runtime): `TestMatchSeconds`, `TestKeepMatchOpen`, `TestStartNow`. A antiga `TestOwnerIsAttacker` estava salva ligada no lugar (causa do bug do dono); agora desligada.
+
+## Desfazer, spawns, voltar ao Lobby (D-141 a D-143, 2026-12-12; testado no Studio sozinho)
+- `ServerScriptService/BuildHistory` (ModuleScript novo): histórico de desfazer e refazer da base (20 ações, por diferenças), REMOVE ALL; remotos `Build/Remotes/HistoryRequest` (Undo, Redo, RemoveAll, Sync) e `HistoryState` (contagens, aviso). Chamado pelo `BuildServer` ao colocar, apagar, mover, girar e esticar; o `SaveServer` grava `export` dentro do slot (campo `h`) e lê com `import` ao carregar. `BaseSerializer`: `encode(items, weapons, history)`, `recordOf(item)`, campo `w` (quem colocou).
+- `BuildGuiController`: no painel do Delete, REMOVE ALL (dois toques) e CTRL Z / CTRL Y; teclas Ctrl+Z, Ctrl+Y e Ctrl+Shift+Z.
+- `BuildConfig`: `HistoryMax`, `HistoryMergeSeconds`, `HistoryMaxRecords`, `HistoryCooldown`, itens `MainSpawn` e `MySpawn` (`PerPlayerLimit`), `BaseLimits.MainSpawn`.
+- `MatchQueueServer`: `checkEnd` só termina com todos os atacantes mortos; `defenderSpawnCFrame`; remoto `LeaveMatch`. `MatchClient`: botão `LeaveToLobby`. `BaseTestServer`: exige `MainSpawn`.
+- `StarterGui.ScreenOrientation = LandscapeSensor` nos dois lugares (celular só na horizontal).
