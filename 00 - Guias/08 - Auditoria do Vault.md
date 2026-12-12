@@ -3,7 +3,7 @@ tipo: guia
 status: ativo
 verificacao: n/a
 criado: 2026-12-10
-atualizado: 2026-12-10
+atualizado: 2026-12-11
 resumo: Como auditar o Vault: script automático, realidade do Studio e conteúdo
 tags: [vault, guia, auditoria]
 ---
@@ -17,7 +17,7 @@ Script: `00 - Guias/Auditoria-Vault.ps1` (na mesma pasta desta nota). Execute no
 ```powershell
 powershell -ExecutionPolicy Bypass -File "<caminho do Vault>\Roblox Studio\00 - Guias\Auditoria-Vault.ps1"
 ```
-O caminho padrão do Vault é `C:\Users\psnna\OneDrive\Documentos\Obsidian\Claude\Roblox Studio`. O script **só lê**; não altera nada. Ele relata:
+**Atalho (resumo + saúde da escala):** `vault auditar` ([[00 - Guias/11 - Ferramenta do Vault]]). O caminho padrão do Vault é `C:\Users\psnna\OneDrive\Documentos\Obsidian\Claude\Roblox Studio`. O script **só lê**; não altera nada. Ele relata:
 
 | Verificação | O que significa |
 |---|---|

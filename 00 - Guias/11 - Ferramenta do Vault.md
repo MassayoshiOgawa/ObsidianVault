@@ -1,0 +1,55 @@
+---
+tipo: guia
+status: ativo
+verificacao: n/a
+criado: 2026-12-11
+atualizado: 2026-12-11
+resumo: Ferramenta vault.py: navegar gastando poucos tokens, registrar sem erro e manter o Vault organizado em escala
+tags: [vault, guia, ferramenta, tokens, ia]
+---
+# 11 - Ferramenta do Vault
+
+**Pedido do usuário (2026-12-11):** o Vault vai ficar enorme; eu preciso me guiar nele, registrar e organizar **gastando poucos tokens** e sem ler documentos à toa. A ferramenta faz o trabalho mecânico; o conteúdo (o que o usuário disse) continua comigo.
+
+## Onde está e como chamar
+- Arquivo: `00 - Guias/vault.py` (Python, só a biblioteca padrão; vai junto no Git do Vault).
+- Atalho no Bash: `vault <comando>` (arquivo `~/bin/vault`). Sem o atalho: `python "<Vault>/00 - Guias/vault.py" <comando>`.
+- `vault ajuda` lista todos os comandos. `--seco` mostra o que mudaria **sem gravar**. Texto longo ou com aspas: passe `-` no lugar do texto e mande pela entrada (heredoc).
+- Mais de um jogo: `vault usar "Nome"` escolhe o jogo padrão (arquivo `14 - Projetos/.jogo-atual`); ou `--jogo Nome` em qualquer comando.
+
+## Escada de leitura (do mais barato ao mais caro)
+1. `vault inicio` (cerca de 1 KB): fase atual, próximo passo, últimas mudanças, últimos IDs, handoff, Git e notas grandes. **Começo de chat e "qual o próximo passo?".**
+2. `vault proximo` (itens abertos da fase) ou `vault proximo --fases` (placar de todas as fases).
+3. `vault buscar termos`: sem acento, por linha, com arquivo, linha e seção. `Histórico/` e `99 - Arquivo/` ficam de fora (`--tudo` inclui); `--pasta`, `--arquivos`, `--re`.
+4. `vault id D-074 I-047 P-004`: o texto completo sem abrir o arquivo da faixa.
+5. `vault titulos NOTA` (títulos com tamanho) e depois `vault secao NOTA "título"` (só aquele trecho).
+6. Só então abrir a nota (e mesmo assim por trecho). Nota pequena, já localizada, pode ser lida direto.
+
+## Registrar (sempre pela ferramenta)
+| Comando | O que faz sozinho |
+|---|---|
+| `vault decisao "título" "texto" --motivo ... --notas "Armas; Mapa do Projeto"` | ID seguinte, linha de 5 colunas no arquivo da faixa (cria o arquivo se precisar), linha no índice, nomes viram links, data em `atualizado:` |
+| `vault ideia "título" "descrição" --rel ...` | linha na tabela-resumo e bloco no arquivo de detalhes (15 por arquivo) |
+| `vault ideia-status I-005 "📌 planejada"` | troca o status na tabela **e** no bloco |
+| `vault pergunta "texto"` · `vault responder P-004 "✅ ..."` | pergunta nova e resposta |
+| `vault estado "texto"` | linha no topo do histórico do Estado Atual; acima de 6, as antigas vão para o topo de `Histórico/` |
+| `vault marcar "trecho"` (`--nota`, `--adiar`, `--desmarcar`) · `vault item 5 "texto"` · `vault passo` · `vault fase` | Mapa do Projeto |
+| `vault nova-nota PASTA "Título" --tipo ... --resumo ...` | nota com cabeçalho completo (sistema usa o modelo) e linha no `_Índice` da pasta |
+| `vault datar NOTA` | data de hoje em `atualizado:` |
+
+## Organizar (escala)
+- **Depois de mexer no Vault:** `vault auditar` (auditoria PS resumida + saúde). Esperado: **0 achados novos** (os 2 do README são conhecidos).
+- `vault saude -v`: tamanhos (aviso 12 KB, máximo 16 KB, entrada 8 KB; arquivos de faixa de decisões e ideias: aviso 20 KB, máximo 24 KB), pastas lotadas (15 nas seções gerais, 30 nas de jogo), pastas sem `_Índice`, notas fora do índice, faixas cheias, colunas faltando, histórico acima de 6, fase toda feita sem compactar.
+- **Nota grande:** `vault titulos` e `vault mover-secao NOTA "seção" "Nota - Parte"` (move sem perder texto, confere linha por linha e deixa o link no lugar).
+- **Pasta lotada ou nome ruim:** `vault mover NOTA "Pasta/"` ou `vault mover NOTA "Novo Nome"`: reescreve os links do Vault inteiro.
+- **Índices que crescem:** ao passar de 12 KB, blocos completos de 60 IDs saem do índice para partes (`Decisões/Índice D-001 a D-060`, `Ideias/Resumo I-...`) e perguntas respondidas vão para `Histórico/Perguntas Respondidas` (sozinho em `decisao`, `ideia` e `responder`; ou `vault compactar`).
+- **Faixas:** decisões **novas** em arquivos de **10** (a partir de D-081; as faixas antigas de 20 continuam valendo), porque as decisões ficaram longas; ideias em 15.
+- **Mapa de Código por área:** a nota principal lista as áreas; cada área tem a sua parte (`Mapa de Código - Construção`, `- Itens e Combate`, `- Mapa e Cenário`). Área nova ganha parte nova.
+- **Jogo novo:** `vault novo-jogo "Nome" --lugar "Nome no Studio"` cria a estrutura inteira e a linha em [[14 - Projetos/_Índice]].
+- **Handoff** (só quando o usuário pedir): `vault handoff-arquivar` e depois eu reescrevo o `Handoff.md`.
+- **Commit** (só quando o usuário pedir): `vault commit "mensagem" --coautor "<atribuição da sessão>"` (faz `add`, `commit` e `push`).
+
+## O que a ferramenta garante
+UTF-8 com quebra LF e gravação atômica; `|` escapado dentro de tabelas; ID nunca repetido; data em `atualizado:`; nada é apagado (mover confere antes de gravar). **Não garante:** que o texto diga só o que o usuário disse, nem o que está no Studio (isso é comigo e com a Parte 2 da [[00 - Guias/08 - Auditoria do Vault]]).
+
+Relacionados: [[00 - Guias/10 - Escala e Economia de Tokens]], [[00 - Guias/05 - Como Atualizar a Documentação]], [[00 - Início]]

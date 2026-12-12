@@ -12,9 +12,10 @@ tags: [vault, guia, escala, tokens, ia]
 **Objetivo (pedido do usuário, 2026-12-11):** o Vault vai ficar **enorme**. Mesmo assim, para qualquer pedido a IA deve achar o que precisa lendo **pouco**, sem varrer arquivos à toa. Este guia é a regra; a [[00 - Guias/08 - Auditoria do Vault]] confere.
 
 ## Medida de 2026-12-11 (para comparar no futuro)
-Vault inteiro: cerca de **125 notas, 350 KB, ~100 mil tokens se fosse lido de uma vez**. **Nunca se lê inteiro.** Um chat novo gasta cerca de **3 mil tokens** para se situar (o [[14 - Projetos/Base Invaders/Handoff/Handoff]] mais o [[00 - Guias/01 - Onboarding de IA]]); cada tarefa soma só as notas que ela pede.
+Vault inteiro: cerca de **125 notas, 350 KB, ~100 mil tokens se fosse lido de uma vez** (no fim de 2026-12-11: **160 notas, 550 KB, ~160 mil tokens**; `vault saude` mede). **Nunca se lê inteiro.** Um chat novo gasta cerca de **3 mil tokens** para se situar (o [[14 - Projetos/Base Invaders/Handoff/Handoff]] mais o [[00 - Guias/01 - Onboarding de IA]]); cada tarefa soma só as notas que ela pede.
 
 ## Regra 1: buscar antes de ler (nesta ordem)
+0. **Use a ferramenta:** [[00 - Guias/11 - Ferramenta do Vault]] faz cada passo abaixo gastando pouco (`vault inicio`, `vault buscar`, `vault id`, `vault titulos`, `vault secao`).
 1. **Chat novo:** leia o handoff do jogo ([[00 - Guias/09 - Protocolo de Handoff]]). Ele basta para se situar.
 2. **Roteador:** a tabela "o que ler conforme a tarefa" do [[00 - Guias/01 - Onboarding de IA]] diz a nota certa para cada tipo de pedido.
 3. **Procurar, não abrir:** use busca por **ID** (`D-042`, `I-015`, `P-013`), por **nome de script** (`BuildServer`) ou por **palavra-chave** em `resumo:`, título e tags (`Grep` no Vault). Abra **só** os arquivos que aparecerem.
@@ -26,6 +27,7 @@ Vault inteiro: cerca de **125 notas, 350 KB, ~100 mil tokens se fosse lido de um
 |---|---|---|---|
 | Porta de entrada (README, Onboarding, Handoff, Início, regras do cofre) | 4 KB | **8 KB** | cortar; mover detalhe para outra nota e linkar |
 | Nota comum (sistema, técnica, design) | 8 KB | **16 KB** (aviso em 12 KB) | **dividir** (regra 3) |
+| Arquivo de faixa (`Decisões D-xxx a D-yyy`, `Ideias I-xxx a I-yyy`) | 12 KB | **24 KB** (aviso em 20 KB) | encurtar as linhas; a faixa já é fixa. Nunca é lido inteiro: `vault id` tira só a linha |
 | Histórico e arquivo (`Histórico/`, `99 - Arquivo/`) | sem limite | sem limite | nunca é lido por inteiro |
 A auditoria dá **achado** acima do máximo e **aviso** na faixa de 12 a 16 KB.
 
@@ -33,7 +35,7 @@ A auditoria dá **achado** acima do máximo e **aviso** na faixa de 12 a 16 KB.
 Nota que cresce sem parar vira um **índice curto** (uma linha por item) mais **partes** com o texto completo. A IA lê o índice e abre **uma** parte.
 | O que cresce | Como fica |
 |---|---|
-| Decisões | [[14 - Projetos/Base Invaders/03 - Decisões]] é o **índice** (ID, data, título); o texto fica em `Decisões/Decisões D-001 a D-020` etc., **20 por arquivo**. Perguntas: [[14 - Projetos/Base Invaders/Perguntas e Pendências]] |
+| Decisões | [[14 - Projetos/Base Invaders/03 - Decisões]] é o **índice** (ID, data, título); o texto fica em `Decisões/Decisões D-001 a D-020` etc. (**20 por arquivo até D-080; 10 por arquivo a partir de D-081**, porque as decisões ficaram longas). Quando o índice passa de 12 KB, blocos de 60 vão para `Decisões/Índice D-001 a D-060` etc. (`vault compactar`). Perguntas: [[14 - Projetos/Base Invaders/Perguntas e Pendências]] |
 | Ideias | `Ideias.md` é a **tabela-resumo**; o texto fica em `Ideias/Detalhes/Ideias I-001 a I-015` etc., **15 por arquivo** (cada ideia ocupa cerca de 0,9 KB) |
 | Histórico do Estado Atual | o Estado Atual guarda só as **6 últimas** linhas; as antigas vão para `Histórico/Estado Atual - Histórico` |
 | Mapa do projeto | fase **concluída** vira **uma linha** no mapa; o detalhe vai para `Histórico/Mapa - Fases Concluídas` |

@@ -3,7 +3,7 @@ tipo: guia
 status: ativo
 verificacao: n/a
 criado: 2026-12-10
-atualizado: 2026-12-10
+atualizado: 2026-12-11
 resumo: Porta de entrada para IAs: o que ler, onde registrar e as regras do projeto
 tags: [vault, guia, onboarding, ia]
 ---
@@ -16,6 +16,7 @@ Se o usuário abriu um **chat novo** e pediu para continuar (ou mandou qualquer 
 
 ## Passo 1: entenda o contexto (só o que a tarefa precisa)
 **Não leia o Vault inteiro** (são ~100 mil tokens e crescem). Regras de economia: [[00 - Guias/10 - Escala e Economia de Tokens]] (buscar antes de ler; ler só a seção).
+0. **Ferramenta primeiro:** `vault inicio`, `vault buscar`, `vault id` e `vault secao` acham o que precisa sem abrir notas inteiras; registrar também é por ela ([[00 - Guias/11 - Ferramenta do Vault]]).
 1. **Chat novo:** o handoff do jogo basta para se situar (Passo 0).
 2. **Precisa do estado detalhado** (o que está pronto, incompleto, problemas)? [[14 - Projetos/Base Invaders/01 - Estado Atual]], só quando o handoff não responder.
 3. **Precisa de uma decisão?** Procure o ID ou a palavra no **índice** [[14 - Projetos/Base Invaders/03 - Decisões]] e abra **só** o arquivo da faixa. **Não reabra uma decisão sem o usuário pedir.**
@@ -35,7 +36,7 @@ Se o usuário abriu um **chat novo** e pediu para continuar (ou mandou qualquer 
 | Registrar qualquer outra coisa | [[00 - Guias/02 - Onde Registrar Cada Coisa]] |
 | Escrever uma nota | [[00 - Guias/03 - Padrão de Documentação]] |
 | Terminar uma tarefa | [[00 - Guias/05 - Como Atualizar a Documentação]] |
-| Procurar algo no Vault (ID, script, palavra) | [[00 - Guias/10 - Escala e Economia de Tokens]] (regra 1) |
+| Procurar algo no Vault (ID, script, palavra) | [[00 - Guias/11 - Ferramenta do Vault]] (`vault buscar`, `vault id`) e [[00 - Guias/10 - Escala e Economia de Tokens]] (regra 1) |
 | Abrir chat novo, ou o usuário pedir "handoff" | [[00 - Guias/09 - Protocolo de Handoff]] |
 | Suspeitar que o Vault está desatualizado | [[00 - Guias/08 - Auditoria do Vault]] |
 

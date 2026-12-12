@@ -14,8 +14,8 @@ tags: [roblox, roadmap, base-invaders]
 ## Onde estamos
 | Item | Valor |
 |---|---|
-| **Fase atual** | **Fase 2 · Itens da base** (Fase 0 concluída em 2026-12-10; **Fase 1 validada pelo usuário em 2026-12-11**) |
-| **Próximo passo** | **Fase 2:** porta, mina e arame validados (D-067); falta o usuário confirmar **torreta** (com o interruptor de teste) e lâmpada (agora 11/21/23) para fechar a fase. **Fase 3:** começa pelas **armas, vida/morte/respawn e a câmera em primeira pessoa** (os times e a Tab ficam para depois, D-066) |
+| **Fase atual** | **Fase 5 · Salvar e carregar bases** (Fases 0 a 3 fechadas em 2026-12-11; a Fase 4 espera a partida completa, D-077) |
+| **Próximo passo** | **Fase 5:** salvar a base do jogador (DataStore, chave pelo UserId, limites de tamanho) e carregá-la ao entrar. Depois: **Fase 6 (lobby)**, **Fase 7 (matchmaking e teleporte)** e **Fase 7B (partida completa)**. Ordem do usuário: primeiro montar, salvar, hostear, lobby e matchmaking; as habilidades (granadas etc.) ficam para depois (D-078) |
 | Atualizado em | 2026-12-11 |
 
 ## Como usar e atualizar
@@ -47,20 +47,18 @@ Objetivo: o que o defensor coloca na base funciona. Ideias: I-003, I-018, I-012,
 ---
 
 ## Fase 3 · Combate e invasão
-- [ ] **Câmera em primeira pessoa travada durante o ataque** (D-041, D-066): entra **junto das armas** (precisa de **animação de puxar a arma**); atacantes e defensores têm armas e atiram entre si (defensor com menos dano, I-043); a terceira pessoa só no modo de construção. Perguntas P-016 antes de implementar
 Objetivo: atacar e defender é jogável. Ideias: I-004, I-005, I-007.
-- [ ] **Sistema de times**: papéis decididos em D-066 (host = defensor; atacante vem do matchmaking); a **detecção real** liga com o lobby e o matchmaking (Fases 6 e 7); a **tela de Tab própria** (I-031) fica para **depois de finalizar o projeto**. Até lá vale o provisório (dono e atributo `Role`)
-- [ ] **Armas** (D-071: **só pistola e rifle** por enquanto; atacantes **e** defensores; câmera em primeira pessoa junto, **só braços e arma**), dano, munição e **vida/morte** (100 de vida; morreu = espectador) (sem regeneração, I-033; skins pré-definidas, I-039)
-- [ ] Granadas e **flashbang** (I-005)
-- [ ] **Anti-exploit**: tudo que causa dano é validado no servidor ([[12 - Boas Práticas/Segurança e Anti-Exploit]])
-- [ ] **Saque / objetivo** (D-073): os atacantes invadem para pegar **algo especial** e levar para **fora da base**; ao conseguir, a partida acaba e eles ganham. Definir o objeto, como se carrega e a recompensa (P-004, I-007); implementar
-- [ ] Condições de vitória e derrota da invasão, e fim da partida (**versão simples agora**; o sistema de partida completo vai na Fase 7, D-071; **espectador** pelo colega com botão de trocar, **câmera livre** se o time todo morrer, D-072 e D-073; os defensores perdem se todos morrerem ou se levarem o objeto para fora)
-- [ ] Testado e validado
+- [x] **Câmera em primeira pessoa travada durante o ataque** (D-041, D-066): entra **junto das armas** (precisa de **animação de puxar a arma**); atacantes e defensores têm armas e atiram entre si (defensor com menos dano, I-043); a terceira pessoa só no modo de construção. Perguntas P-016 antes de implementar *(2026-12-11, feito com as armas; aprovado pelo usuário, D-074 e D-076)*
+- [-] **Sistema de times**: papéis decididos em D-066 (host = defensor; atacante vem do matchmaking); a **detecção real** liga com o lobby e o matchmaking (Fases 6 e 7); a **tela de Tab própria** (I-031) fica para **depois de finalizar o projeto**. Até lá vale o provisório (dono e atributo `Role`) *(2026-12-11, a detecção real vai com o lobby e o matchmaking, Fases 6 e 7, D-078)*
+- [x] **Armas** (feito e testado só no Play com boneco, 2026-12-11; falta 2 jogadores e celular) (D-071: **só pistola e rifle** por enquanto; atacantes **e** defensores; câmera em primeira pessoa junto, **só braços e arma**), dano, munição e **vida** (100 de vida; a morte e o espectador vão para a Fase 7B, D-077) (sem regeneração, I-033; skins pré-definidas, I-039) *(2026-12-11, aprovadas pelo usuário, D-076)*
+- [-] Granadas e **flashbang** (I-005): **movidas para a Fase 8** (habilidades), D-078
+- [x] **Anti-exploit** do dano das armas: o servidor decide tudo (rate, munição, raio, dano); a **revisão completa** de todos os remotos fica na Fase 10 (2026-12-11, D-078). Regra: tudo que causa dano é validado no servidor ([[12 - Boas Práticas/Segurança e Anti-Exploit]])
+- [x] Testado e validado: armas e mira **aprovadas pelo usuário** (D-076); os testes com **2 jogadores** e no **celular** vão para a Fase 7B
 
 ---
 
 ## Fase 4 · Fatia jogável (tudo em um place)
-Objetivo: provar que é divertido **antes** de construir o matchmaking.
+Objetivo: provar que é divertido **antes** de construir o matchmaking. **Ajuste D-077:** precisa de partida com início e fim e de mais jogadores, então fica **depois da Fase 7B**.
 - [ ] Uma base montada, atacantes de teste e defensor no mesmo place, com início e fim de partida
 - [ ] Rodada de teste com pessoas reais (amigos) e anotação do que não funcionou
 - [ ] Ajustes de equilíbrio e de controle (PC e celular)
@@ -114,9 +112,20 @@ Objetivo: parear atacantes com uma base que se defende. Ideias: I-010, I-011.
 
 ---
 
+## Fase 7B · Partida completa (depois do matchmaking, D-077)
+Objetivo: o que acontece **dentro** da partida, quando já dá para juntar vários jogadores. O usuário decidiu **pular isso agora** (está sozinho no teste) e fazer **só depois que o matchmaking funcionar**. Já decidido (D-071 a D-073): 100 de vida sem regeneração; **morreu = espectador** (atacante ou defensor), vendo pela câmera de um colega vivo, com **botão para trocar de colega**; **time todo morto = câmera livre** atravessando blocos; a partida acaba quando **todos os atacantes morrem** (vitória dos defensores, com tela de vitória e recompensas) ou quando **todos os defensores morrem** ou **um atacante leva o objeto valioso para fora da base** (vitória dos atacantes).
+- [ ] Perguntas respondidas na hora (como trocar de colega, tela de fim de partida, tempo máximo, o que acontece com o objeto ao morrer)
+- [ ] **Vida e morte** de verdade (matar jogadores, derrubar o papel, soltar a arma) e **espectador** (câmera do colega, botão de trocar, câmera livre quando o time todo morre)
+- [ ] **Saque / objetivo**: os atacantes invadem para pegar **algo especial** e levar para **fora da base** (D-073); definir o objeto, como se carrega e a recompensa (P-004, I-007); implementar
+- [ ] **Condições de vitória e derrota** e **fim da partida** com a UI de vitória e **recompensas**
+- [ ] Testado com vários jogadores (Party Simulator e teste real); o usuário validou
+
+---
+
 ## Fase 8 · Classes e habilidades
 Ideias: I-014, I-015, I-016.
 - [ ] Perguntas respondidas (quantas classes, escolha, cooldown, vale para os dois lados)
+- [ ] **Granadas e flashbang** (I-005), vindos da Fase 3 (D-078): são habilidades; o usuário quer o básico funcionando antes
 - [ ] Sistema de classes (uma habilidade por jogador na partida)
 - [ ] Habilidade: câmera que vê o jogador é apagada em 1 s (I-015); câmeras como item (decidir)
 - [ ] Habilidade: drone controlável por alguns segundos (I-016), em PC e celular
@@ -137,6 +146,7 @@ Pasta de apoio: [[09 - Economia e Monetização/_Índice]].
 
 ## Fase 10 · Polimento e segurança
 - [ ] Som, efeitos, feedback de dano na tela, animações
+- [ ] **Refazer o visual das armas** (modelos, animações de saque como no CS2, I-047), **a interface das armas** (caixa de munição, botões de toque) e **um pouco do visual da mira** (o funcionamento da mira foi aprovado, D-075); os atuais são provisórios (D-076)
 - [ ] Performance (muitos blocos e peças): [[10 - Performance/_Índice]]
 - [ ] Revisão anti-exploit de todos os RemoteEvents
 - [ ] Teste final em PC e celular, controle e interface

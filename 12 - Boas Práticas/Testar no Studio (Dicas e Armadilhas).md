@@ -18,6 +18,11 @@ Descobertas ao testar o Base Invaders com as ferramentas do Studio (MCP). Leia a
 - **A câmera voltada por script é desfeita** pelo `execute_luau` (volta para `Custom`); calcule a posição na tela com a câmera real e clique.
 - **Editar script só fora do Play.** Em Play, `script_read` falha; leia `.Source` pelo `execute_luau` no Servidor.
 - **Sintaxe Luau:** não comece um comando com `;(` logo depois de `else` ou `then` (erro "Expected identifier"); guarde o objeto numa variável (`local movable: any = item`) e chame o método. Um erro de sintaxe no `BuildServer` derruba **toda** a construção (nada é colocado e o erro aparece só no Console).
+- **Play iniciado pelo usuário bloqueia a edição** ("Edit datamodel is not available in Play mode"): não pare o Play dele; peça para ele parar e espere. Eu só paro o Play que eu mesmo iniciei.
+- **Câmera durante o Play:** para mirar num alvo no teste, prenda a câmera com `RunService:BindToRenderStep` (prioridade logo depois de `Camera`) e solte no fim; para medir até onde algo funciona, mude um deslocamento em passos e leia o estado da interface (ex.: a cor do anel da mira).
+- **Primeira pessoa travada esconde o próprio personagem**: numa captura de fora ele parece invisível; não é bug.
+- **Bonecos de teste** (`Workspace/TestDummies`, tag `WeaponDummy`, renascem em 3 s) servem para armas e dano; **apagar antes de publicar**. Para testar sozinho como atacante: atributo `TestOwnerIsAttacker` no `ReplicatedStorage` (desligar antes de jogar de verdade).
+- **Ferramentas:** `script_grep` exige `query`; `script_read` por trecho exige a linha final; `screen_capture` funciona em Play e em Edit; avisos de versão do plugin Assistant no console são inofensivos.
 - **Depois de testar:** itens colocados em Play somem ao parar; arrume o que criou em Edit (pastas de teste, valores temporários).
 
 Relacionadas: [[12 - Boas Práticas/Peças Sem Sobreposição (Z-Fighting)]], [[14 - Projetos/Base Invaders/Sistemas/Construção - Testes e Problemas]]

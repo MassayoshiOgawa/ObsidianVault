@@ -3,13 +3,14 @@ tipo: guia
 status: ativo
 verificacao: n/a
 criado: 2026-12-10
-atualizado: 2026-12-10
+atualizado: 2026-12-11
 resumo: Checklist de atualização do Vault ao terminar qualquer tarefa
 tags: [vault, guia, manutenção]
 ---
 # 05 · Como atualizar a documentação
 
 ## Ritual ao terminar qualquer tarefa
+Registre pelos comandos `vault` ([[00 - Guias/11 - Ferramenta do Vault]]): eles atualizam índice, faixa, histórico e data sozinhos. No fim: `vault auditar`.
 - [ ] Os scripts e objetos mudados estão descritos na nota do sistema (`atualizado` com a data de hoje)?
 - [ ] O [[14 - Projetos/Base Invaders/01 - Estado Atual]] reflete o novo estado? Uma linha nova em **Histórico** (o Estado Atual guarda só as 6 últimas; as antigas vão para `Histórico/Estado Atual - Histórico`).
 - [ ] Decisão tomada? Linha completa no arquivo da faixa em `Decisões/` **e** uma linha no índice [[14 - Projetos/Base Invaders/03 - Decisões]] (nova pergunta: [[14 - Projetos/Base Invaders/Perguntas e Pendências]]).

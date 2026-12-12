@@ -89,7 +89,7 @@ foreach ($d in $dirSist) {
     $idx = Get-ChildItem -LiteralPath $d.FullName -Filter "_*ndice dos Sistemas.md" | Select-Object -First 1
     if (-not $idx) { Achado ("{0}: sem '_Indice dos Sistemas'" -f $d.FullName.Substring($Raiz.Length + 1)); continue }
     $linksIdx = $info[$idx.FullName].Links
-    foreach ($s in (Get-ChildItem -LiteralPath $d.FullName -Filter "Sistema - *.md")) {
+    foreach ($s in (Get-ChildItem -LiteralPath $d.FullName -Recurse -Filter "Sistema - *.md")) {
         $achou = $false
         foreach ($l in $linksIdx) { if ((Resolve-Link $l) -eq $s.FullName) { $achou = $true } }
         if (-not $achou) { Achado ("Sistema fora do indice: " + (Rel $s)) }
@@ -165,9 +165,13 @@ foreach ($f in $notas) {
     if ($rel -like "*\Hist*rico\*") { continue }
     $ehEntrada = $false
     foreach ($e in $entrada8) { if ($f.Name -like $e) { $ehEntrada = $true } }
+    # arquivos de faixa (Decisoes D-xxx a D-yyy, Ideias I-xxx a I-yyy) sao lidos linha a linha pelo vault id: 20/24 KB
+    $ehFaixa = $f.Name -match '^(Decis.es|Ideias) [DI]-\d{3} a [DI]-\d{3}\.md$'
+    $max = if ($ehFaixa) { 24576 } else { 16384 }
+    $avi = if ($ehFaixa) { 20480 } else { 12288 }
     if ($ehEntrada -and $f.Length -gt 8192) { Achado ("{0}: {1} KB, porta de entrada acima de 8 KB (cortar; guia 10)" -f $rel, $kb) }
-    elseif ($f.Length -gt 16384) { Achado ("{0}: {1} KB, acima de 16 KB (dividir em indice e partes; guia 10)" -f $rel, $kb) }
-    elseif ($f.Length -gt 12288) { Write-Output ("  aviso: {0}: {1} KB (perto do maximo de 16 KB)" -f $rel, $kb) }
+    elseif ($f.Length -gt $max) { Achado ("{0}: {1} KB, acima de {2} KB (dividir em indice e partes; guia 10)" -f $rel, $kb, ($max / 1024)) }
+    elseif ($f.Length -gt $avi) { Write-Output ("  aviso: {0}: {1} KB (perto do maximo de {2} KB)" -f $rel, $kb, ($max / 1024)) }
     $m = $info[$f.FullName].Meta
     if ($m.Count -gt 0 -and -not $m.ContainsKey("resumo")) { $semResumo++; $semResumoNomes += $f.Name }
 }

@@ -3,7 +3,7 @@ tipo: índice
 status: ativo
 verificacao: n/a
 criado: 2026-12-10
-atualizado: 2026-12-10
+atualizado: 2026-12-11
 resumo: Central de referência: links dos guias e das seções do Vault
 tags: [roblox]
 ---
@@ -26,6 +26,7 @@ Base de conhecimento para criar jogos no Roblox Studio. Use as seções abaixo c
 - [[00 - Guias/08 - Auditoria do Vault]]
 - [[00 - Guias/09 - Protocolo de Handoff]]
 - [[00 - Guias/10 - Escala e Economia de Tokens]]
+- [[00 - Guias/11 - Ferramenta do Vault]] (comando `vault`: navegar, registrar e organizar)
 
 ## Seções
 - [[01 - Fundamentos/_Índice|01 · Fundamentos]]: interface, Explorer, atalhos e glossário
