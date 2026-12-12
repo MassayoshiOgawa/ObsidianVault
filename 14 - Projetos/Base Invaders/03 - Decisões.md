@@ -74,5 +74,11 @@ tags: [roblox, decisões, base-invaders]
 | D-057 | 2026-12-11 | Prompts da porta: trancar sobre a maçaneta e 30% menor; abrir 10% mais baixo | [[14 - Projetos/Base Invaders/Decisões/Decisões D-041 a D-060\|D-041 a D-060]] |
 | D-058 | 2026-12-11 | Cores dos prompts da porta: abrir branco; trancar verde ou vermelho (não pode) com transição | [[14 - Projetos/Base Invaders/Decisões/Decisões D-041 a D-060\|D-041 a D-060]] |
 | D-059 | 2026-12-11 | Mina: explode ao pisar, raio 18, dano 50 linear, raycast, quebra vidro, defensores levam 25% | [[14 - Projetos/Base Invaders/Decisões/Decisões D-041 a D-060\|D-041 a D-060]] |
+| D-060 | 2026-12-11 | Arame farpado: atravessável, 30% da velocidade, 5 de dano por segundo, defensor leva 25% | [[14 - Projetos/Base Invaders/Decisões/Decisões D-041 a D-060\|D-041 a D-060]] |
+| D-061 | 2026-12-11 | Torreta minigun: gira 360° em 7 s, trava no jogador, espera 1,5 s, 34 de dano por segundo, mata em 3 s | [[14 - Projetos/Base Invaders/Decisões/Decisões D-061 a D-080\|D-061 a D-080]] |
+| D-062 | 2026-12-11 | Dia/noite escolhido pelo dono (botão) e lâmpada 2x2x1 destrutível | [[14 - Projetos/Base Invaders/Decisões/Decisões D-061 a D-080\|D-061 a D-080]] |
+| D-063 | 2026-12-11 | Limite dos itens especiais por base (tamanho da base), contador no botão, remover devolve | [[14 - Projetos/Base Invaders/Decisões/Decisões D-061 a D-080\|D-061 a D-080]] |
+| D-064 | 2026-12-11 | Construção sempre de dia; dia/noite do ataque nas configurações da base antes de hostear | [[14 - Projetos/Base Invaders/Decisões/Decisões D-061 a D-080\|D-061 a D-080]] |
+| D-065 | 2026-12-11 | Botão Dia/Noite removido do jogo; volta nas configurações da base (I-040) e no painel de teste (I-041) | [[14 - Projetos/Base Invaders/Decisões/Decisões D-061 a D-080\|D-061 a D-080]] |
 
 Relacionados: [[14 - Projetos/Base Invaders/05 - Mapa do Projeto]], [[14 - Projetos/Base Invaders/Perguntas e Pendências]]

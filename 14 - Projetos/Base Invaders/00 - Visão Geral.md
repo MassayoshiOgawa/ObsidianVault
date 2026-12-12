@@ -32,7 +32,7 @@ Nenhum implementado ainda. Lista e dependências: [[14 - Projetos/Base Invaders/
 | Interface e dispositivos | **Toda UI com `Size` só em Scale (nunca Offset), `UIAspectRatioConstraint` e `AnchorPoint` correto.** O jogo é jogável em **celular e PC** e **todo sistema se adapta ao dispositivo** (`PreferredInput`). Reafirmado pelo usuário em 2026-12-10 (D-017) |
 | Rig dos personagens | **R6 para todos os jogadores**, configurado no Studio pelo usuário, não por script (D-003). Ativado em Game Settings em 2026-12-10 |
 | Estrutura de places | Base e ataque no **mesmo place**, em modos diferentes; o lobby é um place à parte (D-013) |
-| Controle de versão (Rojo/Git) | Nenhum conhecido. O Vault não guarda cópia do código (regra geral D-013 dos testes; vale até o usuário dizer o contrário) |
+| Controle de versão (Rojo/Git) | Nenhum conhecido. O Vault **não guarda cópia do jogo nem do código**: o usuário cuida da cópia do jogo no computador local e na nuvem do Roblox (dito em 2026-12-11); não se preocupe com isso |
 
 ## Continuar de onde parou
 Resumo das últimas conversas, para um chat novo: [[14 - Projetos/Base Invaders/Handoff/Handoff]] (regras: [[00 - Guias/09 - Protocolo de Handoff]]).

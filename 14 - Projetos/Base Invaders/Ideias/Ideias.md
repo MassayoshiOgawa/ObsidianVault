@@ -27,7 +27,7 @@ Legenda: 💡 ideia · 📌 planejada · 🛠️ em andamento · ✅ feita · �
 | I-009 | Salvar bases e carregar em outros servidores | 💡 ideia | 2026-12-10 | |
 | I-010 | Matchmaking de partidas | 📌 planejada | 2026-12-10 | |
 | I-011 | Dois papéis: defender a base ou atacar | 📌 planejada | 2026-12-10 | |
-| I-012 | Bloco de luz (lâmpada) que pode ser destruído a tiros | 💡 ideia | 2026-12-10 | |
+| I-012 | Bloco de luz (lâmpada) que pode ser destruído a tiros | ✅ feita (D-062) | 2026-12-10 | |
 | I-013 | Óculos de visão noturna | 💡 ideia | 2026-12-10 | |
 | I-014 | Classes (uma habilidade por jogador na partida) | 💡 ideia | 2026-12-10 | |
 | I-015 | Habilidade: câmera que vê o jogador é apagada em 1 s | 💡 ideia | 2026-12-10 | |
@@ -48,6 +48,15 @@ Legenda: 💡 ideia · 📌 planejada · 🛠️ em andamento · ✅ feita · �
 | I-030 | Sistema de passivas (atacante e defensor) | 💡 ideia (a desenvolver mais para a frente) | 2026-12-11 | |
 | I-031 | Sistema de times (atacantes e defensores) e tela de Tab própria, sem a lista padrão do Roblox | 💡 ideia (a decidir; passo no roadmap, Fase 3) | 2026-12-11 | |
 | I-032 | VFX melhor para a explosão da mina (nuvem de fumaça e mais detalhe) | 💡 ideia (por enquanto vale a explosão simples) | 2026-12-11 | |
+| I-033 | Sem regeneração automática de vida; só se recupera vida com itens (a discutir) | 💡 ideia (itens a discutir depois) | 2026-12-11 | |
+| I-034 | Sons da torreta: ao detectar, ao atirar e ao girar | 💡 ideia (conforme o projeto avançar) | 2026-12-11 | |
+| I-035 | Variações da torreta: giro de 360° ou presa a um ângulo de visão designado | 💡 ideia | 2026-12-11 | |
+| I-036 | Maestria e árvore de habilidades (skills) | 💡 ideia (desenvolver conforme o projeto avançar) | 2026-12-11 | |
+| I-037 | Indicador visual de cone na torreta mostrando a área de perigo enquanto gira | 💡 ideia | 2026-12-11 | |
+| I-038 | Recomprar com dinheiro o item especial destruído na invasão (economia) | 💡 ideia | 2026-12-11 | |
+| I-039 | Skins pré-definidas para atacantes e defensores na partida (evitar skin preta invisível no escuro) | 💡 ideia | 2026-12-11 | |
+| I-040 | Configurações globais da base antes de hostear (incluindo dia ou noite do ataque) | 💡 ideia (futuro) | 2026-12-11 | |
+| I-041 | Painel de teste no modo de construção (incluindo ver a base de dia ou de noite) | 💡 ideia | 2026-12-11 | |
 
 ## Detalhes
 O texto completo de cada ideia fica em `Ideias/Detalhes/` (**15 ideias por arquivo**). **Ao registrar:** (1) linha nova na tabela acima; (2) bloco `### I-xxx · título` no arquivo da faixa do ID (crie `Ideias I-031 a I-045` quando passar de I-030, e assim por diante). Hoje: [[14 - Projetos/Base Invaders/Ideias/Detalhes/Ideias I-001 a I-015]] · [[14 - Projetos/Base Invaders/Ideias/Detalhes/Ideias I-016 a I-030]] · [[14 - Projetos/Base Invaders/Ideias/Detalhes/Ideias I-031 a I-045]].

@@ -33,6 +33,12 @@ tags: [roblox, arquitetura, mapa-de-código, consulta, base-invaders]
 | `ServerScriptService/MineServer` | Script | Servidor | Mina: detecta o toque de um jogador nas peças do modelo com a tag `Landmine` e dispara a explosão uma vez | [[14 - Projetos/Base Invaders/Sistemas/Sistema - Mina]] |
 | `ServerScriptService/MineBlast` | ModuleScript | Servidor | A explosão: quebra vidro, raycast por parte do corpo, dano linear (defensor x0,25), destrói a mina | idem |
 | `ReplicatedStorage/Build/MineConfig` | ModuleScript | Ambos | **Só valores** da mina: raio 18, dano 50, multiplicador do defensor, ids de vidro | idem |
+| `ServerScriptService/WireServer` | Script | Servidor | Arame farpado: a cada 0,1 s vê quem está dentro da caixa de cada `BarbedWireBlock`; lentidão, dano por tique, volta ao normal ao sair | [[14 - Projetos/Base Invaders/Sistemas/Sistema - Arame Farpado]] |
+| `ReplicatedStorage/Build/WireConfig` | ModuleScript | Ambos | **Só valores** do arame: fator de velocidade 0,3, dano 5, intervalo 1 s, multiplicador do defensor | idem |
+| `ServerScriptService/TurretServer` | Script | Servidor | Torreta: gira, detecta atacante por cone e raycast, trava, espera 1,5 s e atira com raycast e traçador | [[14 - Projetos/Base Invaders/Sistemas/Sistema - Torreta]] |
+| `ReplicatedStorage/Build/TurretConfig` | ModuleScript | Ambos | **Só valores** da torreta: 7 s por volta, alcance 80, cone 10°, 10 tiros por segundo, 3,4 de dano | idem |
+| `ReplicatedStorage/Build/LightConfig` | ModuleScript | Ambos | **Só valores** da noite (nada lê hoje; para I-040 e I-041) e da lâmpada (provisórios) | idem |
+| `ReplicatedStorage/Build/Templates/Lamp` | Model | Ambos | Molde da lâmpada 2x1x2 (item `Lamp`); cópia de mostruário em `Workspace/LampShowcase` | idem |
 | `StarterPlayer/StarterPlayerScripts/PromptClient` | LocalScript | Cliente | Desenha o **estilo principal** do `ProximityPrompt` ("Reticle", D-056) para todo prompt com `Style = Custom` | [[12 - Boas Práticas/Estilo do ProximityPrompt (Reticle)]] |
 | `ReplicatedStorage/Prompt/PromptConfig` | ModuleScript | Cliente | **Só valores** do estilo (cor, tamanhos, tempos); ao lado, `PromptTemplate` (peça com prompt pronto para clonar) | idem |
 | `ServerStorage/PromptStyleCandidates/PromptStyles_13Candidates` | LocalScript (desligado) | — | Arquivo dos 13 candidatos de estilo | idem |

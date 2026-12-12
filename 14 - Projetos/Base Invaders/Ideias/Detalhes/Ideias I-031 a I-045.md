@@ -36,3 +36,120 @@ Resumo de todas as ideias (ID, título, status): [[14 - Projetos/Base Invaders/I
 **Descrição:** Trocar a explosão visual atual (a padrão do Roblox, sem som) por uma **explosão com VFX mais detalhado**: ao explodir, **levanta uma nuvem de fumaça**, para deixar o jogo bem mais interessante.
 
 **Notas:** 2026-12-11: dito pelo usuário, que disse que por enquanto a mina explodindo está ok. **Não dito (perguntar só ao implementar):** partículas (fogo, faíscas, poeira), duração da fumaça, som, tremor de câmera, se vale para granadas e torreta também.
+
+### I-033 · Sem regeneração automática de vida; cura só por itens
+| Campo | Valor |
+|---|---|
+| Status | 💡 ideia (os itens de cura serão discutidos depois) |
+| Origem | usuário |
+| Registrada | 2026-12-11 |
+| Concluída | |
+| Relacionada a | [[14 - Projetos/Base Invaders/Sistemas/Sistema - Mina]], [[14 - Projetos/Base Invaders/Sistemas/Sistema - Arame Farpado]], [[14 - Projetos/Base Invaders/05 - Mapa do Projeto]] |
+
+**Descrição:** **Desligar a regeneração automática de vida** do Roblox. O jogador só **recupera vida por meio de itens**, que serão discutidos depois.
+
+**Notas:** 2026-12-11: dito pelo usuário. Hoje a mina e o arame sofrem a cura automática do Roblox (os testes mostraram alguns pontos a mais). **Não dito (perguntar só ao implementar):** quais itens curam (kit médico, bandagem, outros), quanto curam, se podem ser usados em combate, se valem para atacante e defensor, se a vida volta cheia a cada rodada.
+
+### I-034 · Sons da torreta
+| Campo | Valor |
+|---|---|
+| Status | 💡 ideia (conforme o projeto avançar) |
+| Origem | usuário |
+| Registrada | 2026-12-11 |
+| Concluída | |
+| Relacionada a | D-061, [[14 - Projetos/Base Invaders/Sistemas/Sistema - Torreta]] |
+
+**Descrição:** Colocar **sons** na torreta: um quando **detecta** um jogador, um para os **tiros** e um para ela **girando**.
+
+**Notas:** 2026-12-11: dito pelo usuário. **Não dito:** quais áudios, volume e distância em que se ouve, se o som do giro para quando ela trava no alvo.
+
+### I-035 · Variações da torreta (giro total ou ângulo fixo)
+| Campo | Valor |
+|---|---|
+| Status | 💡 ideia |
+| Origem | usuário |
+| Registrada | 2026-12-11 |
+| Concluída | |
+| Relacionada a | D-061, [[14 - Projetos/Base Invaders/Sistemas/Sistema - Torreta]] |
+
+**Descrição:** Ter **variações** da torreta: uma que **gira 360°** (a primeira, D-061) e outra que **prende a visão num ângulo específico designado** (fica parada olhando para uma direção e só vê dentro desse ângulo).
+
+**Notas:** 2026-12-11: dito pelo usuário. **Não dito:** como o dono define o ângulo (alças? valores fixos?), se a de ângulo fixo varre de um lado ao outro, se são itens separados na lista de construção.
+
+### I-036 · Maestria e árvore de habilidades
+| Campo | Valor |
+|---|---|
+| Status | 💡 ideia (desenvolver conforme o projeto avançar) |
+| Origem | usuário |
+| Registrada | 2026-12-11 |
+| Concluída | |
+| Relacionada a | I-030 (passivas) |
+
+**Descrição:** Criar um sistema de **maestria** e uma **árvore de habilidades (skills)**. O usuário vai desenvolver isso mais para a frente, conforme o projeto avançar.
+
+**Notas:** 2026-12-11: dito pelo usuário, só como conceito. **Não dito (perguntar só ao implementar):** o que dá maestria (usar armas, itens, vitórias), o que a árvore desbloqueia, se é separada para atacante e defensor, se liga às passivas (I-030) e à economia.
+
+### I-037 · Cone de perigo visível na torreta
+| Campo | Valor |
+|---|---|
+| Status | 💡 ideia |
+| Origem | usuário |
+| Registrada | 2026-12-11 |
+| Concluída | |
+| Relacionada a | D-061, I-035, [[14 - Projetos/Base Invaders/Sistemas/Sistema - Torreta]] |
+
+**Descrição:** Colocar na torreta um **indicador visual**, um **cone** que gira junto com ela, mostrando a **área de perigo**: quem entrar nesse cone passa a ser rajado.
+
+**Notas:** 2026-12-11: dito pelo usuário. O cone de detecção já existe na lógica (±10°, alcance 80 studs, D-061); a ideia é **mostrá-lo**. **Não dito (perguntar só ao implementar):** cor e transparência, se todos veem (atacante e defensor) ou só o dono, se some quando a torreta trava no alvo, se o cone para na primeira parede ou atravessa, se muda com a variação de ângulo fixo (I-035).
+
+### I-038 · Recomprar com dinheiro o item especial destruído
+| Campo | Valor |
+|---|---|
+| Status | 💡 ideia (por enquanto vale a vaga voltar de graça, D-063) |
+| Origem | usuário |
+| Registrada | 2026-12-11 |
+| Concluída | |
+| Relacionada a | D-063, D-040, [[14 - Projetos/Base Invaders/05 - Mapa do Projeto]] |
+
+**Descrição:** Quando um item especial (mina, torreta, lâmpada etc.) é **destruído na invasão**, o defensor precisaria **recomprá-lo com dinheiro**, ligando o limite à **economia**.
+
+**Notas:** 2026-12-11: o usuário achou **interessante** a recompra com dinheiro; **por enquanto vale a opção A**: a vaga volta na preparação seguinte e o defensor recoloca de graça. **Não dito:** preço de cada item, de onde vem o dinheiro (saque, I-007), se vale para item removido por vontade própria, se o dinheiro é por rodada.
+
+### I-039 · Skins pré-definidas de atacante e defensor
+| Campo | Valor |
+|---|---|
+| Status | 💡 ideia |
+| Origem | usuário |
+| Registrada | 2026-12-11 |
+| Concluída | |
+| Relacionada a | D-062 (noite), I-031 (times), I-013 (visão noturna) |
+
+**Descrição:** Quando a partida começar e houver **defensores e atacantes**, a **skin de ambos deve ser pré-definida** pelo jogo, para evitar que alguém use uma skin muito escura (preta) e fique **difícil de enxergar no escuro**, já que o dono pode escolher a noite.
+
+**Notas:** 2026-12-11: dito pelo usuário. **Não dito (perguntar só ao implementar):** como são as skins de cada lado (cores, uniforme), se o jogador mantém a aparência original fora da partida (lobby e construção), se acessórios e rosto continuam, se há variações por classe (Fase 8), se a cor ajuda a distinguir os times.
+
+### I-040 · Configurações globais da base antes de hostear
+| Campo | Valor |
+|---|---|
+| Status | 💡 ideia (futuro) |
+| Origem | usuário |
+| Registrada | 2026-12-11 |
+| Concluída | |
+| Relacionada a | D-062, D-064, I-041, [[14 - Projetos/Base Invaders/Sistemas/Sistema - Escuridão e Luz]] |
+
+**Descrição:** Antes de **hostear a base**, haverá um **botão de configuração** com as **configurações globais da base**. Uma delas é escolher se o **ataque será de dia ou de noite**.
+
+**Notas:** 2026-12-11: dito pelo usuário. Isso **substitui no futuro** o botão Dia/Noite do modo de construção (D-062), que fica só como solução provisória de teste. **Não dito:** o que mais entra nas configurações (dificuldade, tempo de ataque, quantos atacantes), onde fica o botão (lobby, menu), se a escolha é guardada junto com a base salva (Fase 5).
+
+### I-041 · Painel de teste no modo de construção
+| Campo | Valor |
+|---|---|
+| Status | 💡 ideia |
+| Origem | usuário |
+| Registrada | 2026-12-11 |
+| Concluída | |
+| Relacionada a | D-064, I-040, [[14 - Projetos/Base Invaders/Sistemas/Sistema - Escuridão e Luz]] |
+
+**Descrição:** Criar um **painel no modo de construção** para alterar algumas coisas **só como teste**. Uma das opções é deixar **de dia ou de noite**, para o jogador **ver como a base fica visualmente** nos dois casos.
+
+**Notas:** 2026-12-11: dito pelo usuário. **Não dito:** quais outras opções o painel terá, se o painel aparece junto do painel de itens, se o teste volta sozinho para o dia ao sair do modo de construção (pela D-064, sim).

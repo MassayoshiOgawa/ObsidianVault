@@ -182,7 +182,7 @@ Resumo de todas as ideias (ID, título, status): [[14 - Projetos/Base Invaders/I
 ### I-012 · Bloco de luz (lâmpada) que pode ser destruído a tiros
 | Campo | Valor |
 |---|---|
-| Status | 💡 ideia |
+| Status | ✅ feita (D-062, 2026-12-11) |
 | Origem | usuário |
 | Registrada | 2026-12-10 |
 | Concluída | |
