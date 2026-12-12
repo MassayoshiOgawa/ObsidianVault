@@ -62,3 +62,29 @@ Resumo de todas as ideias (ID, título, status): [[14 - Projetos/Base Invaders/I
 **Descrição:** Uma game pass que aumenta o tamanho da party de 4 (padrão) para 6 jogadores. Com a game pass nos dois lados, o servidor privado chega a 12 jogadores (6 defensores e 6 atacantes).
 
 **Notas:** 2026-12-12: 2026-12-12: dito pelo usuário; para salvar como ideia, não é para implementar agora. **Não dito:** preço, se vale só para quem compra ou para a party inteira dele, se o líder precisa ter a game pass, e como o limite de itens da base se comporta com 6 construtores (decidido: continua o da base).
+
+### I-050 · Modo ranqueado
+| Campo | Valor |
+|---|---|
+| Status | 💡 ideia |
+| Origem | usuário |
+| Registrada | 2026-12-12 |
+| Concluída | |
+| Relacionada a | 05 - Mapa do Projeto |
+
+**Descrição:** O jogo terá um modo ranqueado (competitivo, com ranking).
+
+**Notas:** 2026-12-12: 2026-12-12: dito pelo usuário, só para anotar. **Não dito:** como se calcula o ranking, temporadas, recompensas, se há divisões.
+
+### I-051 · Apostar moedas do jogo nas partidas
+| Campo | Valor |
+|---|---|
+| Status | 💡 ideia |
+| Origem | usuário |
+| Registrada | 2026-12-12 |
+| Concluída | |
+| Relacionada a | Fase 9 · Economia e progressão |
+
+**Descrição:** Os jogadores podem apostar dinheiro do jogo (moedas, não dinheiro real) nas partidas. Exemplo: cada atacante aposta 150 moedas e cada defensor também; quem ganha divide o total igualmente entre os vencedores.
+
+**Notas:** 2026-12-12: 2026-12-12: dito pelo usuário, só moeda do jogo. **Não dito:** valor mínimo e máximo, se é obrigatório ou opcional, o que acontece se os times tiverem tamanhos diferentes, se vale no ranqueado, e como evitar abuso (combinar derrota entre amigos).

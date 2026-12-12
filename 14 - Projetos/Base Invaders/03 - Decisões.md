@@ -43,5 +43,6 @@ tags: [roblox, decisões, base-invaders]
 | D-084 | 2026-12-12 | Fase 6: lobby em um place separado, partidas em servidores privados | [[14 - Projetos/Base Invaders/Decisões/Decisões D-081 a D-090\|D-081 a D-090]] |
 | D-085 | 2026-12-12 | Fase 6 e 7: party, servidor privado e fim da partida (respostas do usuário) | [[14 - Projetos/Base Invaders/Decisões/Decisões D-081 a D-090\|D-081 a D-090]] |
 | D-086 | 2026-12-12 | Fase 7: servidor da partida, limites e saída no meio | [[14 - Projetos/Base Invaders/Decisões/Decisões D-081 a D-090\|D-081 a D-090]] |
+| D-087 | 2026-12-12 | Fase 7: tempo da partida e o diamante (item valioso) | [[14 - Projetos/Base Invaders/Decisões/Decisões D-081 a D-090\|D-081 a D-090]] |
 
 Relacionados: [[14 - Projetos/Base Invaders/05 - Mapa do Projeto]], [[14 - Projetos/Base Invaders/Perguntas e Pendências]]
