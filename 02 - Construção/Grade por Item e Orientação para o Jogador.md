@@ -10,7 +10,7 @@ atualizado: 2026-12-10
 ---
 # Grade por item e orientação para o jogador
 
-Como colocar peças de tamanhos diferentes (cubo 4x4x4, mina 2x2, arame 1x1, porta 4x8x1) cada uma na **própria grade**, virando para o jogador. Complementa [[02 - Construção/Sistema de Construção em Grid]] (que só tinha uma grade de 4). Exemplo real: [[14 - Projetos/Base Invaders/Sistemas/Sistema - Construção]].
+Como colocar peças de tamanhos diferentes (cubo 4x4x4, mina 2x2, arame 1x1, porta 4x8x1) cada uma na **própria grade**, virando para o jogador. Complementa [[02 - Construção/Sistema de Construção em Grid]] (que só tinha uma grade de 4). Exemplo real: [[14 - Projetos/Base Invaders/Sistemas/Construção/Sistema - Construção]].
 
 ## Ideia em uma frase
 O cliente mira, calcula a **caixa** do item com uma função compartilhada e mostra o fantasma; o servidor **refaz a conta** com a mesma função e valida. O cliente nunca manda tamanho nem pivô.

@@ -10,7 +10,7 @@ resumo: Como copiar uma imagem de referência de UI no Roblox - tela única com 
 ---
 # Técnica: formas inclinadas e tela única
 
-Aprendido ao montar o lobby do Base Invaders (2026-12-12, [[14 - Projetos/Base Invaders/Sistemas/Sistema - Lobby (Tela Inicial)]]). Tudo verificado no Studio.
+Aprendido ao montar o lobby do Base Invaders (2026-12-12, [[14 - Projetos/Base Invaders/Sistemas/Lobby/Sistema - Lobby (Tela Inicial)]]). Tudo verificado no Studio.
 
 ## 1. Copiar uma imagem de referência
 - **Medir a imagem com Python (PIL):** varrer linhas e colunas e anotar onde a cor muda dá a borda de cada bloco e a cor exata. Muito melhor do que estimar olhando.

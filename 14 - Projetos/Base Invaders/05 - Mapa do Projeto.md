@@ -14,8 +14,8 @@ tags: [roblox, roadmap, base-invaders]
 ## Onde estamos
 | Item | Valor |
 |---|---|
-| **Fase atual** | **Fase 5 · Salvar e carregar bases** (Fases 0 a 3 fechadas em 2026-12-11; a Fase 4 espera a partida completa, D-077) |
-| **Próximo passo** | Fase 6 (lobby): publicar os dois places e testar BUILD BASE, volta ao lobby e a party com 2 jogadores; depois opções do host (atacantes mín/máx, dia/noite da partida) e MaxPlayers 6 nas ilhas |
+| **Fase atual** | **Fase 5B · Teste de validação da base** (subiu de prioridade e vem antes do pareamento, D-115; Fases 0, 1, 3 e 5 concluídas; a Fase 4 espera a partida completa, D-077) |
+| **Próximo passo** | Publicar os dois lugares e testar a partida com 2 jogadores reais (tiros entre times, diamante largado, espectador, volta ao Lobby); depois recompensas e vitória do Lobby (Fase 7B) |
 | Atualizado em | 2026-12-12 |
 
 ## Como usar e atualizar
@@ -29,33 +29,26 @@ tags: [roblox, roadmap, base-invaders]
 ---
 
 ## Fases 0 e 1 · concluídas (2026-12-10 e 2026-12-11)
-Fundação e sistema de construção: **validadas pelo usuário**. Lista completa em [[14 - Projetos/Base Invaders/05 - Mapa do Projeto - Fases 0 e 1]].
+Fundação e sistema de construção: **validadas pelo usuário**. Fases concluídas (0, 1, 3 e 5), com todos os passos, em [[14 - Projetos/Base Invaders/Histórico/Mapa - Fases Concluídas]].
 
 ---
 
 ## Fase 2 · Itens da base (porta, armadilhas, armas defensivas)
 Objetivo: o que o defensor coloca na base funciona. Ideias: I-003, I-018, I-012, I-013.
 - [x] Perguntas P-007 respondidas *(2026-12-11, D-055; arrombar vira I-028)*
-- [x] **Porta funcional**: abrir/fechar com animação, trancar, luz da trava *(2026-12-11, feito; testado por mim no PC com teclado real; **o usuário e o celular ainda não testaram**; **sem som**; [[14 - Projetos/Base Invaders/Sistemas/Sistema - Porta]])*
-- [x] **Mina**: detectar pisada, explodir, dano, quebrar vidro *(2026-12-11, feito; testado por mim no Play; **o usuário, o visual, o som e o celular ainda não**; não renasce, D-059; [[14 - Projetos/Base Invaders/Sistemas/Sistema - Mina]])*
-- [x] **Arame farpado**: atravessável, lentidão e dano por segundo *(2026-12-11, feito; testado por mim no Play; **o usuário, som, visual e celular ainda não**; D-060; [[14 - Projetos/Base Invaders/Sistemas/Sistema - Arame Farpado]])*
-- [x] **Torreta minigun**: gira, trava no atacante, atira; **servidor decide** *(2026-12-11, feito; testado por mim no Play; **o usuário, som, visual e celular ainda não**; sem munição por ora; D-061; [[14 - Projetos/Base Invaders/Sistemas/Sistema - Torreta]])*
-- [x] **Escuridão e luz**: lâmpada destrutível por tiro e mina (o botão Dia/Noite foi **removido**, D-065; volta como I-040 e I-041) *(2026-12-11, feito; testado por mim no Play; **o usuário, o visual e o celular ainda não**; visão noturna (I-013) fica para depois; D-062; [[14 - Projetos/Base Invaders/Sistemas/Sistema - Escuridão e Luz]])*
+- [x] **Porta funcional**: abrir/fechar com animação, trancar, luz da trava *(2026-12-11, feito; testado por mim no PC com teclado real; **o usuário e o celular ainda não testaram**; **sem som**; [[14 - Projetos/Base Invaders/Sistemas/Itens e Combate/Sistema - Porta]])*
+- [x] **Mina**: detectar pisada, explodir, dano, quebrar vidro *(2026-12-11, feito; testado por mim no Play; **o usuário, o visual, o som e o celular ainda não**; não renasce, D-059; [[14 - Projetos/Base Invaders/Sistemas/Itens e Combate/Sistema - Mina]])*
+- [x] **Arame farpado**: atravessável, lentidão e dano por segundo *(2026-12-11, feito; testado por mim no Play; **o usuário, som, visual e celular ainda não**; D-060; [[14 - Projetos/Base Invaders/Sistemas/Itens e Combate/Sistema - Arame Farpado]])*
+- [x] **Torreta minigun**: gira, trava no atacante, atira; **servidor decide** *(2026-12-11, feito; testado por mim no Play; **o usuário, som, visual e celular ainda não**; sem munição por ora; D-061; [[14 - Projetos/Base Invaders/Sistemas/Itens e Combate/Sistema - Torreta]])*
+- [x] **Escuridão e luz**: lâmpada destrutível por tiro e mina (o botão Dia/Noite foi **removido**, D-065; volta como I-040 e I-041) *(2026-12-11, feito; testado por mim no Play; **o usuário, o visual e o celular ainda não**; visão noturna (I-013) fica para depois; D-062; [[14 - Projetos/Base Invaders/Sistemas/Itens e Combate/Sistema - Escuridão e Luz]])*
 - [x] Como o defensor **obtém e posiciona** cada item: **limite por base conforme o tamanho**, contador "2/5" no botão, remover devolve *(2026-12-11, feito; testado por mim no Play; o usuário e o celular ainda não; D-063; recompra com dinheiro: I-038)*
 - [ ] Documentado e testado; o usuário validou
 
 ---
 
-## Fase 3 · Combate e invasão
-Objetivo: atacar e defender é jogável. Ideias: I-004, I-005, I-007.
-- [x] **Câmera em primeira pessoa travada durante o ataque** (D-041, D-066): entra **junto das armas** (precisa de **animação de puxar a arma**); atacantes e defensores têm armas e atiram entre si (defensor com menos dano, I-043); a terceira pessoa só no modo de construção. Perguntas P-016 antes de implementar *(2026-12-11, feito com as armas; aprovado pelo usuário, D-074 e D-076)*
-- [-] **Sistema de times**: papéis decididos em D-066 (host = defensor; atacante vem do matchmaking); a **detecção real** liga com o lobby e o matchmaking (Fases 6 e 7); a **tela de Tab própria** (I-031) fica para **depois de finalizar o projeto**. Até lá vale o provisório (dono e atributo `Role`) *(2026-12-11, a detecção real vai com o lobby e o matchmaking, Fases 6 e 7, D-078)*
-- [x] **Armas** (feito e testado só no Play com boneco, 2026-12-11; falta 2 jogadores e celular) (D-071: **só pistola e rifle** por enquanto; atacantes **e** defensores; câmera em primeira pessoa junto, **só braços e arma**), dano, munição e **vida** (100 de vida; a morte e o espectador vão para a Fase 7B, D-077) (sem regeneração, I-033; skins pré-definidas, I-039) *(2026-12-11, aprovadas pelo usuário, D-076)*
-- [-] Granadas e **flashbang** (I-005): **movidas para a Fase 8** (habilidades), D-078
-- [x] **Anti-exploit** do dano das armas: o servidor decide tudo (rate, munição, raio, dano); a **revisão completa** de todos os remotos fica na Fase 10 (2026-12-11, D-078). Regra: tudo que causa dano é validado no servidor ([[12 - Boas Práticas/Segurança e Anti-Exploit]])
-- [x] Testado e validado: armas e mira **aprovadas pelo usuário** (D-076); os testes com **2 jogadores** e no **celular** vão para a Fase 7B
+## Fase 3 · Combate e invasão · concluída (2026-12-11)
 
----
+Movido para [[14 - Projetos/Base Invaders/Histórico/Mapa - Fases Concluídas]] em 2026-12-12.
 
 ## Fase 4 · Fatia jogável (tudo em um place)
 Objetivo: provar que é divertido **antes** de construir o matchmaking. **Ajuste D-077:** precisa de partida com início e fim e de mais jogadores, então fica **depois da Fase 7B**.
@@ -66,21 +59,15 @@ Objetivo: provar que é divertido **antes** de construir o matchmaking. **Ajuste
 
 ---
 
-## Fase 5 · Salvar e carregar bases
-Ideia: I-009. Usa o formato de dados definido em 1.1.
-- [x] Salvar a base do jogador (DataStore; chave pelo UserId; limites de tamanho) *(2026-12-12, feito em 2026-12-12 (D-080, D-081); DataStore real ainda não testado: o Studio está com o acesso às APIs desligado)*
-- [-] Carregar a base ao entrar e no servidor de ataque *(parcial, 2026-12-12: **ao entrar já carrega** o último save em uso, testado em memória; falta o servidor de ataque carregar a base do defensor, Fase 7)* *(2026-12-12, ao entrar carrega o último save em uso (mantido pelo usuário, I-048); servidor de ataque na Fase 7)*
-- [x] Várias bases salvas por jogador? (decidir); limite de blocos *(2026-12-12, decidido: 5 saves, com nome e cor (D-081))*
-- [x] Proteção contra perda de dados (tentativas, `pcall`, `BindToClose`) *(2026-12-12, feito: tentativas, pcall, nada é escrito se não leu, BindToClose; BindToClose não testado)*
-- [x] Testado com sair e voltar; o usuário validou *(2026-12-12, o usuário testou e validou em 2026-12-12: funciona perfeitamente)*
+## Fase 5 · Salvar e carregar bases · concluída (2026-12-12)
 
----
+Movido para [[14 - Projetos/Base Invaders/Histórico/Mapa - Fases Concluídas]] em 2026-12-12.
 
 ## Fase 5B · Teste de validação da base (novo em 2026-12-11, D-039)
 Objetivo: provar que a base salva é **possível e justa** antes de poder ser hospedada. Perguntas em aberto: P-015.
-- [ ] Perguntas P-015 respondidas (ponto de chegada, tempo limite, inimigos ou armadilhas durante o teste, refazer, servidor só do jogador)
-- [ ] **Ponto de chegada** definido na base (marcado pelo jogador ou pelo jogo) e **tempo limite** configurável (ModuleScript)
-- [ ] Fluxo: nascer no spawn, entrar na base e chegar ao ponto dentro do tempo; **o servidor decide** se passou
+- [x] Perguntas P-015 respondidas (ponto de chegada, tempo limite, inimigos ou armadilhas durante o teste, refazer, servidor só do jogador) *(2026-12-12, D-127, D-128)*
+- [x] **Ponto de chegada** definido na base (marcado pelo jogador ou pelo jogo) e **tempo limite** configurável (ModuleScript) *(2026-12-12, diamante, 60 s em MatchConfig (D-127))*
+- [x] Fluxo: nascer no spawn, entrar na base e chegar ao ponto dentro do tempo; **o servidor decide** se passou *(2026-12-12, testado e validado pelo usuário em 2026-12-12 (D-128))*
 - [ ] Só quem **passou no teste** pode hostear a base (guardar o resultado junto do salvamento)
 - [ ] Testado em PC e celular; o usuário validou
 
@@ -90,11 +77,11 @@ Objetivo: provar que a base salva é **possível e justa** antes de poder ser ho
 Objetivo: o place inicial onde o jogador escolhe o que fazer. Ideias: I-006, I-011.
 - [ ] Place do lobby criado dentro da mesma experiência
 - [-] ~~Mapa do lobby, spawn e visual~~ (cancelado em 2026-12-11, D-039: o lobby é só uma **tela**, o jogador não anda por um mapa)
-- [ ] Interface **JOGAR** (a **tela do lobby**, sem mapa): escolher **atacar** ou **hostear uma base** (inglês, PC e celular) *(parcial, 2026-12-12: **tela pronta só como interface** (D-093), copiada da imagem de referência, com LOADOUT; PC testado, celular testado só no Studio; os botões ainda não fazem nada; [[14 - Projetos/Base Invaders/Sistemas/Sistema - Lobby (Tela Inicial)]])*
+- [ ] Interface **JOGAR** (a **tela do lobby**, sem mapa): escolher **atacar** ou **hostear uma base** (inglês, PC e celular) *(parcial, 2026-12-12: **tela pronta só como interface** (D-093), copiada da imagem de referência, com LOADOUT; PC testado, celular testado só no Studio; os botões ainda não fazem nada; [[14 - Projetos/Base Invaders/Sistemas/Lobby/Sistema - Lobby (Tela Inicial)]])*
 - [ ] **Party**: formar grupo antes de buscar partida ([[12 - Boas Práticas/Um Sistema, Vários Dispositivos (Mobile e PC)]]; usar `Player.PartyId` e `SocialService`)
 - [ ] Ir para a **base própria** e construir (passa pela Fase 1)
-- [ ] Botão "estou pronto" para a base entrar na fila de defesa
-- [ ] Testado; o usuário validou
+- [-] Botão "estou pronto" para a base entrar na fila de defesa *(2026-12-12, virou a ideia I-064, só se for necessário (usuário))*
+- [-] Testado; o usuário validou *(2026-12-12, adiado: testes de BUILD BASE, party e voltar ao lobby ficam para depois do matchmaking (pedido do usuário em 2026-12-12))*
 
 ---
 
@@ -164,4 +151,4 @@ Ver [[11 - Teste e Publicação/Checklist de Lançamento]].
 ---
 
 ## Histórico do mapa
-Tabela de mudanças do mapa: [[14 - Projetos/Base Invaders/05b - Mapa do Projeto - Fase 0 e Histórico]]. Última mudança: 2026-12-11, Move concluída (D-049 a D-051) e Mapa dividido.
+Tabela de mudanças do mapa: [[14 - Projetos/Base Invaders/Histórico/Mapa - Fase 0 e Histórico do Mapa]]. Última mudança: 2026-12-11, Move concluída (D-049 a D-051) e Mapa dividido.

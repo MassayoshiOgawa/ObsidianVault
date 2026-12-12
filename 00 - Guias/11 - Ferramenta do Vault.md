@@ -3,7 +3,7 @@ tipo: guia
 status: ativo
 verificacao: n/a
 criado: 2026-12-11
-atualizado: 2026-12-11
+atualizado: 2026-12-12
 resumo: Ferramenta vault.py: navegar gastando poucos tokens, registrar sem erro e manter o Vault organizado em escala
 tags: [vault, guia, ferramenta, tokens, ia]
 ---
@@ -44,12 +44,14 @@ tags: [vault, guia, ferramenta, tokens, ia]
 - **Pasta lotada ou nome ruim:** `vault mover NOTA "Pasta/"` ou `vault mover NOTA "Novo Nome"`: reescreve os links do Vault inteiro.
 - **Índices que crescem:** ao passar de 12 KB, blocos completos de 60 IDs saem do índice para partes (`Decisões/Índice D-001 a D-060`, `Ideias/Resumo I-...`) e perguntas respondidas vão para `Histórico/Perguntas Respondidas` (sozinho em `decisao`, `ideia` e `responder`; ou `vault compactar`).
 - **Faixas:** decisões **novas** em arquivos de **10** (a partir de D-081; as faixas antigas de 20 continuam valendo), porque as decisões ficaram longas; ideias em 15.
-- **Mapa de Código por área:** a nota principal lista as áreas; cada área tem a sua parte (`Mapa de Código - Construção`, `- Itens e Combate`, `- Mapa e Cenário`). Área nova ganha parte nova.
+- **Sistemas por área (2026-12-12):** `Sistemas/<Área>/` com as notas da área e o seu `Mapa de Código - <Área>`; o `Mapa de Código` da raiz lista as áreas. Área nova: `vault nova-nota "Sistemas/<Área>" "Mapa de Código - <Área>" --tipo referência --resumo ...` (entra no `_Índice dos Sistemas`).
+- **Studio x Vault:** `vault conferir-studio -` recebe a saída do inventário da skill `roblox-auditar-studio` (uma linha por script, cópias agrupadas) e diz o que está no Studio sem linha nos Mapas de Código e o que está documentado como script e não existe no place (`--sem Lobby` no place das ilhas, `--notas Lobby` no do lobby). Os Mapas valem pela **1ª coluna** das tabelas: todo script precisa de uma linha lá (`*` vale um nível de pasta).
+- **Imagem:** `vault imagem ARQUIVO --pasta P --nome N` converte para webp e mostra o link; `--substituir` troca uma imagem que já está no Vault e reescreve os links (guia 10, regra 6). O original só é apagado se já estiver no Git (recuperável pelo histórico); se nunca entrou, vai para `_originais/` na raiz (fora do Git e das buscas), para nada se perder.
 - **Jogo novo:** `vault novo-jogo "Nome" --lugar "Nome no Studio"` cria a estrutura inteira e a linha em [[14 - Projetos/_Índice]].
 - **Handoff** (só quando o usuário pedir): `vault handoff-arquivar` e depois eu reescrevo o `Handoff.md`.
 - **Commit** (só quando o usuário pedir): `vault commit "mensagem" --coautor "<atribuição da sessão>"` (faz `add`, `commit` e `push`).
 
 ## O que a ferramenta garante
-UTF-8 com quebra LF e gravação atômica; `|` escapado dentro de tabelas; ID nunca repetido; data em `atualizado:`; nada é apagado (mover confere antes de gravar). **Não garante:** que o texto diga só o que o usuário disse, nem o que está no Studio (isso é comigo e com a Parte 2 da [[00 - Guias/08 - Auditoria do Vault]]).
+UTF-8 com quebra LF (CRLF vira LF ao ler) e gravação atômica; `|` escapado dentro de tabelas; ID nunca repetido; data em `atualizado:`; nada é apagado (mover confere antes de gravar). **Não garante:** que o texto diga só o que o usuário disse, nem o que está no Studio (isso é comigo e com a Parte 2 da [[00 - Guias/08 - Auditoria do Vault]]).
 
 Relacionados: [[00 - Guias/10 - Escala e Economia de Tokens]], [[00 - Guias/05 - Como Atualizar a Documentação]], [[00 - Início]]

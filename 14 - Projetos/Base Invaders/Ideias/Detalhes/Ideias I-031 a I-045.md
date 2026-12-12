@@ -31,7 +31,7 @@ Resumo de todas as ideias (ID, título, status): [[14 - Projetos/Base Invaders/I
 | Origem | usuário |
 | Registrada | 2026-12-11 |
 | Concluída | |
-| Relacionada a | [[14 - Projetos/Base Invaders/Sistemas/Sistema - Mina]] |
+| Relacionada a | [[14 - Projetos/Base Invaders/Sistemas/Itens e Combate/Sistema - Mina]] |
 
 **Descrição:** Trocar a explosão visual atual (a padrão do Roblox, sem som) por uma **explosão com VFX mais detalhado**: ao explodir, **levanta uma nuvem de fumaça**, para deixar o jogo bem mais interessante.
 
@@ -44,7 +44,7 @@ Resumo de todas as ideias (ID, título, status): [[14 - Projetos/Base Invaders/I
 | Origem | usuário |
 | Registrada | 2026-12-11 |
 | Concluída | |
-| Relacionada a | [[14 - Projetos/Base Invaders/Sistemas/Sistema - Mina]], [[14 - Projetos/Base Invaders/Sistemas/Sistema - Arame Farpado]], [[14 - Projetos/Base Invaders/05 - Mapa do Projeto]] |
+| Relacionada a | [[14 - Projetos/Base Invaders/Sistemas/Itens e Combate/Sistema - Mina]], [[14 - Projetos/Base Invaders/Sistemas/Itens e Combate/Sistema - Arame Farpado]], [[14 - Projetos/Base Invaders/05 - Mapa do Projeto]] |
 
 **Descrição:** **Desligar a regeneração automática de vida** do Roblox. O jogador só **recupera vida por meio de itens**, que serão discutidos depois.
 
@@ -57,7 +57,7 @@ Resumo de todas as ideias (ID, título, status): [[14 - Projetos/Base Invaders/I
 | Origem | usuário |
 | Registrada | 2026-12-11 |
 | Concluída | |
-| Relacionada a | D-061, [[14 - Projetos/Base Invaders/Sistemas/Sistema - Torreta]] |
+| Relacionada a | D-061, [[14 - Projetos/Base Invaders/Sistemas/Itens e Combate/Sistema - Torreta]] |
 
 **Descrição:** Colocar **sons** na torreta: um quando **detecta** um jogador, um para os **tiros** e um para ela **girando**.
 
@@ -70,7 +70,7 @@ Resumo de todas as ideias (ID, título, status): [[14 - Projetos/Base Invaders/I
 | Origem | usuário |
 | Registrada | 2026-12-11 |
 | Concluída | |
-| Relacionada a | D-061, [[14 - Projetos/Base Invaders/Sistemas/Sistema - Torreta]] |
+| Relacionada a | D-061, [[14 - Projetos/Base Invaders/Sistemas/Itens e Combate/Sistema - Torreta]] |
 
 **Descrição:** Ter **variações** da torreta: uma que **gira 360°** (a primeira, D-061) e outra que **prende a visão num ângulo específico designado** (fica parada olhando para uma direção e só vê dentro desse ângulo).
 
@@ -96,7 +96,7 @@ Resumo de todas as ideias (ID, título, status): [[14 - Projetos/Base Invaders/I
 | Origem | usuário |
 | Registrada | 2026-12-11 |
 | Concluída | |
-| Relacionada a | D-061, I-035, [[14 - Projetos/Base Invaders/Sistemas/Sistema - Torreta]] |
+| Relacionada a | D-061, I-035, [[14 - Projetos/Base Invaders/Sistemas/Itens e Combate/Sistema - Torreta]] |
 
 **Descrição:** Colocar na torreta um **indicador visual**, um **cone** que gira junto com ela, mostrando a **área de perigo**: quem entrar nesse cone passa a ser rajado.
 
@@ -135,7 +135,7 @@ Resumo de todas as ideias (ID, título, status): [[14 - Projetos/Base Invaders/I
 | Origem | usuário |
 | Registrada | 2026-12-11 |
 | Concluída | |
-| Relacionada a | D-062, D-064, I-041, [[14 - Projetos/Base Invaders/Sistemas/Sistema - Escuridão e Luz]] |
+| Relacionada a | D-062, D-064, I-041, [[14 - Projetos/Base Invaders/Sistemas/Itens e Combate/Sistema - Escuridão e Luz]] |
 
 **Descrição:** Antes de **hostear a base**, haverá um **botão de configuração** com as **configurações globais da base**. Uma delas é escolher se o **ataque será de dia ou de noite**.
 
@@ -148,7 +148,7 @@ Resumo de todas as ideias (ID, título, status): [[14 - Projetos/Base Invaders/I
 | Origem | usuário |
 | Registrada | 2026-12-11 |
 | Concluída | |
-| Relacionada a | D-064, I-040, [[14 - Projetos/Base Invaders/Sistemas/Sistema - Escuridão e Luz]] |
+| Relacionada a | D-064, I-040, [[14 - Projetos/Base Invaders/Sistemas/Itens e Combate/Sistema - Escuridão e Luz]] |
 
 **Descrição:** Criar um **painel no modo de construção** para alterar algumas coisas **só como teste**. Uma das opções é deixar **de dia ou de noite**, para o jogador **ver como a base fica visualmente** nos dois casos.
 

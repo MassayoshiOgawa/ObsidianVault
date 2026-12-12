@@ -3,7 +3,7 @@ tipo: guia
 status: ativo
 verificacao: n/a
 criado: 2026-12-10
-atualizado: 2026-12-11
+atualizado: 2026-12-12
 resumo: Como auditar o Vault: script automático, realidade do Studio e conteúdo
 tags: [vault, guia, auditoria]
 ---
@@ -26,7 +26,7 @@ powershell -ExecutionPolicy Bypass -File "<caminho do Vault>\Roblox Studio\00 - 
 | Notas sem links de saída | Isoladas |
 | Sem cabeçalho/`status`/`atualizado` | Fora do [[00 - Guias/03 - Padrão de Documentação]] |
 | Status fora do vocabulário | Valor inválido |
-| Sistemas fora do índice | Nota em `Sistemas/` sem linha em `_Índice dos Sistemas`, ou o contrário |
+| Sistemas fora do índice | Nota em `Sistemas/` (ou numa área `Sistemas/<Área>/`) sem linha em `_Índice dos Sistemas`, ou o contrário |
 | IDs de ideia duplicados / fora da tabela | Integridade de `Ideias.md` |
 | Notas paradas | `atualizado` com mais de 60 dias em notas de sistema e estado |
 | **Handoff** (2026-12-11) | Para **cada jogo** em `14 - Projetos/`: achado se faltar `Handoff/Handoff.md`; mostra número e data do handoff e a data do Estado Atual. Ver [[00 - Guias/09 - Protocolo de Handoff]] |

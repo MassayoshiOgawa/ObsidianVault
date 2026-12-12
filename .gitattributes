@@ -1,0 +1,11 @@
+# Vault: notas e scripts sempre com quebra de linha LF (o vault.py e o Obsidian esperam LF; CRLF quebra o cabeçalho YAML)
+*.md text eol=lf
+*.py text eol=lf
+*.ps1 text eol=crlf
+*.luau text eol=lf
+# mídia: nunca converter
+*.png binary
+*.jpg binary
+*.jpeg binary
+*.webp binary
+*.gif binary

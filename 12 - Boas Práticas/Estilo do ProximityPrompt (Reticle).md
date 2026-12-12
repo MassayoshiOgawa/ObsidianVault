@@ -41,7 +41,7 @@ Atributo **`PromptScale`** (número, padrão 1) no `ProximityPrompt`: o `PromptC
 Atributo **`AccentColor`** (`Color3`) no `ProximityPrompt`: o `PromptClient` pinta a mira e a caixa da tecla com ele (padrão: `PromptConfig.Accent`) e **faz transição** de `AccentFade` (0,25 s) quando o atributo muda; cor clara deixa a letra da tecla escura. Pode ser mudado só no cliente (como a porta faz, por jogador).
 
 ## Aplicado em
-A **porta** ([[14 - Projetos/Base Invaders/Sistemas/Sistema - Porta]]): `DoorServer` põe `Style = Custom` nos dois prompts. As duas miras ficam uma sobre a outra (2,5 studs); **se atrapalhar, afastar as peças ou usar uma versão compacta** (a decidir com o usuário).
+A **porta** ([[14 - Projetos/Base Invaders/Sistemas/Itens e Combate/Sistema - Porta]]): `DoorServer` põe `Style = Custom` nos dois prompts. As duas miras ficam uma sobre a outra (2,5 studs); **se atrapalhar, afastar as peças ou usar uma versão compacta** (a decidir com o usuário).
 
 ## Não dito
 Cores por tipo de item (ex.: laranja para itens hostis), versão compacta, som ao apertar. Teste de visual e de celular: do usuário.

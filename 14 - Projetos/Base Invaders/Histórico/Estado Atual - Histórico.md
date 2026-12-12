@@ -13,6 +13,16 @@ Linhas que saíram da seção Histórico de [[14 - Projetos/Base Invaders/01 - E
 
 | Data | O que mudou |
 |---|---|
+| 2026-12-12 | Fase 5B: pop-up pós-validação (NOT NOW / START MATCH) e botão START MATCH com base validada implementados e testados no Play (D-130). START MATCH mostra 'coming soon' até a fila (Fase 7). Falta: exigir base validada para hospedar, celular e 2 jogadores |
+| 2026-12-12 | Fase 5B: START TEST implementado e testado no Play (D-127 a D-129): dono e party ao spawn, armadilhas só vivas no teste, dano devolve ao spawn, diamante 3 s valida, 60 s falha, base restaurada, validação salva e some ao editar. Falta testar no celular e com 2 jogadores; o usuário precisa validar |
+| 2026-12-12 | Fase 7: diamante (8x8x8, grade 2, 1 por base, prompt Reticle de 3 s) já entra na construção; painel de construção na direita, MENU some com ferramenta, hotbar mais baixa no celular, aviso de game pass só em 5-6 (D-123). Testado no Play (PC e emulador de celular). |
+| 2026-12-12 | Fase 7: UI do place das ilhas reorganizada (D-118 a D-122): painel de construção 290x426 fixo, menu com abas SAVES e SETTINGS no meio da direita, Start Match na esquerda com a janela MATCH SETUP (salva a configuração no servidor). Feito, testado no Play por código (sem cliques reais). Próximo: o teste de validação da base. |
+| 2026-12-12 | Engrenagem com BACK TO LOBBY e DAY/NIGHT de teste feita; base da party feita (dono da base, salvar pelo líder); lobby refaz a party na volta. Falta publicar os dois places e testar com 2 jogadores; falta o dia/noite e as opções do host na partida |
+| 2026-12-12 | BUILD BASE feito: loading no estilo do lobby, teleporte da party para servidor reservado das ilhas, save ativo do líder; testado só no Studio. Falta publicar os dois places para testar a chegada, construir na base do líder (membros) e o botão de voltar ao lobby |
+| 2026-12-12 | Lobby: party feita (convite, aceitar/recusar, KICK, LEAVE) e testada só com estados simulados; falta testar com 2 jogadores e fazer o BUILD BASE (teleporte, tela de loading, save automático) |
+| 2026-12-12 | Lobby: place limpo, sem personagem nem joystick, lista ONLINE real e layout de celular novo (D-095 a D-099); falta testar em celular de verdade, e as funções dos botões |
+| 2026-12-12 | Lobby: tela validada e elogiada pelo usuário (D-094); handoff nº 4 feito para continuar o lobby amanhã |
+| 2026-12-12 | Lobby: tela inicial montada no place do lobby, copiada da imagem de referência (D-093), com hover, entrada e layout de celular; só interface. Técnica de UI registrada em 03 - Interface (UI) |
 | 2026-12-12 | Place do lobby criado (placeId 104096778273519, mesma experiência, D-092). Falta: construir a tela do lobby e a party |
 | 2026-12-12 | Diamante usará a malha Diamond do Workspace (D-090, 8x8x8). Ideia I-055: baús de riqueza extras na base, estilo Clash of Clans |
 | 2026-12-12 | Diamante: invisível ao carregar e volta à posição original se cair no vazio (D-089); atenção ao limite de 500 studs de queda do Roblox |
@@ -52,7 +62,7 @@ Linhas que saíram da seção Histórico de [[14 - Projetos/Base Invaders/01 - E
 | 2026-12-11 | **Ferramenta Move implementada (D-049, D-050):** modos Move e Rotate no painel; contorno azul, setas e anéis; passo da grade do item; para no último válido; giro horizontal e de cabeça para baixo; vale para todos os itens do jogador. Testado por mim no Play (mouse real); falta o usuário testar. Nova nota de dicas de teste no Studio |
 | 2026-12-11 | **Treliça escalável (D-048):** o molde virou `TrussPart` (dá para subir; testado no Play: estado `Climbing`) e o limite 10 foi confirmado; Vault enviado ao GitHub neste dia |
 | 2026-12-11 | **Treliça virou item separado (D-047):** 2x2x4, grade 2, limite provisório de 10 por jogador, categoria Utilities (Build); testado por mim no Play (grade, empilhar, desalinhado, limite). Visual de slab, rampa e escada aprovado pelo usuário. Candidatas removidas da Vitrine |
-| 2026-12-11 | **Formatos do bloco (1.3) implementados:** ferramenta `Shape`, slab, rampa e escada em madeira, pedra e vidro; slab segue a mira; menu separado por ferramenta; 3 treliças candidatas em `Workspace/VitrineFormatos` para o usuário escolher (D-046; [[14 - Projetos/Base Invaders/Sistemas/Construção - Formatos e Ferramenta Shape]]). Testado por mim no Play (PC); usuário ainda não testou |
+| 2026-12-11 | **Formatos do bloco (1.3) implementados:** ferramenta `Shape`, slab, rampa e escada em madeira, pedra e vidro; slab segue a mira; menu separado por ferramenta; 3 treliças candidatas em `Workspace/VitrineFormatos` para o usuário escolher (D-046; [[14 - Projetos/Base Invaders/Sistemas/Construção/Construção - Formatos e Ferramenta Shape]]). Testado por mim no Play (PC); usuário ainda não testou |
 | 2026-12-11 | **Z-fighting das árvores corrigido** (672 pares coplanares em 39 árvores, agora 0; confirmação visual pelo usuário pendente) |
 | 2026-12-11 | **Mapa do projeto atualizado:** teste no celular feito pelo usuário (sem problemas relatados), três caixas do 1.2 marcadas; próximo passo é o 1.3 (formatos do bloco) |
 | 2026-12-11 | **Vault preparado para crescer (D-043):** decisões, ideias, histórico e a nota de construção divididos em índice + partes (nada perdido), guia 10 de escala e tokens, `resumo:` nas notas principais, auditoria de tamanho |
@@ -98,7 +108,7 @@ Linhas que saíram da seção Histórico de [[14 - Projetos/Base Invaders/01 - E
 
 ## Itens antigos retirados do Handoff em 2026-12-11 (para o Handoff caber em 8 KB)
 - **Protocolo de handoff** criado (este arquivo e o [[00 - Guias/09 - Protocolo de Handoff]]).
-- **Sem limite de blocos** e limite **por item** preparado no código (campo `MaxPerPlayer`; hoje sem valores): D-042. Ver [[14 - Projetos/Base Invaders/Sistemas/Sistema - Construção]].
+- **Sem limite de blocos** e limite **por item** preparado no código (campo `MaxPerPlayer`; hoje sem valores): D-042. Ver [[14 - Projetos/Base Invaders/Sistemas/Construção/Sistema - Construção]].
 - **Regra da câmera:** ataque em primeira pessoa travada, terceira só na construção: D-041.
 - **Limite de altura** implementado e testado no Play (PC): Small 24, Medium 44, Big 56, do topo da plataforma: D-038.
 - **Fluxo do jogador** (lobby em tela, construir, salvar, teste de validação, hostear) e **quantidades dos itens** registrados: D-039, D-040; nova Fase 5B no mapa.

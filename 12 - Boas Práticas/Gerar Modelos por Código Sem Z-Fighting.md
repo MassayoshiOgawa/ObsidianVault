@@ -29,4 +29,4 @@ Aprendizado do usuário pedido em 2026-12-11: depois que os arbustos piscaram, e
 - O detector varre tudo em ordem quadrática; para ~100 peças leva centésimos de segundo.
 - Ao **espalhar** modelos já prontos pelo mapa, repetir o teste do modelo contra as peças vizinhas (árvores, outras plantas) antes de aceitar a posição.
 
-Relacionados: [[12 - Boas Práticas/Peças Sem Sobreposição (Z-Fighting)]], [[14 - Projetos/Base Invaders/Sistemas/Sistema - Arbustos]], [[14 - Projetos/Base Invaders/03 - Decisões]] (D-011)
+Relacionados: [[12 - Boas Práticas/Peças Sem Sobreposição (Z-Fighting)]], [[14 - Projetos/Base Invaders/Sistemas/Mapa e Cenário/Sistema - Arbustos]], [[14 - Projetos/Base Invaders/03 - Decisões]] (D-011)

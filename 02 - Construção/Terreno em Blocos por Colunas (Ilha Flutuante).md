@@ -10,7 +10,7 @@ atualizado: 2026-12-10
 ---
 # Terreno em blocos por colunas (ilha flutuante)
 
-Como gerar um terreno "de blocos" (estilo Minecraft) com `Part`s, sem usar o `Terrain` do Roblox, de forma **repetível** e com poucas peças. Exemplo real: [[14 - Projetos/Base Invaders/Sistemas/Sistema - Mapa Ilha Flutuante]].
+Como gerar um terreno "de blocos" (estilo Minecraft) com `Part`s, sem usar o `Terrain` do Roblox, de forma **repetível** e com poucas peças. Exemplo real: [[14 - Projetos/Base Invaders/Sistemas/Mapa e Cenário/Sistema - Mapa Ilha Flutuante]].
 
 ## Por que Parts e não `Terrain`
 - A grade de construção e as consultas do servidor (`GetPartBoundsInBox`, apoio) trabalham com **Parts**; Parts ancoradas funcionam sem surpresa.

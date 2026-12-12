@@ -29,7 +29,8 @@ LIM_AVISO, LIM_MAX, LIM_ENTRADA = 12 * KB, 16 * KB, 8 * KB
 LIM_FAIXA_AVISO, LIM_FAIXA_MAX = 20 * KB, 24 * KB
 RE_FAIXA = re.compile(r"^(Decisões|Ideias) [DI]-\d{3} a [DI]-\d{3}\.md$")
 POR_ARQ = {"D": 10, "I": 15}  # faixas NOVAS; as que já existem (ex.: D-061 a D-080) valem pelo nome do arquivo
-IGNORAR = {".git", ".obsidian", ".trash"}
+ORIGINAIS = "_originais"  # imagens originais que o `vault imagem` trocou e que nunca entraram no Git
+IGNORAR = {".git", ".obsidian", ".trash", ORIGINAIS}
 FRIA = "99 - Arquivo"
 SEM_INDICE = {"00 - Guias"}  # pastas listadas em outra nota de entrada (00 - Início)
 PARTES = {"Decisões", "Detalhes", "Histórico", "Handoff", "Prints", "Ideias"}
@@ -48,8 +49,9 @@ def erro(msg, cod=2):
 
 
 def ler(p):
+    # CRLF (nota criada por outro programa no Windows) vira LF: senão o cabeçalho YAML não é lido (resumo, datar)
     with io.open(p, encoding="utf-8", newline="") as f:
-        return f.read()
+        return f.read().replace("\r\n", "\n")
 
 
 def gravar(p, texto):
@@ -391,6 +393,8 @@ def resolver_pasta(q):
     pool = [p for p in pastas if norm(p.name) == nq] or [p for p in pastas if nq in norm(rel(p))]
     if len(pool) > 1 and jd:
         pool = [p for p in pool if jd == p or jd in p.parents] or pool
+    if len(pool) > 1:  # "Base Invaders/Sistemas" casa com as subpastas também: fica a que termina no pedido
+        pool = [p for p in pool if norm(rel(p)).endswith(nq)] or pool
     if len(pool) == 1:
         return pool[0]
     if not pool:
@@ -991,6 +995,11 @@ def cmd_item(a):
     print(f"Mapa: item novo em '{t}' (L{pos + 1}).")
 
 
+def area_de_sistemas(d):
+    """Sistemas/<Área>/ (guia 10, regra 3): o _Índice dos Sistemas da pasta de cima lista tudo; a área não tem índice próprio."""
+    return Path(d).parent.name == "Sistemas"
+
+
 def achar_indice_pasta(pasta):
     for d in (pasta, pasta.parent):
         idx = sorted(d.glob("_*ndice*.md"))
@@ -1000,7 +1009,7 @@ def achar_indice_pasta(pasta):
             vg = d / "00 - Visão Geral.md"
             if vg.exists():
                 return vg
-        if d.name not in PARTES:
+        if d.name not in PARTES and not area_de_sistemas(d):
             break
     return None
 
@@ -1090,7 +1099,7 @@ def sugestao(p, k=3):
 
 def pula_indice(d):
     partes = set(d.relative_to(RAIZ).parts) if d != RAIZ else set()
-    return d == RAIZ or d.parent == PROJETOS or bool(partes & PARTES) or "_Templates" in partes
+    return d == RAIZ or d.parent == PROJETOS or bool(partes & PARTES) or "_Templates" in partes or area_de_sistemas(d)
 
 
 def links_de(texto):
@@ -1194,7 +1203,30 @@ def cmd_saude(a, resumido=False):
                     itens = [l for l in L[i:f] if re.match(r"^- \[[ x\-]\]", l)]
                     if itens and all(not l.startswith("- [ ]") for l in itens):
                         info.append(f"{j.nome}: '{cortar(t, 50)}' está toda feita: compactar em uma linha (guia 10)")
-    total = sum(p.stat().st_size for p in notas(RAIZ, frias=True))
+    # mídia (imagens, vídeos, arquivos): é o que pode chegar a gigas e pesar no Git (guia 10, regra 6)
+    midia, nmidia = 0, 0
+    for dp, ds, fs in os.walk(RAIZ):
+        ds[:] = [x for x in ds if x not in IGNORAR]
+        for f in fs:
+            if f.endswith(".md") or f.endswith(".tmp~"):
+                continue
+            p = Path(dp) / f
+            s = p.stat().st_size
+            midia, nmidia = midia + s, nmidia + 1
+            ext = p.suffix.lower()
+            if s > LIM_MIDIA_AVISO:
+                avisos.append(f"{rel(p)}: {kb(s)}, arquivo pesado no Vault (máx. 2 MB): "
+                              + ("vault imagem ... --substituir" if ext in IMAGENS else "guardar fora do Git (guia 10, regra 6)"))
+            elif ext in IMAGENS and ext != ".webp" and s > LIM_IMAGEM_INFO:
+                info.append(f"{rel(p)}: imagem {ext} de {kb(s)}: converter com vault imagem \"{rel(p)}\" --substituir")
+    # tempo de ler todas as notas (é o custo de cada 'vault buscar'); passou de 2 s, criar índice de busca
+    t0 = dt.datetime.now()
+    total = 0
+    for p in notas(RAIZ, frias=True):
+        total += len(ler(p).encode("utf-8"))
+    seg = (dt.datetime.now() - t0).total_seconds()
+    if seg > 2:
+        avisos.append(f"ler as notas levou {seg:.1f} s: a busca ficou lenta, criar índice de busca (guia 10, limites honestos)")
     nnotas = len(list(notas(RAIZ, frias=True)))
     if not resumido:
         for titulo, itens in (("ERROS", erros), ("AVISOS", avisos)):
@@ -1206,7 +1238,8 @@ def cmd_saude(a, resumido=False):
             print("== INFORMAÇÕES")
             for x in info:
                 print("  - " + x)
-        print(f"Vault: {nnotas} notas, {kb(total)} (~{total / 3.5 / 1000:.0f} mil tokens se lido inteiro; nunca ler inteiro)")
+        print(f"Vault: {nnotas} notas, {kb(total)} (~{total / 3.5 / 1000:.0f} mil tokens se lido inteiro; nunca ler inteiro)"
+              f" · leitura de todas: {seg:.2f} s · mídia: {nmidia} arquivo(s), {midia / KB / KB:.1f} MB")
     print(f"Saúde: {len(erros)} erro(s), {len(avisos)} aviso(s), {len(info)} informação(ões)"
           + ("" if (a.v or not info) else " (detalhes: vault saude -v)"))
     return len(erros)
@@ -1597,6 +1630,146 @@ def cmd_commit(a):
     print("Push: " + ("ok" if c == 0 else "FALHOU\n" + out.strip()))
 
 
+# ======================================================== STUDIO E MÍDIA
+# Linha do inventário da skill roblox-auditar-studio: "C|Caminho|linhas" ou "C|Pasta/*/Nome|linhas|xN" (C = S/L/M, "!" desligado)
+RE_INV = re.compile(r"^([SLM])(!?)\|([^|]+)\|(\d+)(?:\|x(\d+))?\s*$")
+CLASSE_INV = {"S": "Script", "L": "LocalScript", "M": "ModuleScript"}
+TIPOS_SCRIPT = ("script", "localscript", "modulescript")
+
+
+def mapas_de_codigo(j):
+    return [p for p in notas(j.dir) if p.stem.startswith("Mapa de Código") and not em_historico(p)]
+
+
+def caminhos_documentados(j):
+    """(regex, caminho, é_script, nota) de cada `caminho` na 1ª coluna das tabelas dos Mapas de Código.
+    `*` vale um nível de pasta; caminho curto ('LobbyGui/X', 'PartyServer') casa com o fim do caminho do Studio."""
+    out = []
+    for p in mapas_de_codigo(j):
+        for l in ler(p).split("\n"):
+            if not l.startswith("| `"):
+                continue
+            c = partes_linha(l)
+            tipo = norm(c[1]) if len(c) > 1 else ""
+            for cam in re.findall(r"`([^`]+)`", c[0]):
+                cam = cam.strip().strip("/")
+                if not cam:
+                    continue
+                rx = re.compile(r"(?:^|/)" + re.escape(cam).replace(r"\*", r"[^/]+") + r"$", re.I)
+                out.append((rx, cam, any(t in tipo.replace(" ", "") for t in TIPOS_SCRIPT), p))
+    return out
+
+
+def cmd_conferir_studio(a):
+    """Compara o inventário do Studio (saída de assets/inventario.luau, skill roblox-auditar-studio) com os Mapas de Código."""
+    j = jogo()
+    txt = texto_arg("-") if a.arquivo == "-" else ler(Path(a.arquivo))
+    studio = []
+    for l in txt.replace("\r", "").split("\n"):
+        m = RE_INV.match(l.strip())
+        if m:
+            studio.append((m.group(1), m.group(2) == "!", m.group(3).strip(), int(m.group(4)), int(m.group(5) or 1)))
+    if not studio:
+        erro("nenhuma linha de script no formato 'C|Caminho|linhas' (rode o inventario.luau da skill roblox-auditar-studio)")
+    doc = caminhos_documentados(j)
+    filtro = [norm(x) for x in (a.notas or "").split(";") if x.strip()]
+    fora = [norm(x) for x in (a.sem or "").split(";") if x.strip()]
+
+    def vale(p):
+        n = norm(p.stem)
+        return (not filtro or any(x in n for x in filtro)) and not any(x in n for x in fora)
+
+    sem_doc = [s for s in studio if not any(rx.search(s[2]) for rx, _, _, _ in doc)]
+    caminhos = [s[2] for s in studio]
+    faltam = []
+    for rx, cam, eh_script, p in doc:
+        if eh_script and vale(p) and not any(rx.search(c) for c in caminhos):
+            faltam.append((cam, p))
+    copias = sum(s[4] for s in studio if s[4] > 1)
+    print(f"Studio: {len(studio)} linha(s) de script ({copias} cópias agrupadas). "
+          f"Mapas de Código: {len(mapas_de_codigo(j))} nota(s), {len(doc)} caminho(s) documentado(s).")
+    print(f"SEM DOCUMENTAÇÃO (está no Studio, falta nos Mapas de Código): {len(sem_doc)}")
+    for cl, off, cam, n, x in sem_doc:
+        print(f"  {CLASSE_INV[cl]}{' (desligado)' if off else ''} {cam} · {n} linhas" + (f" · x{x}" if x > 1 else ""))
+    rot = (" (notas: " + "; ".join(filtro) + ")" if filtro else "") + (" (sem: " + "; ".join(fora) + ")" if fora else "")
+    print(f"DOCUMENTADO COMO SCRIPT, NÃO ACHADO NESTE PLACE{rot}: {len(faltam)}")
+    for cam, p in faltam:
+        print(f"  `{cam}` · {p.stem}")
+    if not sem_doc and not faltam:
+        print("Tudo confere.")
+    elif sem_doc:
+        print("Corrija: linha nova no 'Mapa de Código - <Área>' certo (caminho, tipo, onde roda, o que faz, nota).")
+
+
+IMAGENS = {".png", ".jpg", ".jpeg", ".gif", ".bmp", ".tif", ".tiff", ".webp"}
+LIM_MIDIA_AVISO = 2 * KB * KB      # qualquer arquivo que não é nota
+LIM_IMAGEM_INFO = 400 * KB         # imagem acima disso que não é webp: converter
+
+
+def cmd_imagem(a):
+    """Converte uma imagem para webp (largura máxima), grava na pasta do Vault e mostra o link para embutir."""
+    try:
+        from PIL import Image
+    except ImportError:
+        erro("precisa do Pillow: python -m pip install pillow")
+    src = Path(a.arquivo.strip('"')).expanduser()
+    if not src.is_absolute() and not src.exists():
+        src = RAIZ / src
+    if not src.is_file():
+        erro(f"arquivo não encontrado: {a.arquivo}")
+    pasta = resolver_pasta(a.pasta) if a.pasta else src.parent.resolve()
+    if RAIZ not in pasta.parents and pasta != RAIZ:
+        erro("a pasta de destino precisa estar dentro do Vault (use --pasta)")
+    nome = (a.nome or src.stem)
+    nome = nome[:-5] if nome.lower().endswith(".webp") else nome
+    dest = pasta / (nome + ".webp")
+    if dest.exists() and dest.resolve() != src.resolve():
+        erro(f"já existe: {rel(dest)} (use --nome)")
+    antes = src.stat().st_size
+    im = Image.open(src)
+    im.load()
+    if im.mode not in ("RGB", "RGBA"):
+        im = im.convert("RGBA" if "A" in im.getbands() or im.mode == "P" else "RGB")
+    if im.width > a.largura:
+        im = im.resize((a.largura, round(im.height * a.largura / im.width)), Image.LANCZOS)
+    if SECO:
+        print(f"[seco] criaria {rel(dest)} ({im.width}x{im.height}, q{a.qualidade}) de {src.name} ({kb(antes)})")
+        return
+    dest.parent.mkdir(parents=True, exist_ok=True)
+    im.save(dest, "WEBP", quality=a.qualidade, method=6)
+    depois = dest.stat().st_size
+    print(f"{rel(dest)}: {im.width}x{im.height}, {kb(antes)} -> {kb(depois)} ({100 - depois * 100 // max(antes, 1)}% menor)")
+    dentro = RAIZ in src.resolve().parents
+    if a.substituir and dentro and src.resolve() != dest.resolve():
+        trocas = 0
+        # troca o nome do arquivo em qualquer forma de link: ![[x.png]], ![](<../x.png>), ](x%20y.png), `x.png`
+        for p in notas(RAIZ, frias=True):
+            t = ler(p)
+            novo = t.replace(src.name, dest.name).replace(src.name.replace(" ", "%20"), dest.name.replace(" ", "%20"))
+            if novo != t:
+                gravar(p, novo)
+                trocas += 1
+        # nunca perder um original: só apaga se ele já está no Git (recuperável pelo histórico)
+        rastreado = subprocess.run(["git", "-C", str(RAIZ), "ls-files", "--error-unmatch", str(src.resolve())],
+                                   capture_output=True).returncode == 0
+        if rastreado:
+            src.unlink()
+            print(f"Original removido (fica no histórico do Git); links trocados em {trocas} nota(s).")
+        else:
+            guarda = RAIZ / ORIGINAIS
+            guarda.mkdir(exist_ok=True)
+            alvo, n = guarda / src.name, 2
+            while alvo.exists():
+                alvo, n = guarda / f"{src.stem} ({n}){src.suffix}", n + 1
+            src.replace(alvo)
+            gi = RAIZ / ".gitignore"
+            atual = gi.read_text(encoding="utf-8") if gi.exists() else ""
+            if f"{ORIGINAIS}/" not in atual.splitlines():
+                gi.write_text(atual + ("" if atual.endswith("\n") or not atual else "\n") + f"{ORIGINAIS}/\n", encoding="utf-8")
+            print(f"Original nunca entrou no Git: guardado em {ORIGINAIS}/ (fora do Git, não some); links trocados em {trocas} nota(s).")
+    print(f"Embutir: ![[{dest.name}]]")
+
+
 # ================================================================= AJUDA
 AJUDA = """vault · ferramenta do Vault (guia: 00 - Guias/11 - Ferramenta do Vault)
 NAVEGAR (gasta pouco; use antes de abrir nota)
@@ -1630,6 +1803,10 @@ ORGANIZAR
   mover NOTA DESTINO [--criar-pasta]   move/renomeia e reescreve os links do Vault inteiro
   novo-jogo "NOME" [--lugar "Nome no Studio"]             estrutura completa de um jogo novo
   handoff-arquivar           (só quando o usuário pedir handoff) arquiva o atual
+STUDIO E MÍDIA
+  conferir-studio - [--notas Lobby] [--sem Lobby]   inventário do Studio (skill roblox-auditar-studio) x Mapas de Código
+  imagem ARQUIVO [--pasta P] [--nome N] [--largura 1600] [--qualidade 80] [--substituir]
+                             converte para webp, grava na pasta e dá o link (imagem entra no Vault só assim)
 GIT (só quando o usuário pedir commit)
   status · commit "MENSAGEM" --coautor "Claude Opus 5.5 <noreply@anthropic.com>" [--sem-push]
 GERAL: --jogo NOME (se houver mais de um jogo) · --seco (mostra o que mudaria, sem gravar)"""
@@ -1699,6 +1876,11 @@ def main():
     p = c("compactar", cmd_compactar); p.add_argument("--forcar", action="store_true")
     p = c("status", cmd_status); p.add_argument("--max", type=int, default=20)
     p = c("commit", cmd_commit); p.add_argument("mensagem"); p.add_argument("--coautor"); p.add_argument("--sem-push", action="store_true")
+    p = c("conferir-studio", cmd_conferir_studio, "studio"); p.add_argument("arquivo", nargs="?", default="-")
+    p.add_argument("--notas", help="só os Mapas de Código com este nome (ex.: Lobby)"); p.add_argument("--sem", help="ignora estes Mapas (ex.: Lobby)")
+    p = c("imagem", cmd_imagem, "img"); p.add_argument("arquivo"); p.add_argument("--pasta"); p.add_argument("--nome")
+    p.add_argument("--largura", type=int, default=1600); p.add_argument("--qualidade", type=int, default=80)
+    p.add_argument("--substituir", action="store_true", help="troca os links e remove o original (só imagem de dentro do Vault)")
 
     a = ap.parse_args()
     if not getattr(a, "f", None):

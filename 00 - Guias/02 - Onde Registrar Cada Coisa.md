@@ -3,7 +3,7 @@ tipo: guia
 status: ativo
 verificacao: n/a
 criado: 2026-12-10
-atualizado: 2026-12-10
+atualizado: 2026-12-12
 resumo: Árvore de decisão: em que pasta e nota registrar cada tipo de informação
 tags: [vault, guia, estrutura]
 ---
@@ -21,7 +21,7 @@ tags: [vault, guia, estrutura]
 ## Tabela de decisão
 | O que aconteceu | Onde registrar | Modelo | Atualizar também |
 |---|---|---|---|
-| Novo sistema implementado | `<P>/Sistemas/Sistema - <Nome>.md` | `_Templates/Sistema de Jogo` | `_Índice dos Sistemas`, `01 - Estado Atual`, `03 - Decisões` se houve decisão |
+| Novo sistema implementado | `<P>/Sistemas/<Área>/Sistema - <Nome>.md` (área nova = pasta nova, guia 10 regra 3) | `_Templates/Sistema de Jogo` | `_Índice dos Sistemas`, `01 - Estado Atual`, `03 - Decisões` se houve decisão |
 | Sistema existente foi alterado | A nota do sistema (seções afetadas + `atualizado`) | | `01 - Estado Atual`; notas que o listam em "Usado por" |
 | Bug ou problema encontrado e resolvido | Na seção **Problemas e soluções** da nota do sistema | | Se for lição geral, nota técnica em `12 - Boas Práticas` linkada |
 | Problema ainda aberto | Seção **Problemas conhecidos** em `01 - Estado Atual` e na nota do sistema | | |
@@ -55,6 +55,8 @@ tags: [vault, guia, estrutura]
 ├─ 01 - Estado Atual.md
 ├─ 02 - Arquitetura.md
 ├─ 03 - Decisões.md (índice) · Decisões/ · Perguntas e Pendências.md · Histórico/
-├─ Sistemas/   (_Índice dos Sistemas + uma nota por sistema)
+├─ Sistemas/   (_Índice dos Sistemas + Mapa de Código; uma subpasta por área com as notas e o Mapa de Código da área)
+├─ Histórico/  (Estado Atual - Histórico, Mapa - Fases Concluídas, Perguntas Respondidas)
+├─ Imagens/    (webp, pelo vault imagem)
 └─ Ideias/     (Ideias.md + Detalhes/)
 ```

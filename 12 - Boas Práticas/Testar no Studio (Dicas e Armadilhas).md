@@ -25,4 +25,4 @@ Descobertas ao testar o Base Invaders com as ferramentas do Studio (MCP). Leia a
 - **Ferramentas:** `script_grep` exige `query`; `script_read` por trecho exige a linha final; `screen_capture` funciona em Play e em Edit; avisos de versão do plugin Assistant no console são inofensivos.
 - **Depois de testar:** itens colocados em Play somem ao parar; arrume o que criou em Edit (pastas de teste, valores temporários).
 
-Relacionadas: [[12 - Boas Práticas/Peças Sem Sobreposição (Z-Fighting)]], [[14 - Projetos/Base Invaders/Sistemas/Construção - Testes e Problemas]]
+Relacionadas: [[12 - Boas Práticas/Peças Sem Sobreposição (Z-Fighting)]], [[14 - Projetos/Base Invaders/Sistemas/Construção/Construção - Testes e Problemas]]

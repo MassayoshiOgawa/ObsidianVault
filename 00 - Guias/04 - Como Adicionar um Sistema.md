@@ -3,7 +3,7 @@ tipo: guia
 status: ativo
 verificacao: n/a
 criado: 2026-12-10
-atualizado: 2026-12-10
+atualizado: 2026-12-12
 resumo: Passo a passo para documentar um sistema novo do jogo
 tags: [vault, guia, sistemas]
 ---
@@ -18,7 +18,7 @@ Um "sistema" é uma funcionalidade com scripts e/ou objetos próprios (construç
 4. Confirme as APIs (`get_best_practices`, docs). Planeje PC e celular desde o início. Todo texto visível ao jogador é em inglês ([[12 - Boas Práticas/Idioma dos Jogos (Tudo em Inglês)]]).
 
 ## Depois de implementar e testar
-1. Crie `14 - Projetos/<Jogo>/Sistemas/Sistema - <Nome>.md` a partir de [[_Templates/Sistema de Jogo]]. Preencha **todas** as seções que se aplicam; escreva "Não se aplica" ou "Desconhecido" quando for o caso. Dados vêm do **Studio real** (caminhos, nomes, valores), não da memória.
+1. Crie `14 - Projetos/<Jogo>/Sistemas/<Área>/Sistema - <Nome>.md` (`vault nova-nota "Sistemas/<Área>" "Sistema - <Nome>" --tipo sistema ...`) a partir de [[_Templates/Sistema de Jogo]]. Preencha **todas** as seções que se aplicam; escreva "Não se aplica" ou "Desconhecido" quando for o caso. Dados vêm do **Studio real** (caminhos, nomes, valores), não da memória.
 2. Registre no [[14 - Projetos/Base Invaders/Sistemas/_Índice dos Sistemas]]: linha na tabela de sistemas e, se houver dependências, na tabela de dependências.
 3. Em **cada** sistema do qual o novo depende, adicione o novo em "Usado por".
 4. Atualize [[14 - Projetos/Base Invaders/01 - Estado Atual]]: o que foi feito, o que ficou incompleto, próximos passos.

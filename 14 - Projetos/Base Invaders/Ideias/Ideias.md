@@ -79,6 +79,23 @@ Legenda: 💡 ideia · 📌 planejada · 🛠️ em andamento · ✅ feita · �
 | I-061 | Ferramenta de conexões (estilo redstone) | 💡 ideia | 2026-12-12 |  |
 | I-062 | Expandir o terreno com moedas move a base | 💡 ideia | 2026-12-12 |  |
 | I-063 | Diminuir o terreno move a base sozinha, ou bloqueia | 💡 ideia | 2026-12-12 |  |
+| I-064 | Botão estou pronto (base entra na fila de defesa) | 💡 ideia | 2026-12-12 |  |
+| I-065 | Multiplicador de recompensa para o time menor | 💡 ideia | 2026-12-12 |  |
+| I-066 | Expandir a base com moedas, lado a lado, de 4 em 4 studs | 💡 ideia | 2026-12-12 |  |
+| I-067 | Aumentar o limite de altura (eixo Y) com moedas | 💡 ideia | 2026-12-12 |  |
+| I-068 | Filtros do atacante no pareamento | 💡 ideia | 2026-12-12 |  |
+| I-069 | Porta de fuga: fecha uma vez e não abre mais | 💡 ideia | 2026-12-12 |  |
+| I-070 | Dano de queda | 💡 ideia | 2026-12-12 |  |
+| I-071 | Alçapão (trapdoor) e variações | 💡 ideia | 2026-12-12 |  |
+| I-072 | Blocos de spawn: principal da base e pessoal de cada defensor | 💡 ideia (usuário reafirmou em 2026-12-12: deixar para depois do teste da base) | 2026-12-12 |  |
+| I-073 | Cargos na party (co-líder, perito etc.) | 💡 ideia | 2026-12-12 |  |
+| I-074 | Defensor fora da base causa metade do dano | 💡 ideia | 2026-12-12 |  |
+| I-075 | Atacantes começam dentro do baú de uma van | 💡 ideia | 2026-12-12 |  |
+| I-076 | Personalizar os botões do celular | 💡 ideia | 2026-12-12 |  |
+| I-077 | Saves de HUD (conjuntos de botões) | 💡 ideia | 2026-12-12 |  |
+| I-078 | Ícones no lobby: PARTY (pessoa com duas ao lado) e ONLINE (globo) | 💡 ideia | 2026-12-12 |  |
+| I-079 | Van: ponto de nascimento dos atacantes | 💡 ideia | 2026-12-12 |  |
+| I-080 | Atacantes aleatórios se juntam num time para invadir a base | 💡 ideia | 2026-12-12 |  |
 
 ## Detalhes
-O texto completo de cada ideia fica em `Ideias/Detalhes/` (**15 ideias por arquivo**). **Ao registrar:** (1) linha nova na tabela acima; (2) bloco `### I-xxx · título` no arquivo da faixa do ID (crie `Ideias I-031 a I-045` quando passar de I-030, e assim por diante). Hoje: [[14 - Projetos/Base Invaders/Ideias/Detalhes/Ideias I-001 a I-015]] · [[14 - Projetos/Base Invaders/Ideias/Detalhes/Ideias I-016 a I-030]] · [[14 - Projetos/Base Invaders/Ideias/Detalhes/Ideias I-031 a I-045]] · [[14 - Projetos/Base Invaders/Ideias/Detalhes/Ideias I-046 a I-060]] · [[14 - Projetos/Base Invaders/Ideias/Detalhes/Ideias I-061 a I-075]].
+O texto completo de cada ideia fica em `Ideias/Detalhes/` (**15 ideias por arquivo**). **Ao registrar:** (1) linha nova na tabela acima; (2) bloco `### I-xxx · título` no arquivo da faixa do ID (crie `Ideias I-031 a I-045` quando passar de I-030, e assim por diante). Hoje: [[14 - Projetos/Base Invaders/Ideias/Detalhes/Ideias I-001 a I-015]] · [[14 - Projetos/Base Invaders/Ideias/Detalhes/Ideias I-016 a I-030]] · [[14 - Projetos/Base Invaders/Ideias/Detalhes/Ideias I-031 a I-045]] · [[14 - Projetos/Base Invaders/Ideias/Detalhes/Ideias I-046 a I-060]] · [[14 - Projetos/Base Invaders/Ideias/Detalhes/Ideias I-061 a I-075]] · [[14 - Projetos/Base Invaders/Ideias/Detalhes/Ideias I-076 a I-090]].

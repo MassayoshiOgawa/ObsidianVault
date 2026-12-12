@@ -1,0 +1,77 @@
+---
+tipo: ideias-detalhes
+status: ativo
+verificacao: n/a
+criado: 2026-12-12
+atualizado: 2026-12-12
+resumo: Texto completo das ideias I-076 a I-090 do Base Invaders (tabela de campos de cada uma)
+tags: [roblox, ideias, base-invaders]
+---
+# Ideias I-076 a I-090 · detalhes · Base Invaders
+
+Resumo de todas as ideias (ID, título, status): [[14 - Projetos/Base Invaders/Ideias/Ideias]]. **Nunca apague uma ideia**; mude o status na tabela-resumo **e** aqui.
+
+### I-076 · Personalizar os botões do celular
+| Campo | Valor |
+|---|---|
+| Status | 💡 ideia |
+| Origem | usuário |
+| Registrada | 2026-12-12 |
+| Concluída | |
+| Relacionada a | D-123 |
+
+**Descrição:** No celular, um sistema de personalização dos botões (pistola, rifle, recarregar etc.): mudar a posição de cada botão para onde quiser, escolher o formato (quadrado ou circular), esticar o quadrado para a dimensão que quiser ou aumentar e diminuir o círculo, e salvar.
+
+**Notas:** 2026-12-12: Não dito: onde fica a tela de edição, se vale também para pular e joystick, se há limite de tamanho, se salva por conta (DataStore).
+
+### I-077 · Saves de HUD (conjuntos de botões)
+| Campo | Valor |
+|---|---|
+| Status | 💡 ideia |
+| Origem | usuário |
+| Registrada | 2026-12-12 |
+| Concluída | |
+| Relacionada a | I-076 |
+
+**Descrição:** Salvar tipos de HUD: ao testar uma HUD ou um conjunto novo de botões, ele fica salvo para poder voltar ao que era antes.
+
+**Notas:** 2026-12-12: Não dito: quantos saves, nomes, se tem um padrão de fábrica para restaurar.
+
+### I-078 · Ícones no lobby: PARTY (pessoa com duas ao lado) e ONLINE (globo)
+| Campo | Valor |
+|---|---|
+| Status | 💡 ideia |
+| Origem | usuário |
+| Registrada | 2026-12-12 |
+| Concluída | |
+| Relacionada a | D-069 |
+
+**Descrição:** Na tela inicial do lobby, os rótulos PARTY (contador x/4) e ONLINE (contador x/20) têm uma listra preta à esquerda. Trocar essa listra por um ícone: em PARTY, uma pessoa com uma pessoinha de cada lado; em ONLINE, um globo. Só registrar por enquanto.
+
+**Notas:** 2026-12-12: Não dito: estilo do desenho (frames, como a regra de ícones da UI), tamanho, cor, quando fazer.
+
+### I-079 · Van: ponto de nascimento dos atacantes
+| Campo | Valor |
+|---|---|
+| Status | 💡 ideia |
+| Origem | usuário |
+| Registrada | 2026-12-12 |
+| Concluída | |
+| Relacionada a | I-072, D-117 |
+
+**Descrição:** O spawn dos atacantes no workspace é provisório. Futuramente ele vira a van (o dono nasce nela como atacante, e quem falha no teste volta para ela). Registrada para não esquecer.
+
+**Notas:** 2026-12-12: Não dito: aparência da van, se anda, se pode ser destruída, onde fica, o que acontece com o spawn provisório.
+
+### I-080 · Atacantes aleatórios se juntam num time para invadir a base
+| Campo | Valor |
+|---|---|
+| Status | 💡 ideia |
+| Origem | usuário |
+| Registrada | 2026-12-12 |
+| Concluída | |
+| Relacionada a | D-113, D-114, I-042 |
+
+**Descrição:** Quando um defensor cria e valida a base e quer, por exemplo, 6 atacantes, o matchmaking do lobby busca 6 jogadores, sozinhos ou em party, e os junta num time de jogadores aleatórios que ataca a base daquele defensor, como num matchmaking de verdade. Os atacantes se juntam numa party e atacam juntos.
+
+**Notas:** 2026-12-12: Dito pelo usuário em 2026-12-12; por enquanto só ideia, a elaborar depois. Não dito: se a party formada é só para a partida ou continua depois, como se completa o time quando faltam jogadores (mínimo e máximo), se parties prontas têm prioridade, como se ajusta o limite de 4 ou 6 da party (D-086).

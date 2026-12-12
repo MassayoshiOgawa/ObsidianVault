@@ -15,16 +15,16 @@ tags: [roblox, estado, continuidade, base-invaders]
 Projeto novo, no começo: o conceito foi descrito (e mudou para **matchmaking** em 2026-12-10) e registrado ([[14 - Projetos/Base Invaders/04 - Design do Jogo]]); o lugar publicado no Roblox tinha só os modelos visuais. Em 2026-12-10 o **sistema de construção** (primeira versão) foi implementado e testado no PC por mim. O mapa virou uma **ilha flutuante** de blocos (I-020).
 
 ## Em desenvolvimento agora
-- **Fase 1, sistema de construção:** primeira versão pronta ([[14 - Projetos/Base Invaders/Sistemas/Sistema - Construção]]). Falta: o usuário testar (PC e celular), remover bloco, formato de dados da base e área/limite da base (P-008).
-- **Mapa:** ilha flutuante gerada ([[14 - Projetos/Base Invaders/Sistemas/Sistema - Mapa Ilha Flutuante]]); falta o usuário ver e aprovar o visual (P-011).
+- **Fase 1, sistema de construção:** primeira versão pronta ([[14 - Projetos/Base Invaders/Sistemas/Construção/Sistema - Construção]]). Falta: o usuário testar (PC e celular), remover bloco, formato de dados da base e área/limite da base (P-008).
+- **Mapa:** ilha flutuante gerada ([[14 - Projetos/Base Invaders/Sistemas/Mapa e Cenário/Sistema - Mapa Ilha Flutuante]]); falta o usuário ver e aprovar o visual (P-011).
 
 ## Funcionando (verificado)
 | Sistema | Verificado como | Data |
 |---|---|---|
 | Modelo `Landmine` (só visual) | Conferida por captura de tela e medida (2.5x1x2.5); **usuário aprovou** e ajustou alguns blocos | 2026-12-10 |
 | Modelo `TripodTurret` (só visual) | Conferido por captura de tela; **usuário aprovou** ("ficou muito boa") | 2026-12-10 |
-| Sistema de construção ([[14 - Projetos/Base Invaders/Sistemas/Sistema - Construção]]) | **Por mim, no PC:** clique real, interface, servidor recusando casos inválidos, peças ancoradas. **Celular e usuário: pendentes** | 2026-12-10 |
-| Mapa - Ilha Flutuante ([[14 - Projetos/Base Invaders/Sistemas/Sistema - Mapa Ilha Flutuante]]) | **Por mim, no Play (PC):** spawn na ilha, chão em y = 1, construção no plano e na montanha, subida da montanha pulando, console sem erro. **Visual: o usuário ainda não viu; celular: não testado** | 2026-12-10 |
+| Sistema de construção ([[14 - Projetos/Base Invaders/Sistemas/Construção/Sistema - Construção]]) | **Por mim, no PC:** clique real, interface, servidor recusando casos inválidos, peças ancoradas. **Celular e usuário: pendentes** | 2026-12-10 |
+| Mapa - Ilha Flutuante ([[14 - Projetos/Base Invaders/Sistemas/Mapa e Cenário/Sistema - Mapa Ilha Flutuante]]) | **Por mim, no Play (PC):** spawn na ilha, chão em y = 1, construção no plano e na montanha, subida da montanha pulando, console sem erro. **Visual: o usuário ainda não viu; celular: não testado** | 2026-12-10 |
 
 ## O que falta (registrado ao fim da sessão de 2026-12-10)
 > Lista única do que ficou aberto. A ordem oficial continua no [[14 - Projetos/Base Invaders/05 - Mapa do Projeto]].
@@ -72,11 +72,11 @@ Projeto novo, no começo: o conceito foi descrito (e mudou para **matchmaking** 
 ## Histórico
 | Data | O que mudou |
 |---|---|
-| 2026-12-12 | Engrenagem com BACK TO LOBBY e DAY/NIGHT de teste feita; base da party feita (dono da base, salvar pelo líder); lobby refaz a party na volta. Falta publicar os dois places e testar com 2 jogadores; falta o dia/noite e as opções do host na partida |
-| 2026-12-12 | BUILD BASE feito: loading no estilo do lobby, teleporte da party para servidor reservado das ilhas, save ativo do líder; testado só no Studio. Falta publicar os dois places para testar a chegada, construir na base do líder (membros) e o botão de voltar ao lobby |
-| 2026-12-12 | Lobby: party feita (convite, aceitar/recusar, KICK, LEAVE) e testada só com estados simulados; falta testar com 2 jogadores e fazer o BUILD BASE (teleporte, tela de loading, save automático) |
-| 2026-12-12 | Lobby: place limpo, sem personagem nem joystick, lista ONLINE real e layout de celular novo (D-095 a D-099); falta testar em celular de verdade, e as funções dos botões |
-| 2026-12-12 | Lobby: tela validada e elogiada pelo usuário (D-094); handoff nº 4 feito para continuar o lobby amanhã |
-| 2026-12-12 | Lobby: tela inicial montada no place do lobby, copiada da imagem de referência (D-093), com hover, entrada e layout de celular; só interface. Técnica de UI registrada em 03 - Interface (UI) |
+| 2026-12-12 | D-139 e D-140 feitos no Studio (não publicados): partida completa com papéis, timer, diamante, vitória/derrota e volta ao Lobby; apagar blocos da party; save só criado pelo jogador; bonecos fora da base. |
+| 2026-12-12 | D-138: hold do prompt agora é o CHARGE GLOW (nº 14); candidatos arquivados no ServerStorage. |
+| 2026-12-12 | D-137: 15 candidatos de hold do prompt na Vitrine (escolher pelo número) e botões de arma do celular escondidos no PC (testado no Studio). |
+| 2026-12-12 | D-136: letras e botões maiores, MATCH SETUP 1,6x no PC, menu e MATCH SETUP se fecham (testado no Studio, não no celular). |
+| 2026-12-12 | D-134 implementado no Studio (não publicado): botão INFO com log, atraso de 1 s da arma, saves próprios por membro da party, menu e MATCH SETUP centralizados, hotbar some com o menu, pop-ups 2x, botões 1,3x, hotbar 1,2x, arrastar no celular (reset do ponteiro). Falta testar no celular. |
+| 2026-12-12 | Fase 7: fila de pareamento implementada (D-131 a D-133) e testada no Studio (reservas, contagem, cancelar, chegada do atacante). Falta testar publicado: teleporte real entre lugares, vários servidores, celular. O usuário publica os dois lugares e confere o limite de jogadores das Ilhas |
 
 Linhas mais antigas: [[14 - Projetos/Base Invaders/Histórico/Estado Atual - Histórico]]. Regra: aqui ficam só as 6 últimas.

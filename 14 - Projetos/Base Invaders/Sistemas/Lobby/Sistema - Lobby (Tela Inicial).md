@@ -1,0 +1,73 @@
+---
+tipo: sistema
+status: implementado
+verificacao: parcial
+criado: 2026-12-12
+atualizado: 2026-12-12
+resumo: Tela do lobby (só interface, sem funções): ATTACK, BUILD BASE, LOADOUT, RANKED, painel da party, lista de jogadores, barra de status; copiada da imagem de referência; hover, intro e layout de celular com abas
+tags: [roblox, sistema, base-invaders]
+---
+# Sistema - Lobby (Tela Inicial)
+
+![Imagem de referência do lobby](<../Imagens/Lobby - Referência (ChatGPT).webp>)
+
+## O que o usuário pediu (2026-12-12, D-093)
+- O lobby é **só uma tela** (D-039, D-084). Ele pediu um prompt para o ChatGPT desenhar a tela; depois pediu ao ChatGPT **formas de paralelogramo** e um botão **LOADOUT** (haverá habilidades e passivas, I-053), e gostou do resultado (imagem acima).
+- Pediu para **replicar a imagem o mais fiel possível, sem mudar as cores**, responsiva em todos os aparelhos, **só a interface** (no máximo hover e outras animações), **sem funções** (nada de matchmaking, party ou loadout por enquanto).
+- Pediu que eu treine e registre técnicas de UI no Vault (ver [[03 - Interface (UI)/Técnica - Formas Inclinadas e Tela Única]]).
+
+## Resultado (2026-12-12)
+**Sucesso:** o usuário viu a tela no Studio e disse que ficou **idêntica à imagem, muito boa e responsiva**, e que a IA ficou muito boa em montar UI (D-094). Ele já salvou o lugar. O método está em [[03 - Interface (UI)/Técnica - Formas Inclinadas e Tela Única]]: repetir em telas novas.
+
+## Onde está
+- Place do lobby: placeId `104096778273519` (mesma experiência). Tudo em `StarterGui`: `LobbyBackground` (fundo de tela cheia), `LobbyGui` (a tela) com `LobbyUIConfig` (valores) e `LobbyUIController` (só aparência e movimento).
+- **Tela única de 1672x941** (o tamanho da imagem): `LobbyGui.Canvas` com `UIAspectRatioConstraint` 1,777; cada peça está nas **mesmas coordenadas da imagem**, convertidas para Scale. `ScreenInsets = CoreUISafeInsets`, então nada fica embaixo dos botões do Roblox no topo.
+
+## Cores (tiradas da imagem, pixel a pixel)
+Fundo 10,10,10 com grade 18 a cada 94 px; barra do topo e corpo do BUILD 37,37,37; amarelo 246,202,0; azul do LOADOUT 0,135,250; vermelho 222,44,36; RANKED 40,40,40 com borda 58; borda dos painéis 64; linhas 30; linhas de game pass 36; barra de status 57; diamante 8,46,49 com a faceta do meio 12,29,33. **Diferem da paleta D-069** (amarelo 255,194,32 etc.): no lobby vale a imagem (D-093).
+
+## Fontes
+Títulos inclinados (logo, ATTACK, LOADOUT, RANKED): **Kanit Heavy Italic**; BUILD BASE: Kanit Heavy; títulos de painel e botões pequenos: Oswald Bold; nomes, números e legendas: Roboto Mono. Testei 12 famílias; só Montserrat, Roboto, RobotoCondensed, TitilliumWeb e Kanit têm itálico de verdade.
+
+## Animações (LobbyUIController, valores em LobbyUIConfig)
+- **Hover** nos 4 botões grandes: o conteúdo sobe 14 px para a direita e clareia; a **sombra preta fica parada** atrás (dá profundidade). **Toque/clique**: afunda um pouco.
+- Botões pequenos (KICK, INVITE, LEAVE PARTY, abas): clareiam no hover, escurecem ao apertar.
+- **Entrada**: botões deslizam da esquerda em sequência, painéis da direita, topo de cima, status de baixo.
+- Listras de alerta andando devagar; diamante flutuando; barra de rolagem da lista acompanha a rolagem.
+- Nome e foto do jogador reais (só exibição). Moedas `1,250`, amigos e jogadores da lista são **texto de exemplo**.
+
+## Celular
+Em tela de toque com área útil abaixo de 560 pontos de altura: o diamante some, PARTY e ONLINE ficam **no mesmo lugar, 1,6x maiores**, trocados por **duas abas** (PARTY / ONLINE). Para testar no PC: atributo `ForcePhone = true` no `LobbyGui`.
+
+## Testes (2026-12-12, Studio)
+- Edição e Play: tela igual à imagem (fotos comparadas), sem erro de script; hover no ATTACK com mouse real; abas e rolagem da lista no modo celular (forçado, numa janela de 625x314, tamanho de celular deitado).
+- **Não testado:** celular de verdade (nem o emulador de dispositivos), tablet, telas ultralargas, o usuário ainda não viu.
+- Aviso no console no Play: `Font family Kanit failed to load: Temp read failed`, mas a fonte apareceu certa; ficar de olho.
+
+## Ajustes de 2026-12-12 (D-095 a D-099)
+- **Sem personagem e sem joystick:** o lobby não carrega personagem (`CharacterAutoLoads` desligado) e o movimento por toque e por teclado está desativado. Como o Roblox só copia a interface quando o personagem nasce, o script `LobbyServer` copia `StarterGui` para cada jogador.
+- **Lista ONLINE real:** mostra todos os jogadores do servidor (você primeiro, depois em ordem alfabética); título `ONLINE n/máximo`, com o máximo vindo de `Players.MaxPlayers` (o usuário vai configurar 25 nas configurações da experiência). INVITE ainda não faz nada.
+- **Nome e foto:** já mostram o nome real e a foto de perfil do jogador (conferido no Play).
+- **Layout de celular novo:** as abas saíram; PARTY (direita) e ONLINE (à esquerda) ficam altos, de cima a baixo. Valores em `LobbyUIConfig` (`PhonePanel*`). Altura de toque do KICK ainda ~19 pontos num celular pequeno: **não testado em celular de verdade**.
+- Place limpo (D-096).
+
+## Party (2026-12-12, D-101 e D-105)
+Feita no lobby: INVITE na lista ONLINE, aviso ACCEPT/DECLINE (15 s, com barra e animação), KICK e LEAVE PARTY, vagas e travadas por game pass, mensagens curtas. Só o líder convida e dá KICK; o líder que sai passa a vez ao membro mais antigo. **Testado:** a tela com estados simulados pelo servidor (um jogador só). **Não testado:** convidar, aceitar, kick e saída com **2 ou mais jogadores de verdade**. A party ainda **não viaja** com o jogador (falta o teleporte, BUILD BASE).
+
+## BUILD BASE e viagem (2026-12-12, D-102, D-103, D-107)
+- O líder (ou quem está sem party) aperta BUILD BASE: a tela de loading aparece com fade, e depois de 1,2 s o servidor cria um **servidor reservado** do place das ilhas e teleporta a party inteira (membro que aperta recebe `ONLY THE LEADER CAN START`). Uma cópia da mesma tela vai para `SetTeleportGui`, e o place das ilhas continua com a mesma tela (`ReplicatedFirst/LoadingScreen`) até a base do líder carregar (mínimo 2,5 s), para a troca de servidor não aparecer.
+- No place das ilhas, `SaveServer` carrega o **save ativo do líder** (D-102); quem chega como membro da party **não tem sessão de save** (nada dele é carregado nem sobrescrito).
+- **Testado no Studio:** o botão, o loading, o teleporte (a sessão de teste do Studio foi mesmo para o place das ilhas) e o jogo normal das ilhas sem erro.
+- **Não testado:** a tela de chegada nas ilhas e o carregamento do save do líder pela viagem (precisa **publicar os dois places**; o Studio usa a versão publicada das ilhas), party de 2 jogadores viajando, falha de teleporte real.
+- **Feito depois (D-108, D-109):** membros constroem na base do líder (itens do dono da base, limites pela base inteira), salvam pelo líder mas não carregam; engrenagem com BACK TO LOBBY (confirma, líder leva todos) e DAY/NIGHT de teste; a party se refaz no lobby; tela de chegada no lobby. Testado: engrenagem e painel (visual), envio do pedido de volta e loading; **não testado:** clique real na engrenagem (o mouse do teste não acertou), 2 jogadores, chegada de volta ao lobby e party refeita (precisam dos places publicados).
+- **Falta:** limite de jogadores do servidor igual à party (o servidor reservado só aceita quem recebeu o código, mas o `MaxPlayers` do place das ilhas deve ser pelo menos 6).
+
+## Não dito e pendências
+- **Tamanho de toque no celular:** num celular deitado pequeno, KICK e INVITE ficam com uns 17 pontos de altura (o recomendado é 44); os 4 botões grandes passam de 50. Melhorar exige um layout próprio de celular.
+- O que cada botão faz (ATTACK, BUILD BASE, LOADOUT, RANKED, KICK, INVITE, LEAVE) vem com a lógica da Fase 6 e 7.
+- A ponta direita da faixa de listras é reta (na imagem é inclinada).
+
+## Prompt usado (primeira versão, antes das formas de paralelogramo e do LOADOUT)
+Medidas propostas na época (tela 1920x1080): barra do topo 80 px; coluna esquerda 560 px com ATTACK 560x130, BUILD BASE 560x130 e RANKED 560x90; party à direita 520 px com 4 espaços de 84 px, 2 travados por game pass e LEAVE PARTY; lista de jogadores com INVITE; toque mínimo 44 px. O texto do prompt (em inglês, para o ChatGPT) pedia: estilo de placa de alerta industrial, cantos retos, cores sólidas sem degradê nem brilho, paleta grafite e amarelo, fontes Oswald e Roboto Mono, diamante ciano apagado ao centro, e os mesmos textos da tela.
+
+Relacionados: [[14 - Projetos/Base Invaders/Sistemas/_Índice dos Sistemas]]

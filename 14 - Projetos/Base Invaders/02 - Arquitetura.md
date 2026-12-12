@@ -9,7 +9,7 @@ tags: [roblox, arquitetura, base-invaders]
 ---
 # Arquitetura · Base Invaders
 
-Mapa de como o lugar está organizado no Studio e quem fala com quem. Desde 2026-12-10 o lugar tem o **sistema de construção** ([[14 - Projetos/Base Invaders/Sistemas/Sistema - Construção]]); os modelos de porta, torreta, mina e arame ainda não têm script de comportamento. Preencher conforme os sistemas forem criados ([[00 - Guias/04 - Como Adicionar um Sistema]]).
+Mapa de como o lugar está organizado no Studio e quem fala com quem. Desde 2026-12-10 o lugar tem o **sistema de construção** ([[14 - Projetos/Base Invaders/Sistemas/Construção/Sistema - Construção]]); os modelos de porta, torreta, mina e arame ainda não têm script de comportamento. Preencher conforme os sistemas forem criados ([[00 - Guias/04 - Como Adicionar um Sistema]]).
 
 ## Mapa do Studio (conferido em 2026-12-10)
 ```
@@ -23,7 +23,7 @@ Workspace
 ├─ Landmine (Model, 43 Parts)           ← mina terrestre, só visual
 ├─ BarbedWireBlock (Model, 138 Parts)   ← bloco de arame farpado 4x4x1, só visual
 ├─ PlacedItems (Folder)                 ← itens colocados pelos jogadores (sistema de construção)
-└─ MapIsland (Folder, ~12 mil Parts)     ← a ilha flutuante: MainIsland + FloatingIslands (gerada pelo IslandGenerator; ver [[14 - Projetos/Base Invaders/Sistemas/Sistema - Mapa Ilha Flutuante]])
+└─ MapIsland (Folder, ~12 mil Parts)     ← a ilha flutuante: MainIsland + FloatingIslands (gerada pelo IslandGenerator; ver [[14 - Projetos/Base Invaders/Sistemas/Mapa e Cenário/Sistema - Mapa Ilha Flutuante]])
 
 ReplicatedStorage
 ├─ Build (Folder)                       ← sistema de construção: BuildConfig, BuildGrid, BuildState, BuildTapDetector, BuildStretch, BuildPick,
