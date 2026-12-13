@@ -13,6 +13,7 @@ Linhas que saíram da seção Histórico de [[14 - Projetos/Base Invaders/01 - E
 
 | Data | O que mudou |
 |---|---|
+| 2026-12-12 | D-147 combinado (ainda não implementado): famílias de blocos (Wood abre bloco, rampa e escada), RETURN, ferramenta Shapes e lajes removidas, X para desselecionar a ferramenta. |
 | 2026-12-12 | D-141 a D-143 feitos no Studio (não publicados): desfazer/refazer/REMOVE ALL no Delete, fim da partida só pelo diamante, botão de voltar ao Lobby para mortos, blocos de spawn, celular só horizontal. |
 | 2026-12-12 | D-139 e D-140 feitos no Studio (não publicados): partida completa com papéis, timer, diamante, vitória/derrota e volta ao Lobby; apagar blocos da party; save só criado pelo jogador; bonecos fora da base. |
 | 2026-12-12 | D-138: hold do prompt agora é o CHARGE GLOW (nº 14); candidatos arquivados no ServerStorage. |

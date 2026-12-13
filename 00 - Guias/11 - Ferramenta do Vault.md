@@ -23,6 +23,7 @@ tags: [vault, guia, ferramenta, tokens, ia]
 3. `vault buscar termos`: sem acento, por linha, com arquivo, linha e seção. `Histórico/` e `99 - Arquivo/` ficam de fora (`--tudo` inclui); `--pasta`, `--arquivos`, `--re`.
 4. `vault id D-074 I-047 P-004`: o texto completo sem abrir o arquivo da faixa.
 5. `vault titulos NOTA` (títulos com tamanho) e depois `vault secao NOTA "título"` (só aquele trecho).
+5a. **Studio:** `vault inicio` termina lembrando o ajudante `_G.ler` (skill `roblox-economia-studio`): é ele que lê script gastando ~1 mil tokens em vez de 10 mil.
 5b. **Código:** `vault codigo BuildServer MatchClient RequestStart`: a linha de cada script ou remoto nos Mapas de Código (tipo, onde roda, o que faz, nota) e as notas que o citam. Responde "o que o script X faz?" sem abrir nota.
 6. Só então abrir a nota (e mesmo assim por trecho). Nota pequena, já localizada, pode ser lida direto.
 

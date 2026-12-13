@@ -491,6 +491,8 @@ def cmd_inicio(a):
                 grandes.append(f"{p.stem} ({kb(s)})")
     if grandes:
         print("Notas grandes (dividir antes de crescer): " + ", ".join(grandes))
+    print("Studio, antes de ler ou editar script: skill roblox-economia-studio. Cole assets/ler.luau no execute_luau (Edit) uma vez por sessão e use "
+          "_G.ler.esboco/funcao/achar/onde; script_read só com intervalo. Sem isso, cada leitura inteira custa 3 a 10 mil tokens.")
     print("Mais: vault proximo · vault buscar <termo> · vault id D-0xx · vault titulos <nota>")
 
 

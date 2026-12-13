@@ -72,11 +72,11 @@ Projeto novo, no começo: o conceito foi descrito (e mudou para **matchmaking** 
 ## Histórico
 | Data | O que mudou |
 |---|---|
+| 2026-12-12 | Ajudante _G.ler testado no Studio das ilhas (esboço, função, achar, onde e script_read 1 a 5000 funcionam); lembrete dele no vault inicio e nos guias. |
 | 2026-12-12 | D-153: skill roblox-economia-studio (ajudante _G.ler: esboço, função, achar, onde; estado e console do Play) e trava que nega script_read inteiro; ajudante Luau ainda não rodou no Studio. |
 | 2026-12-12 | D-149 a D-151 implementados e testados no Studio (sozinho, PC): construção travada de verdade no servidor (bug InBaseTest), hotbar escondida na busca e no teste, busca cancelada se a base mudar, fim da partida manda só os atacantes ao Lobby e os defensores renascem e voltam a construir. Falta: 2 jogadores, atacante real indo ao Lobby (publicar), celular. |
 | 2026-12-12 | Handoff nº 5 escrito (D-095 a D-148); Vault com mudanças sem commit desde 790643f. |
 | 2026-12-12 | D-148 implementado e testado no PC: abas e RETURN 45 px (painel +15), R gira a rampa 90 graus por toque (4 toques fecham a volta), hotbar Build, Delete, Move, Stretch. Ideias I-081, I-082 e I-083 anotadas. Falta testar: R com porta, lâmpada e torreta, e a volta zerar ao trocar de item. |
 | 2026-12-12 | D-147 implementado e testado no Studio (PC): Shapes e lajes removidas, painel de famílias com RETURN, X para desselecionar a ferramenta. Falta testar: colocar rampa/escada no mundo, celular, esticar bloco. |
-| 2026-12-12 | D-147 combinado (ainda não implementado): famílias de blocos (Wood abre bloco, rampa e escada), RETURN, ferramenta Shapes e lajes removidas, X para desselecionar a ferramenta. |
 
 Linhas mais antigas: [[14 - Projetos/Base Invaders/Histórico/Estado Atual - Histórico]]. Regra: aqui ficam só as 6 últimas.
