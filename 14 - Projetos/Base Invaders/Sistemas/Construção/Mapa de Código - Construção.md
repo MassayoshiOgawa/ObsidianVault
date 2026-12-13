@@ -63,7 +63,7 @@ Parte de [[14 - Projetos/Base Invaders/Sistemas/Mapa de Código]] (dividido por 
 - `BuildStretch` (D-156, D-158): sem checagem de apoio; `compute(cf, size, ...)` e `validate(part, cf, size, ...)` trabalham no eixo do próprio bloco.
 - `BuildServer`: rotate, move e stretch usam `BuildMove.shapeOf`/`setShape`; bloco simples inclinado vira peça girada.
 - `BaseSerializer`: campos `r` e `l` no registro; `m` arredondado; `makeItem` reconstrói a inclinação. `BuildHistory.keyOf` inclui `r` e `l`.
-- `MoveClient`: anel em passos de 45 graus com `simRot`/`simLocal`. `StretchClient`: alças e arrasto no eixo do bloco (`serverBox`, `handleLocal`).
+- `MoveClient`: anel em passos de 45 graus com `simRot`/`simLocal`; `pivot`/`pivotSize` fixos durante o arrasto (ângulo e anéis não andam com a caixa). `StretchClient`: alças e arrasto no eixo do bloco (`serverBox`, `handleLocal`).
 - `BuildState` (D-157): `lastModeOf` lembra o modo da ferramenta Move.
 
 Relacionados: [[14 - Projetos/Base Invaders/Sistemas/Mapa de Código]]

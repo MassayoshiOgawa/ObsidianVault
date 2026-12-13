@@ -52,6 +52,6 @@ O usuário percebeu que um bloco em cima de outro só andava ao redor do bloco d
 
 **Testes (por mim, Play, PC, sozinho, sem salvar):** parede 4x8x8 no ar: X +45 +45 = 90 graus e volta exata; Z e Y a 45; mover 1 célula inclinada; esticar no eixo local 8→10→8; desfazer/refazer mantêm a inclinação; ida e volta de salvar (bloco e porta) sem erro e com texto estável; porta a 45 graus abriu/fechou e voltou reta; aba Rotate lembrada depois de Build e Delete; console sem erros.
 
-**Não testado:** arrastar o anel com o mouse ou o dedo (testei pelos remotos); celular; armadilhas, spawns e diamante inclinados (o jogo não foi feito para eles: avisar se algo quebrar).
+**Correção do anel:** o ângulo do arrasto era medido em volta do centro da caixa, que sobe e desce a cada passo em X e Z; isso fazia o anel pular passos (o "tenta acompanhar"). Agora o ponto de giro (`pivot`) e os anéis ficam parados durante o arrasto. **Teste com o mouse de verdade (Play, PC):** anel X de 20 a 110 graus = exatamente 2 passos no mesmo sentido; anel Z idem (o bloco deitou com a base no lugar); Esticar com o mouse num bloco reto (4→8) e num inclinado (8→11 no eixo inclinado); salvar → carregar → salvar com inclinação nos três eixos deu o mesmo texto. **Não testado:** celular; armadilhas, spawns e diamante inclinados (o jogo não foi feito para eles: avisar se algo quebrar).
 
 **Limite conhecido:** colocar um bloco novo encostado num bloco inclinado usa a face da AABB, então pode sobrar vão.
