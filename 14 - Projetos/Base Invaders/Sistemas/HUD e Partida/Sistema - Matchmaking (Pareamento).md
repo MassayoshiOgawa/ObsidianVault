@@ -3,7 +3,7 @@ tipo: sistema
 status: em-desenvolvimento
 verificacao: n/a
 criado: 2026-12-12
-atualizado: 2026-12-12
+atualizado: 2026-12-13
 resumo: Pareamento de atacantes com bases na fila: Start Match, fila por tempo, mínimo e máximo de atacantes, contagem e viagem; o que o usuário disse, o desenho, o que falta decidir
 tags: [roblox, sistema, base-invaders]
 ---
@@ -50,8 +50,10 @@ Dono (Ilhas): START MATCH com a base validada grava a base na fila (MemoryStore)
 
 
 ## Teste da base: como ficou (implementado em 2026-12-12, D-127 a D-129)
-START TEST (só o dono, com Diamante colocado) leva a party ao spawn do Workspace com as armadilhas ligadas e todos como atacantes. Dano de qualquer tamanho devolve ao spawn; quem segura o diamante 3 s valida a base para todos (pop-up BASE VALIDATED!, 1,5 s depois todos ao spawn). 60 s sem ninguém pegar = pop-up de base inválida. Depois a base é restaurada. A validação fica salva (DataStore) como impressão digital do layout: sair e entrar não pede de novo; qualquer edição invalida. Ainda **não** é exigida para hospedar (falta ligar ao pareamento).
+START TEST (só o dono, com Diamante colocado) leva a party ao spawn do Workspace com as armadilhas ligadas e todos como atacantes. Dano de qualquer tamanho devolve ao spawn; quem segura o diamante 3 s valida a base para todos (pop-up BASE VALIDATED!, 1,5 s depois todos ao spawn). 60 s sem ninguém pegar = pop-up de base inválida. Depois a base é restaurada. A validação fica salva (DataStore) como impressão digital do layout: sair e entrar não pede de novo; qualquer edição invalida. É exigida para hospedar: START MATCH confere a validação na hora e a busca cai se a base mudar (D-129, D-149, D-150).
 Não dito (decidi eu, rever): texto dos pop-ups; o teste não impede o dono de ser o único participante; trocar de save invalida (o layout muda) e voltar ao save testado revalida; um teste de cada vez por servidor.
+
+Sem Diamante ou sem Main Spawn, o START TEST não começa (D-154): o servidor manda `TestEvent` "Missing" com o item; o cliente fecha a janela, mostra o pop-up com os textos atuais e o `BuildState.setHighlight` faz a barra de construção abrir a aba Utilities, selecionar o item e piscar o quadro vermelho "Alert" até ele ser colocado. Diamante primeiro, depois o Main Spawn.
 
 ## Pop-up pós-validação (implementado e testado em 2026-12-12, D-130)
 Depois de BASE VALIDATED!, só o dono vê um pop-up grande no centro (BASE VALIDATED: "YOUR BASE IS READY...") com **NOT NOW** e **START MATCH**. NOT NOW só fecha. Com a base validada, o botão da janela MATCH SETUP vira START MATCH (volta a START TEST se a base for editada); tocar nele ou no do pop-up mostra por enquanto "MATCHMAKING IS COMING SOON." (a fila é a Fase 7). Testado no Play com cliques reais (PC); a validação sobreviveu a um novo Play. Não testado: celular, 2 jogadores.

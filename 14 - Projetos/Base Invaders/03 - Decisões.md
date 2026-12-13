@@ -3,7 +3,7 @@ tipo: decisões
 status: ativo
 verificacao: n/a
 criado: 2026-12-10
-atualizado: 2026-12-12
+atualizado: 2026-12-13
 resumo: Índice das decisões D-001 em diante do Base Invaders (título, data e onde está o texto completo)
 tags: [roblox, decisões, base-invaders]
 ---
@@ -50,5 +50,10 @@ tags: [roblox, decisões, base-invaders]
 | D-151 | 2026-12-12 | Fim da partida: atacantes ao Lobby, defensores ficam e voltam a construir | [[14 - Projetos/Base Invaders/Decisões/Decisões D-151 a D-160\|D-151 a D-160]] |
 | D-152 | 2026-12-12 | Vault: comandos de edição, codigo e chat novo alinhado | [[14 - Projetos/Base Invaders/Decisões/Decisões D-151 a D-160\|D-151 a D-160]] |
 | D-153 | 2026-12-12 | Economia de tokens no Studio: skill roblox-economia-studio e trava de script_read | [[14 - Projetos/Base Invaders/Decisões/Decisões D-151 a D-160\|D-151 a D-160]] |
+| D-154 | 2026-12-13 | START TEST sem diamante ou spawn principal: fecha a janela, abre Utilities e pisca o item em vermelho | [[14 - Projetos/Base Invaders/Decisões/Decisões D-151 a D-160\|D-151 a D-160]] |
+| D-155 | 2026-12-13 | Celular: Mover, Girar e Esticar acabavam no primeiro movimento do dedo; setas e alças ficam 50% transparentes ao segurar uma | [[14 - Projetos/Base Invaders/Decisões/Decisões D-151 a D-160\|D-151 a D-160]] |
+| D-156 | 2026-12-13 | Girar em torno do centro e blocos no ar podem ser esticados | [[14 - Projetos/Base Invaders/Decisões/Decisões D-151 a D-160\|D-151 a D-160]] |
+| D-157 | 2026-12-13 | Tool 3 lembra o último modo (Move ou Rotate) | [[14 - Projetos/Base Invaders/Decisões/Decisões D-151 a D-160\|D-151 a D-160]] |
+| D-158 | 2026-12-13 | Girar em passos de 45 graus nos três eixos, para todos os itens | [[14 - Projetos/Base Invaders/Decisões/Decisões D-151 a D-160\|D-151 a D-160]] |
 
 Relacionados: [[14 - Projetos/Base Invaders/05 - Mapa do Projeto]], [[14 - Projetos/Base Invaders/Perguntas e Pendências]]

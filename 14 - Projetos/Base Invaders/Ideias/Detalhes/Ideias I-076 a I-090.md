@@ -3,7 +3,7 @@ tipo: ideias-detalhes
 status: ativo
 verificacao: n/a
 criado: 2026-12-12
-atualizado: 2026-12-12
+atualizado: 2026-12-13
 resumo: Texto completo das ideias I-076 a I-090 do Base Invaders (tabela de campos de cada uma)
 tags: [roblox, ideias, base-invaders]
 ---
@@ -114,3 +114,16 @@ Resumo de todas as ideias (ID, título, status): [[14 - Projetos/Base Invaders/I
 **Descrição:** Usuário pediu (2026-12-12): no matchmaking, se o jogador está montando a base sozinho, sem amigo nem companhia, ele não pode escolher 3 ou mais atacantes como filtro no Match Setup, porque a partida fica totalmente desbalanceada e ele começa só para perder. Em grande escala, com servidores cheios, isso seria um problema grande. Elaborar mais tarde.
 
 **Notas:** 2026-12-12: Não dito: o limite exato para quem está sozinho, o que acontece com grupo de 2 ou mais, se a interface bloqueia a opção ou só avisa, e como conta defensores que entram depois.
+
+### I-084 · Otimização: esconder árvores fora da visão do jogador (só no cliente)
+| Campo | Valor |
+|---|---|
+| Status | 💡 ideia |
+| Origem | usuário |
+| Registrada | 2026-12-13 |
+| Concluída | |
+| Relacionada a |  |
+
+**Descrição:** Usuário disse (2026-12-13): criar no futuro um sistema de otimização. Por enquanto, quando um jogador não está olhando para uma árvore, ela desaparece, para aumentar o desempenho. Vale localmente, só para o jogador que está de costas para a árvore (atrás do campo de visão dele), para o jogo não renderizar o que ninguém vê. Na partida todos estarão em primeira pessoa, então é nela que mais ajuda. Por enquanto só anotar; detalhar depois.
+
+**Notas:** 2026-12-13: Não dito (rever ao implementar): se vale para outros objetos além de árvores; distância a partir da qual esconde; se faz fade ou some de uma vez; se na construção em terceira pessoa também esconde; se desliga em celular fraco ou só em PC; como não cortar a sombra nem a colisão.

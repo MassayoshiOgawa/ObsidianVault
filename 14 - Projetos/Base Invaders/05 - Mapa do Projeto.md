@@ -68,7 +68,7 @@ Objetivo: provar que a base salva é **possível e justa** antes de poder ser ho
 - [x] Perguntas P-015 respondidas (ponto de chegada, tempo limite, inimigos ou armadilhas durante o teste, refazer, servidor só do jogador) *(2026-12-12, D-127, D-128)*
 - [x] **Ponto de chegada** definido na base (marcado pelo jogador ou pelo jogo) e **tempo limite** configurável (ModuleScript) *(2026-12-12, diamante, 60 s em MatchConfig (D-127))*
 - [x] Fluxo: nascer no spawn, entrar na base e chegar ao ponto dentro do tempo; **o servidor decide** se passou *(2026-12-12, testado e validado pelo usuário em 2026-12-12 (D-128))*
-- [ ] Só quem **passou no teste** pode hostear a base (guardar o resultado junto do salvamento)
+- [x] Só quem **passou no teste** pode hostear a base (guardar o resultado junto do salvamento) *(2026-12-12, START MATCH exige a base validada agora (D-129, D-149, D-150); testado só sozinho, com a validação simulada)*
 - [ ] Testado em PC e celular; o usuário validou
 
 ---

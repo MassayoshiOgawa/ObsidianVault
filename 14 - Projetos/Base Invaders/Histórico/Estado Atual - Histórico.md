@@ -3,7 +3,7 @@ tipo: histórico
 status: ativo
 verificacao: n/a
 criado: 2026-12-11
-atualizado: 2026-12-12
+atualizado: 2026-12-13
 resumo: Linhas antigas do histórico do Estado Atual do Base Invaders (mais recente em cima)
 tags: [roblox, estado, histórico, base-invaders]
 ---
@@ -13,6 +13,9 @@ Linhas que saíram da seção Histórico de [[14 - Projetos/Base Invaders/01 - E
 
 | Data | O que mudou |
 |---|---|
+| 2026-12-12 | Handoff nº 5 escrito (D-095 a D-148); Vault com mudanças sem commit desde 790643f. |
+| 2026-12-12 | D-148 implementado e testado no PC: abas e RETURN 45 px (painel +15), R gira a rampa 90 graus por toque (4 toques fecham a volta), hotbar Build, Delete, Move, Stretch. Ideias I-081, I-082 e I-083 anotadas. Falta testar: R com porta, lâmpada e torreta, e a volta zerar ao trocar de item. |
+| 2026-12-12 | D-147 implementado e testado no Studio (PC): Shapes e lajes removidas, painel de famílias com RETURN, X para desselecionar a ferramenta. Falta testar: colocar rampa/escada no mundo, celular, esticar bloco. |
 | 2026-12-12 | D-147 combinado (ainda não implementado): famílias de blocos (Wood abre bloco, rampa e escada), RETURN, ferramenta Shapes e lajes removidas, X para desselecionar a ferramenta. |
 | 2026-12-12 | D-141 a D-143 feitos no Studio (não publicados): desfazer/refazer/REMOVE ALL no Delete, fim da partida só pelo diamante, botão de voltar ao Lobby para mortos, blocos de spawn, celular só horizontal. |
 | 2026-12-12 | D-139 e D-140 feitos no Studio (não publicados): partida completa com papéis, timer, diamante, vitória/derrota e volta ao Lobby; apagar blocos da party; save só criado pelo jogador; bonecos fora da base. |

@@ -3,7 +3,7 @@ tipo: referência
 status: ativo
 verificacao: lido diretamente do Studio em 2026-12-11 (lista de scripts, pastas, tags e remotos conferida por código)
 criado: 2026-12-11
-atualizado: 2026-12-12
+atualizado: 2026-12-13
 resumo: Mapa de código, área Construção: BuildServer, módulos `Build*`, ferramentas (Build, Delete, Stretch, Move), interface e a Vitrine (caminho, tipo, onde roda, o que faz, nota)
 tags: [roblox, arquitetura, mapa-de-código, consulta, base-invaders]
 ---
@@ -17,9 +17,9 @@ Parte de [[14 - Projetos/Base Invaders/Sistemas/Mapa de Código]] (dividido por 
 | `ServerScriptService/BuildServer` | Script | Servidor | Recebe `PlaceItem`, `RemoveItem`, `StretchItem`, `MoveItem` e `RotateItem`; valida tudo (alcance, grade, base, altura, dono, espaço, apoio, limite por item, fichas de limite de taxa) e cria, apaga ou estica os itens em `Workspace/PlacedItems` | [[14 - Projetos/Base Invaders/Sistemas/Construção/Sistema - Construção]] |
 | `ReplicatedStorage/Build/BuildConfig` | ModuleScript | Ambos | **Só valores**: grade, alcance, limites provisórios (alcance, altura por plataforma, limite opcional por item), categorias, lista de itens, mensagens em inglês, parâmetros do esticar e do apagar | [[14 - Projetos/Base Invaders/Sistemas/Construção/Sistema - Construção]] |
 | `ReplicatedStorage/Build/BuildGrid` | ModuleScript | Ambos | Matemática da grade (centro, giro, pegada, altura `GridY`), `isOnBase`, **`isUnderHeightLimit` (altura máxima por plataforma)** e `validate` (regras de colocação) | [[14 - Projetos/Base Invaders/Sistemas/Construção/Sistema - Construção]] |
-| `ReplicatedStorage/Build/BuildState` | ModuleScript | Cliente | Estado da construção: item escolhido, ferramenta equipada (`getTool`/`setTool`), se está ativo | [[14 - Projetos/Base Invaders/Sistemas/Construção/Sistema - Construção]]; **`categoryBelongsToTool`** e troca de categoria ao equipar `Shape` |
+| `ReplicatedStorage/Build/BuildState` | ModuleScript | Cliente | Estado da construção: item escolhido, ferramenta equipada (`getTool`/`setTool`), se está ativo; `setHighlight`/`getHighlight` (D-154): item que a base ainda precisa, a barra abre a aba dele e o pisca vermelho até ser colocado | [[14 - Projetos/Base Invaders/Sistemas/Construção/Sistema - Construção]]; **`categoryBelongsToTool`** e troca de categoria ao equipar `Shape` |
 | `ReplicatedStorage/Build/BuildStretch` | ModuleScript | Ambos | Geometria e validação de esticar um bloco (eixo, sinal, comprimento, limites, obstáculos) | [[14 - Projetos/Base Invaders/Sistemas/Construção/Sistema - Construção]] |
-| `ReplicatedStorage/Build/BuildMove` | ModuleScript | Ambos | Regras de mover e girar: caixa depois do giro, passos inteiros da grade, pivô girado | [[14 - Projetos/Base Invaders/Sistemas/Construção/Construção - Ferramenta Mover e Girar]] |
+| `ReplicatedStorage/Build/BuildMove` | ModuleScript | Ambos | Regras de mover e girar: giro de 45 graus (turnedBox), caixa AABB e caixa girada (shapeOf, BoxRot/BoxLocal), passos inteiros da grade, pivô girado (D-158) | [[14 - Projetos/Base Invaders/Sistemas/Construção/Construção - Ferramenta Mover e Girar]] |
 | `ReplicatedStorage/Build/BuildAccess` | ModuleScript | Ambos | Quem mexe em qual base: `baseOf(player)` (o dono da base, D-108) e `canDelete(player, item)` (o dono e a party apagam os blocos um do outro, D-139); usado pelo `BuildServer`, `BuildHistory` e `DeleteClient` | [[14 - Projetos/Base Invaders/Sistemas/Construção/Sistema - Construção]] |
 | `ServerScriptService/BuildHistory` | ModuleScript | Servidor | Desfazer e refazer da base (20 ações, por diferenças, D-141) e REMOVE ALL; remotos `Build/Remotes/HistoryRequest` (Undo, Redo, RemoveAll, Sync) e `HistoryState`; o `BuildServer` registra cada colocar, apagar, mover, girar e esticar; o `SaveServer` guarda o histórico no slot (campo `h`). Travado com `BuildLocked` ou `MatchPlaying` (D-149) | [[14 - Projetos/Base Invaders/Sistemas/Construção/Sistema - Construção]] |
 | `ReplicatedStorage/Build/BuildPick` | ModuleScript | Cliente | "Qual item está sob este ponto da tela?" (para Delete e Stretch) | [[14 - Projetos/Base Invaders/Sistemas/Construção/Sistema - Construção]] |
@@ -50,5 +50,20 @@ Parte de [[14 - Projetos/Base Invaders/Sistemas/Mapa de Código]] (dividido por 
 ## Tecla R, abas altas e ordem da hotbar (D-148)
 - `BuildState.yawOffset` (`getYawOffset`, `rotateYaw`, evento `"yaw"`): quartos de volta somados pelo jogador; volta a 0 ao trocar de item ou de ferramenta. `BuildGrid.compute` ganhou o parâmetro `yawOffset` e soma ao "virado para o jogador" só nos itens `Oriented`. `BuildClient`: tecla R (só PC, só ferramenta Build) chama `rotateYaw`; o servidor não mudou (`yawIndex` 0..3 já era aceito).
 - `BuildGuiController`: `TAB_H = 45` (abas e RETURN), `HudConfig.BuildPanelHeight = 441`, painel no PC deslocado 7,5 px para baixo para o topo não mexer; `TOOL_ORDER = Build, Delete, Move, Stretch`.
+
+## Mudanças desta sessão (D-154, D-155)
+
+- `BuildGuiController` (D-154): `focusAlert` equipa Build, abre a aba do item e o seleciona; o quadro vermelho `Alert` de cada bloco pisca em `paintAlertBlink` (RenderStepped) e `clearAlertIfPlaced` (a cada 0,4 s) para quando o item existe na base.
+- `MoveClient` e `StretchClient` (D-155): o `onAction` trata o estado Change do toque à parte (antes, o primeiro movimento do dedo encerrava o arrasto no celular); setas, anéis e alças ficam 50% transparentes quando uma está segurada.
+
+## Mudanças desta sessão (D-156 a D-158)
+
+- `BuildMove` reescrito (D-158): `STEP` (45 graus), `turn`, `turnedBox` (substitui `rotatedBox`), `cleanRotation` (tira a deriva e diz se está reto), `aabbSize`, `shapeOf` (centro, AABB, giro, tamanho local), `setShape` (grava `BoxCenter`, `BoxSize`, `BoxRot`, `BoxLocal`); `placement` aceita giro e tamanho local e tem `free = true`.
+- `BuildGrid.validate`: pula `isAligned` quando `placement.free`; sobreposição com `placement.boxSize` (caixa girada).
+- `BuildStretch` (D-156, D-158): sem checagem de apoio; `compute(cf, size, ...)` e `validate(part, cf, size, ...)` trabalham no eixo do próprio bloco.
+- `BuildServer`: rotate, move e stretch usam `BuildMove.shapeOf`/`setShape`; bloco simples inclinado vira peça girada.
+- `BaseSerializer`: campos `r` e `l` no registro; `m` arredondado; `makeItem` reconstrói a inclinação. `BuildHistory.keyOf` inclui `r` e `l`.
+- `MoveClient`: anel em passos de 45 graus com `simRot`/`simLocal`. `StretchClient`: alças e arrasto no eixo do bloco (`serverBox`, `handleLocal`).
+- `BuildState` (D-157): `lastModeOf` lembra o modo da ferramenta Move.
 
 Relacionados: [[14 - Projetos/Base Invaders/Sistemas/Mapa de Código]]

@@ -3,7 +3,7 @@ tipo: referência
 status: ativo
 verificacao: n/a
 criado: 2026-12-12
-atualizado: 2026-12-12
+atualizado: 2026-12-13
 resumo: Scripts da organização da tela (menu com abas, Start Match, configuração da partida) no place das ilhas
 tags: [roblox, referencia, base-invaders]
 ---
@@ -82,5 +82,9 @@ Movido para [[14 - Projetos/Base Invaders/Sistemas/HUD e Partida/Mapa de Código
 - `BaseTestServer.begin`: guarda a ferramenta de construção dos participantes.
 - `MatchClient`: a contagem da tela de resultado usa `MatchConfig.Texts.BackToBase` para defensores e `BackToLobby` para atacantes.
 - `MatchConfig.Texts`: `BackToBase`, `BaseChanged`.
+
+## Trava na busca e fim da partida (D-149 a D-151)
+
+- `BaseTestServer` e `MatchSetupClient` (D-154): sem Diamante ou sem Main Spawn o START TEST manda `TestEvent` "Missing" com o item (antes era só um aviso de texto); o cliente fecha a janela, mostra o pop-up e chama `BuildState.setHighlight`.
 
 Relacionados: [[14 - Projetos/Base Invaders/Sistemas/Mapa de Código]]
