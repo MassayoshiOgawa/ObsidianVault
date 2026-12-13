@@ -49,5 +49,6 @@ tags: [roblox, decisões, base-invaders]
 | D-150 | 2026-12-12 | Base alterada durante a busca cancela a busca | [[14 - Projetos/Base Invaders/Decisões/Decisões D-141 a D-150\|D-141 a D-150]] |
 | D-151 | 2026-12-12 | Fim da partida: atacantes ao Lobby, defensores ficam e voltam a construir | [[14 - Projetos/Base Invaders/Decisões/Decisões D-151 a D-160\|D-151 a D-160]] |
 | D-152 | 2026-12-12 | Vault: comandos de edição, codigo e chat novo alinhado | [[14 - Projetos/Base Invaders/Decisões/Decisões D-151 a D-160\|D-151 a D-160]] |
+| D-153 | 2026-12-12 | Economia de tokens no Studio: skill roblox-economia-studio e trava de script_read | [[14 - Projetos/Base Invaders/Decisões/Decisões D-151 a D-160\|D-151 a D-160]] |
 
 Relacionados: [[14 - Projetos/Base Invaders/05 - Mapa do Projeto]], [[14 - Projetos/Base Invaders/Perguntas e Pendências]]

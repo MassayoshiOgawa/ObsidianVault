@@ -22,7 +22,7 @@ Vault inteiro: cerca de **125 notas, 350 KB, ~100 mil tokens se fosse lido de um
 3. **Procurar, não abrir:** por **ID** (`vault id D-042 I-015 P-013`), por **nome de script ou remoto** (`vault codigo BuildServer`) ou por **palavra** (`vault buscar`, sem acento, com arquivo, linha e seção). Abra **só** o que aparecer.
 4. **Ler só a seção:** `vault titulos NOTA` (títulos com linha e tamanho) e `vault secao NOTA "título"`; ou `Read` com `offset` e `limit`.
    **Guarda automática (2026-12-12):** um hook do Claude Code (`~/.claude/hooks/vault_read_guard.py`, ligado em `~/.claude/settings.json`) **nega** ler inteiro um arquivo de texto do Vault com mais de 8 KB sem `offset`/`limit` e responde com o comando barato. Ler trecho continua livre; para ler inteiro de propósito, `offset` 1 e `limit` 2000.
-5. Para código de um sistema, comece por `vault codigo Nome` ou pelo [[14 - Projetos/Base Invaders/Sistemas/Mapa de Código]] (diz o script, o remoto e a nota). **Nunca** abra `99 - Arquivo/` sem o usuário pedir.
+5. Para código de um sistema, comece por `vault codigo Nome` ou pelo [[14 - Projetos/Base Invaders/Sistemas/Mapa de Código]] (diz o script, o remoto e a nota). **No Studio** (2026-12-12, D-153), a mesma escada: skill `roblox-economia-studio` (esboço das funções com linhas, uma função, achar texto, onde um atributo aparece; estado e console do Play sem captura). Um hook (`~/.claude/hooks/studio_read_guard.py`) **nega** `script_read` sem intervalo: o MatchQueueServer inteiro custava ~10 mil tokens, o esboço dele ~1 mil. **Nunca** abra `99 - Arquivo/` sem o usuário pedir.
 
 ## Regra 2: orçamento de tamanho
 | Tipo de nota | Alvo | Máximo | O que fazer ao passar |
