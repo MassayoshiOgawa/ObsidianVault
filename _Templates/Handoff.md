@@ -11,6 +11,8 @@ tags: [roblox, handoff, continuidade, base-invaders]
 ---
 # Handoff atual · {{nome do jogo}}
 
+<!-- REESCREVA ESTA NOTA POR INTEIRO a cada handoff, só com o que vale AGORA (não acumule seções do handoff anterior). Depois: `vault handoff-guardar "frase"` grava a cópia em Handoff/Histórico/. Guia 09. -->
+
 > **Se você é uma IA abrindo um chat novo:** esta nota resume as últimas conversas. Siga o [[00 - Guias/09 - Protocolo de Handoff]]: leia esta nota inteira, depois só o que ela mandar ler, **confira o Studio e o Git** (o que está aqui pode ter mudado) e responda ao usuário com um resumo curto do que entendeu e do próximo passo. **Não reabra decisões.**
 
 ## Em uma frase

@@ -3,7 +3,7 @@ tipo: guia
 status: ativo
 verificacao: medido em 2026-12-11 (tamanhos reais das notas)
 criado: 2026-12-11
-atualizado: 2026-12-12
+atualizado: 2026-12-14
 resumo: Regras para o Vault crescer sem gastar tokens: buscar antes de ler, tamanhos, divisão em índice e partes
 tags: [vault, guia, escala, tokens, ia]
 ---
@@ -44,7 +44,7 @@ Nota que cresce sem parar vira um **índice curto** (uma linha por item) mais **
 | Sistemas | `Sistemas/<Área>/` (2026-12-12): uma pasta por área (`Construção`, `Itens e Combate`, `Mapa e Cenário`, `Lobby`, `HUD e Partida`), cada uma com as notas `Sistema - X`, as partes e o seu `Mapa de Código - <Área>`. Na raiz de `Sistemas/` ficam só o `_Índice dos Sistemas` (lista tudo; a área não tem índice próprio) e o `Mapa de Código` (lista as áreas). Área nova = pasta nova (`vault nova-nota "Sistemas/<Área>" ...`) |
 | Mapa do projeto (partes) | `Histórico/Mapa - Fases Concluídas` (fases feitas, com todos os passos) e `Histórico/Mapa - Fase 0 e Histórico do Mapa`; na raiz do jogo fica só o `05 - Mapa do Projeto` |
 | Nota de sistema grande | nota principal (resumo, scripts, fluxo) + **partes** na mesma pasta, sem o prefixo `Sistema - ` (exemplo: `Construção - Regras e Dados`, `Construção - Testes e Problemas`); a principal linka as partes |
-| Handoff | só o atual é lido; os antigos ficam em `Handoff/Histórico/` |
+| Handoff | só os dois atuais são lidos (`vault handoff-ler`); cada handoff antigo é um arquivo em `Handoff/Histórico/`, nunca lido sem pedido |
 **Nunca apagar** ao dividir: mover o texto sem perder nada (confira contando linhas ou IDs antes e depois) e deixar link no lugar.
 
 ## Regra 4: toda nota se deixa achar

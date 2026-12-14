@@ -3,7 +3,7 @@ tipo: guia
 status: ativo
 verificacao: n/a
 criado: 2026-12-11
-atualizado: 2026-12-12
+atualizado: 2026-12-14
 resumo: Ferramenta vault.py: navegar gastando poucos tokens, registrar sem erro e manter o Vault organizado em escala
 tags: [vault, guia, ferramenta, tokens, ia]
 ---
@@ -59,7 +59,7 @@ Depois de vários comandos: `vault auditar`. Para conferir antes, `--seco`.
 - **Studio x Vault:** `vault conferir-studio -` recebe a saída do inventário da skill `roblox-auditar-studio` (uma linha por script, cópias agrupadas) e diz o que está no Studio sem linha nos Mapas de Código e o que está documentado como script e não existe no place (`--sem Lobby` no place das ilhas, `--notas Lobby` no do lobby). Os Mapas valem pela **1ª coluna** das tabelas: todo script precisa de uma linha lá (`*` vale um nível de pasta).
 - **Imagem:** `vault imagem ARQUIVO --pasta P --nome N` converte para webp e mostra o link; `--substituir` troca uma imagem que já está no Vault e reescreve os links (guia 10, regra 6). O original só é apagado se já estiver no Git (recuperável pelo histórico); se nunca entrou, vai para `_originais/` na raiz (fora do Git e das buscas), para nada se perder.
 - **Jogo novo:** `vault novo-jogo "Nome" --lugar "Nome no Studio"` cria a estrutura inteira e a linha em [[14 - Projetos/_Índice]].
-- **Handoff** (só quando o usuário pedir): `vault handoff-arquivar` e depois eu reescrevo o `Handoff.md`.
+- **Handoff:** ler = `vault handoff-ler` (o atual, duas partes; `vault handoff-ler N` = o nº N do Histórico). Escrever (só quando o usuário pedir) = reescrever `Handoff.md` e a parte 2 por inteiro e então `vault handoff-guardar "frase"`, que grava a cópia de cada um na pasta `Histórico/` (um arquivo por handoff) e atualiza o índice. Guia 09.
 - **Commit** (só quando o usuário pedir): `vault commit "mensagem" --coautor "<atribuição da sessão>"` (faz `add`, `commit` e `push`).
 
 ## O que a ferramenta garante

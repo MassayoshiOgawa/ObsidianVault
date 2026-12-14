@@ -71,5 +71,6 @@ tags: [roblox, decisões, base-invaders]
 | D-172 | 2026-12-14 | Círculo branco acompanha a mira livre (igual à bolinha roxa) | [[14 - Projetos/Base Invaders/Decisões/Decisões D-171 a D-180\|D-171 a D-180]] |
 | D-173 | 2026-12-14 | Círculo da mira 60% menor na cintura, tamanho cheio ao mirar | [[14 - Projetos/Base Invaders/Decisões/Decisões D-171 a D-180\|D-171 a D-180]] |
 | D-174 | 2026-12-14 | Ponto vermelho só visual mostra onde a bala vai pegar | [[14 - Projetos/Base Invaders/Decisões/Decisões D-171 a D-180\|D-171 a D-180]] |
+| D-175 | 2026-12-14 | Handoff: um atual (2 partes) + pasta com um arquivo por handoff, em todos os projetos | [[14 - Projetos/Base Invaders/Decisões/Decisões D-171 a D-180\|D-171 a D-180]] |
 
 Relacionados: [[14 - Projetos/Base Invaders/05 - Mapa do Projeto]], [[14 - Projetos/Base Invaders/Perguntas e Pendências]]

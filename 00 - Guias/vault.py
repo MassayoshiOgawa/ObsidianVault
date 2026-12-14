@@ -306,6 +306,8 @@ class Jogo:
         self.hist_estado = d / "Histórico" / "Estado Atual - Histórico.md"
         self.handoff = d / "Handoff" / "Handoff.md"
         self.idx_handoff = d / "Handoff" / "_Índice dos Handoffs.md"
+        self.handoff2 = d / "Handoff" / "Handoff - Detalhes Técnicos.md"
+        self.hist_handoff = d / "Handoff" / "Histórico"
 
     def faixa(self, t, n):
         """Arquivo da faixa do ID: o existente que cobre n; senão uma faixa nova de POR_ARQ logo após a última."""
@@ -477,7 +479,7 @@ def cmd_inicio(a):
     print(f"Últimos IDs: {' · '.join(ids)} ({len(perguntas_abertas(j))} perguntas abertas: vault perguntas)")
     if j.handoff.exists():
         m = meta(ler(j.handoff))
-        print(f"Handoff: nº {m.get('numero', '?')} de {m.get('atualizado', '?')} (só reescrever quando o usuário pedir)")
+        print(f"Handoff: nº {m.get('numero', '?')} de {m.get('atualizado', '?')} (ler: vault handoff-ler; só reescrever quando o usuário pedir)")
     _, log = git("log", "-1", "--format=%h %ad %s", "--date=short")
     _, st = git("status", "--porcelain")
     pend = len([x for x in st.splitlines() if x.strip()])
@@ -1491,26 +1493,77 @@ def cmd_mover(a):
     print("Confira: vault auditar (links quebrados) e o _Índice da pasta nova.")
 
 
-def cmd_handoff_arquivar(a):
+def _num_handoff(j):
+    return int(re.sub(r"\D", "", meta(ler(j.handoff)).get("numero", "0")) or 0)
+
+
+def cmd_handoff_guardar(a):
+    """Depois de reescrever Handoff.md (e a parte 2): grava uma cópia de cada na pasta Histórico e atualiza o índice.
+    A pasta Histórico guarda UM arquivo por handoff (nada é apagado); Handoff.md e a parte 2 têm só o atual."""
     j = jogo()
+    if not j.handoff.exists():
+        erro("não há Handoff/Handoff.md")
     s = ler(j.handoff)
     m = meta(s)
-    num = int(re.sub(r"\D", "", m.get("numero", "0")) or 0)
+    num = _num_handoff(j)
     stamp = dt.datetime.now().strftime("%Y-%m-%d %H%M")
-    dest = j.dir / "Handoff" / "Histórico" / f"Handoff {num:03d} - {stamp}.md"
-    gravar(dest, s)
+    j.hist_handoff.mkdir(parents=True, exist_ok=True)
+
+    def copia(origem_texto, padrao, nome):
+        # o mesmo handoff regravado (mesmo número) atualiza a cópia dele; nunca toca nos outros números
+        achados = sorted(j.hist_handoff.glob(padrao))
+        dest = achados[0] if achados else j.hist_handoff / nome
+        t = re.sub(r"^status: .*$", "status: arquivado", origem_texto, count=1, flags=re.M)
+        gravar(dest, t)
+        return dest
+
+    d1 = copia(s, f"Handoff {num:03d} - 20*.md", f"Handoff {num:03d} - {stamp}.md")
+    partes = [link(d1)]
+    if j.handoff2.exists():
+        d2 = copia(ler(j.handoff2), f"Handoff {num:03d} - parte 2 - *.md", f"Handoff {num:03d} - parte 2 - {stamp}.md")
+        partes.append(link(d2))
+    frase = a.frase or m.get("resumo", "")
+    linha = f"| {num:03d} | {HOJE} | {frase} | {' e '.join(partes)} · **atual**: {link(j.handoff)} |"
     if j.idx_handoff.exists():
         I = ler(j.idx_handoff)
-        velho = "atual: " + link(j.handoff)
-        if velho in I:
-            I = I.replace(velho, link(dest), 1)
-            gravar(j.idx_handoff, datar(I))
-            print(f"Índice dos handoffs: a linha {num:03d} agora aponta para o arquivo.")
-        else:
-            print("aviso: não achei 'atual: [[...Handoff]]' no índice dos handoffs; ajuste à mão")
-    print(f"Arquivado: {rel(dest)}")
-    print(f"Agora: reescreva Handoff.md com 'numero: {num + 1}' e acrescente a linha {num + 1:03d} "
-          f"('atual: {link(j.handoff, tabela=False)}') no índice dos handoffs.")
+        linhas = I.split("\n")
+        feito = False
+        for i, l in enumerate(linhas):
+            if re.match(rf"\|\s*{num:03d}\s*\|", l):
+                linhas[i] = linha
+                feito = True
+            elif l.startswith("|"):
+                linhas[i] = re.sub(r" · \*\*atual\*\*: \[\[[^\]]*\]\]", "", re.sub(r"atual: (\[\[[^\]]*Handoff\]\])", r"\1", l))
+        if not feito:
+            # depois da última linha da tabela
+            ult = max(i for i, l in enumerate(linhas) if l.startswith("| ") and re.match(r"\|\s*\d+\s*\|", l))
+            linhas.insert(ult + 1, linha)
+        gravar(j.idx_handoff, datar("\n".join(linhas)))
+    print("Guardado no Histórico: " + " e ".join(partes))
+    print(f"Índice dos handoffs atualizado (linha {num:03d}). Agora: vault auditar, e commit só se o usuário pedir.")
+
+
+def cmd_handoff_arquivar(a):
+    print("(o comando agora se chama handoff-guardar: ele grava o handoff NOVO no Histórico DEPOIS de reescrever o atual)")
+    cmd_handoff_guardar(a)
+
+
+def cmd_handoff_ler(a):
+    """Imprime o handoff atual (e a parte 2); com um número, o daquele handoff no Histórico. Nunca o Histórico inteiro."""
+    j = jogo()
+    if a.numero is None:
+        for p in (j.handoff, j.handoff2):
+            if p.exists():
+                print(f"===== {rel(p)} =====")
+                print(ler(p))
+        print("(Isto é o handoff ATUAL. Os antigos: vault handoff-ler N.)")
+        return
+    achados = sorted(j.hist_handoff.glob(f"Handoff {a.numero:03d} - *.md"))
+    if not achados:
+        erro(f"não há handoff nº {a.numero} no Histórico (vault handoff-ler sem número lê o atual)")
+    for p in achados:
+        print(f"===== {rel(p)} =====")
+        print(ler(p))
 
 
 def cmd_novo_jogo(a):
@@ -1569,9 +1622,14 @@ def cmd_novo_jogo(a):
         "Handoff/Handoff.md": fm("handoff", f"Handoff do {nome}: resumo para o próximo chat", "handoff", f"numero: 1\nprojeto: {nome}\n")
         + f"# Handoff · {nome}\n\n## Em uma frase\nProjeto criado em {HOJE}; nada implementado.\n\n## Próximo passo imediato\n"
           f"Ver [[{P}/05 - Mapa do Projeto]].\n\nProtocolo: [[00 - Guias/09 - Protocolo de Handoff]]\n",
+        "Handoff/Handoff - Detalhes Técnicos.md": fm("handoff", f"Parte 2 do handoff do {nome} (só o que vale agora): como trabalhar, código, regras fixas, armadilhas", "handoff", f"numero: 1\nprojeto: {nome}\n")
+        + f"# Handoff nº 1 · parte 2: detalhes técnicos · {nome}\n\nParte 1: [[{P}/Handoff/Handoff]]. Reescrita por inteiro a cada handoff, só com o AGORA (modelo `_Templates/Handoff - Detalhes Técnicos`).\n\n"
+          "## 1. Como trabalhar\n(nada ainda)\n",
         "Handoff/_Índice dos Handoffs.md": fm("índice", f"Lista dos handoffs do {nome}", "handoff")
-        + f"# Handoffs · {nome}\n\nO atual é [[{P}/Handoff/Handoff]]; os antigos ficam em `Histórico/`. Como fazer: [[00 - Guias/09 - Protocolo de Handoff]].\n\n"
-          f"| Nº | Data | Em uma frase | Arquivo |\n|---|---|---|---|\n| 001 | {HOJE} | Projeto criado | atual: [[{P}/Handoff/Handoff]] |\n",
+        + f"# Handoffs · {nome}\n\n**Estrutura (padrão de todos os projetos, D-175):** só o **atual** [[{P}/Handoff/Handoff]] e a parte 2 [[{P}/Handoff/Handoff - Detalhes Técnicos]] são lidos num chat novo (`vault handoff-ler`). Cada handoff já feito é **um arquivo** em `Histórico/`; não leia a pasta sem pedido. Como fazer: [[00 - Guias/09 - Protocolo de Handoff]].\n\n"
+          f"| Nº | Data | Em uma frase | Arquivo |\n|---|---|---|---|\n| 001 | {HOJE} | Projeto criado | [[{P}/Handoff/Histórico/Handoff 001 - {HOJE} 0000]] · **atual**: [[{P}/Handoff/Handoff]] |\n",
+        "Handoff/Histórico/Handoff 001 - " + HOJE + " 0000.md": fm("handoff", f"Handoff nº 1 do {nome} (cópia do histórico)", "handoff", f"numero: 1\nprojeto: {nome}\n").replace("status: ativo", "status: arquivado")
+        + f"# Handoff nº 1 · {nome}\n\nProjeto criado em {HOJE}; nada implementado.\n",
         "Histórico/Estado Atual - Histórico.md": fm("histórico", f"Linhas antigas do histórico do Estado Atual do {nome} (mais recente em cima)", "histórico")
         + f"# Estado Atual · histórico antigo · {nome}\n\nLinhas que saíram de [[{P}/01 - Estado Atual]] (mais recente em cima).\n\n"
           "| Data | O que mudou |\n|---|---|\n",
@@ -1993,7 +2051,9 @@ ORGANIZAR
                              (decisao, ideia e responder já fazem isso sozinhos)
   mover NOTA DESTINO [--criar-pasta]   move/renomeia e reescreve os links do Vault inteiro
   novo-jogo "NOME" [--lugar "Nome no Studio"]             estrutura completa de um jogo novo
-  handoff-arquivar           (só quando o usuário pedir handoff) arquiva o atual
+  handoff-ler [N]            lê o handoff ATUAL (e a parte 2); com N, o handoff nº N do Histórico
+  handoff-guardar ["frase"]  (só quando o usuário pedir handoff) depois de reescrever Handoff.md e a parte 2:
+                             grava uma cópia de cada no Histórico (um arquivo por handoff) e atualiza o índice
 STUDIO E MÍDIA
   conferir-studio - [--notas Lobby] [--sem Lobby]   inventário do Studio (skill roblox-auditar-studio) x Mapas de Código
   imagem ARQUIVO [--pasta P] [--nome N] [--largura 1600] [--qualidade 80] [--substituir]
@@ -2071,7 +2131,9 @@ def main():
     p = c("mover-secao", cmd_mover_secao); p.add_argument("nota"); p.add_argument("titulo"); p.add_argument("destino")
     p.add_argument("--resumo"); p.add_argument("--n", type=int)
     p = c("novo-jogo", cmd_novo_jogo); p.add_argument("nome"); p.add_argument("--lugar")
-    c("handoff-arquivar", cmd_handoff_arquivar)
+    p = c("handoff-guardar", cmd_handoff_guardar); p.add_argument("frase", nargs="?", default="")
+    p = c("handoff-arquivar", cmd_handoff_arquivar); p.add_argument("frase", nargs="?", default="")
+    p = c("handoff-ler", cmd_handoff_ler); p.add_argument("numero", nargs="?", type=int)
     p = c("mover", cmd_mover); p.add_argument("nota"); p.add_argument("destino"); p.add_argument("--criar-pasta", action="store_true")
     p = c("compactar", cmd_compactar); p.add_argument("--forcar", action="store_true")
     p = c("status", cmd_status); p.add_argument("--max", type=int, default=20)

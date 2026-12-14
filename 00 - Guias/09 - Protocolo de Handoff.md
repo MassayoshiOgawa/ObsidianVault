@@ -3,7 +3,7 @@ tipo: guia
 status: ativo
 verificacao: n/a
 criado: 2026-12-11
-atualizado: 2026-12-11
+atualizado: 2026-12-14
 resumo: Handoff por jogo: como ler ao abrir chat novo e como escrever quando o usuário pedir
 tags: [vault, guia, handoff, continuidade, ia]
 ---
@@ -21,30 +21,35 @@ O usuário pediu (2026-12-11) que **cada projeto de Roblox tenha o próprio hand
 4. Se ainda assim houver dúvida (dois jogos ativos ou nenhum casa), **pergunte ao usuário qual jogo**, em uma linha. Nunca leia nem escreva o handoff de outro jogo.
 Quando o usuário pedir o handoff, ele é **sempre do jogo deste chat**; se o chat mexeu em dois jogos, faça **um handoff para cada**.
 
-## Onde fica (exemplo: Base Invaders; troque pela pasta do jogo)
-| O quê | Caminho |
-|---|---|
-| **Handoff atual** (sempre um só) | [[14 - Projetos/Base Invaders/Handoff/Handoff]] |
-| **Histórico** (cópias dos anteriores) | `14 - Projetos/Base Invaders/Handoff/Histórico/` |
-| Lista de todos | [[14 - Projetos/Base Invaders/Handoff/_Índice dos Handoffs]] |
-| Modelo | `_Templates/Handoff` |
-Para um **jogo novo**: criar `14 - Projetos/<Jogo>/Handoff/` com `Handoff.md` (a partir do modelo, `numero: 1`), `_Índice dos Handoffs.md` e a pasta `Histórico/`; e acrescentar o jogo na tabela de [[14 - Projetos/_Índice]] ([[_Templates/Novo Projeto]] já lista isso).
+## Estrutura (decidida pelo usuário em 2026-12-14, D-175): UM atual + UMA PASTA de histórico, em todos os projetos
+Em `14 - Projetos/<Jogo>/Handoff/` (exemplo: Base Invaders):
+| O quê | Caminho | Regra |
+|---|---|---|
+| **Handoff atual, parte 1** | [[14 - Projetos/Base Invaders/Handoff/Handoff]] | **um só**; só o AGORA; reescrito por inteiro a cada handoff; ≤ 8 KB |
+| **Handoff atual, parte 2 (técnica)** | [[14 - Projetos/Base Invaders/Handoff/Handoff - Detalhes Técnicos]] | **um só**; só o que vale agora; reescrito por inteiro; ≤ 6 KB; o que é permanente mora no Mapa de Código e nas dicas de teste, não aqui |
+| **Pasta de histórico** | `Handoff/Histórico/` | **um arquivo por handoff**, nomes `Handoff NNN - AAAA-MM-DD HHMM.md` e `Handoff NNN - parte 2 - ....md`; só cresce; **nunca é lida num chat novo** |
+| Lista de todos | [[14 - Projetos/Base Invaders/Handoff/_Índice dos Handoffs]] | uma linha por handoff, com o link do arquivo no histórico |
+| Modelos | [[_Templates/Handoff]] e [[_Templates/Handoff - Detalhes Técnicos]] | |
+
+**Vale para TODOS os projetos de `14 - Projetos/`** (o usuário pediu em 2026-12-14, D-175): cada projeto tem exatamente esta estrutura, e `vault novo-jogo` a cria; a auditoria dá achado se faltar a parte 2, a pasta `Histórico/` ou a cópia do handoff atual nela.
+**Lido sempre: só os dois arquivos atuais.** `vault handoff-ler` imprime os dois de uma vez (ler assim evita abrir a pasta errada). Handoff antigo só quando o usuário pedir: `vault handoff-ler N`.
+Para um **jogo novo**: `vault novo-jogo` já cria `Handoff/` (as duas partes, o índice e a pasta `Histórico/`); acrescente o jogo na tabela de [[14 - Projetos/_Índice]].
 
 ## Quando o usuário abre um chat novo (ler)
 Se a primeira mensagem for um "oi", "vamos continuar", "próximo passo" ou qualquer pedido sobre o jogo, **antes de responder**:
-1. Descobrir o jogo (seção acima) e ler o **Handoff atual dele** inteiro.
+1. Descobrir o jogo (seção acima) e ler o **handoff atual dele**: `vault handoff-ler` imprime a parte 1 e a parte 2 (são os **únicos** arquivos a ler). **Nunca abra a pasta `Histórico/`** num chat novo.
 2. Ler só o que ele mandar ler (por exemplo o [[14 - Projetos/Base Invaders/05 - Mapa do Projeto]] para o próximo passo). O restante do [[00 - Guias/01 - Onboarding de IA]] vale, mas **não** releia o Vault inteiro.
 3. **Conferir a realidade:** `list_roblox_studios` (o id pode ter mudado), o `git status` e o último commit do Vault. O handoff é um resumo; **o Studio e o Git são a verdade**. Se divergir, corrigir o Vault.
 4. Responder em **três ou quatro linhas**: onde estamos, o que falta o usuário fazer e o próximo passo. Perguntar o que ele quer fazer.
 
 ## Quando o usuário pedir "faça o handoff" (escrever)
 A palavra é **handoff**; também vale "passagem", "resumo para o próximo chat" ou "vou abrir outro chat". Siga **todos** os passos, sem pedir explicação:
-1. **Arquivar o atual.** Copiar `Handoff.md` para `Histórico/Handoff NNN - AAAA-MM-DD HHMM.md` (NNN = o `numero` dele, com três dígitos), mudando no cabeçalho `status: arquivado`. Nunca apagar nem sobrescrever o histórico.
-2. **Levantar os fatos** (não escrever de memória do chat): ler `01 - Estado Atual`, `05 - Mapa do Projeto` (próximo passo), as linhas novas de `03 - Decisões` desde o último handoff, `git log -3` e `git status` do Vault, e `list_roblox_studios`. Se o Studio estiver aberto, conferir o que mudou.
-3. **Reescrever** `Handoff.md` por inteiro, a partir do modelo (`_Templates/Handoff`): `numero` + 1, `atualizado` com a data. **Não acumular:** o handoff novo substitui o velho; o que ainda vale é repetido de forma curta, o que acabou sai.
-4. **Registrar** a linha nova em `_Índice dos Handoffs` (número, data, uma frase).
+1. **Levantar os fatos** (não escrever de memória do chat): `vault inicio`, as decisões novas (`vault ultimas d`) desde o último handoff, `git log -3` e `git status` do Vault, `list_roblox_studios` e, se o Studio estiver aberto, o que mudou nele. O handoff anterior já está guardado em `Histórico/` (cada handoff é guardado ao ser escrito), então **nada se perde ao reescrever**.
+2. **Reescrever `Handoff.md` INTEIRO** (modelo `_Templates/Handoff`): `numero` + 1, `atualizado` com a data, e **só o que aconteceu desde o handoff anterior e o que vale agora**. **Não acumular:** não copie seções do handoff velho; o que ainda vale é repetido em uma linha, o que acabou sai. Quem quiser o passado abre o Histórico.
+3. **Reescrever a parte 2 (`Handoff - Detalhes Técnicos.md`) INTEIRA**, também só com o que vale agora (modelo `_Templates/Handoff - Detalhes Técnicos`). Nunca acrescentar seções "novidades do handoff nº N" por cima.
+4. **Guardar no histórico:** `vault handoff-guardar "uma frase"`. Ele copia as duas partes novas para `Histórico/` (um arquivo por handoff e por parte) e atualiza a linha no `_Índice dos Handoffs`.
 5. **Rodar a auditoria** (guia 08) e corrigir os achados.
-6. **Avisar o usuário** em poucas linhas: o handoff está pronto, o que ele precisa fazer antes de trocar de chat (salvar o lugar com Ctrl+S, testes pendentes) e se o Vault tem mudanças sem commit. Se ele já pediu commit, fazer commit e push do Vault (regra permanente).
+6. **Avisar o usuário** em poucas linhas: o handoff está pronto, o que ele precisa fazer antes de trocar de chat (Ctrl+S, testes pendentes) e se o Vault tem mudanças sem commit. Se ele já pediu commit, `vault commit` (já faz o push).
 
 ## Como escrever bem (regras do conteúdo)
 - **Curto:** cabe em uma tela e meia. Detalhe fica nas notas do Vault; o handoff **só aponta** com link (fonte única, [[00 - Guias/03 - Padrão de Documentação]]).
@@ -54,7 +59,7 @@ A palavra é **handoff**; também vale "passagem", "resumo para o próximo chat"
 - **Cuidados que quase sempre entram:** responder em português; o usuário dita por microfone; só ele salva o lugar (Ctrl+S); não parar o Play que ele iniciou; perguntar detalhes só na hora de implementar; criações novas vão na Vitrine de Modelos; commit do Vault sempre com push **quando ele pedir**.
 
 ## Por que há histórico
-O usuário deixou a escolha comigo. Escolhi **guardar cada handoff antigo** porque o Vault nunca apaga conteúdo, um handoff pequeno custa quase nada e o histórico mostra a linha do tempo se alguém precisar saber "o que estávamos fazendo naquele dia". **Só o atual é lido** num chat novo, então o histórico não gasta tokens.
+O Vault nunca apaga conteúdo. O **usuário pediu (2026-12-14)** que o handoff atual seja único e sem acúmulo, e que os antigos fiquem **numa pasta, um arquivo por handoff**. A pasta mostra a linha do tempo ("o que estávamos fazendo naquele dia") e **não gasta tokens**, porque só os dois arquivos atuais são lidos num chat novo.
 
 ## Verificação
 A auditoria do Vault tem a seção **Handoff**: para **cada** jogo em `14 - Projetos/` mostra o número e a data do handoff atual e a data do Estado Atual (para ver se ficou para trás, informativo) e **dá achado se algum jogo não tiver `Handoff/Handoff.md`**.

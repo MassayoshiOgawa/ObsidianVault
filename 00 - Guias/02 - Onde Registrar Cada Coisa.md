@@ -3,7 +3,7 @@ tipo: guia
 status: ativo
 verificacao: n/a
 criado: 2026-12-10
-atualizado: 2026-12-12
+atualizado: 2026-12-14
 resumo: Árvore de decisão: em que pasta e nota registrar cada tipo de informação
 tags: [vault, guia, estrutura]
 ---
@@ -30,7 +30,7 @@ tags: [vault, guia, estrutura]
 | Ideia concluída | Mesmo arquivo: mudar status e data, **nunca apagar** | | `01 - Estado Atual` se foi relevante |
 | O usuário validou algo | `verificacao` e data na nota do sistema | | `01 - Estado Atual` |
 | Concluiu (ou cancelou) um passo do mapa | `<P>/05 - Mapa do Projeto.md` (marcar `[x]` com a data e atualizar "Onde estamos") | | `01 - Estado Atual` |
-| O usuário pede o **handoff** (resumo para o próximo chat; **um por jogo**) | `<P>/Handoff/Handoff.md` do jogo do chat (arquivar o anterior em `Handoff/Histórico/`) | `_Templates/Handoff` | `_Índice dos Handoffs`; ver [[00 - Guias/09 - Protocolo de Handoff]] |
+| O usuário pede o **handoff** (resumo para o próximo chat; **um por jogo**) | `<P>/Handoff/Handoff.md` + `Handoff - Detalhes Técnicos.md` do jogo do chat (os dois reescritos por inteiro, só o AGORA; depois `vault handoff-guardar` grava a cópia de cada em `Handoff/Histórico/`, um arquivo por handoff) | `_Templates/Handoff` e `_Templates/Handoff - Detalhes Técnicos` | `_Índice dos Handoffs`; ver [[00 - Guias/09 - Protocolo de Handoff]] |
 | Mudou o estado do desenvolvimento | `<P>/01 - Estado Atual.md` | `_Templates/Estado Atual do Projeto` | |
 | Técnica reaproveitável | Seção temática `01` a `12` | `_Templates/Nota de Técnica` | Índice da seção |
 | Regra transversal de boa prática | `12 - Boas Práticas` | `_Templates/Nota de Técnica` | Índice `12` |

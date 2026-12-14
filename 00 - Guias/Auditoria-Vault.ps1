@@ -189,6 +189,16 @@ if (Test-Path -LiteralPath $pastaProjetos) {
         $dataEstado = ""
         if (Test-Path -LiteralPath $ef) { $dataEstado = $info[(Get-Item -LiteralPath $ef).FullName].Meta["atualizado"] }
         Write-Output ("  {0}: handoff n. {1}, atualizado em {2} (Estado Atual: {3})" -f $proj.Name, $mh["numero"], $mh["atualizado"], $dataEstado)
+        # padrao de todos os projetos (D-175): parte 2 atual + pasta Historico com um arquivo por handoff, incluindo o atual
+        $h2 = Join-Path $proj.FullName "Handoff\Handoff - Detalhes T*cnicos.md"
+        if (-not (Test-Path -Path $h2)) { Achado ("Jogo sem parte 2 do handoff: 14 - Projetos/{0}/Handoff/Handoff - Detalhes Tecnicos.md" -f $proj.Name) }
+        $hist = Join-Path $proj.FullName "Handoff\Hist*rico"
+        if (-not (Test-Path -Path $hist)) { Achado ("Jogo sem pasta de historico de handoffs: 14 - Projetos/{0}/Handoff/Historico/" -f $proj.Name) }
+        else {
+            $num = [int]($mh["numero"] -replace "\D", "")
+            $copias = @(Get-ChildItem -LiteralPath (Resolve-Path -Path $hist).Path -Filter ("Handoff {0:000} - 20*.md" -f $num))
+            if ($copias.Count -eq 0) { Achado ("Handoff n. {0} de {1} sem copia no Historico (rode: vault handoff-guardar)" -f $num, $proj.Name) }
+        }
     }
 }
 
