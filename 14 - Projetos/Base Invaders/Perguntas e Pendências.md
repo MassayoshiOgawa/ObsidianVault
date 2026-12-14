@@ -3,7 +3,7 @@ tipo: decisões
 status: ativo
 verificacao: n/a
 criado: 2026-12-11
-atualizado: 2026-12-12
+atualizado: 2026-12-14
 resumo: Perguntas e pendências de decisão do Base Invaders (P-001 em diante): abertas e respondidas
 tags: [roblox, decisões, perguntas, base-invaders]
 ---
@@ -37,3 +37,5 @@ Perguntas que dependem do usuário. **Pergunte só na hora de implementar** o si
 | P-022 | Carregar o último save em uso ao entrar: manter como está (carrega sozinho), perguntar ao entrar (Continuar ou Começar uma nova) ou só carregar quando o jogador pedir? Hoje está carregando sozinho (D-082, ideia nova). | Aberta (o usuário quer olhar depois; ver a ideia nova) |
 | P-023 | Quando uma base é hospedada para ser atacada, os atacantes entram no servidor onde os defensores construíram, ou defensores e atacantes vão para um servidor novo, separado, onde a base é carregada do save? (recomendado: servidor novo) | Respondida em 2026-12-12 (D-086): defensores e atacantes vão para um servidor novo, onde a base é carregada do save; o servidor da construção fecha. |
 | P-024 | Fase 10 (performance): trocar os 126 scripts iguais que sorteiam a cor das árvores (LeafColor, 39) e das flores dos arbustos (FlowerColor, 87) por um script só no servidor que acha os modelos por tag (CollectionService)? Hoje funcionam e estão documentados; a troca mexe no gerador e nos moldes. | Aberta |
+| P-025 | Pistola: o pulo reto para cima vale também no quadril (hoje no quadril ainda tem a inclinação para os lados dos vídeos)? E o rifle, também reto? | ✅ Usuário disse (2026-12-14): 'pode deixar como está' (o pulo no quadril continua como era). |
+| P-026 | Combate (perguntas acumuladas, 2026-12-14): (1) o círculo na cintura ficou 60% menor (D-173): o tamanho agora está bom para detectar inimigos? (2) o círculo deve subir com o recuo (Aim.Circle.FollowRecoil, hoje não)? (3) a mira com botão direito (ADS) continua no modo círculo: manter? (4) o ponto vermelho (D-174) mostra onde a bala cai: manter sempre visível, só ao mirar ou só no teste? (5) a recarga da pistola vista pelos outros jogadores só baixa a mão esquerda: precisa da mão direita no ferrolho também? (6) teclas Y/H em servidor real: só o dono do jogo? mostrar um rótulo no HUD? (7) velocidade de andar, tempos de sacar e recarregar, FOV 80 e escala da arma na 3ª pessoa: conferir com o usuário. (8) celular: layout dos botões do combate e AIM sem o FIRE. | Aberta |

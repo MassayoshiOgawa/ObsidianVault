@@ -3,23 +3,23 @@ tipo: referência
 status: ativo
 verificacao: lido diretamente do Studio em 2026-12-11 (lista de scripts, pastas, tags e remotos conferida por código)
 criado: 2026-12-11
-atualizado: 2026-12-12
+atualizado: 2026-12-14
 resumo: Mapa de código, área Itens e Combate: porta, mina, arame farpado, torreta, lâmpada, estilo do prompt e armas (caminho, tipo, onde roda, o que faz, nota)
 tags: [roblox, arquitetura, mapa-de-código, consulta, base-invaders]
 ---
 # Mapa de Código - Itens e Combate
 
-Parte de [[14 - Projetos/Base Invaders/Sistemas/Mapa de Código]] (dividido por área em 2026-12-11 para cada nota ficar pequena). Área: porta, mina, arame farpado, torreta, lâmpada, estilo do prompt e armas.
+Parte de [[14 - Projetos/Base Invaders/Sistemas/Mapa de Código]] (dividido por área em 2026-12-11 para cada nota ficar pequena). Área: porta, mina, arame farpado, torreta, lâmpada, estilo do prompt e o sistema antigo de armas. **As armas agora são o combate em primeira pessoa:** [[14 - Projetos/Base Invaders/Sistemas/Combate/Mapa de Código - Combate]] (desde 2026-12-13).
 
 ## Scripts
 | Caminho no Studio | Tipo | Roda em | O que faz | Detalhe |
 |---|---|---|---|---|
-| `ServerScriptService/WeaponServer` | Script | Servidor | Armas: arma na mão, munição, recarga, cadência, raio e dano (só em inimigos); equipa e solta | [[14 - Projetos/Base Invaders/Sistemas/Itens e Combate/Sistema - Armas]] |
+| ~~ServerScriptService/WeaponServer~~ (removido em 2026-12-13) | Script | Nenhum | Sistema antigo de armas: guardado desligado em `ServerStorage/CombatTools/OldWeaponSystem_Backup`; substituído pelo `CombatServer` | [[14 - Projetos/Base Invaders/Sistemas/Combate/Mapa de Código - Combate]] |
 | `Workspace/TestDummies/DummyRespawn` | Script | Servidor | **Só para teste:** os 6 bonecos das armas (tag `WeaponDummy`) voltam 3 s depois de morrer; apagar a pasta `TestDummies` antes de lançar | [[14 - Projetos/Base Invaders/Sistemas/Itens e Combate/Sistema - Armas]] |
-| `ReplicatedStorage/Weapons/WeaponConfig` | ModuleScript | Ambos | Números das armas (amostra), teclas J/K/L/R, raio do círculo | idem |
-| `ReplicatedStorage/Weapons/WeaponModels` | ModuleScript | Ambos | Monta a pistola e o rifle com peças (cabo `Grip`, ponta `Muzzle`) | idem |
-| `ReplicatedStorage/Weapons/Remotes` | Folder | Ambos | `Equip`, `Fire`, `Reload` (cliente pede), `Tracer`, `HitConfirm` (servidor avisa) | idem |
-| `StarterPlayer/StarterPlayerScripts/WeaponClient` | LocalScript | Cliente | 1ª pessoa, braços e arma, animações, círculo e tiro automático, HUD, botões de toque | idem |
+| ~~ReplicatedStorage/Weapons/WeaponConfig~~ (movido em 2026-12-13) | ModuleScript | Ambos | Agora é a camada de compatibilidade do combate novo; a linha está em [[14 - Projetos/Base Invaders/Sistemas/Combate/Mapa de Código - Combate]] | [[14 - Projetos/Base Invaders/Sistemas/Combate/Mapa de Código - Combate]] |
+| ~~ReplicatedStorage/Weapons/WeaponModels~~ (removido em 2026-12-13) | ModuleScript | Nenhum | Guardado no backup do sistema antigo; os modelos novos estão em `ReplicatedStorage/Combat/Models` | [[14 - Projetos/Base Invaders/Sistemas/Combate/Mapa de Código - Combate]] |
+| ~~ReplicatedStorage/Weapons/Remotes~~ (removido em 2026-12-13) | Folder | Nenhum | Os remotos novos estão em `ReplicatedStorage/Combat/Remotes` | [[14 - Projetos/Base Invaders/Sistemas/Combate/Mapa de Código - Combate]] |
+| ~~StarterPlayer/StarterPlayerScripts/WeaponClient~~ (removido em 2026-12-13) | LocalScript | Nenhum | Guardado desligado no backup do sistema antigo; substituído pelo `CombatClient` | [[14 - Projetos/Base Invaders/Sistemas/Combate/Mapa de Código - Combate]] |
 | `StarterPlayer/StarterCharacterScripts/Health` | Script | Servidor | Vazio de propósito: sem regeneração de vida | idem |
 | `ServerScriptService/DoorServer` | Script | Servidor | Porta funcional: prompts, abrir/fechar, trancar por lado, luz da trava, bloqueia fechar com jogador no vão | [[14 - Projetos/Base Invaders/Sistemas/Itens e Combate/Sistema - Porta]] |
 | `ReplicatedStorage/Build/DoorConfig` | ModuleScript | Ambos | **Só valores** da porta: ângulo, tempo, teclas, distâncias, textos (inglês), cores da luz | idem |
@@ -36,6 +36,7 @@ Parte de [[14 - Projetos/Base Invaders/Sistemas/Mapa de Código]] (dividido por 
 | `StarterPlayer/StarterPlayerScripts/PromptClient` | LocalScript | Cliente | Desenha o **estilo principal** do `ProximityPrompt` ("Reticle", D-056) para todo prompt com `Style = Custom` | [[12 - Boas Práticas/Estilo do ProximityPrompt (Reticle)]] |
 | `ReplicatedStorage/Prompt/PromptConfig` | ModuleScript | Cliente | **Só valores** do estilo (cor, tamanhos, tempos); ao lado, `PromptTemplate` (peça com prompt pronto para clonar) | idem |
 | `ServerStorage/PromptStyleCandidates/PromptStyles_13Candidates` | LocalScript (desligado) | — | Arquivo dos 13 candidatos de estilo | idem |
+| `ServerStorage/PromptStyleCandidates/PromptHoldCandidates_Archive` | LocalScript (desligado) | — | Arquivo das 15 animações de hold candidatas (D-137); o usuário escolheu a nº 14, CHARGE GLOW, que está no `PromptClient` (D-138). Antes era `StarterPlayerScripts/PromptHoldCandidates` | [[14 - Projetos/Base Invaders/Sistemas/Construção/Vitrine - Animações de Hold do Prompt]] |
 
 - **Armadilhas inertes (D-129):** `MineServer`, `WireServer` e `TurretServer` só agem quando `ReplicatedStorage:GetAttribute("TrapsLive")` é verdadeiro (teste da base e partida). Na construção a torreta só gira, a mina não explode e o arame não dá dano (a lentidão do arame continua). Durante o teste `MineBlast.isDefender` devolve falso para todos (`BaseTestActive`).
 

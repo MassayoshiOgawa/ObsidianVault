@@ -1,54 +1,55 @@
 ---
 tipo: handoff
 status: ativo
-verificacao: parcial (conferido no Studio e no Git em 2026-12-12; o Studio é a verdade se divergir)
+verificacao: parcial (Studio e Git conferidos em 2026-12-14; o Studio é a verdade se divergir)
 projeto: Base Invaders
-numero: 5
-criado: 2026-12-12
-atualizado: 2026-12-12
-resumo: Handoff nº 5 do Base Invaders: partida completa, party, fila, saves, desfazer, spawns, grid 1x1, famílias de blocos, tecla R e sem pulo na partida (D-095 a D-148); falta publicar os dois lugares e testar com 2 jogadores reais
+numero: 6
+criado: 2026-12-14
+atualizado: 2026-12-14
+resumo: Handoff nº 6 do Base Invaders: combate novo em primeira pessoa (réplica dos 17 vídeos), mira em círculo que atira sozinho com ponto vermelho, bolinha roxa guardada, recarga da pistola com as duas mãos (D-161 a D-174); falta testar com 2 jogadores e no celular
 tags: [roblox, handoff, continuidade, base-invaders]
 ---
-# Handoff atual · Base Invaders (nº 5)
+# Handoff atual · Base Invaders (nº 6)
 
-> **Se você é uma IA abrindo um chat novo:** leia esta nota inteira, depois a **parte 2** ([[14 - Projetos/Base Invaders/Handoff/Handoff - Detalhes Técnicos]]). Siga o [[00 - Guias/09 - Protocolo de Handoff]]. **Use o Vault pelo comando `vault`** (skill `vault-roblox`): `vault inicio`, `vault proximo`, `vault buscar`, `vault id D-0xx`, `vault titulos`/`secao`. **Não leia o Vault inteiro** e um hook nega `Read` de nota inteira com mais de 8 KB sem `offset`/`limit`. Antes de implementar, skill `roblox-implementar-testar`; para telas, `roblox-ui-estilo-usuario`. **Este handoff é curto de propósito: o detalhe de tudo o que está abaixo está no Vault.**
+> **Se você é uma IA abrindo um chat novo:** leia esta nota inteira, depois a **parte 2** ([[14 - Projetos/Base Invaders/Handoff/Handoff - Detalhes Técnicos]]). Siga o [[00 - Guias/09 - Protocolo de Handoff]]. **Use o Vault pelo comando `vault`** (skill `vault-roblox`): `vault inicio`, `vault proximo`, `vault buscar`, `vault id D-0xx`, `vault titulos`/`secao`. **Não leia o Vault inteiro**; um hook nega `Read` de nota inteira com mais de 8 KB sem `offset`/`limit`. No Studio, skill `roblox-economia-studio` (cole `ler.luau`) e `roblox-implementar-testar`. **Este handoff é curto de propósito: o detalhe está no Vault.**
 
 ## Em uma frase
-O jogo já tem **lobby, party, fila de pareamento, partida completa (papéis, timer, diamante, fim, volta ao Lobby), saves por jogador, teste de validação da base, desfazer/refazer, blocos de spawn e construção por famílias**. Foi **publicado e testado online uma vez** (D-132, D-134). **Falta publicar de novo os dois lugares e testar com 2 jogadores reais.**
+Além do que o nº 5 descrevia (lobby, party, fila, partida completa, saves, construção), o jogo ganhou um **sistema de combate novo em primeira pessoa**, feito como réplica dos 17 vídeos de referência, com **mira em círculo que atira sozinho**. Falta **publicar de novo** e **testar com 2 jogadores reais e no celular**.
 
-## O que foi feito desde o handoff nº 4 (mais recente primeiro)
-- **Construção e interface (D-144 a D-148, hoje):** todos os itens com **grid 1x1** (D-144, D-146); botões da aba SAVES com 90% da altura da linha, 20% mais largos, letra 18 (D-146); **ferramenta Shapes e lajes removidas**; clicar num bloco com variantes (Wood, Stone, Glass) esconde os outros e mostra **bloco, rampa e escada**, com **RETURN** no lugar das abas; **X** no canto do painel desseleciona a ferramenta (D-147); abas e RETURN 50% mais altos; **tecla R** gira o bloco 90° no PC (continua até trocar de item); hotbar **Build, Delete, Move, Stretch** (D-148). **Sem pulo durante a partida** no PC e no celular (D-145).
-- **Partida e spawns (D-141 a D-143):** **desfazer/refazer** (20 ações, histórico no slot do save) e **REMOVE ALL** no painel do Delete (D-141); a partida **só acaba pelo diamante** (ou tempo), botão **BACK TO THE LOBBY** para quem morreu, **celular travado na horizontal** (D-142); **Main Spawn** (amarelo 6x1x6, um por base, obrigatório para validar) e **My Spawn** (azul 2x1x2, um por jogador) (D-143).
-- **Party, saves e prompts (D-131 a D-140):** fila de pareamento no jogo real, party inteira junta, saves por jogador na party, apagar blocos da party, 15 animações de hold do prompt e a escolhida (D-138). Feedback do teste online no celular em D-134.
-- **Lobby, party e fila (D-095 a D-130):** lobby sem personagem, ONLINE, party única, BUILD BASE só pelo líder, Start Match, ATTACK pega a base que espera há mais tempo, teste da base (START TEST) e menu com abas. Ver `vault id D-101 D-110 D-113 D-127`.
-- **Ideias novas:** I-081 botão de girar no celular, I-082 gaveta lateral direita no celular durante a partida, I-083 **limite de atacantes para quem monta a base sozinho** (a elaborar). Também I-080 (atacantes aleatórios se juntam num time).
+## O que foi feito desde o handoff nº 5 (mais recente primeiro)
+- **Mira (D-171 a D-174, 2026-12-14):** `CombatConfig.AimMode = "Circle"` (padrão). Círculo branco com ponto branco que **acompanha a mira livre como a bolinha roxa** e vai ao centro ao mirar (ADS). **Inimigo dentro do círculo por 0,3 s e a arma atira sozinha**, sempre na parte do corpo **sob o ponto do meio** (senão a mais perto). Sem clique nem botão FIRE nesse modo. Círculo **60% menor na cintura**, tamanho cheio ao mirar (`Aim.Circle.HipScale = 0.4`). **Ponto vermelho só visual** mostra onde a bala cai. **A bolinha roxa não foi apagada:** `AimMode = "Dot"` a traz de volta com tudo (nota [[14 - Projetos/Base Invaders/Sistemas/Combate/Combate - Modo Bolinha Roxa (Guardado)]]). O servidor recebe a parte escolhida como 3º argumento de `Fire` e confere (inimigo vivo, alcance, até 15°).
+- **Recarga da pistola:** a esquerda põe o pente e segura a arma; a **direita** puxa o ferrolho, solta e volta à empunhadura (faixa `RightHand` no `WeaponAnimator`).
+- **Armas e corpo (D-161 a D-170):** pistola Glock 17 e rifle M4A1 com animações de sacar, guardar e recarregar, mira livre com atraso máximo, ADS, recuo, balanço ao andar, movimento com inércia, braços na skin e camisa do jogador, **torso e pernas visíveis ao olhar para baixo**, poses em 3ª pessoa para os outros. **Teclas de teste: Y = pistola, H = rifle** (liga/desliga/troca o teste sem partida). Rifle 10% à direita no quadril; mira do rifle à direita; **mira da pistola no centro com os braços esticados**, pulo reto para cima. Pernas 0,75 stud para trás. Corrigido o bug de andar sozinho olhando para baixo e voar olhando para cima (cópia do torso sem colisão).
+- **Construção e base (D-149 a D-160):** busca de atacantes trava a construção da party, nova validação ao mexer na base, fim da partida (atacantes ao Lobby, defensores ficam), aviso do START TEST sem diamante, toque no celular para mover, girar e esticar, giro em 45° com pivô fixo, pulo desligado no teste da base. Ver `vault id D-149 D-160`.
+- **Vault e skills (D-152, D-153):** comando `vault`, travas de leitura, skills `vault-roblox`, `roblox-economia-studio`, `roblox-auditar-studio`, `roblox-implementar-testar` (com as armadilhas de combate).
+
+## Decisões novas desde o nº 5
+D-149 a D-174 (`vault ultimas d`). As do combate: D-161 réplica dos vídeos · D-165 a D-170 H, pernas, rifle e pistola · **D-171 círculo que atira sozinho** · D-172 círculo segue a mira livre · D-173 círculo 60% menor · **D-174 ponto vermelho**. Perguntas novas juntas em **P-026**; P-025 respondida ("deixar como está").
 
 ## Estado do Studio e do Git
-- **Dois Studios** (ids mudam: `list_roblox_studios`): "Invasores da Base" (placeId `78887852201083`, id desta sessão `02ea225d-88d2-407c-911e-f580c21458e4`) e o **Lobby** (placeId `104096778273519`, id `96f062c5-0c39-4019-81d1-07675851a716`). Mesma experiência `10784126123`.
-- **Tudo de D-139 a D-148 está só no Studio, sem Ctrl+S nem publicação.** O Lobby também tem mudanças sem publicar (orientação horizontal no celular, `QueueStore`).
-- **Vault (Git):** último commit `790643f` (D-139, D-140). **Há mudanças sem commit** (D-141 a D-148, ideias I-081 a I-083, mapas de código, este handoff). O usuário pede o commit; então `vault commit "msg" --coautor "<linha da sessão>"` (já faz o push).
-- **Não testado:** 2 jogadores reais (tiros entre times, diamante largado, espectador, teleporte real de volta ao Lobby), o botão de voltar ao Lobby e a regra nova de fim de partida, grid 1 em todos os itens no Play, colocar rampa e escada no mundo e esticar bloco depois das mudanças, tecla R com porta, lâmpada e torreta, **celular** (nada desde D-134 foi visto num aparelho real), histórico quando o slot é grande demais.
+- **Dois Studios** (ids mudam: `list_roblox_studios`): "Invasores da Base" (placeId `78887852201083`, id desta sessão `dd56f2ab-e8f6-4484-ab2b-2990b0fd8607`) e o **Lobby** (placeId `104096778273519`, id `a91856b5-7546-48b4-b6a7-69058aea2bd2`). Mesma experiência `10784126123`.
+- **O usuário disse (2026-12-14) que salvaria e publicaria o jogo ao sair.** Confirme com ele se isso foi feito.
+- **Vault (Git):** o commit do handoff é o último; `git log -1`.
+- **Não testado:** **2 jogadores reais** (a conferência do servidor contra o corpo posado de outro jogador, tiros entre times), **celular** (layout do combate, AIM sem FIRE, círculo), a mira livre com **mouse real** (só simulada), a recarga da pistola vista pelos outros (o `BodyPoser` só baixa a mão esquerda), clique real no modo `"Dot"`, e tudo da lista do nº 5 (diamante largado, espectador, volta ao Lobby).
 
 ## O que o usuário precisa fazer
-- **Ctrl+S e publicar os dois lugares** (ilhas e Lobby). Antes de publicar: apagar `Workspace/TestDummies` e conferir que `TestOwnerIsAttacker` está vazio (ReplicatedStorage). O **Islands precisa de MaxPlayers de pelo menos 12**.
-- Testar a partida com 2 jogadores reais e, se puder, no celular.
-- **O save 1 do usuário foi apagado por erro meu** (o autosave sobrescreveu com um teste e depois apaguei); ele **recusou** restaurar. As versões antigas ficam no DataStore `BaseSaves_v1`, chave `u2730186661_s1`, por cerca de 30 dias; **só restaurar se ele pedir**. Contexto em [[14 - Projetos/Base Invaders/Sistemas/Construção/Sistema - Salvar e Carregar Bases]].
-- Dizer se quer o **commit do Vault**.
+- **Ctrl+S e publicar os dois lugares.** Antes: remover `Workspace/TestDummies` e conferir que `TestOwnerIsAttacker` está vazio. O Islands precisa de **MaxPlayers ≥ 12**. O emulador de dispositivo do Studio estava em "iPhone 17 Pro" (com ele o mouse simulado não chega ao jogo: ver a nota de armadilhas).
+- Testar a partida com 2 jogadores reais e, se puder, no celular; responder P-026.
+- O save 1 antigo do usuário (`BaseSaves_v1`, chave `u2730186661_s1`) só se restaura se ele pedir.
 
-## Perguntas abertas e itens soltos
-P-004, P-005, P-015, P-022, P-024 e outras (`vault perguntas`). Itens soltos: BUILD BASE ainda pode ser apertado enquanto procura partida no Lobby; DAY/NIGHT (`MatchNight`) não é aplicado na partida; I-043 (dano de arma do defensor) deixado de lado; atacante pode destruir blocos de spawn? (não dito).
+## Perguntas abertas
+P-026 (combate: tamanho do círculo, recuo no círculo, ADS, ponto vermelho, recarga vista pelos outros, Y/H em servidor real, celular) e as de antes: P-004, P-005, P-015, P-022, P-024 e outras (`vault perguntas`).
 
 ## Próximo passo imediato
-**Publicar os dois lugares e testar a partida com 2 jogadores reais** (tiros entre times, diamante largado, espectador, volta ao Lobby); depois recompensas e vitória do Lobby (Fase 7B). Igual a `vault proximo`.
+**Publicar os dois lugares e testar a partida com 2 jogadores reais** (tiros entre times, mira em círculo contra jogador de verdade, diamante largado, espectador, volta ao Lobby); depois recompensas e vitória do Lobby (Fase 7B). Igual a `vault proximo`.
 
 ## Cuidados deste momento
-- **Responder em português.** O usuário **dita por microfone**: palavras podem sair trocadas; interprete pelo contexto. Chama a IA de Claude, Cláudia ou Cláudio. Texto do jogador em **inglês**; Vault em **português**.
-- **Registrar só o que o usuário disse** (decisão, ideia, estado) **pelo comando `vault`**, no mesmo dia, e rodar `vault auditar` (esperado: 0 achados novos, 2 conhecidos do README, 1 aviso de tamanho em "Handoff - Detalhes Técnicos"). O resto é "não dito" e vira pergunta **só na hora de implementar**. **Toda arquitetura e mecânica nova entra no Vault** e no Mapa de Código.
-- **Nunca salvar nem publicar o lugar** (`save_place` é negado); lembrar Ctrl+S. **Nunca parar um Play que o usuário iniciou**; se aparecer "Edit datamodel is not available in Play mode", pedir que ele pare.
-- **Nunca escrever, sobrescrever nem apagar saves do usuário no DataStore ao testar** (`SaveRequest "New"` é ignorado se o slot existe e o autosave sobrescreve).
-- O servidor decide, o cliente pede; valores em `XConfig`; PC e celular; estilo da interface D-069 (cantos retos, cores sólidas, grafite e amarelo). Criações novas vão em cima da Vitrine de Modelos. Câmera: primeira pessoa no ataque, terceira só na construção.
-- **Handoff só quando o usuário pedir.** Commit do Vault só quando pedir, sempre com push.
-- Armadilhas de ferramenta (mouse com y−58, `require` separado no Cliente, `multi_edit` só em Edit, `;(` após `else`): ver parte 2 e a skill `roblox-implementar-testar`.
+- **Responder em português**; o usuário **dita por microfone** (palavras trocadas: interprete). Texto do jogador em **inglês**; Vault em **português**. Chama a IA de Claude, Cláudia ou Cláudio.
+- **Registrar só o que o usuário disse** pelo `vault`, no mesmo dia; `vault auditar` (esperado: 0 achados novos, 2 conhecidos do README, 1 aviso de tamanho em "Handoff - Detalhes Técnicos"). **Toda arquitetura e mecânica nova entra no Vault** e no Mapa de Código (combate: `Mapa de Código - Combate`).
+- **Nunca salvar nem publicar o lugar**; lembrar Ctrl+S. **Nunca parar um Play do usuário.** **Nunca escrever nem apagar saves do usuário no DataStore ao testar** (use `MatchDirty` em runtime). Atributos de teste (`CombatTest`, `TestStartNow`, `TestKeepMatchOpen`, `TestMatchSeconds`, `MatchDirty`, `MatchPlaying`, `BaseTestActive`) devem estar `nil` em Edit ao terminar.
+- **Nunca apagar** a bolinha roxa nem o sistema antigo (`ServerStorage/CombatTools/OldWeaponSystem_Backup`).
+- Perguntas ao usuário só na hora de implementar e juntas no fim. O servidor decide; valores em `XConfig`; PC e celular; interface D-069 (cantos retos, cores sólidas). Criações novas em cima da Vitrine de Modelos. Câmera: primeira pessoa no ataque, terceira só na construção.
+- **Handoff e commit só quando o usuário pedir** (commit sempre com push).
 
 ## Onde achar cada coisa (não releia, busque)
-Decisões D-001 a D-148 em [[14 - Projetos/Base Invaders/03 - Decisões]] (`vault id D-0xx`) · Ideias I-001 a I-083 (`vault id I-0xx`) · roteiro e próximo passo em [[14 - Projetos/Base Invaders/05 - Mapa do Projeto]] · código em [[14 - Projetos/Base Invaders/Sistemas/Mapa de Código]] · partida em `Sistema - Partida (Papéis, Timer e Fim)` · construção em `Mapa de Código - Construção`.
+Decisões em [[14 - Projetos/Base Invaders/03 - Decisões]] (`vault id D-0xx`) · roteiro em [[14 - Projetos/Base Invaders/05 - Mapa do Projeto]] · combate em `Sistema - Combate em Primeira Pessoa`, `Combate - Como Fazer (Procedimento)`, `Mapa de Código - Combate` e `Combate - Modo Bolinha Roxa (Guardado)` · partida em `Sistema - Partida (Papéis, Timer e Fim)` · construção em `Mapa de Código - Construção`.

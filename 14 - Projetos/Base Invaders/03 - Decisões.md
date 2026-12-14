@@ -3,7 +3,7 @@ tipo: decisões
 status: ativo
 verificacao: n/a
 criado: 2026-12-10
-atualizado: 2026-12-13
+atualizado: 2026-12-14
 resumo: Índice das decisões D-001 em diante do Base Invaders (título, data e onde está o texto completo)
 tags: [roblox, decisões, base-invaders]
 ---
@@ -55,5 +55,21 @@ tags: [roblox, decisões, base-invaders]
 | D-156 | 2026-12-13 | Girar em torno do centro e blocos no ar podem ser esticados | [[14 - Projetos/Base Invaders/Decisões/Decisões D-151 a D-160\|D-151 a D-160]] |
 | D-157 | 2026-12-13 | Tool 3 lembra o último modo (Move ou Rotate) | [[14 - Projetos/Base Invaders/Decisões/Decisões D-151 a D-160\|D-151 a D-160]] |
 | D-158 | 2026-12-13 | Girar em passos de 45 graus nos três eixos, para todos os itens | [[14 - Projetos/Base Invaders/Decisões/Decisões D-151 a D-160\|D-151 a D-160]] |
+| D-159 | 2026-12-13 | Giro no próprio centro, sem corrigir posição, e Mover/Girar/Esticar sem limite de sobreposição | [[14 - Projetos/Base Invaders/Decisões/Decisões D-151 a D-160\|D-151 a D-160]] |
+| D-160 | 2026-12-13 | Ninguém pula durante o teste de validação da base | [[14 - Projetos/Base Invaders/Decisões/Decisões D-151 a D-160\|D-151 a D-160]] |
+| D-161 | 2026-12-14 | Combate em primeira pessoa substitui o sistema antigo de armas | [[14 - Projetos/Base Invaders/Decisões/Decisões D-161 a D-170\|D-161 a D-170]] |
+| D-162 | 2026-12-14 | Torso aparece ao olhar para baixo em primeira pessoa | [[14 - Projetos/Base Invaders/Decisões/Decisões D-161 a D-170\|D-161 a D-170]] |
+| D-163 | 2026-12-14 | Tecla Y liga o teste do combate sem partida | [[14 - Projetos/Base Invaders/Decisões/Decisões D-161 a D-170\|D-161 a D-170]] |
+| D-164 | 2026-12-14 | Mão esquerda do rifle embaixo do guarda-mão, sem atravessar a arma | [[14 - Projetos/Base Invaders/Decisões/Decisões D-161 a D-170\|D-161 a D-170]] |
+| D-165 | 2026-12-14 | Combate: tecla H, corpo sem colisão, pernas e mira da pistola | [[14 - Projetos/Base Invaders/Decisões/Decisões D-161 a D-170\|D-161 a D-170]] |
+| D-166 | 2026-12-14 | Combate: rifle 15% à direita, mira com atraso, pernas 0,25 à frente | [[14 - Projetos/Base Invaders/Decisões/Decisões D-161 a D-170\|D-161 a D-170]] |
+| D-167 | 2026-12-14 | Combate: rifle no quadril 10% à direita | [[14 - Projetos/Base Invaders/Decisões/Decisões D-161 a D-170\|D-161 a D-170]] |
+| D-168 | 2026-12-14 | Combate: rifle mira à direita e nova mira da pistola | [[14 - Projetos/Base Invaders/Decisões/Decisões D-161 a D-170\|D-161 a D-170]] |
+| D-169 | 2026-12-14 | Combate: mira da pistola com os braços esticados, no meio da tela | [[14 - Projetos/Base Invaders/Decisões/Decisões D-161 a D-170\|D-161 a D-170]] |
+| D-170 | 2026-12-14 | Combate: pistola dá o pulo reto para cima ao mirar | [[14 - Projetos/Base Invaders/Decisões/Decisões D-161 a D-170\|D-161 a D-170]] |
+| D-171 | 2026-12-14 | Mira em círculo que atira sozinho (volta do sistema antigo); bolinha roxa guardada | [[14 - Projetos/Base Invaders/Decisões/Decisões D-171 a D-180\|D-171 a D-180]] |
+| D-172 | 2026-12-14 | Círculo branco acompanha a mira livre (igual à bolinha roxa) | [[14 - Projetos/Base Invaders/Decisões/Decisões D-171 a D-180\|D-171 a D-180]] |
+| D-173 | 2026-12-14 | Círculo da mira 60% menor na cintura, tamanho cheio ao mirar | [[14 - Projetos/Base Invaders/Decisões/Decisões D-171 a D-180\|D-171 a D-180]] |
+| D-174 | 2026-12-14 | Ponto vermelho só visual mostra onde a bala vai pegar | [[14 - Projetos/Base Invaders/Decisões/Decisões D-171 a D-180\|D-171 a D-180]] |
 
 Relacionados: [[14 - Projetos/Base Invaders/05 - Mapa do Projeto]], [[14 - Projetos/Base Invaders/Perguntas e Pendências]]

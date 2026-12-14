@@ -1,0 +1,62 @@
+---
+tipo: referência
+status: ativo
+verificacao: n/a
+criado: 2026-12-14
+atualizado: 2026-12-14
+resumo: Mapa de código, área Combate: todos os scripts, remotos, modelos e atributos do combate em primeira pessoa (caminho, tipo, onde roda, o que faz)
+tags: [roblox, referencia, base-invaders]
+---
+# Mapa de Código - Combate
+
+Parte de [[14 - Projetos/Base Invaders/Sistemas/Mapa de Código]]. Área: o combate em primeira pessoa da partida, que substituiu o sistema antigo de armas em 2026-12-13. Como funciona: [[14 - Projetos/Base Invaders/Sistemas/Combate/Sistema - Combate em Primeira Pessoa]]. Como acrescentar arma, mudar números e testar: [[14 - Projetos/Base Invaders/Sistemas/Combate/Combate - Como Fazer (Procedimento)]].
+
+## Scripts
+| Caminho no Studio | Tipo | Roda em | O que faz |
+|---|---|---|---|
+| `ReplicatedStorage/Combat/CombatConfig` | ModuleScript | Ambos | **Só valores** gerais: câmera (FOV 80, `ExitZoom` 12,5), mira livre, recuo, momentum, passos, teclas, efeitos, sons, `TestKey` (tecla Y), `Body` (torso e pernas em 1ª pessoa), `ThirdPerson` (suavização e envio da mira) |
+| `ReplicatedStorage/Combat/WeaponRegistry` | ModuleScript | Ambos | Carrega as definições de `Combat/Weapons` pelo `Id` (`get(id)`); arma nova = arquivo novo nessa pasta |
+| `ReplicatedStorage/Combat/Weapons/Pistol` | ModuleScript | Ambos | Definição da Glock 17: dano, cadência, munição, poses `View` (1ª pessoa), recuo, faixas de animação (saque, recarga, ferrolho), `ThirdPerson` (pose "Pistol"), sons. O cabeçalho explica as unidades |
+| `ReplicatedStorage/Combat/Weapons/Rifle` | ModuleScript | Ambos | Definição da M4A1, mesmo formato. `View.LeftHandShift` leva a mão esquerda para baixo e para frente no guarda-mão (1ª pessoa); `ThirdPerson.RightYaw` 45°, `Grip` compensado e `LeftHand` (mão esquerda sob o guarda-mão em 3ª pessoa) |
+| `ReplicatedStorage/Combat/Lib/ViewModel` | ModuleScript | Cliente | Arma e braços na câmera, desenhados a 0,25 do tamanho na direção do olho (`View.Scale`, nunca entram na parede); braços com a camisa e a cor de pele do jogador; `GunScale`, `ArmWidth`, `HandInset`, `LeftHandShift` |
+| `ReplicatedStorage/Combat/Lib/FirstPersonBody` | ModuleScript | Cliente | Torso ao olhar para baixo: cópia do torso com camisa, calça, camiseta e cor de pele, desenhada como a arma, com a frente `Body.BehindEye` (0,4) atrás do olho; mostra as pernas reais (`Body.LegsFollow` 0 = no lugar delas) |
+| `ReplicatedStorage/Combat/Lib/AimSystem` | ModuleScript | Cliente | Mira livre: o ponto roxo vai à frente da câmera até a margem; o ADS recentraliza; chutes do recuo |
+| `ReplicatedStorage/Combat/Lib/WeaponAnimator` | ModuleScript | Cliente | Toca as faixas de animação (curvas) das definições: saque, recarga, ferrolho, alavanca de manejo |
+| `ReplicatedStorage/Combat/Lib/Gait` | ModuleScript | Cliente | Fase do passo compartilhada: pernas, balanço da câmera, sons de passo |
+| `ReplicatedStorage/Combat/Lib/CameraEffects` | ModuleScript | Cliente | Tremor do tiro e balanço da câmera |
+| `ReplicatedStorage/Combat/Lib/Movement` | ModuleScript | Cliente | Momentum (acelera e freia em vez de parar seco). Lê `StarterPlayer.PlayerModule...CharacterContext.MoveAction` (PlayerModule novo) e reescreve `Humanoid:Move` |
+| `ReplicatedStorage/Combat/Lib/BodyPoser` | ModuleScript | Cliente | Poses em 3ª pessoa de todos os personagens em combate, em todos os clientes (`Motor6D.Transform` no `PreSimulation`): pernas andando, braços na arma, pescoço; mão esquerda no `LeftGrip` da arma (`leftOnGun`); pernas do jogador local (`setLocalBodyBack`); `combatOn(player)` |
+| `ReplicatedStorage/Combat/Lib/Effects` | ModuleScript | Cliente | Fumaça no cano, clarão, cartucho, rastro, impacto, pente caindo (dura 4 s) |
+| `ReplicatedStorage/Combat/Lib/Sounds` | ModuleScript | Cliente | Sons por nome (ids vazios = mudo; preencher depois) |
+| `ReplicatedStorage/Combat/Lib/Hud` | ModuleScript | Cliente | Ponto roxo, marcador de acerto, munição, botões de toque |
+| `ReplicatedStorage/Combat/Lib/CombatInput` | ModuleScript | Cliente | Ações de teclado, mouse e toque (atirar, mirar, recarregar, trocar) |
+| `ReplicatedStorage/Combat/Lib/Ballistics` | ModuleScript | Ambos | Raio do tiro (acerta membros R6), o mesmo cálculo nos dois lados |
+| `ReplicatedStorage/Combat/Lib/Curve` `ReplicatedStorage/Combat/Lib/Spring` `ReplicatedStorage/Combat/Lib/ScreenMath` | ModuleScript | Ambos | Matemática: curvas das animações, molas, projeção na tela |
+| `ServerScriptService/CombatServer` | Script | Servidor | **O servidor decide:** equipar (arma do mundo soldada na mão direita, `HandWeld` com `ThirdPerson.Grip`), tiro, dano, munição, recarga. Tecla Y (`TestToggle`): só no Studio ou para o dono do jogo; o teste acaba ao começar partida ou teste da base e ao renascer |
+| `StarterPlayer/StarterPlayerScripts/CombatClient` | LocalScript | Cliente | Orquestra o cliente: liga o combate (partida, chave global `CombatTest` ou atributo `CombatTest` do jogador), 1ª pessoa travada, FOV, viewmodel, corpo, efeitos, HUD; tecla Y; J/K/L só em teste; ao sair volta o modo Classic e o zoom |
+| `ReplicatedStorage/Weapons/WeaponConfig` | ModuleScript | Ambos | Camada de compatibilidade: `SaveServer`, `BaseTestServer` e `MatchQueueServer` ainda leem o formato antigo |
+| `ServerStorage/CombatTools/ModelBuilder` | ModuleScript | Edição | Constrói por código os modelos M4A1, M4A1Mag, Glock17 e Glock17Mag |
+| `ServerStorage/CombatTools/ZFightCheck` | ModuleScript | Edição | Procura z-fighting nos modelos |
+| `ServerStorage/CombatTools/OldWeaponSystem_Backup/WeaponServer` | Script (desligado) | Nenhum | Sistema antigo guardado em 2026-12-13. **Não apagar** |
+| `ServerStorage/CombatTools/OldWeaponSystem_Backup/WeaponClient` | LocalScript (desligado) | Nenhum | Idem |
+| `ServerStorage/CombatTools/OldWeaponSystem_Backup/WeaponModels` | ModuleScript | Nenhum | Idem |
+| `ServerStorage/CombatTools/OldWeaponSystem_Backup/WeaponConfig_Old` | ModuleScript | Nenhum | Idem (o `WeaponConfig` antigo inteiro) |
+
+## Remotos (`ReplicatedStorage/Combat/Remotes`)
+| Remoto | Direção | Para quê |
+|---|---|---|
+| `Equip` | cliente → servidor | pedir troca de arma (J/K/L no teste, 1 e 2 na partida) |
+| `Fire` | cliente → servidor | o tiro: origem, direção e (modo `Circle`, D-171) a parte do corpo escolhida; o servidor confere (inimigo vivo, alcance, até 15° da direção) e mira na própria cópia da parte; aplica o dano |
+| `Reload` | cliente → servidor | recarregar |
+| `Shot` | servidor → clientes | efeitos do tiro dos outros jogadores |
+| `HitConfirm` | servidor → cliente | marcador de acerto |
+| `AimState` | cliente → servidor (UnreliableRemoteEvent) | inclinação da mira e ADS; os outros veem pelos atributos `AimPitch` e `Aiming` |
+| `TestToggle` | cliente → servidor | tecla Y (pistola) ou H (rifle), manda o id da arma: liga o teste do combate do próprio jogador, troca de arma ou desliga (mesma tecla) |
+
+## Modelos, objetos e atributos
+- `ReplicatedStorage/Combat/Models`: `M4A1` (83 peças, pontos `Muzzle`, `LeftGrip`, `RightGrip`, `MagWell`, `Eject`, `Stock`, `ChargingHandle`), `M4A1Mag` (13), `Glock17` (47), `Glock17Mag` (8). Avaliação: `Workspace/Vitrine - Armas do Combate`.
+- Na câmera do jogador (só no cliente): `CombatViewModel` (arma e braços) e `CombatBody` (torso).
+- No personagem: `WeaponWorld` (arma que os outros veem, soldada pelo `HandWeld`).
+- Atributos do jogador: `Weapon`, `CombatTest` (tecla Y), `AimPitch`, `Aiming`, `Reloading`. Do `ReplicatedStorage`: `CombatTest` (chave global de teste, **só em runtime**).
+
+Relacionados: [[14 - Projetos/Base Invaders/Sistemas/_Índice dos Sistemas]]

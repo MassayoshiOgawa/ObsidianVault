@@ -55,3 +55,11 @@ O usuário percebeu que um bloco em cima de outro só andava ao redor do bloco d
 **Correção do anel:** o ângulo do arrasto era medido em volta do centro da caixa, que sobe e desce a cada passo em X e Z; isso fazia o anel pular passos (o "tenta acompanhar"). Agora o ponto de giro (`pivot`) e os anéis ficam parados durante o arrasto. **Teste com o mouse de verdade (Play, PC):** anel X de 20 a 110 graus = exatamente 2 passos no mesmo sentido; anel Z idem (o bloco deitou com a base no lugar); Esticar com o mouse num bloco reto (4→8) e num inclinado (8→11 no eixo inclinado); salvar → carregar → salvar com inclinação nos três eixos deu o mesmo texto. **Não testado:** celular; armadilhas, spawns e diamante inclinados (o jogo não foi feito para eles: avisar se algo quebrar).
 
 **Limite conhecido:** colocar um bloco novo encostado num bloco inclinado usa a face da AABB, então pode sobrar vão.
+
+## Regras livres e giro no centro (D-159, 2026-12-13)
+
+**O que o usuário disse:** girar deve manter o bloco **exatamente na mesma posição**, só rotacionado, como a ferramenta de rotação do Studio (o bloco de pedra esticado e voando descentralizava e descia ao soltar); Mover, Girar e Esticar podem **sobrepor** blocos de construção e outros shapes e podem ficar **enterrados no chão**; podem passar **no máximo 3 studs** para fora do tamanho da base.
+
+**Como ficou:** `BuildMove.turnedBox` não corrige mais nada (centro fixo nos 3 eixos). `BuildGrid.checkFree` (borda + 3 studs em X e Z, altura máxima da base, sem limite para baixo) vale para as três ferramentas; não há mais checagem de bloco no caminho nem de apoio nelas; continua valendo o alcance e a recusa se um jogador estiver dentro da caixa. A folga é `Config.OverhangTolerance`. O salvamento aceita item para fora da borda (`baseOf` com folga).
+
+**Testes (Play, PC, remotos, sem salvar):** centro idêntico depois de vários giros em X, Z e Y; mover para dentro de outro bloco e enterrar: aceitos; esticar com a ponta a 3 studs fora: aceito, 4: "Build on a base platform"; item para fora da borda salva. **Não testado:** arrastar com mouse depois desta mudança e celular.

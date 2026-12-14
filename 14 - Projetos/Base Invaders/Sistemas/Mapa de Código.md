@@ -3,7 +3,7 @@ tipo: referência
 status: ativo
 verificacao: lido diretamente do Studio em 2026-12-11 (lista de scripts, pastas, tags e remotos conferida por código)
 criado: 2026-12-11
-atualizado: 2026-12-12
+atualizado: 2026-12-14
 resumo: Índice de consulta: todo script, remoto, pasta e tag do Base Invaders e a nota de cada um
 tags: [roblox, arquitetura, mapa-de-código, consulta, base-invaders]
 ---
@@ -14,10 +14,11 @@ tags: [roblox, arquitetura, mapa-de-código, consulta, base-invaders]
 ## Scripts (tudo o que roda)
 Divididos por **área**, uma nota por área com a tabela completa (caminho, tipo, onde roda, o que faz, nota). Abra **só** a área do pedido:
 - [[14 - Projetos/Base Invaders/Sistemas/Construção/Mapa de Código - Construção]]: BuildServer, módulos `Build*`, ferramentas (Build, Delete, Stretch, Move), interface e a Vitrine
-- [[14 - Projetos/Base Invaders/Sistemas/Itens e Combate/Mapa de Código - Itens e Combate]]: porta, mina, arame farpado, torreta, lâmpada, estilo do prompt e armas
+- [[14 - Projetos/Base Invaders/Sistemas/Itens e Combate/Mapa de Código - Itens e Combate]]: porta, mina, arame farpado, torreta, lâmpada, estilo do prompt e o sistema antigo de armas (guardado)
 - [[14 - Projetos/Base Invaders/Sistemas/Mapa e Cenário/Mapa de Código - Mapa e Cenário]]: gerador da ilha, árvores e arbustos
 - [[14 - Projetos/Base Invaders/Sistemas/Lobby/Mapa de Código - Lobby]]: o place do lobby (placeId 104096778273519), a tela inicial e o script de animação
 - [[14 - Projetos/Base Invaders/Sistemas/HUD e Partida/Mapa de Código - HUD e Partida]]: organização da tela das ilhas (menu com abas, painel de tamanho único), Start Match e configuração da partida
+- [[14 - Projetos/Base Invaders/Sistemas/Combate/Mapa de Código - Combate]]: combate em primeira pessoa da partida (armas, câmera, mira, recarga, poses em 3ª pessoa, tecla Y de teste), desde 2026-12-13
 
 **Área nova:** pasta `Sistemas/<Área>/` com `Mapa de Código - <Área>` e a mesma tabela (`vault nova-nota "Sistemas/<Área>" "Mapa de Código - <Área>" --tipo referência --resumo ...`); acrescente a linha acima. **Todo script tem linha na 1ª coluna de uma tabela** (é o que o `vault conferir-studio` lê; conferido com o Studio em 2026-12-12: tudo confere nos dois places).
 

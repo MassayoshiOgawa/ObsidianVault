@@ -3,7 +3,7 @@ tipo: referência
 status: ativo
 verificacao: lido diretamente do Studio em 2026-12-11 (lista de scripts, pastas, tags e remotos conferida por código)
 criado: 2026-12-11
-atualizado: 2026-12-13
+atualizado: 2026-12-14
 resumo: Mapa de código, área Construção: BuildServer, módulos `Build*`, ferramentas (Build, Delete, Stretch, Move), interface e a Vitrine (caminho, tipo, onde roda, o que faz, nota)
 tags: [roblox, arquitetura, mapa-de-código, consulta, base-invaders]
 ---
@@ -58,12 +58,4 @@ Parte de [[14 - Projetos/Base Invaders/Sistemas/Mapa de Código]] (dividido por 
 
 ## Mudanças desta sessão (D-156 a D-158)
 
-- `BuildMove` reescrito (D-158): `STEP` (45 graus), `turn`, `turnedBox` (substitui `rotatedBox`), `cleanRotation` (tira a deriva e diz se está reto), `aabbSize`, `shapeOf` (centro, AABB, giro, tamanho local), `setShape` (grava `BoxCenter`, `BoxSize`, `BoxRot`, `BoxLocal`); `placement` aceita giro e tamanho local e tem `free = true`.
-- `BuildGrid.validate`: pula `isAligned` quando `placement.free`; sobreposição com `placement.boxSize` (caixa girada).
-- `BuildStretch` (D-156, D-158): sem checagem de apoio; `compute(cf, size, ...)` e `validate(part, cf, size, ...)` trabalham no eixo do próprio bloco.
-- `BuildServer`: rotate, move e stretch usam `BuildMove.shapeOf`/`setShape`; bloco simples inclinado vira peça girada.
-- `BaseSerializer`: campos `r` e `l` no registro; `m` arredondado; `makeItem` reconstrói a inclinação. `BuildHistory.keyOf` inclui `r` e `l`.
-- `MoveClient`: anel em passos de 45 graus com `simRot`/`simLocal`; `pivot`/`pivotSize` fixos durante o arrasto (ângulo e anéis não andam com a caixa). `StretchClient`: alças e arrasto no eixo do bloco (`serverBox`, `handleLocal`).
-- `BuildState` (D-157): `lastModeOf` lembra o modo da ferramenta Move.
-
-Relacionados: [[14 - Projetos/Base Invaders/Sistemas/Mapa de Código]]
+Movido para [[14 - Projetos/Base Invaders/Sistemas/Construção/Mapa de Código - Construção (Ajustes de D-156 a D-158)]] em 2026-12-14.

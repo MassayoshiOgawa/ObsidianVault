@@ -100,6 +100,9 @@ Legenda: 💡 ideia · 📌 planejada · 🛠️ em andamento · ✅ feita · �
 | I-082 | Gaveta lateral direita no celular durante a partida | 💡 ideia | 2026-12-12 |  |
 | I-083 | Limite de atacantes para quem monta a base sozinho | 💡 ideia | 2026-12-12 |  |
 | I-084 | Otimização: esconder árvores fora da visão do jogador (só no cliente) | 💡 ideia | 2026-12-13 |  |
+| I-085 | Trocar o ProximityPrompt por BillboardGui de tamanho fixo na tela | 💡 ideia | 2026-12-13 |  |
+| I-086 | Sistema de win streak para defensores e atacantes | 💡 ideia | 2026-12-13 |  |
+| I-087 | Armadilha de granada presa na porta | 💡 ideia | 2026-12-13 |  |
 
 ## Detalhes
 O texto completo de cada ideia fica em `Ideias/Detalhes/` (**15 ideias por arquivo**). **Ao registrar:** (1) linha nova na tabela acima; (2) bloco `### I-xxx · título` no arquivo da faixa do ID (crie `Ideias I-031 a I-045` quando passar de I-030, e assim por diante). Hoje: [[14 - Projetos/Base Invaders/Ideias/Detalhes/Ideias I-001 a I-015]] · [[14 - Projetos/Base Invaders/Ideias/Detalhes/Ideias I-016 a I-030]] · [[14 - Projetos/Base Invaders/Ideias/Detalhes/Ideias I-031 a I-045]] · [[14 - Projetos/Base Invaders/Ideias/Detalhes/Ideias I-046 a I-060]] · [[14 - Projetos/Base Invaders/Ideias/Detalhes/Ideias I-061 a I-075]] · [[14 - Projetos/Base Invaders/Ideias/Detalhes/Ideias I-076 a I-090]].

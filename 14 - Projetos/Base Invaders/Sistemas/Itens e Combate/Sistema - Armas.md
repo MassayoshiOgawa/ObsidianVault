@@ -1,13 +1,15 @@
 ---
 tipo: sistema
-status: em-desenvolvimento
+status: arquivado
 verificacao: parcial (testado por mim no Play, PC, com um boneco de teste; o jogo em si, o celular e o visual de perto só o usuário confere)
 criado: 2026-12-11
-atualizado: 2026-12-11
+atualizado: 2026-12-14
 resumo: Armas da Fase 3 (D-071 a D-074): pistola e rifle, primeira pessoa, tiro automático com círculo no centro, 100 de vida sem regeneração
 tags: [roblox, sistema, armas, combate, base-invaders]
 ---
 # Sistema · Armas e primeira pessoa · Base Invaders
+
+> **Substituído em 2026-12-13** pelo [[14 - Projetos/Base Invaders/Sistemas/Combate/Sistema - Combate em Primeira Pessoa]]. Os scripts deste sistema estão guardados, desligados, em `ServerStorage/CombatTools/OldWeaponSystem_Backup`. Esta nota fica como histórico das decisões D-071 a D-074.
 
 Passo da Fase 3 do [[14 - Projetos/Base Invaders/05 - Mapa do Projeto]]. Decisões: D-071, D-072, D-073 e D-074.
 

@@ -3,7 +3,7 @@ tipo: boas-práticas
 status: ativo
 verificacao: verificado (aprendido testando no Studio em 2026-12-11)
 criado: 2026-12-11
-atualizado: 2026-12-12
+atualizado: 2026-12-14
 resumo: Armadilhas ao testar no Studio com as ferramentas MCP: mouse com desvio de 58 px, require separado, captura sem adornos, sintaxe
 tags: [roblox, boas-práticas, testes, studio]
 ---
@@ -28,4 +28,24 @@ Descobertas ao testar o Base Invaders com as ferramentas do Studio (MCP). Leia a
 - **Fila sem validar a base de verdade:** em runtime no Servidor, `ServerStorage.BaseValidatedCheck.OnInvoke = function() return _G.__valid end` com `_G.__valid = true`; o `StartMatch` do Cliente começa a busca e `_G.__valid = false` simula "a base mudou" (D-150). Nada vai ao DataStore `BaseValidation`. Partida curta só com o dono defensor: `TestStartNow`, `TestKeepMatchOpen` e `TestMatchSeconds = 12`.
 - **Estado e console sem captura (2026-12-12, D-153):** a skill `roblox-economia-studio` traz dois trechos para o `execute_luau` no Play: os atributos do ReplicatedStorage e de cada jogador (com a ferramenta na mão e a mochila) numa linha por jogador, e só os erros e avisos do console, sem repetição. O ajudante `_G.ler` foi testado no Studio em 2026-12-12 (esboço, função, achar, onde; `script_read` 1 a 5000 aceito). Estes trechos de Play ainda não rodaram. Substituem a captura de tela (~1,8 mil tokens) e o `get_console_output` (o log inteiro) quando o que importa é lógica.
 
+- **Combate em primeira pessoa (2026-12-13 e 14):**
+  - O `RenderStep` só roda com o Studio em foco: depois de `start_stop_play`, clicar uma vez no jogo (computer-use) antes de testar câmera, viewmodel ou animação.
+  - O mouse simulado (MCP ou movimento real) **não gira a câmera** em `LockFirstPerson`: a mira livre se testa no módulo; para olhar para baixo ou para cima, `BindToRenderStep` na prioridade `Camera` trocando só a inclinação (`CFrame.fromOrientation`) por um valor global.
+  - Entrada de movimento no PlayerModule novo: `StarterPlayer.PlayerModule.InputContexts.CharacterContext.MoveAction:GetState()` (não existe `PlayerScripts.PlayerModule` nem `GetControls`).
+  - **Ver o próprio personagem em 3ª pessoa:** ancorar o `HumanoidRootPart` **no cliente** e `AutoRotate = false`, câmera fixa na prioridade `Last` (zerando o `LocalTransparencyModifier`); sem ancorar, o personagem gira para a câmera ou sai andando sozinho e a captura mostra outra coisa. Desfazer no fim.
+  - **Encaixe (mão na arma, arma no peito):** medir a profundidade de cada canto, meio de aresta e centro de cada peça dentro da caixa da outra (`PointToObjectSpace`) e aceitar 0; simular as opções no próprio Play antes de mudar o código. Medir vários quadros em cada situação (parado, **câmera girando rápido**, ADS segurado, tiro, andando, recarga): uma captura ou um quadro só engana (o pente do rifle só batia no braço girando a câmera).
+  - **Viewmodel em Edit:** `ViewModel.new(def, boneco)`, `render` com a câmera em `CFrame.new(0, 300, 0)` e `screen_capture` com `camera_position`.
+  - Depois de sair de `LockFirstPerson` o Roblox deixa a câmera a 0,5 da cabeça: conferir o zoom (distância câmera-`Focus`) e não só o `CameraMode`.
+
+- **Peça desenhada na câmera empurra o personagem (2026-12-14):** uma peça em `workspace.CurrentCamera` colide com o personagem de verdade se estiver com `CanCollide` verdadeiro, e um `Humanoid` dentro do modelo de enfeite **refaz** isso no `Torso`. Sintoma: andar sozinho olhando para baixo, voar olhando para cima. Teste: com a câmera presa em +-89° (ligação `LookDown`), medir o `HumanoidRootPart.Position` por 2 s; tem que dar 0,00. Correção: `NoCollisionConstraint` entre a peça e cada peça do personagem. Antes de mexer, olhe `CanCollide` de tudo o que está na câmera.
+
 Relacionadas: [[12 - Boas Práticas/Peças Sem Sobreposição (Z-Fighting)]], [[14 - Projetos/Base Invaders/Sistemas/Construção/Construção - Testes e Problemas]]
+
+## Combate: mais armadilhas (2026-12-14, D-171 a D-174)
+- **Emulador de dispositivo em celular:** com o emulador do Studio em um celular (ex.: iPhone 17 Pro) o mouse simulado NÃO chega ao jogo e aparecem os botões de toque. Para testar mouse, troque para o computador (ícone do laptop na barra do emulador) e **restaure** o que o usuário tinha ao terminar.
+- **`user_mouse_input`:** comece sempre com `moveTo` (x, y); o parâmetro do botão é `mouse_button` (`left` ou `right`); para soltar, faça `moveTo` de novo antes do `mouseButtonUp`.
+- **Bonecos de teste morrem e são re-clonados:** não guarde a referência; busque `Workspace/TestDummies/Dummy N` a cada quadro na câmera de teste.
+- **Tiro conferido no servidor:** um `OnServerEvent` extra no remoto `Fire` por `execute_luau` Server serve de registro (parte, hora) sem mexer no jogo.
+- **Medir o tempo até o primeiro tiro:** peça o `workspace:GetServerTimeNow()` no mesmo `execute_luau` do Cliente que muda o alvo e compare com o registro do servidor.
+- **Amostrar os braços da primeira pessoa:** `workspace.CurrentCamera.CombatViewModel.Arms` ("Left Arm", "Right Arm") em `RenderStepped`, em coordenadas da câmera, mostra a recarga sem depender de captura de tela.
+

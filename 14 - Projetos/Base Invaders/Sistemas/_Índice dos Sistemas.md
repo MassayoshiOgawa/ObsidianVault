@@ -3,7 +3,7 @@ tipo: índice
 status: ativo
 verificacao: n/a
 criado: 2026-12-10
-atualizado: 2026-12-12
+atualizado: 2026-12-14
 resumo: Lista dos sistemas do Base Invaders, seus status e dependências
 tags: [roblox, sistemas, índice, base-invaders]
 ---
@@ -61,3 +61,9 @@ Os sistemas abaixo saem das ideias do usuário; nenhum foi pedido ainda. Criar a
 | Árvores | (nenhuma) | (nenhuma) | Mapa - Ilha Flutuante (quando forem colocadas) |
 | Arbustos | (nenhuma) | (nenhuma) | Mapa - Ilha Flutuante (quando forem espalhados) |
 | Vitrine de Modelos | (nenhuma) | (nenhuma) | Arbustos e todo modelo novo (ficam em cima dela) |
+
+- [[14 - Projetos/Base Invaders/Sistemas/Combate/Combate - Análise dos Vídeos de Referência]]: Números medidos nos 17 vídeos de referência do combate em 1ª pessoa (bolinha roxa, balanço da arma, mira, recuo, passo, embalo, troca e recarga), em frações da altura da tela
+- [[14 - Projetos/Base Invaders/Sistemas/Combate/Sistema - Combate em Primeira Pessoa]]: Combate em 1ª pessoa da partida: viewmodel com os braços do jogador, mira livre, recuo, recarga, momentum, poses em 3ª pessoa
+- [[14 - Projetos/Base Invaders/Sistemas/Combate/Mapa de Código - Combate]]: Mapa de código, área Combate: todos os scripts, remotos, modelos e atributos do combate em primeira pessoa (caminho, tipo, onde roda, o que faz)
+- [[14 - Projetos/Base Invaders/Sistemas/Combate/Combate - Como Fazer (Procedimento)]]: Procedimento do combate: arma nova, números, chaves (sem recuo, mira no centro, tiro sozinho, corrida), sons e como testar e medir no Studio
+- [[14 - Projetos/Base Invaders/Sistemas/Combate/Combate - Modo Bolinha Roxa (Guardado)]]: Onde está e como religar a mira da bolinha roxa (mira livre, clique para atirar), guardada sem uso desde D-171

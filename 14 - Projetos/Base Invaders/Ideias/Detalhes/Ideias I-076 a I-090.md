@@ -127,3 +127,42 @@ Resumo de todas as ideias (ID, título, status): [[14 - Projetos/Base Invaders/I
 **Descrição:** Usuário disse (2026-12-13): criar no futuro um sistema de otimização. Por enquanto, quando um jogador não está olhando para uma árvore, ela desaparece, para aumentar o desempenho. Vale localmente, só para o jogador que está de costas para a árvore (atrás do campo de visão dele), para o jogo não renderizar o que ninguém vê. Na partida todos estarão em primeira pessoa, então é nela que mais ajuda. Por enquanto só anotar; detalhar depois.
 
 **Notas:** 2026-12-13: Não dito (rever ao implementar): se vale para outros objetos além de árvores; distância a partir da qual esconde; se faz fade ou some de uma vez; se na construção em terceira pessoa também esconde; se desliga em celular fraco ou só em PC; como não cortar a sombra nem a colisão.
+
+### I-085 · Trocar o ProximityPrompt por BillboardGui de tamanho fixo na tela
+| Campo | Valor |
+|---|---|
+| Status | 💡 ideia |
+| Origem | usuário |
+| Registrada | 2026-12-13 |
+| Concluída | |
+| Relacionada a |  |
+
+**Descrição:** Usuário disse: o ProximityPrompt fica visualmente maior quanto mais longe a câmera está dele, e isso é ruim. A ideia é trocá-lo por um BillboardGui, usando algo parecido com o tamanho em scale do BillboardGui, para o aviso manter um tamanho agradável em qualquer distância. Por enquanto só anotar; detalhar depois.
+
+**Notas:** 2026-12-13: Não dito (rever ao implementar): quais prompts trocar (porta, caixas, interações do Lobby); como o jogador aciona a interação sem o ProximityPrompt (tecla E, toque no celular, segurar para confirmar); distância máxima para aparecer; se mantém o estilo de interface atual (cantos retos, grafite e amarelo).
+
+### I-086 · Sistema de win streak para defensores e atacantes
+| Campo | Valor |
+|---|---|
+| Status | 💡 ideia |
+| Origem | usuário |
+| Registrada | 2026-12-13 |
+| Concluída | |
+| Relacionada a |  |
+
+**Descrição:** Usuário disse: futuramente colocar um sistema de win streak (sequência de vitórias) tanto para defensores quanto para atacantes. Por enquanto só anotar; abordar depois.
+
+**Notas:** 2026-12-13: Não dito (rever ao implementar): o que conta como vitória de cada lado; se defensores e atacantes têm sequências separadas; quando a sequência zera (derrota, sair da partida, empate); recompensa ou bônus por sequência; onde aparece (HUD, Lobby, placar); se fica salva entre sessões (DataStore); se conta partida de teste.
+
+### I-087 · Armadilha de granada presa na porta
+| Campo | Valor |
+|---|---|
+| Status | 💡 ideia |
+| Origem | usuário |
+| Registrada | 2026-12-13 |
+| Concluída | |
+| Relacionada a | [[Sistema - Porta]], [[Sistema - Mina]] |
+
+**Descrição:** Usuário disse: uma trap para colocar numa porta, em que, ao abrir a porta, uma bomba explode. Tipo uma granada presa na porta: ao abrir, a porta puxa o cabo (pino) da granada e ela explode. Por enquanto só anotar; detalhar depois.
+
+**Notas:** 2026-12-13: Não dito (rever ao implementar): se é um item novo da aba de armadilhas ou um acessório que se prende à porta; quem aciona (só atacante ou qualquer um que abra); raio e dano da explosão; se a explosão destrói a porta e blocos; se vale uma vez só ou pode ser recolocada; efeito e som; se aparece no mapa da base, quanto custa em limite por base e se entra no teste de validação.

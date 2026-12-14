@@ -5,7 +5,7 @@ verificacao: parcial (conferido no Studio em 2026-12-11; o Studio é a verdade s
 projeto: Base Invaders
 numero: 5
 criado: 2026-12-11
-atualizado: 2026-12-12
+atualizado: 2026-12-14
 resumo: Parte 2 do handoff: mapa dos scripts e remotos do Studio, regras de validação, receitas de teste, armadilhas e fluxo de trabalho
 tags: [roblox, handoff, continuidade, base-invaders, técnico]
 ---
@@ -96,3 +96,10 @@ Medidas em múltiplos de 4 (cada item tem a sua grade) · blocos de construção
 - **Construção:** `BuildHistory` (desfazer/refazer por base, em `ServerScriptService`), `BuildAccess` (quem mexe em qual base), `BuildState` (`familyId`, `yawOffset`), `BuildGrid.compute(..., yawOffset)`, `BuildConfig` (`Family`, `PerPlayerLimit`, `BaseLimits`, `History*`). Registros do save levam `w` (quem construiu) e `h` (histórico).
 - **Saves:** DataStore `BaseSaves_v1`, meta `u<UserId>`, slot `u<UserId>_s<n>`; o slot só existe se o jogador criar (D-139); autosave só no slot ativo e não durante `MatchDirty`. Chamadas ao DataStore só funcionam no **Play (Servidor)**, não em Edit. Itens desconhecidos num save (ex.: lajes antigas) são pulados e contados.
 - **Armadilhas novas:** `script_grep` aceita um termo simples (sem `|`); `firesignal` não existe no `execute_luau`: use `user_mouse_input` com `instance_path` (`LocalPlayer.PlayerGui.BuildGui.Panel.Body.Grid.Wood`); o fantasma da construção fica em `Workspace/BuildGhost`; ao testar a tecla R leia o `GetPivot()` do fantasma; testes só no Play iniciado por mim, e depois parar.
+
+## 12. Novidades técnicas do handoff nº 6 (2026-12-14, D-161 a D-174: combate)
+- **Código:** `StarterPlayerScripts/CombatClient` (orquestra), `ServerScriptService/CombatServer` (arma, munição, tiro, dano), `ReplicatedStorage/Combat` (`CombatConfig`, `Weapons/Pistol` e `Rifle`, `Lib/*`: AimSystem, Hud, ViewModel, WeaponAnimator, BodyPoser, FirstPersonBody, Ballistics, Movement). Tudo em `Mapa de Código - Combate`. O sistema antigo está em `ServerStorage/CombatTools/OldWeaponSystem_Backup` (não apagar).
+- **Interruptor da mira:** `CombatConfig.AimMode` = `"Circle"` (hoje) ou `"Dot"` (bolinha roxa guardada). Remoto `Fire(origin, dir, part?)`: a parte vem só no modo círculo e o servidor aponta para a SUA cópia (braços e pernas são posados só nos clientes).
+- **Armadilhas de teste do combate** (nota completa em `Testar no Studio (Dicas e Armadilhas)`): `RenderStep` só roda com o Studio em foco (clique na janela após `start_stop_play`); com o emulador de dispositivo em celular o mouse simulado não chega ao jogo (restaurar depois); `require` no Cliente é cópia separada, então cada ajuste de número pede parar, editar e iniciar; câmera de teste = `BindToRenderStep` em `Camera.Value`; `user_mouse_input` exige `moveTo` antes do botão e o parâmetro é `mouse_button`; bonecos morrem e são re-clonados, então buscar `TestDummies/Dummy N` a cada quadro.
+- **Teste sem partida:** Y (pistola) ou H (rifle) no Play; `MatchDirty = true` por `execute_luau` Server; depois conferir os atributos de teste `nil` em Edit.
+

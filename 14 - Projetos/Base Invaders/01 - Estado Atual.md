@@ -3,7 +3,7 @@ tipo: estado
 status: ativo
 verificacao: parcial (Studio conferido em 2026-12-10: sistema de construção com scripts, testado no PC por mim)
 criado: 2026-12-10
-atualizado: 2026-12-13
+atualizado: 2026-12-14
 resumo: Onde o Base Invaders está agora: o que funciona, o que falta, problemas e últimas mudanças
 tags: [roblox, estado, continuidade, base-invaders]
 ---
@@ -72,11 +72,11 @@ Projeto novo, no começo: o conceito foi descrito (e mudou para **matchmaking** 
 ## Histórico
 | Data | O que mudou |
 |---|---|
+| 2026-12-14 | 2026-12-14: combate novo (D-161 a D-174): mira em círculo que atira sozinho e acompanha a mira livre, 60% menor na cintura, ponto vermelho só visual, bolinha roxa guardada (AimMode), recarga da pistola com as duas mãos. Handoff nº 6 escrito. Falta publicar e testar com 2 jogadores e no celular. |
+| 2026-12-14 | 2026-12-14: mira em círculo que atira sozinho (D-171) no lugar da bolinha roxa (guardada, AimMode); recarga da pistola com a mão direita. Falta Ctrl+S, celular e 2 jogadores. |
+| 2026-12-14 | Combate em 1ª pessoa (D-161 a D-164, 2026-12-14): torso visível ao olhar para baixo, tecla Y liga/desliga o teste sem partida, mão esquerda do rifle embaixo do guarda-mão em 1ª e 3ª pessoa (medido por profundidade das peças no braço, parado, girando, ADS, tiro, andando e recarga; só roça o guarda-mão e o encaixe do pente), zoom volta ao sair do combate. Testado no Play (PC, sozinho); celular e 2 jogadores não. Mapa de Código - Combate e Procedimento criados. Place não salvo: o usuário dá Ctrl+S. |
+| 2026-12-13 | D-160: pulo desligado durante o teste de validação da base (testado no Play; falta conferir a devolução do pulo no fim e Ctrl+S) |
+| 2026-12-13 | D-159: giro no próprio centro; Mover/Girar/Esticar sobrepõem, enterram e passam até 3 studs da base (testado no Play pelos remotos; falta Ctrl+S) |
 | 2026-12-13 | D-157 e D-158: tool 3 lembra o modo; giro de 45 graus nos três eixos para todos os itens; esticar no eixo do bloco (testado no Play pelos remotos; falta Ctrl+S e celular) |
-| 2026-12-13 | D-156: giro no centro e esticar blocos no ar (testado no Play, sem salvar) |
-| 2026-12-13 | D-154 e D-155 no Studio das ilhas (sem salvar): START TEST sem Diamante ou Main Spawn aponta o item vermelho piscando; Mover, Girar e Esticar no celular não terminam mais no primeiro movimento. Falta confirmar no celular. |
-| 2026-12-12 | Ajudante _G.ler testado no Studio das ilhas (esboço, função, achar, onde e script_read 1 a 5000 funcionam); lembrete dele no vault inicio e nos guias. |
-| 2026-12-12 | D-153: skill roblox-economia-studio (ajudante _G.ler: esboço, função, achar, onde; estado e console do Play) e trava que nega script_read inteiro; ajudante Luau ainda não rodou no Studio. |
-| 2026-12-12 | D-149 a D-151 implementados e testados no Studio (sozinho, PC): construção travada de verdade no servidor (bug InBaseTest), hotbar escondida na busca e no teste, busca cancelada se a base mudar, fim da partida manda só os atacantes ao Lobby e os defensores renascem e voltam a construir. Falta: 2 jogadores, atacante real indo ao Lobby (publicar), celular. |
 
 Linhas mais antigas: [[14 - Projetos/Base Invaders/Histórico/Estado Atual - Histórico]]. Regra: aqui ficam só as 6 últimas.
