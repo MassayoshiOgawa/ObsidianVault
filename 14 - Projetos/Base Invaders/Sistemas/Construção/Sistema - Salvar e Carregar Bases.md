@@ -3,7 +3,7 @@ tipo: sistema
 status: implementado
 verificacao: parcial
 criado: 2026-12-12
-atualizado: 2026-12-12
+atualizado: 2026-12-15
 resumo: Salvar e carregar bases (Fase 5): 5 saves por jogador com nome e cor, autosave, DataStore, janela SAVES, portas fechadas e armas recarregadas ao carregar
 tags: [roblox, sistema, base-invaders]
 ---
@@ -20,7 +20,8 @@ tags: [roblox, sistema, base-invaders]
 - **Dados no DataStore `BaseSaves_v1`:** a chave `u<UserId>` guarda o resumo (qual save está em uso, plataforma liberada, nome, cor, quantidade de itens e hora de cada save); a chave `u<UserId>_s<n>` guarda o texto JSON de um save. Cada save é lido e escrito sozinho (limite de 3,9 milhões de caracteres; cerca de 73 caracteres por item, então mais de 50 mil itens por save).
 - **Formato (versão 1):** por item, o `ItemId`, o centro e o tamanho da caixa relativos ao centro da plataforma (a 0,001 stud), o `GridY` relativo e, para o que não é bloco simples (porta, torreta, rampa), o pivô e uma de **24 orientações** de 90 graus. O dono é o dono do save. Estado (porta aberta, munição, vida) **não** é guardado: tudo volta ao começo.
 - **Carregar não roda as regras de colocação** (elas podem mudar), só confere o formato dos dados. Item desconhecido ou com números ruins é pulado, e o servidor avisa quantos não voltaram.
-- **Autosave:** a cada 60 segundos, só se a base mudou. **Nunca cria um save sozinho (D-139):** o autosave só escreve no save em uso, que existe porque o jogador o criou (NEW SAVE, SAVE) ou carregou; sem save criado não há autosave nenhum. Fica pausado durante uma partida (`MatchDirty`, D-140). Se o jogador **apaga o save em uso**, a base continua no mundo e **não** é salva de novo até mudar.
+- **Autosave DESLIGADO (D-184, 2026-12-14):** `SaveConfig.AutosaveEnabled = false`; nada grava sozinho (nem a cada 60 s, nem ao sair, nem ao fechar o servidor, nem antes de carregar outro save); o save só muda no botão SAVE. `true` traz de volta o que está descrito abaixo.
+- **Autosave (quando ligado):** a cada 60 segundos, só se a base mudou. **Nunca cria um save sozinho (D-139):** o autosave só escreve no save em uso, que existe porque o jogador o criou (NEW SAVE, SAVE) ou carregou; sem save criado não há autosave nenhum. Fica pausado durante uma partida (`MatchDirty`, D-140). Se o jogador **apaga o save em uso**, a base continua no mundo e **não** é salva de novo até mudar.
 - **Antes de carregar outro save**, a base atual é escrita no save em uso. Recarregar o próprio save em uso **descarta** as mudanças (volta ao último salvo).
 - **Proteções:** 3 tentativas por chamada, esperando mais a cada falha; se o resumo não puder ser lido, **nada é escrito** para esse jogador (nunca sobrescreve o que não viu); o carregamento lê e confere o save **antes** de apagar os itens antigos; o nome passa pelo filtro de texto do Roblox; pedidos da janela têm intervalo de 1,2 s e conferência de tipos.
 - **Janela SAVES** (`StarterGui/SaveGui`, estilo D-069, tudo em inglês): botão SAVES no topo ao centro; 5 linhas com faixa da cor do save, nome, itens e hora, e a marca IN USE; botões LOAD, SAVE, EDIT e DEL (**dois toques**: o primeiro vira "SURE?" em vermelho por 3 s); NEW SAVE em espaço vazio; EDIT abre o nome (16 letras) e 8 cores.
@@ -40,5 +41,9 @@ tags: [roblox, sistema, base-invaders]
 - Itens da base de outros jogadores na mesma plataforma não são salvos (só os do dono); hoje existe uma única plataforma `Small` compartilhada. A plataforma própria por jogador vem com o lobby.
 - Cor e material (`look`, I-021) e estado de item não são salvos.
 - A mensagem "todos os espaços em uso" se repete a cada minuto se o jogador tem 5 saves, nenhum em uso e uma base nova.
+
+## Estado da porta e recarga do save (D-189, 2026-12-15)
+
+Usuário disse: o save guarda a porta trancada (lado) ou aberta (campo q do registro, só com withState). Start Test e Start Match recarregam o save ATIVO antes de começar (ServerStorage/ReloadActiveSave): o que foi mudado depois do último SAVE se perde; sem save ativo a base fica como está. A impressão digital da validação não usa o estado das portas; o restauro do fim do teste e da partida usa. Testado no Play: porta trancada e aberta voltam certo. Não testado o Start Test inteiro.
 
 Relacionados: [[14 - Projetos/Base Invaders/Sistemas/Construção/Construção - Regras e Dados]], [[14 - Projetos/Base Invaders/Sistemas/Construção/Sistema - Construção]]

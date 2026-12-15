@@ -32,7 +32,7 @@ Parte de [[14 - Projetos/Base Invaders/Sistemas/Mapa de Código]]. Área: o comb
 | `ReplicatedStorage/Combat/Lib/CombatInput` | ModuleScript | Cliente | Ações de teclado, mouse e toque (atirar, mirar, recarregar, trocar) |
 | `ReplicatedStorage/Combat/Lib/Ballistics` | ModuleScript | Ambos | Raio do tiro (acerta membros R6), o mesmo cálculo nos dois lados |
 | `ReplicatedStorage/Combat/Lib/Curve` `ReplicatedStorage/Combat/Lib/Spring` `ReplicatedStorage/Combat/Lib/ScreenMath` | ModuleScript | Ambos | Matemática: curvas das animações, molas, projeção na tela |
-| `ServerScriptService/CombatServer` | Script | Servidor | **O servidor decide:** equipar (arma do mundo soldada na mão direita, `HandWeld` com `ThirdPerson.Grip`), tiro, dano, munição, recarga. Tecla Y (`TestToggle`): só no Studio ou para o dono do jogo; o teste acaba ao começar partida ou teste da base e ao renascer |
+| `ServerScriptService/CombatServer` | Script | Servidor | **O servidor decide:** equipar (arma do mundo soldada na mão direita, `HandWeld` com `ThirdPerson.Grip`), tiro, dano, munição, recarga. Tecla Y (`TestToggle`): para todos os jogadores na construção (`TestKey.Everyone = true`, D-179; `false` = só Studio ou o dono); na partida a remota `Equip` puxa a arma (1 = pistola, 2 = rifle) e a mesma tecla guarda; `s.last` guarda a última arma; o teste acaba ao começar partida ou teste da base e ao renascer |
 | `StarterPlayer/StarterPlayerScripts/CombatClient` | LocalScript | Cliente | Orquestra o cliente: liga o combate (partida, chave global `CombatTest` ou atributo `CombatTest` do jogador), 1ª pessoa travada, FOV, viewmodel, corpo, efeitos, HUD; tecla Y; J/K/L só em teste; ao sair volta o modo Classic e o zoom |
 | `ReplicatedStorage/Weapons/WeaponConfig` | ModuleScript | Ambos | Camada de compatibilidade: `SaveServer`, `BaseTestServer` e `MatchQueueServer` ainda leem o formato antigo |
 | `ServerStorage/CombatTools/ModelBuilder` | ModuleScript | Edição | Constrói por código os modelos M4A1, M4A1Mag, Glock17 e Glock17Mag |
@@ -52,6 +52,7 @@ Parte de [[14 - Projetos/Base Invaders/Sistemas/Mapa de Código]]. Área: o comb
 | `HitConfirm` | servidor → cliente | marcador de acerto |
 | `AimState` | cliente → servidor (UnreliableRemoteEvent) | inclinação da mira e ADS; os outros veem pelos atributos `AimPitch` e `Aiming` |
 | `TestToggle` | cliente → servidor | tecla Y (pistola) ou H (rifle), manda o id da arma: liga o teste do combate do próprio jogador, troca de arma ou desliga (mesma tecla) |
+| `StarterPlayer/StarterPlayerScripts/FootstepMute` | LocalScript | Cliente | D-182: mantém em volume 0 o som "Running" do Roblox (`RbxCharacterSounds`) de todos os personagens, para nenhum passo fazer barulho por enquanto; pulo, queda, nado e escalada seguem com som. Chave `CombatConfig.Sounds.MuteDefaultFootsteps` (`false` devolve os passos). Futuro: passos só ao correr | [[14 - Projetos/Base Invaders/Sistemas/Combate/Sistema - Combate em Primeira Pessoa]] |
 
 ## Modelos, objetos e atributos
 - `ReplicatedStorage/Combat/Models`: `M4A1` (83 peças, pontos `Muzzle`, `LeftGrip`, `RightGrip`, `MagWell`, `Eject`, `Stock`, `ChargingHandle`), `M4A1Mag` (13), `Glock17` (47), `Glock17Mag` (8). Avaliação: `Workspace/Vitrine - Armas do Combate`.

@@ -3,7 +3,7 @@ tipo: ideias-detalhes
 status: ativo
 verificacao: n/a
 criado: 2026-12-11
-atualizado: 2026-12-11
+atualizado: 2026-12-15
 resumo: Texto completo das ideias I-031 a I-045 do Base Invaders (tabela de campos de cada uma)
 tags: [roblox, ideias, base-invaders]
 ---
@@ -14,15 +14,15 @@ Resumo de todas as ideias (ID, título, status): [[14 - Projetos/Base Invaders/I
 ### I-031 · Sistema de times (atacantes e defensores) e tela de Tab própria
 | Campo | Valor |
 |---|---|
-| Status | 💡 ideia (decidir como fazer; entra no roadmap, Fase 3) |
+| Status | ✅ feita |
 | Origem | usuário |
 | Registrada | 2026-12-11 |
-| Concluída | |
+| Concluída | 2026-12-15 |
 | Relacionada a | [[14 - Projetos/Base Invaders/05 - Mapa do Projeto]], D-059 |
 
 **Descrição:** O jogo precisa de **times** (atacantes e defensores), mas **sem** o sistema antigo de times do Roblox, com a lista de classificação que aparece ao apertar **Tab** (o usuário acha ruim e não quer usar). No lugar, uma **UI própria** ao apertar Tab. O usuário quer decidir **como o jogo detecta quem é defensor e quem é atacante**; esse sistema **tem que ser bem feito**.
 
-**Notas:** 2026-12-11: dito pelo usuário ao implementar a mina (que precisa saber quem é defensor). **Papéis definidos em D-066 (2026-12-11)**: o host é sempre o defensor; o atacante é quem entra pelo matchmaking. **Enquanto isso não existe**, a mina trata como defensor o **dono da mina** e quem tiver o atributo `Role = "Defender"` no jogador (D-059). **Não dito:** como se atribui o papel (o dono da base é o defensor? sorteio? lobby?), o que a tela de Tab mostra, se desliga a lista padrão do Roblox (`StarterGui:SetCoreGuiEnabled(PlayerList, false)`).
+**Notas:** 2026-12-11: dito pelo usuário ao implementar a mina (que precisa saber quem é defensor). **Papéis definidos em D-066 (2026-12-11)**: o host é sempre o defensor; o atacante é quem entra pelo matchmaking. **Enquanto isso não existe**, a mina trata como defensor o **dono da mina** e quem tiver o atributo `Role = "Defender"` no jogador (D-059). **Não dito:** como se atribui o papel (o dono da base é o defensor? sorteio? lobby?), o que a tela de Tab mostra, se desliga a lista padrão do Roblox (`StarterGui:SetCoreGuiEnabled(PlayerList, false)`). 2026-12-15: Confirmado pelo usuário em 2026-12-15.
 
 ### I-032 · VFX melhor para a explosão da mina
 | Campo | Valor |
@@ -40,15 +40,15 @@ Resumo de todas as ideias (ID, título, status): [[14 - Projetos/Base Invaders/I
 ### I-033 · Sem regeneração automática de vida; cura só por itens
 | Campo | Valor |
 |---|---|
-| Status | 💡 ideia (os itens de cura serão discutidos depois) |
+| Status | ✅ feita (script Health vazio; itens de cura ficam para depois) |
 | Origem | usuário |
 | Registrada | 2026-12-11 |
-| Concluída | |
+| Concluída | 2026-12-15 |
 | Relacionada a | [[14 - Projetos/Base Invaders/Sistemas/Itens e Combate/Sistema - Mina]], [[14 - Projetos/Base Invaders/Sistemas/Itens e Combate/Sistema - Arame Farpado]], [[14 - Projetos/Base Invaders/05 - Mapa do Projeto]] |
 
 **Descrição:** **Desligar a regeneração automática de vida** do Roblox. O jogador só **recupera vida por meio de itens**, que serão discutidos depois.
 
-**Notas:** 2026-12-11: dito pelo usuário. Hoje a mina e o arame sofrem a cura automática do Roblox (os testes mostraram alguns pontos a mais). **Não dito (perguntar só ao implementar):** quais itens curam (kit médico, bandagem, outros), quanto curam, se podem ser usados em combate, se valem para atacante e defensor, se a vida volta cheia a cada rodada.
+**Notas:** 2026-12-11: dito pelo usuário. Hoje a mina e o arame sofrem a cura automática do Roblox (os testes mostraram alguns pontos a mais). **Não dito (perguntar só ao implementar):** quais itens curam (kit médico, bandagem, outros), quanto curam, se podem ser usados em combate, se valem para atacante e defensor, se a vida volta cheia a cada rodada. 2026-12-15: Confirmado pelo usuário em 2026-12-15. Regeneração desligada pelo script StarterCharacterScripts/Health vazio (D-071); conferido no Studio em Edit, não testado no Play.
 
 ### I-034 · Sons da torreta
 | Campo | Valor |
@@ -131,41 +131,41 @@ Resumo de todas as ideias (ID, título, status): [[14 - Projetos/Base Invaders/I
 ### I-040 · Configurações globais da base antes de hostear
 | Campo | Valor |
 |---|---|
-| Status | 💡 ideia (futuro) |
+| Status | ✅ feita |
 | Origem | usuário |
 | Registrada | 2026-12-11 |
-| Concluída | |
+| Concluída | 2026-12-15 |
 | Relacionada a | D-062, D-064, I-041, [[14 - Projetos/Base Invaders/Sistemas/Itens e Combate/Sistema - Escuridão e Luz]] |
 
 **Descrição:** Antes de **hostear a base**, haverá um **botão de configuração** com as **configurações globais da base**. Uma delas é escolher se o **ataque será de dia ou de noite**.
 
-**Notas:** 2026-12-11: dito pelo usuário. Isso **substitui no futuro** o botão Dia/Noite do modo de construção (D-062), que fica só como solução provisória de teste. **Não dito:** o que mais entra nas configurações (dificuldade, tempo de ataque, quantos atacantes), onde fica o botão (lobby, menu), se a escolha é guardada junto com a base salva (Fase 5).
+**Notas:** 2026-12-11: dito pelo usuário. Isso **substitui no futuro** o botão Dia/Noite do modo de construção (D-062), que fica só como solução provisória de teste. **Não dito:** o que mais entra nas configurações (dificuldade, tempo de ataque, quantos atacantes), onde fica o botão (lobby, menu), se a escolha é guardada junto com a base salva (Fase 5). 2026-12-15: Marcada como concluída. Pedido do usuário em 2026-12-15.
 
 ### I-041 · Painel de teste no modo de construção
 | Campo | Valor |
 |---|---|
-| Status | 💡 ideia |
+| Status | ✅ feita (D-186) |
 | Origem | usuário |
 | Registrada | 2026-12-11 |
-| Concluída | |
+| Concluída | 2026-12-15 |
 | Relacionada a | D-064, I-040, [[14 - Projetos/Base Invaders/Sistemas/Itens e Combate/Sistema - Escuridão e Luz]] |
 
 **Descrição:** Criar um **painel no modo de construção** para alterar algumas coisas **só como teste**. Uma das opções é deixar **de dia ou de noite**, para o jogador **ver como a base fica visualmente** nos dois casos.
 
-**Notas:** 2026-12-11: dito pelo usuário. **Não dito:** quais outras opções o painel terá, se o painel aparece junto do painel de itens, se o teste volta sozinho para o dia ao sair do modo de construção (pela D-064, sim).
+**Notas:** 2026-12-11: dito pelo usuário. **Não dito:** quais outras opções o painel terá, se o painel aparece junto do painel de itens, se o teste volta sozinho para o dia ao sair do modo de construção (pela D-064, sim). 2026-12-15: Teste da base à noite quando o dono escolheu noite, volta ao dia ao fim.
 
 ### I-042 · Mínimo e máximo de atacantes escolhidos pelo host
 | Campo | Valor |
 |---|---|
-| Status | 💡 ideia (futuro) |
+| Status | ✅ feita (D-187) |
 | Origem | usuário |
 | Registrada | 2026-12-11 |
-| Concluída | |
+| Concluída | 2026-12-15 |
 | Relacionada a | D-066, I-040, I-011 |
 
 **Descrição:** O **host da base** poderá escolher a **quantidade mínima e máxima de jogadores** que quer para atacar a base dele. Os **atacantes** também poderão **filtrar** a quantidade de atacantes das bases que estão procurando.
 
-**Notas:** 2026-12-11: dito pelo usuário, para desenvolver depois. Provavelmente fica nas configurações da base (I-040) e no matchmaking (Fase 7). **Não dito:** os limites permitidos, o que acontece se faltar gente, tempo de espera.
+**Notas:** 2026-12-11: dito pelo usuário, para desenvolver depois. Provavelmente fica nas configurações da base (I-040) e no matchmaking (Fase 7). **Não dito:** os limites permitidos, o que acontece se faltar gente, tempo de espera. 2026-12-15: Defensor filtra atacantes (D-114) e atacante filtra defensores no Lobby, de 1 a 6.
 
 ### I-043 · Defensores causam menos dano nos atacantes
 | Campo | Valor |

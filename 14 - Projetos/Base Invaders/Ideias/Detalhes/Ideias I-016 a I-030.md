@@ -3,7 +3,7 @@ tipo: ideias-detalhes
 status: ativo
 verificacao: n/a
 criado: 2026-12-11
-atualizado: 2026-12-11
+atualizado: 2026-12-15
 resumo: Texto completo das ideias I-016 a I-030 do Base Invaders (tabela de campos de cada uma)
 tags: [roblox, ideias, base-invaders]
 ---
@@ -28,7 +28,7 @@ Resumo de todas as ideias (ID, título, status): [[14 - Projetos/Base Invaders/I
 ### I-017 · Ferramentas de formato do bloco no modo de construção
 | Campo | Valor |
 |---|---|
-| Status | 📌 planejada (decidida em 2026-12-11, D-044) |
+| Status | ✅ implementada em 2026-12-11 (slab, rampa e escada pela Shape; treliça como item separado, D-044 a D-047); falta o usuário testar |
 | Origem | usuário |
 | Registrada | 2026-12-10 |
 | Concluída | |
@@ -41,54 +41,54 @@ Resumo de todas as ideias (ID, título, status): [[14 - Projetos/Base Invaders/I
 ### I-018 · Sistema de porta (dobradiça, maçaneta, animação)
 | Campo | Valor |
 |---|---|
-| Status | 📌 planejada |
+| Status | ✅ feita (D-055) |
 | Origem | usuário |
 | Registrada | 2026-12-10 |
-| Concluída | |
+| Concluída | 2026-12-11 |
 | Relacionada a | [[14 - Projetos/Base Invaders/02 - Arquitetura]] |
 
 **Descrição:** O usuário criou um modelo de porta e pediu que ele fosse melhorado e **arquitetado** para, no futuro, receber um **sistema de porta** funcional, com **dobradiça**, **maçaneta**, **animação** e o que mais fizer sentido.
 
-**Notas:** 2026-12-10: o modelo foi reformado e preparado (porta 4x8, ver "Porta" em [[14 - Projetos/Base Invaders/02 - Arquitetura]] e D-009). O **sistema ainda não foi programado**. Depende de I-002 (blocos) e da regra de medidas (D-007: porta 4x8). Pontos em aberto em P-007.
+**Notas:** 2026-12-10: o modelo foi reformado e preparado (porta 4x8, ver "Porta" em [[14 - Projetos/Base Invaders/02 - Arquitetura]] e D-009). O **sistema ainda não foi programado**. Depende de I-002 (blocos) e da regra de medidas (D-007: porta 4x8). Pontos em aberto em P-007. 2026-12-15: Conferido em 2026-12-15: DoorServer, DoorClient e DoorConfig no Studio; o modelo antigo dizia 'não programado'.
 
 ### I-019 · Interface de construção com categorias
 | Campo | Valor |
 |---|---|
-| Status | 🛠️ em andamento |
+| Status | ✅ feita |
 | Origem | usuário |
 | Registrada | 2026-12-10 |
-| Concluída | |
+| Concluída | 2026-12-15 |
 | Relacionada a | [[14 - Projetos/Base Invaders/05 - Mapa do Projeto]] |
 
 **Descrição:** O sistema de construção deve ter uma **UI para trocar os blocos**, selecionados por **categoria** (por exemplo: posicionáveis, utilitários, blocos hostis e outras). O jogador escolhe qual bloco quer posicionar na base dele. Deve seguir a regra de UI (Scale, `UIAspectRatioConstraint`) e funcionar em celular e PC.
 
-**Notas:** 2026-12-10: o usuário mandou começar o sistema de construção; a UI faz parte da Fase 1 do mapa. Baseada no sistema de testes arquivado, que serve só de referência. **Primeira versão feita:** categorias `Blocks`, `Utilities` e `Hostile`, botão BUILD e tecla B ([[14 - Projetos/Base Invaders/Sistemas/Construção/Sistema - Construção]]). Falta o usuário testar no PC e no celular.
+**Notas:** 2026-12-10: o usuário mandou começar o sistema de construção; a UI faz parte da Fase 1 do mapa. Baseada no sistema de testes arquivado, que serve só de referência. **Primeira versão feita:** categorias `Blocks`, `Utilities` e `Hostile`, botão BUILD e tecla B ([[14 - Projetos/Base Invaders/Sistemas/Construção/Sistema - Construção]]). Falta o usuário testar no PC e no celular. 2026-12-15: Confirmado pelo usuário em 2026-12-15. Usuário validou a interface.
 
 ### I-020 · Mapa: ilha flutuante com ilhas menores e montanhas
 | Campo | Valor |
 |---|---|
-| Status | 🛠️ em andamento |
+| Status | ✅ feita |
 | Origem | usuário |
 | Registrada | 2026-12-10 |
-| Concluída | |
+| Concluída | 2026-12-15 |
 | Relacionada a | [[14 - Projetos/Base Invaders/05 - Mapa do Projeto]], [[13 - Referências Visuais/Prints/Mapas/Mapa - Ilha Flutuante (referência)]] |
 
 **Descrição:** O usuário achou o mapa atual "muito simples" e mandou uma imagem de referência: uma **ilha flutuante** feita de **blocos de pedra, terra e grama**, com **ilhas flutuantes menores em volta** e **montanhas**. A ilha deve ficar **em volta das plataformas de base** (`Small` no Workspace; `Medium` e `Big` em `ReplicatedStorage/BaseSizes`).
 
-**Notas:** 2026-12-10: o usuário anexou o print do jogo e a referência (guardados em [[13 - Referências Visuais/Prints/Mapas/Mapa - Ilha Flutuante (referência)]]). Detalhes **não ditos** (decididos por proposta do Claude e a confirmar): tamanho da ilha, quantas ilhas menores, onde ficam as montanhas, lago e céu. **Primeira versão feita:** ilha de ~520 x 460 studs, 6 montanhas em degraus e 13 ilhas menores, gerada por ferramenta de edição ([[14 - Projetos/Base Invaders/Sistemas/Mapa e Cenário/Sistema - Mapa Ilha Flutuante]]). Não pedidos e **não feitos**: lago, nuvens, céu e neblina da referência (P-011).
+**Notas:** 2026-12-10: o usuário anexou o print do jogo e a referência (guardados em [[13 - Referências Visuais/Prints/Mapas/Mapa - Ilha Flutuante (referência)]]). Detalhes **não ditos** (decididos por proposta do Claude e a confirmar): tamanho da ilha, quantas ilhas menores, onde ficam as montanhas, lago e céu. **Primeira versão feita:** ilha de ~520 x 460 studs, 6 montanhas em degraus e 13 ilhas menores, gerada por ferramenta de edição ([[14 - Projetos/Base Invaders/Sistemas/Mapa e Cenário/Sistema - Mapa Ilha Flutuante]]). Não pedidos e **não feitos**: lago, nuvens, céu e neblina da referência (P-011). 2026-12-15: Confirmado pelo usuário em 2026-12-15. Usuário aprovou o visual.
 
 ### I-021 · Ferramentas de construção (esticar blocos, pincel de cor, outras)
 | Campo | Valor |
 |---|---|
-| Status | 🛠️ em andamento (esticar e apagar feitos; pincel e outras: ideia) |
+| Status | ✅ feita |
 | Origem | usuário |
 | Registrada | 2026-12-11 |
-| Concluída | |
+| Concluída | 2026-12-15 |
 | Relacionada a | [[14 - Projetos/Base Invaders/Sistemas/Construção/Sistema - Construção]], [[14 - Projetos/Base Invaders/Ideias/Ideias]] (I-017, I-019) |
 
 **Descrição:** O jogo terá **ferramentas de construção**, por exemplo: uma para **esticar os blocos** e um **pincel para pintar a cor dos blocos**. O usuário disse "entre outros", ou seja, haverá **outras ferramentas, ainda não definidas**.
 
-**Notas:** 2026-12-11: só anotado como ideia, sem implementar. **Não dito (perguntar só ao implementar):** como o esticar funciona (arrastar? até onde? respeita a grade de 4?), se o bloco esticado continua de 4x4x4 ou vira outra medida, paleta de cores do pincel (livre ou fixa), se pintar vale para todos os blocos, quais são as outras ferramentas, custo ou limite, e como aparecem na interface (provável nova categoria no painel de construção, I-019). Deve seguir as regras de medidas e ancoragem (D-007, D-008, D-014), valer em PC e celular (D-017) e ser validada no servidor (D-021). Parente de I-017 (formatos do bloco). **2026-12-11:** a ferramenta de **esticar** (passos de 1 stud, só blocos) e a de **apagar** foram implementadas (D-031; ver [[14 - Projetos/Base Invaders/Sistemas/Construção/Sistema - Construção]]); o **pincel de cor** e as outras seguem como ideia.
+**Notas:** 2026-12-11: só anotado como ideia, sem implementar. **Não dito (perguntar só ao implementar):** como o esticar funciona (arrastar? até onde? respeita a grade de 4?), se o bloco esticado continua de 4x4x4 ou vira outra medida, paleta de cores do pincel (livre ou fixa), se pintar vale para todos os blocos, quais são as outras ferramentas, custo ou limite, e como aparecem na interface (provável nova categoria no painel de construção, I-019). Deve seguir as regras de medidas e ancoragem (D-007, D-008, D-014), valer em PC e celular (D-017) e ser validada no servidor (D-021). Parente de I-017 (formatos do bloco). **2026-12-11:** a ferramenta de **esticar** (passos de 1 stud, só blocos) e a de **apagar** foram implementadas (D-031; ver [[14 - Projetos/Base Invaders/Sistemas/Construção/Sistema - Construção]]); o **pincel de cor** e as outras seguem como ideia. 2026-12-15: Confirmado pelo usuário em 2026-12-15. Esticar, apagar e Move & Rotate; o pincel de cor continua na I-056.
 
 ### I-022 · Área de base como efeito visual (no lugar das plataformas)
 | Campo | Valor |
@@ -119,7 +119,7 @@ Resumo de todas as ideias (ID, título, status): [[14 - Projetos/Base Invaders/I
 ### I-024 · Cooldown de pulo durante a partida
 | Campo | Valor |
 |---|---|
-| Status | 💡 ideia |
+| Status | ❌ descartada |
 | Origem | usuário |
 | Registrada | 2026-12-11 |
 | Concluída | |
@@ -127,12 +127,12 @@ Resumo de todas as ideias (ID, título, status): [[14 - Projetos/Base Invaders/I
 
 **Descrição:** Durante a partida, os jogadores que estão jogando **um contra o outro** terão um **cooldown de pulo**: o jogador só pode pular de novo **cerca de 1 segundo depois de ter pulado E ter tocado o chão** (exemplo dado pelo usuário: "1 segundo").
 
-**Notas:** 2026-12-11: só anotado como ideia, sem implementar. O "1 segundo" foi dado como exemplo, então o valor final está em aberto. **Não dito (perguntar só ao implementar):** se o tempo conta a partir do pouso ou do pulo; se vale para atacantes, defensores ou ambos; se vale só na fase de combate (e não ao construir); se há aviso na tela (barra ou ícone) e como fica no celular e no PC (regra geral: PC e celular). Ao implementar, o servidor deve decidir (D-021).
+**Notas:** 2026-12-11: só anotado como ideia, sem implementar. O "1 segundo" foi dado como exemplo, então o valor final está em aberto. **Não dito (perguntar só ao implementar):** se o tempo conta a partir do pouso ou do pulo; se vale para atacantes, defensores ou ambos; se vale só na fase de combate (e não ao construir); se há aviso na tela (barra ou ícone) e como fica no celular e no PC (regra geral: PC e celular). Ao implementar, o servidor deve decidir (D-021). 2026-12-15: Descartada. Pedido do usuário em 2026-12-15.
 
 ### I-025 · Ferramenta de mover e girar itens colocados
 | Campo | Valor |
 |---|---|
-| Status | 📌 planejada (decidida em 2026-12-11, D-044) |
+| Status | ✅ implementada em 2026-12-11 (D-049, D-050); falta o usuário testar |
 | Origem | usuário |
 | Registrada | 2026-12-11 |
 | Concluída | |
@@ -145,7 +145,7 @@ Resumo de todas as ideias (ID, título, status): [[14 - Projetos/Base Invaders/I
 ### I-026 · Adicionar mais tipos de bloco
 | Campo | Valor |
 |---|---|
-| Status | 💡 ideia (adiada pelo usuário) |
+| Status | 💡 ideia (adiada pelo usuário; pular o 1.3 por ora) |
 | Origem | usuário |
 | Registrada | 2026-12-11 |
 | Concluída | |

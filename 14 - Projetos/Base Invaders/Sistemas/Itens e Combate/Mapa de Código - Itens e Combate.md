@@ -3,7 +3,7 @@ tipo: referência
 status: ativo
 verificacao: lido diretamente do Studio em 2026-12-11 (lista de scripts, pastas, tags e remotos conferida por código)
 criado: 2026-12-11
-atualizado: 2026-12-14
+atualizado: 2026-12-15
 resumo: Mapa de código, área Itens e Combate: porta, mina, arame farpado, torreta, lâmpada, estilo do prompt e armas (caminho, tipo, onde roda, o que faz, nota)
 tags: [roblox, arquitetura, mapa-de-código, consulta, base-invaders]
 ---
@@ -21,11 +21,11 @@ Parte de [[14 - Projetos/Base Invaders/Sistemas/Mapa de Código]] (dividido por 
 | ~~ReplicatedStorage/Weapons/Remotes~~ (removido em 2026-12-13) | Folder | Nenhum | Os remotos novos estão em `ReplicatedStorage/Combat/Remotes` | [[14 - Projetos/Base Invaders/Sistemas/Combate/Mapa de Código - Combate]] |
 | ~~StarterPlayer/StarterPlayerScripts/WeaponClient~~ (removido em 2026-12-13) | LocalScript | Nenhum | Guardado desligado no backup do sistema antigo; substituído pelo `CombatClient` | [[14 - Projetos/Base Invaders/Sistemas/Combate/Mapa de Código - Combate]] |
 | `StarterPlayer/StarterCharacterScripts/Health` | Script | Servidor | Vazio de propósito: sem regeneração de vida | idem |
-| `ServerScriptService/DoorServer` | Script | Servidor | Porta funcional: prompts, abrir/fechar, trancar por lado, luz da trava, bloqueia fechar com jogador no vão | [[14 - Projetos/Base Invaders/Sistemas/Itens e Combate/Sistema - Porta]] |
+| `ServerScriptService/DoorServer` | Script | Servidor | Porta funcional: prompts, abrir/fechar, trancar por lado, luz da trava, bloqueia fechar com jogador no vão; volta aberta ou trancada conforme o atributo SavedDoorState do save (D-189) | [[14 - Projetos/Base Invaders/Sistemas/Itens e Combate/Sistema - Porta]] |
 | `ReplicatedStorage/Build/DoorConfig` | ModuleScript | Ambos | **Só valores** da porta: ângulo, tempo, teclas, distâncias, textos (inglês), cores da luz | idem |
 | `StarterPlayer/StarterPlayerScripts/DoorClient` | LocalScript | Cliente | Troca só o texto do prompt de trancar para quem está do lado errado | idem |
 | `ServerScriptService/MineServer` | Script | Servidor | Mina: detecta o toque de um jogador nas peças do modelo com a tag `Landmine` e dispara a explosão uma vez | [[14 - Projetos/Base Invaders/Sistemas/Itens e Combate/Sistema - Mina]] |
-| `ServerScriptService/MineBlast` | ModuleScript | Servidor | A explosão: quebra vidro, raycast por parte do corpo, dano linear (defensor x0,25), destrói a mina | idem |
+| `ServerScriptService/MineBlast` | ModuleScript | Servidor | A explosão: quebra vidro, raycast por parte do corpo, dano linear (defensor x0,25), destrói a mina (no Start Test ela é reposta na hora, só com BaseTestActive; D-186) | idem |
 | `ReplicatedStorage/Build/MineConfig` | ModuleScript | Ambos | **Só valores** da mina: raio 18, dano 50, multiplicador do defensor, ids de vidro | idem |
 | `ServerScriptService/WireServer` | Script | Servidor | Arame farpado: a cada 0,1 s vê quem está dentro da caixa de cada `BarbedWireBlock`; lentidão, dano por tique, volta ao normal ao sair | [[14 - Projetos/Base Invaders/Sistemas/Itens e Combate/Sistema - Arame Farpado]] |
 | `ReplicatedStorage/Build/WireConfig` | ModuleScript | Ambos | **Só valores** do arame: fator de velocidade 0,3, dano 5, intervalo 1 s, multiplicador do defensor | idem |

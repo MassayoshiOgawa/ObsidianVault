@@ -13,6 +13,8 @@ tags: [roblox, sistema, armas, combate, base-invaders]
 
 Passo da Fase 3 do [[14 - Projetos/Base Invaders/05 - Mapa do Projeto]]. Decisões: D-071, D-072, D-073 e D-074.
 
+> **Substituído (D-161 a D-179):** esta nota descreve o sistema ANTIGO (guardado em `ServerStorage/CombatTools/OldWeaponSystem_Backup`). O que vale hoje é [[14 - Projetos/Base Invaders/Sistemas/Combate/Sistema - Combate em Primeira Pessoa]]; só a camada `ReplicatedStorage/Weapons/WeaponConfig` (lista de armas e papéis) segue em uso.
+
 ## O que o usuário pediu
 - Por enquanto **só pistola e rifle** (depois haverá vários tipos, equipamentos, loadouts e arsenal customizável: I-046). Números de dano, cadência, munição e recarga são **de amostra**; ele testa e pede ajustes.
 - A **primeira pessoa liga sempre que a arma está na mão**, **só braços e arma** visíveis; sem arma, volta à 3ª pessoa.

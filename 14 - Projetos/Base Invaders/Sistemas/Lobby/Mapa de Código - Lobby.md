@@ -3,7 +3,7 @@ tipo: referência
 status: ativo
 verificacao: lido do Studio do lobby em 2026-12-12
 criado: 2026-12-12
-atualizado: 2026-12-12
+atualizado: 2026-12-15
 resumo: Scripts e objetos do place do lobby (placeId 104096778273519): LobbyGui, LobbyBackground, LobbyUIConfig, LobbyUIController
 tags: [roblox, referencia, base-invaders]
 ---
@@ -40,8 +40,8 @@ Ilhas (outro place): `ReplicatedStorage/SettingsConfig` (id do lobby), `Settings
 |---|---|---|
 | `ReplicatedStorage/QueueConfig` | ModuleScript | Só valores da fila (nomes dos mapas do MemoryStore, ids dos dois lugares, tempos). **Cópia idêntica** no lugar das Ilhas: manter as duas iguais |
 | `ServerScriptService/QueueStore` | ModuleScript | Única porta da fila no MemoryStore (anúncio da base, reserva atômica de vagas, desistir). Sem acesso à API no Studio usa um substituto em memória. **Cópia idêntica** nas Ilhas |
-| `ServerScriptService/AttackServer` | Script | Botão ATTACK: só o líder (ou quem está sozinho); procura a base mais antiga com vagas para a party inteira (nunca divide), reserva as vagas, espera o mínimo e teleporta a party para o servidor reservado da base com `TeleportData {mode="attack", ownerId}`. Remotos em `ReplicatedStorage/AttackRemotes` (`Search`, `Cancel`, `State`) |
-| `StarterGui/LobbyGui/AttackClient` | LocalScript | Tela de busca (centro) com MINIMIZE e CANCEL e status no rodapé (`StatusBar`); clicar na barra reabre a tela minimizada |
+| `ServerScriptService/AttackServer` | Script | Botão ATTACK: só o líder (ou quem está sozinho); procura a base mais antiga com vagas e com defensores dentro da faixa pedida (D-187), para a party inteira (nunca divide), reserva as vagas, espera o mínimo e teleporta a party para o servidor reservado da base com `TeleportData {mode="attack", ownerId}`. Remotos em `ReplicatedStorage/AttackRemotes` (`Search`, `Cancel`, `State`) |
+| `StarterGui/LobbyGui/AttackClient` | LocalScript | Tela de busca (centro) com MINIMIZE e CANCEL e status no rodapé (`StatusBar`); clicar na barra reabre a tela minimizada; o botão ATTACK abre antes a janela FilterPanel com a faixa de defensores de 1 a 6 e aviso a partir de 5 (D-187) |
 | `PartyServer` (mudança) | Script | BUILD BASE grava o código do servidor reservado na fila (`QueueStore.setCode`) e expõe `ServerStorage/PartyOf` (BindableFunction: líder e membros) |
 
 

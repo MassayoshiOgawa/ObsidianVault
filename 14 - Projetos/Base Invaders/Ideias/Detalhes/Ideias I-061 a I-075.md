@@ -3,7 +3,7 @@ tipo: ideias-detalhes
 status: ativo
 verificacao: n/a
 criado: 2026-12-12
-atualizado: 2026-12-12
+atualizado: 2026-12-15
 resumo: Texto completo das ideias I-061 a I-075 do Base Invaders (tabela de campos de cada uma)
 tags: [roblox, ideias, base-invaders]
 ---
@@ -105,7 +105,7 @@ Resumo de todas as ideias (ID, título, status): [[14 - Projetos/Base Invaders/I
 ### I-068 · Filtros do atacante no pareamento
 | Campo | Valor |
 |---|---|
-| Status | 💡 ideia |
+| Status | 🛠️ em andamento (filtro por defensores feito, D-187; outros filtros não ditos) |
 | Origem | usuário |
 | Registrada | 2026-12-12 |
 | Concluída | |
@@ -113,7 +113,7 @@ Resumo de todas as ideias (ID, título, status): [[14 - Projetos/Base Invaders/I
 
 **Descrição:** O atacante pode colocar filtros ao procurar base: por exemplo não querer uma base muito grande, ou querer no máximo (ou no mínimo) tantos defensores.
 
-**Notas:** 2026-12-12: Não dito: quais filtros existem, se filtrar deixa a espera maior, se a party usa o filtro do líder.
+**Notas:** 2026-12-12: Não dito: quais filtros existem, se filtrar deixa a espera maior, se a party usa o filtro do líder. 2026-12-15: O usuário (2026-12-15) disse que lembra o filtro do atacante da I-042; essa parte está feita. Falta ele dizer outros filtros (tamanho da base etc.).
 
 ### I-069 · Porta de fuga: fecha uma vez e não abre mais
 | Campo | Valor |

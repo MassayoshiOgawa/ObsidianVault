@@ -3,7 +3,7 @@ tipo: ideias-detalhes
 status: ativo
 verificacao: n/a
 criado: 2026-12-11
-atualizado: 2026-12-11
+atualizado: 2026-12-15
 resumo: Texto completo das ideias I-001 a I-015 do Base Invaders (tabela de campos de cada uma)
 tags: [roblox, ideias, base-invaders]
 ---
@@ -30,15 +30,15 @@ Resumo de todas as ideias (ID, título, status): [[14 - Projetos/Base Invaders/I
 ### I-002 · Construção da própria base (vários tipos e blocos)
 | Campo | Valor |
 |---|---|
-| Status | 📌 planejada |
+| Status | ✅ feita (Fases 1 e 2) |
 | Origem | usuário |
 | Registrada | 2026-12-10 |
-| Concluída | |
+| Concluída | 2026-12-11 |
 | Relacionada a | [[14 - Projetos/Base Invaders/04 - Design do Jogo]] |
 
 **Descrição:** Ao tomar posse da base, o jogador constrói a própria base. Haverá tipos de construção e vários blocos.
 
-**Notas:** Relacionada à grade 4x4 (I-008).
+**Notas:** Relacionada à grade 4x4 (I-008). 2026-12-15: Conferido em 2026-12-15 contra o Studio (BuildServer, BuildClient, BuildGrid e Templates de blocos).
 
 **Nota (2026-12-10):** Continua valendo, mas agora quem constrói e defende é o jogador que **hospeda a base** numa partida (I-011). Se o estilo Tycoon continua: não dito.
 
@@ -49,15 +49,15 @@ Resumo de todas as ideias (ID, título, status): [[14 - Projetos/Base Invaders/I
 ### I-003 · Armadilhas e armas defensivas
 | Campo | Valor |
 |---|---|
-| Status | 📌 planejada |
+| Status | ✅ feita |
 | Origem | usuário |
 | Registrada | 2026-12-10 |
-| Concluída | |
+| Concluída | 2026-12-15 |
 | Relacionada a | [[14 - Projetos/Base Invaders/04 - Design do Jogo]] |
 
 **Descrição:** Haverá armadilhas e armas que defendem a base.
 
-**Notas:** Para dar a sensação de haver alguém mirando na porta por onde o invasor entra.
+**Notas:** Para dar a sensação de haver alguém mirando na porta por onde o invasor entra. 2026-12-15: Confirmado pelo usuário em 2026-12-15. Mina, torreta e arame farpado funcionais.
 
 **Nota (2026-12-10):** primeiro modelo de arma defensiva criado no Studio: uma **torreta de tripé com minigun**, limitada a 4x4x4 (pedido do usuário). Só o visual; sem funcionamento. Ver [[14 - Projetos/Base Invaders/02 - Arquitetura]]. A ideia continua 📌 planejada.
 
@@ -70,15 +70,15 @@ Resumo de todas as ideias (ID, título, status): [[14 - Projetos/Base Invaders/I
 ### I-004 · Invasão e defesa de bases
 | Campo | Valor |
 |---|---|
-| Status | 📌 planejada |
+| Status | ✅ feita |
 | Origem | usuário |
 | Registrada | 2026-12-10 |
-| Concluída | |
+| Concluída | 2026-12-15 |
 | Relacionada a | [[14 - Projetos/Base Invaders/04 - Design do Jogo]] |
 
 **Descrição:** A ideia é as pessoas invadirem a base dos outros. Cada jogador invade a base dos outros e defende a própria. Sensação desejada: ter alguém mirado na porta, olhar os cantos, tomar cuidado para não morrer.
 
-**Notas:** Depende de I-001 e I-002. Regras de morte, penalidade e dano a bases: não ditas.
+**Notas:** Depende de I-001 e I-002. Regras de morte, penalidade e dano a bases: não ditas. 2026-12-15: Confirmado pelo usuário em 2026-12-15.
 
 **Nota (2026-12-10):** Muda a forma: invasão e defesa acontecem **dentro de uma partida montada por matchmaking** (I-010), não mais entre jogadores no mesmo mapa com bases em volta. Dependia de I-001 (descartada); agora depende de I-010 e I-011.
 
@@ -98,15 +98,15 @@ Resumo de todas as ideias (ID, título, status): [[14 - Projetos/Base Invaders/I
 ### I-006 · Party com amigo ou jogador aleatório
 | Campo | Valor |
 |---|---|
-| Status | 📌 planejada |
+| Status | ✅ feita |
 | Origem | usuário |
 | Registrada | 2026-12-10 |
-| Concluída | |
+| Concluída | 2026-12-15 |
 | Relacionada a | [[14 - Projetos/Base Invaders/04 - Design do Jogo]] |
 
 **Descrição:** O jogador forma um time com um amigo ou com um jogador aleatório do servidor: chama para a party e, a partir daí, podem entrar na base juntos.
 
-**Notas:** Detalhes (tamanho da party, convite, divisão de recompensa): não ditos.
+**Notas:** Detalhes (tamanho da party, convite, divisão de recompensa): não ditos. 2026-12-15: Confirmado pelo usuário em 2026-12-15.
 
 **Nota (2026-12-10):** No novo plano, a party é formada **antes** de buscar partida e entra no matchmaking junto (I-010). Pode ser de atacantes ou de quem defende a base (o defensor pode estar junto de um amigo ou outros jogadores). Tamanho da party: não dito.
 
@@ -126,58 +126,58 @@ Resumo de todas as ideias (ID, título, status): [[14 - Projetos/Base Invaders/I
 ### I-008 · Grade de construção 4x4
 | Campo | Valor |
 |---|---|
-| Status | 📌 planejada |
+| Status | ✅ feita (Fase 1) |
 | Origem | usuário |
 | Registrada | 2026-12-10 |
-| Concluída | |
+| Concluída | 2026-12-11 |
 | Relacionada a | [[14 - Projetos/Base Invaders/04 - Design do Jogo]] |
 
 **Descrição:** O usuário vai pedir depois a implementação da grade de construção 4x4.
 
-**Notas:** Única coisa reaproveitável dos testes (D-002). Referência arquivada: [[99 - Arquivo/Place2 (fase de testes)/Sistemas/Sistema - Construção em Grid]].
+**Notas:** Única coisa reaproveitável dos testes (D-002). Referência arquivada: [[99 - Arquivo/Place2 (fase de testes)/Sistemas/Sistema - Construção em Grid]]. 2026-12-15: Conferido em 2026-12-15: BuildGrid e BuildConfig no Studio.
 
 **Nota (2026-12-10):** Regra de medidas definida pelo usuário: blocos em múltiplos de 4 (bloco 4x4, porta 4x8), com o Minecraft como escala de referência. Ver D-007 em [[14 - Projetos/Base Invaders/03 - Decisões]].
 
 ### I-009 · Salvar bases e carregar em outros servidores
 | Campo | Valor |
 |---|---|
-| Status | 💡 ideia |
+| Status | ✅ feita (Fase 5) |
 | Origem | usuário |
 | Registrada | 2026-12-10 |
-| Concluída | |
+| Concluída | 2026-12-12 |
 | Relacionada a | [[14 - Projetos/Base Invaders/04 - Design do Jogo]] |
 
 **Descrição:** No jogo o jogador poderá salvar as suas bases, ou seja, salvar as construções e tudo que construiu, para carregá-las em outros servidores.
 
-**Notas:** 2026-12-10: o usuário pediu só para anotar, para ficar ciente; ainda não é para implementar. Depende de I-002 (construção). Detalhes não ditos: quantas bases por jogador, limite de tamanho, se o conteúdo salvo inclui armadilhas e armas.
+**Notas:** 2026-12-10: o usuário pediu só para anotar, para ficar ciente; ainda não é para implementar. Depende de I-002 (construção). Detalhes não ditos: quantas bases por jogador, limite de tamanho, se o conteúdo salvo inclui armadilhas e armas. 2026-12-15: Conferido em 2026-12-15: SaveServer, SaveConfig e BaseSerializer no Studio.
 
 **Nota (2026-12-10):** Provavelmente liga com o novo plano (quem hospeda carregaria a própria base salva numa partida), mas o usuário **não disse isso**; confirmar antes de assumir.
 
 ### I-010 · Matchmaking de partidas
 | Campo | Valor |
 |---|---|
-| Status | 📌 planejada |
+| Status | ✅ feita |
 | Origem | usuário |
 | Registrada | 2026-12-10 |
-| Concluída | |
+| Concluída | 2026-12-15 |
 | Relacionada a | [[14 - Projetos/Base Invaders/04 - Design do Jogo]] |
 
 **Descrição:** Mudança de planos: em vez de bases em volta do spawn, o jogo terá um **sistema de matchmaking**. Os jogadores clicam para jogar. Se quiserem, formam a própria **party**. Quando estão prontos, começam a procurar partida (matchmaking) até achar alguém que está **hospedando uma base**.
 
-**Notas:** Substitui I-001. Depende de I-011. Não dito: tamanho das partidas e das parties, tempo de espera, o que acontece quando não acha ninguém, duração da partida, se há lobby.
+**Notas:** Substitui I-001. Depende de I-011. Não dito: tamanho das partidas e das parties, tempo de espera, o que acontece quando não acha ninguém, duração da partida, se há lobby. 2026-12-15: Confirmado pelo usuário em 2026-12-15.
 
 ### I-011 · Dois papéis: defender a base ou atacar
 | Campo | Valor |
 |---|---|
-| Status | 📌 planejada |
+| Status | ✅ feita |
 | Origem | usuário |
 | Registrada | 2026-12-10 |
-| Concluída | |
+| Concluída | 2026-12-15 |
 | Relacionada a | [[14 - Projetos/Base Invaders/04 - Design do Jogo]] |
 
 **Descrição:** O jogador escolhe **atacar uma base** ou **ser uma base para ser atacada**. Quem tem a base e quer defendê-la (se possível junto com um amigo ou outros jogadores) procura partida e é **pareado com outras pessoas que querem atacar a base dele**.
 
-**Notas:** Depende de I-010. Relaciona-se a I-002, I-003, I-004 e I-006. Não dito: quantos atacantes por base, quando o defensor constrói a base (antes de buscar partida?), o que cada lado ganha ou perde.
+**Notas:** Depende de I-010. Relaciona-se a I-002, I-003, I-004 e I-006. Não dito: quantos atacantes por base, quando o defensor constrói a base (antes de buscar partida?), o que cada lado ganha ou perde. 2026-12-15: Confirmado pelo usuário em 2026-12-15.
 
 ### I-012 · Bloco de luz (lâmpada) que pode ser destruído a tiros
 | Campo | Valor |

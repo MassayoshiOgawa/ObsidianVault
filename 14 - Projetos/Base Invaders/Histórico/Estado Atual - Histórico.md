@@ -3,7 +3,7 @@ tipo: histórico
 status: ativo
 verificacao: n/a
 criado: 2026-12-11
-atualizado: 2026-12-14
+atualizado: 2026-12-15
 resumo: Linhas antigas do histórico do Estado Atual do Base Invaders (mais recente em cima)
 tags: [roblox, estado, histórico, base-invaders]
 ---
@@ -13,6 +13,8 @@ Linhas que saíram da seção Histórico de [[14 - Projetos/Base Invaders/01 - E
 
 | Data | O que mudou |
 |---|---|
+| 2026-12-13 | D-159: giro no próprio centro; Mover/Girar/Esticar sobrepõem, enterram e passam até 3 studs da base (testado no Play pelos remotos; falta Ctrl+S) |
+| 2026-12-13 | D-157 e D-158: tool 3 lembra o modo; giro de 45 graus nos três eixos para todos os itens; esticar no eixo do bloco (testado no Play pelos remotos; falta Ctrl+S e celular) |
 | 2026-12-13 | D-156: giro no centro e esticar blocos no ar (testado no Play, sem salvar) |
 | 2026-12-13 | D-154 e D-155 no Studio das ilhas (sem salvar): START TEST sem Diamante ou Main Spawn aponta o item vermelho piscando; Mover, Girar e Esticar no celular não terminam mais no primeiro movimento. Falta confirmar no celular. |
 | 2026-12-12 | Ajudante _G.ler testado no Studio das ilhas (esboço, função, achar, onde e script_read 1 a 5000 funcionam); lembrete dele no vault inicio e nos guias. |

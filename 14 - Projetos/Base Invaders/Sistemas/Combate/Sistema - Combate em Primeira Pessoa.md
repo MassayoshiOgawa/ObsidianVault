@@ -24,6 +24,12 @@ Scripts, remotos, modelos e atributos: [[14 - Projetos/Base Invaders/Sistemas/Co
 ## Mira em círculo (D-171) e a bolinha roxa guardada
 O interruptor é `CombatConfig.AimMode`: **"Circle"** (hoje) = círculo branco com ponto branco que ACOMPANHA a mira livre como a bolinha (D-172) e vai ao centro ao mirar; inimigo dentro dele por 0,3 s e a arma atira sozinha na parte do corpo sob o ponto (senão a mais perto do meio); sem clique. **"Dot"** = a bolinha roxa de antes, guardada sem uso: como religar e onde está cada peça em [[Combate - Modo Bolinha Roxa (Guardado)]]. Recarga da pistola: a esquerda põe o pente e segura a arma; a direita puxa o ferrolho, solta e volta à empunhadura (faixa `RightHand`).
 
+## Substituição do sistema antigo (D-179)
+- **Partida:** começa de **mãos vazias** (`MatchConfig.StartWeapon = ""`); no PC **1 = pistola, 2 = rifle**, a mesma tecla guarda a arma; no celular os botões PISTOL e RIFLE fazem o mesmo.
+- **Construção:** todos os jogadores podem puxar a arma para testar (Y/H no PC, botões PISTOL e RIFLE no celular, que agem como Y/H); a arma guarda a ferramenta de construção e vice-versa.
+- **Botões do celular (D-180):** ficam no `ScreenGui` `CombatPad` (`Hud.pad`), empilhados por `Hud:layout()` acima do botão MENU, centrados nele, 8 px de espaço. Construção: **WEAPON** (vira **SWITCH** com a arma na mão, D-181; rifle, pistola, rifle...) e, com a arma na mão, UNEQUIP, RELOAD, AIM. Partida: PISTOL e RIFLE, mais UNEQUIP, RELOAD e AIM com a arma na mão. FIRE continua no `CombatGui` (só no modo Dot).
+- **Testado (Play, PC):** Y puxa a pistola, H troca para o rifle, H de novo guarda; com `MatchPlaying` ligado, 1 puxa a pistola, 2 troca, 2 de novo guarda; console limpo. Regras de visibilidade dos botões testadas num `Hud.new()` à parte. **Não testado:** toque real no celular, partida real de ponta a ponta, 2 jogadores.
+
 ## Testes no Play
 - **2026-12-13:** saque (pistola e rifle com a alavanca de manejo), rajada e dano nos bonecos, ADS, recarga com pente caindo, ferrolho, troca J/K e 1/2 na partida, pernas ao olhar para baixo, momentum (0 a 16 em cerca de 0,35 s), 3ª pessoa, morte, fim da partida (câmera volta a Classic).
 - **2026-12-14 (D-170):** pistola em ADS dá o pulo reto para cima (`Recoil.Ads.Side` 0, `Recoil.Gun.AdsRoll` 0); medido 0,00° de inclinação. No Studio, o emulador de celular estava ligado (iPhone 17 Pro): o mouse simulado não chega ao jogo assim; testei em modo desktop e devolvi o emulador.

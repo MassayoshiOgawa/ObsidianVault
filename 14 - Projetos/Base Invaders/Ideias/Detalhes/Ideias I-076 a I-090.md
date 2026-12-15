@@ -3,7 +3,7 @@ tipo: ideias-detalhes
 status: ativo
 verificacao: n/a
 criado: 2026-12-12
-atualizado: 2026-12-13
+atualizado: 2026-12-15
 resumo: Texto completo das ideias I-076 a I-090 do Base Invaders (tabela de campos de cada uma)
 tags: [roblox, ideias, base-invaders]
 ---
@@ -79,10 +79,10 @@ Resumo de todas as ideias (ID, título, status): [[14 - Projetos/Base Invaders/I
 ### I-081 · Botão de girar no celular (equivalente ao R)
 | Campo | Valor |
 |---|---|
-| Status | 💡 ideia |
+| Status | ✅ feita (D-188, não testada no celular) |
 | Origem | usuário |
 | Registrada | 2026-12-12 |
-| Concluída | |
+| Concluída | 2026-12-15 |
 | Relacionada a | D-148 |
 
 **Descrição:** Usuário pediu (2026-12-12): no celular, criar um botão de interface que faça o mesmo que apertar R no modo de construção (girar o bloco que está sendo colocado), já que o celular não tem teclado.
@@ -166,3 +166,48 @@ Resumo de todas as ideias (ID, título, status): [[14 - Projetos/Base Invaders/I
 **Descrição:** Usuário disse: uma trap para colocar numa porta, em que, ao abrir a porta, uma bomba explode. Tipo uma granada presa na porta: ao abrir, a porta puxa o cabo (pino) da granada e ela explode. Por enquanto só anotar; detalhar depois.
 
 **Notas:** 2026-12-13: Não dito (rever ao implementar): se é um item novo da aba de armadilhas ou um acessório que se prende à porta; quem aciona (só atacante ou qualquer um que abra); raio e dano da explosão; se a explosão destrói a porta e blocos; se vale uma vez só ou pode ser recolocada; efeito e som; se aparece no mapa da base, quanto custa em limite por base e se entra no teste de validação.
+
+### I-088 · Opção do jogador: mira automática ou tiro livre (sem círculo)
+| Campo | Valor |
+|---|---|
+| Status | 💡 ideia |
+| Origem | usuário |
+| Registrada | 2026-12-14 |
+| Concluída | |
+| Relacionada a | D-171, D-172, D-174, D-175 |
+
+**Descrição:** Data: 2026-12-14. **Usuário disse:** uma configuração (toggle) em que o jogador escolhe entre (a) a **mira automática** de hoje (círculo branco com bolinha branca no meio, que atira sozinho no inimigo dentro do círculo) e (b) **tiro livre**: só mirar e atirar quando quiser. No modo livre, o **círculo branco com a bolinha branca some** e fica só a **mira da bolinha vermelha** (a que mostra onde a bala vai pegar, D-174).
+**Contexto que já existe (eu notei):** o `CombatConfig.AimMode` já alterna `"Circle"` (automático, padrão) e `"Dot"` (bolinha roxa, clique para atirar, guardada). A ideia pede algo parecido, mas com a bolinha **vermelha** em vez da roxa, e escolhido pelo jogador.
+**Não dito (perguntar só na hora de implementar):** onde fica o toggle (menu, lobby ou dentro da partida); se vale para pistola e rifle; se o valor é guardado entre partidas; como atira no celular (botão FIRE); se o modo livre usa clique ou o `FireMode`; se a mira livre mantém o limite da mira (D-176 a D-178).
+
+**Notas:** 2026-12-14: Sistema - Combate em Primeira Pessoa; Combate - Modo Bolinha Roxa (Guardado)
+
+### I-089 · Matchmaking: não parear de novo com quem já batalhou até jogar 10 partidas com outros
+| Campo | Valor |
+|---|---|
+| Status | 💡 ideia |
+| Origem | usuário |
+| Registrada | 2026-12-14 |
+| Concluída | |
+| Relacionada a | D-179 |
+
+**Descrição:** Data: 2026-12-14. **Usuário disse:** no matchmaking, depois que uma partida entre duas pessoas acaba, essa pessoa **não pode cair de novo com você** até ela **jogar 10 partidas com pessoas diferentes**. Motivo: evitar que alguém invada a base e depois seja pareado outra vez com o mesmo dono, já conhecendo a base inteira porque batalhou nela.
+**Só como ideia:** o usuário **não quer isso agora**, porque o jogo está em fase de testes (só ele e a conta secundária jogam). **Não implementar** até ele pedir.
+**Não dito (perguntar só na hora de implementar):** a regra vale nos dois sentidos (quem atacou não cai com o dono, e o dono não cai com quem atacou)?; as 10 partidas contam só partidas terminadas, ou também abandonadas?; "pessoas diferentes" = 10 adversários distintos ou 10 partidas quaisquer?; o bloqueio vale para amigos e grupo (party)?; onde guardar o histórico (DataStore) e por quanto tempo; o que fazer se só houver poucos jogadores na fila (esperar ou relaxar a regra depois de X segundos).
+
+**Notas:** 2026-12-14: Sistema - Fila e Partida
+
+### I-090 · Aprimorar (evoluir) os itens de construção hostis
+| Campo | Valor |
+|---|---|
+| Status | 💡 ideia |
+| Origem | usuário |
+| Registrada | 2026-12-14 |
+| Concluída | |
+| Relacionada a |  |
+
+**Descrição:** Data: 2026-12-14. **Usuário disse:** mais para a frente, os **blocos hostis** (itens de construção que atacam o invasor) devem poder **evoluir** (upgrade). Exemplo dado: a **mina explosiva** só **aparece quando o jogador chega perto**. Esse tipo de aprimoramento seria interessante no jogo.
+**Só como ideia:** "mais pra frente"; **não implementar** até o usuário pedir.
+**Não dito (perguntar só na hora de implementar):** quais itens evoluem (só os hostis ou todos); quantos níveis; como se paga e se evolui (moeda, tempo, antes da partida na fase de construção); se a evolução fica guardada no salvamento da base; que outras evoluções existem além da mina que se revela de perto (torreta, porta, fio, etc.); se a mina "aparecer" significa invisível de longe e visível de perto, e a que distância; se isso vale para o invasor ver o item ou só para o disparo.
+
+**Notas:** 2026-12-14: Sistema - Construção; Sistema - Minas

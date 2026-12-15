@@ -3,7 +3,7 @@ tipo: ideias-detalhes
 status: ativo
 verificacao: n/a
 criado: 2026-12-11
-atualizado: 2026-12-12
+atualizado: 2026-12-15
 resumo: Texto completo das ideias I-046 a I-060 do Base Invaders (tabela de campos de cada uma)
 tags: [roblox, ideias, base-invaders]
 ---
@@ -27,7 +27,7 @@ Resumo de todas as ideias (ID, título, status): [[14 - Projetos/Base Invaders/I
 ### I-047 · Animações de saque das armas como no CS2
 | Campo | Valor |
 |---|---|
-| Status | 💡 ideia |
+| Status | ❌ descartada |
 | Origem | usuário |
 | Registrada | 2026-12-11 |
 | Concluída | |
@@ -35,20 +35,20 @@ Resumo de todas as ideias (ID, título, status): [[14 - Projetos/Base Invaders/I
 
 **Descrição:** As animações de **saque (equipar a arma)** devem imitar as do CS2: a **pistola** com a animação de saque da **Desert Eagle** e o **rifle** com a animação de saque do **AK-47**. Hoje o saque é uma animação simples feita por código (a arma sobe de baixo).
 
-**Notas:** 2026-12-11: dito pelo usuário. "Saque" aqui é **equipar**, não atirar. **Não dito:** se vale também para recarga e inspeção, e como obter os modelos e animações (feitos por mim por código, ou animação autoral com a ferramenta de animação). Referência apenas visual: não copiar modelos ou arquivos do CS2.
+**Notas:** 2026-12-11: dito pelo usuário. "Saque" aqui é **equipar**, não atirar. **Não dito:** se vale também para recarga e inspeção, e como obter os modelos e animações (feitos por mim por código, ou animação autoral com a ferramenta de animação). Referência apenas visual: não copiar modelos ou arquivos do CS2. 2026-12-15: Descartada. Pedido do usuário em 2026-12-15.
 
 ### I-048 · Ao entrar, carregar o último save em uso
 | Campo | Valor |
 |---|---|
-| Status | 💡 ideia |
+| Status | ✅ feita |
 | Origem | usuário |
 | Registrada | 2026-12-12 |
-| Concluída | |
+| Concluída | 2026-12-15 |
 | Relacionada a | Sistema - Salvar e Carregar Bases |
 
 **Descrição:** Ao entrar no jogo, a base volta sozinha com o último save que o jogador estava usando, em vez de começar com a plataforma vazia.
 
-**Notas:** 2026-12-12: 2026-12-12: o usuário achou a ideia interessante e pediu para anotar como ideia, para olharmos depois. **Atenção:** eu já tinha implementado isso como escolha minha na Fase 5 (D-082), antes de ele pedir para só anotar; hoje o jogo carrega o último save em uso ao entrar. **Não dito:** se ele quer manter assim, ou perguntar ao entrar (Continuar ou Começar uma nova), ou só carregar quando o jogador pedir. Decidir na próxima conversa; se ele não quiser, é só desligar a carga automática no `SaveServer` (a chamada a `loadSlot` em `onPlayer`). 2026-12-12: 2026-12-12: o usuário decidiu manter ligado por enquanto (está implementado); a pergunta P-022 segue aberta para decidir melhor depois
+**Notas:** 2026-12-12: 2026-12-12: o usuário achou a ideia interessante e pediu para anotar como ideia, para olharmos depois. **Atenção:** eu já tinha implementado isso como escolha minha na Fase 5 (D-082), antes de ele pedir para só anotar; hoje o jogo carrega o último save em uso ao entrar. **Não dito:** se ele quer manter assim, ou perguntar ao entrar (Continuar ou Começar uma nova), ou só carregar quando o jogador pedir. Decidir na próxima conversa; se ele não quiser, é só desligar a carga automática no `SaveServer` (a chamada a `loadSlot` em `onPlayer`). 2026-12-12: 2026-12-12: o usuário decidiu manter ligado por enquanto (está implementado); a pergunta P-022 segue aberta para decidir melhor depois 2026-12-15: Confirmado pelo usuário em 2026-12-15. Carrega o último save ao entrar (D-081 em diante); P-022 segue aberta.
 
 ### I-049 · Game pass para aumentar a party de 4 para 6 jogadores
 | Campo | Valor |
@@ -183,7 +183,7 @@ Resumo de todas as ideias (ID, título, status): [[14 - Projetos/Base Invaders/I
 ### I-059 · Convidar no celular: tocar no jogador abre o botão CONVIDAR
 | Campo | Valor |
 |---|---|
-| Status | 💡 ideia |
+| Status | ❌ descartada |
 | Origem | usuário |
 | Registrada | 2026-12-12 |
 | Concluída | |
@@ -191,7 +191,7 @@ Resumo de todas as ideias (ID, título, status): [[14 - Projetos/Base Invaders/I
 
 **Descrição:** No celular, na aba ONLINE, para convidar alguém o jogador toca na linha do jogador desejado. Um botão escrito CONVIDAR (texto do jogo em inglês: INVITE) aparece cobrindo toda a linha, isto é, a interface que mostra o nome do jogador. Se o jogador não tocar em CONVIDAR em 2 segundos, o botão some e a linha volta ao normal. Com animações e transições (entrada e saída do botão).
 
-**Notas:** 2026-12-12: Não dito: se vale também no PC (hoje há um INVITE fixo em cada linha); de que lado o botão entra; se tocar em outra linha troca o botão; o que acontece ao convidar (depende da party, Fase 6).
+**Notas:** 2026-12-12: Não dito: se vale também no PC (hoje há um INVITE fixo em cada linha); de que lado o botão entra; se tocar em outra linha troca o botão; o que acontece ao convidar (depende da party, Fase 6). 2026-12-15: Descartada. Pedido do usuário em 2026-12-15.
 
 ### I-060 · Reconectar à base ou partida anterior
 | Campo | Valor |

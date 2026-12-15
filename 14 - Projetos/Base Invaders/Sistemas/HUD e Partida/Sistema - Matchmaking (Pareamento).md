@@ -3,7 +3,7 @@ tipo: sistema
 status: em-desenvolvimento
 verificacao: n/a
 criado: 2026-12-12
-atualizado: 2026-12-13
+atualizado: 2026-12-15
 resumo: Pareamento de atacantes com bases na fila: Start Match, fila por tempo, mínimo e máximo de atacantes, contagem e viagem; o que o usuário disse, o desenho, o que falta decidir
 tags: [roblox, sistema, base-invaders]
 ---
@@ -63,5 +63,9 @@ Depois de BASE VALIDATED!, só o dono vê um pop-up grande no centro (BASE VALID
 - **Como ficou:** com `BuildLocked` (teste da base, busca, contagem, partida, atacante esperando) ou `MatchPlaying`, o servidor recusa colocar, apagar, esticar, mover, girar, desfazer/refazer, REMOVE ALL e os saves LOAD e NEW (aviso "Not while the base is locked"). O servidor tira a ferramenta de construção da mão (`MatchQueueServer.lockParty`, `onAttacker`, `BaseTestServer.begin`); o cliente esconde a hotbar e as teclas 1 a 4 não fazem nada.
 - **Base alterada durante a busca:** a cada volta da fila (3 s), antes da contagem, o servidor confere se a base ainda é a validada; se não for, a busca acaba e a party vê **BASE CHANGED - TEST IT AGAIN.** A regra "mexeu na base, refaz o teste" já existia (impressão digital, D-128).
 - **Testado:** hotbar e painel somem ao começar a busca, ferramenta guardada, tecla 1 não equipa, colocar e apagar recusados pelo servidor, busca cancelada em ~4 s com o aviso, hotbar de volta. **Não testado:** convidado real da party (2 jogadores), celular, LOAD bloqueado na busca.
+
+## Filtro do atacante por defensores (D-187, 2026-12-15)
+
+Usuário disse: o atacante também filtra, como o defensor filtra atacantes. De 1 a 6 defensores, com aviso a partir de 5. No Lobby, o botão ATTACK abre a janela de filtro (faixa MIN e MAX, padrão 1 a 4) e SEARCH envia a faixa ao AttackServer. A entrada da base na fila ganhou defenders (dono mais party), renovado pela base. Entrada sem o campo passa pelo filtro. Valores em QueueConfig. Falta testar com 2 servidores reais.
 
 Relacionados: [[14 - Projetos/Base Invaders/Sistemas/Lobby/Sistema - Lobby (Tela Inicial)]] · [[14 - Projetos/Base Invaders/05 - Mapa do Projeto]]

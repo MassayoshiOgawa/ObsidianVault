@@ -3,7 +3,7 @@ tipo: sistema
 status: implementado
 verificacao: parcial (testado por mim no Play, PC; visual da noite e da luz, celular e o usuário ainda não)
 criado: 2026-12-11
-atualizado: 2026-12-11
+atualizado: 2026-12-15
 resumo: Lâmpada Lamp 2x1x2 destrutível por tiro da torreta e mina (D-062); botão Dia/Noite removido (D-065), volta nas configurações da base
 tags: [roblox, sistema, luz, noite, lâmpada, base-invaders]
 ---
@@ -35,3 +35,7 @@ A lâmpada **some** ao ser atingida (sem versão quebrada); 1 tiro basta; sem so
 
 ## Pendências
 Ajustar a noite e a luz com o usuário; o que acontece com a escolha ao salvar a base (Fase 5); visão noturna (I-013); lâmpada quebrada visível; limite de lâmpadas por jogador (P-017); celular.
+
+## Teste da base à noite (D-186, 2026-12-15)
+
+Usuário disse: se o dono escolheu NOITE para o ataque, ao iniciar o Start Test a base fica de noite e, quando o teste acaba, volta a ficar de dia. Feito: BaseTestServer liga BaseTestNight (a partir do atributo MatchNight do dono) junto com BaseTestActive e desliga ao fim; o LocalScript TestNight faz a troca da iluminação com LightConfig.Night. Não aplicado ainda à partida de verdade (só ao teste). Testado no Play: noite e volta ao dia.

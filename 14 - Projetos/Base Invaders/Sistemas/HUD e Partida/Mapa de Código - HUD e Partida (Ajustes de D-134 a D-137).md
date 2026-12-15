@@ -3,7 +3,7 @@ tipo: sistema
 status: em-desenvolvimento
 verificacao: n/a
 criado: 2026-12-12
-atualizado: 2026-12-12
+atualizado: 2026-12-14
 resumo: Ajustes de tela, menu, janelas e botões feitos em D-134, D-136 e D-137 (continuação do Mapa de Código - HUD e Partida)
 tags: [roblox, sistema, base-invaders]
 ---
@@ -31,7 +31,7 @@ Continuação do [[Mapa de Código - HUD e Partida]].
 ## Partida completa, apagar blocos e save (D-139 e D-140, 2026-12-12; testado no Studio sozinho, 2 jogadores e celular ainda não)
 - `MatchQueueServer` (servidor): a partida inteira: papéis (`Role`), `MatchPlaying`, `MatchOver`, `MatchEndsAt`, laço do tempo e do diamante, mortes (`MatchDead`), `finish`, volta ao Lobby (TeleportAsync, `mode = lobby`) e limpeza (`cleanupMatch`: restaura a base do layout do início). Remoto novo `MatchRemotes/MatchEvent`: `Start`, `Carrying`, `Ended`.
 - `MatchClient` (LocalScript novo): timer e papel no topo, aviso do carregador, tela VICTORY/DEFEAT, espectador (NEXT) e câmera livre; esconde a hotbar e trava a primeira pessoa enquanto `MatchPlaying`.
-- `MatchConfig`: `MatchSeconds` por tamanho, `EndScreenSeconds`, `StartWeapon`, `SpawnRadius`, `Drop*` e os textos da partida.
+- `MatchConfig`: `MatchSeconds` por tamanho, `EndScreenSeconds`, `StartWeapon` (vazio desde a D-179: a partida começa de mãos vazias), `SpawnRadius`, `Drop*` e os textos da partida.
 - `BaseTestServer`: o prompt do diamante liga também com `MatchPlaying`. `WeaponServer`: evento `ServerStorage/EquipWeapon` e tiro bloqueado em `MatchOver`. `WeaponClient`: teclas 1 e 2 na partida e câmera sempre travada. `PromptClient`: defensor e morto não veem o prompt do diamante. `MatchSetupClient`: Start Match some na partida e o pop-up "BASE VALIDATED" fecha quando a fila roda. `BuildServer`: nada de remover/mover na partida.
 - `BuildAccess` (`ReplicatedStorage/Build`, novo): quem apaga o quê (D-139); usado pelo `BuildServer` e pelo `DeleteClient`.
 - `SaveServer.persist`: nunca cria slot; pausa com `MatchDirty`.

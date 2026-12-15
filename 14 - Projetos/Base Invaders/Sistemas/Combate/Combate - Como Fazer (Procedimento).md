@@ -31,6 +31,8 @@ Como mexer no combate sem quebrar nada. Scripts: [[14 - Projetos/Base Invaders/S
 |---|---|
 | `AimMode = "Circle"` ou `"Dot"` | **a mira (D-171):** "Circle" = círculo branco que atira sozinho em `AutoFireDelay` (0,3 s); "Dot" = bolinha roxa e clique (guardado: [[Combate - Modo Bolinha Roxa (Guardado)]]) |
 | `Aim.Circle` (`Radius`, `HipScale`, `Thickness`, `DotSize`, `Color`, `FollowRecoil`) | círculo: raio cheio 6% da altura da tela ao mirar; `HipScale = 0.4` = 60% menor na cintura (D-173); `FollowRecoil` = o círculo sobe com o recuo; `ShotDot` / `ShotDotColor` = ponto vermelho só visual que mostra onde a bala cai (D-174) |
+| `Aim.FreeAimScale` | limite da mira livre ao virar a câmera, em parte das margens `FreeAim` da arma; 0.45 = 55% menor (D-177; antes 0.65 na D-176), 1 = como antes |
+| `Aim.FreeAimLeftScale` | fator extra só na margem ESQUERDA da mira livre; 0.85 = 15% menos para a esquerda (D-178) |
 | `Aim.AlwaysCentered = true` | sem mira livre: o tiro sai sempre do meio da tela |
 | `Recoil.Enabled = false` | sem recuo (mira, arma e tremor da câmera) |
 | `FireMode = "Auto"` | atira sozinho quando o ponto para num inimigo (jeito do D-074; `AutoFireDelay`) |

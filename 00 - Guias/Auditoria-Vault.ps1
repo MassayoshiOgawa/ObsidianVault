@@ -112,6 +112,11 @@ foreach ($f in ($notas | Where-Object { $info[$_.FullName].Meta["tipo"] -eq "ide
         }
     }
     $linhas = @([regex]::Matches($c, '(?m)^\| (I-\d+) \|') | ForEach-Object { $_.Groups[1].Value })
+    # os resumos compactados (Resumo I-001 a I-060.md, do `vault compactar`) ficam na mesma pasta: contam como tabela-resumo
+    foreach ($irmao in (Get-ChildItem -LiteralPath $f.DirectoryName -Filter "Resumo I-*.md" -ErrorAction SilentlyContinue)) {
+        $ic = SemCodigo ([IO.File]::ReadAllText($irmao.FullName, $enc))
+        $linhas += @([regex]::Matches($ic, '(?m)^\| (I-\d+) \|') | ForEach-Object { $_.Groups[1].Value })
+    }
     $dup = $blocos | Group-Object | Where-Object { $_.Count -gt 1 }
     foreach ($d in $dup) { Achado ("{0}: ID duplicado {1}" -f (Rel $f), $d.Name) }
     foreach ($b in $blocos) { if ($linhas -notcontains $b) { Achado ("{0}: {1} nao esta na tabela-resumo" -f (Rel $f), $b) } }

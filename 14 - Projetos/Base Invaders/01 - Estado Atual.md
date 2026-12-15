@@ -3,7 +3,7 @@ tipo: estado
 status: ativo
 verificacao: parcial (Studio conferido em 2026-12-10: sistema de construção com scripts, testado no PC por mim)
 criado: 2026-12-10
-atualizado: 2026-12-14
+atualizado: 2026-12-15
 resumo: Onde o Base Invaders está agora: o que funciona, o que falta, problemas e últimas mudanças
 tags: [roblox, estado, continuidade, base-invaders]
 ---
@@ -72,11 +72,11 @@ Projeto novo, no começo: o conceito foi descrito (e mudou para **matchmaking** 
 ## Histórico
 | Data | O que mudou |
 |---|---|
+| 2026-12-15 | 2026-12-15: ideias fechadas pelo usuário (I-003, 004, 006, 010, 011, 019, 020, 021, 031, 033, 040, 048 feitas; I-024, 047, 059 descartadas); feitos D-186 a D-189: teste da base à noite e mina reposta (I-041), filtro do atacante por defensores no Lobby (I-042), botão ROTATE no celular (I-081), estado da porta no save com recarga do save no Start Test e na partida (I-091). Falta Ctrl+S e publicar os dois lugares, e testar com 2 jogadores e no celular. |
+| 2026-12-14 | Armas novas substituem as antigas: partida de mãos vazias, teclas 1/2, botões PISTOL e RIFLE do celular na construção (D-179); falta testar no celular e em partida real |
 | 2026-12-14 | 2026-12-14: combate novo (D-161 a D-174): mira em círculo que atira sozinho e acompanha a mira livre, 60% menor na cintura, ponto vermelho só visual, bolinha roxa guardada (AimMode), recarga da pistola com as duas mãos. Handoff nº 6 escrito. Falta publicar e testar com 2 jogadores e no celular. |
 | 2026-12-14 | 2026-12-14: mira em círculo que atira sozinho (D-171) no lugar da bolinha roxa (guardada, AimMode); recarga da pistola com a mão direita. Falta Ctrl+S, celular e 2 jogadores. |
 | 2026-12-14 | Combate em 1ª pessoa (D-161 a D-164, 2026-12-14): torso visível ao olhar para baixo, tecla Y liga/desliga o teste sem partida, mão esquerda do rifle embaixo do guarda-mão em 1ª e 3ª pessoa (medido por profundidade das peças no braço, parado, girando, ADS, tiro, andando e recarga; só roça o guarda-mão e o encaixe do pente), zoom volta ao sair do combate. Testado no Play (PC, sozinho); celular e 2 jogadores não. Mapa de Código - Combate e Procedimento criados. Place não salvo: o usuário dá Ctrl+S. |
 | 2026-12-13 | D-160: pulo desligado durante o teste de validação da base (testado no Play; falta conferir a devolução do pulo no fim e Ctrl+S) |
-| 2026-12-13 | D-159: giro no próprio centro; Mover/Girar/Esticar sobrepõem, enterram e passam até 3 studs da base (testado no Play pelos remotos; falta Ctrl+S) |
-| 2026-12-13 | D-157 e D-158: tool 3 lembra o modo; giro de 45 graus nos três eixos para todos os itens; esticar no eixo do bloco (testado no Play pelos remotos; falta Ctrl+S e celular) |
 
 Linhas mais antigas: [[14 - Projetos/Base Invaders/Histórico/Estado Atual - Histórico]]. Regra: aqui ficam só as 6 últimas.
