@@ -3,7 +3,7 @@ tipo: sistema
 status: implementado
 verificacao: parcial
 criado: 2026-12-12
-atualizado: 2026-12-15
+atualizado: 2026-12-16
 resumo: Salvar e carregar bases (Fase 5): 5 saves por jogador com nome e cor, autosave, DataStore, janela SAVES, portas fechadas e armas recarregadas ao carregar
 tags: [roblox, sistema, base-invaders]
 ---
@@ -45,5 +45,13 @@ tags: [roblox, sistema, base-invaders]
 ## Estado da porta e recarga do save (D-189, 2026-12-15)
 
 Usuário disse: o save guarda a porta trancada (lado) ou aberta (campo q do registro, só com withState). Start Test e Start Match recarregam o save ATIVO antes de começar (ServerStorage/ReloadActiveSave): o que foi mudado depois do último SAVE se perde; sem save ativo a base fica como está. A impressão digital da validação não usa o estado das portas; o restauro do fim do teste e da partida usa. Testado no Play: porta trancada e aberta voltam certo. Não testado o Start Test inteiro.
+
+## Histórico e lixeira (D-192)
+
+Abaixo dos 5 slots da aba SAVES há o título HISTORY AND TRASH e dois botões que abrem listas (fechadas ao entrar).
+- SAVE HISTORY: cada SAVE ou NEW SAVE guarda também uma cópia na chave `u<id>_h<n>`; 30 no máximo (SaveConfig.HistoryMax), o mais novo primeiro. REWIND (segundo clique confirma) carrega a base antiga no mundo sem mexer nos slots; bloqueado durante teste, fila e partida, e para membro de party.
+- TRASH: DEL copia o save para `u<id>_t<n>` antes de apagar (se a cópia falhar, nada é apagado); 30 no máximo (TrashMax). RESTORE devolve ao primeiro slot vazio (sem virar o save ativo) ou avisa que está cheio.
+- O meta guarda só as listas (`hist`, `trash`, `nextId`); a cópia de quem sai da lista é removida depois que o meta é gravado.
+- A mesma base salva duas vezes seguidas conta uma vez (HistorySkipSame). Ações novas no remoto SaveRequest: `HLoad` e `TRestore` (o segundo argumento é o id da entrada).
 
 Relacionados: [[14 - Projetos/Base Invaders/Sistemas/Construção/Construção - Regras e Dados]], [[14 - Projetos/Base Invaders/Sistemas/Construção/Sistema - Construção]]

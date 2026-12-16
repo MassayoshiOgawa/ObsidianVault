@@ -3,7 +3,7 @@ tipo: ideias
 status: ativo
 verificacao: n/a
 criado: 2026-12-10
-atualizado: 2026-12-15
+atualizado: 2026-12-16
 resumo: Tabela-resumo das ideias do Base Invaders (ID, título, status); o texto completo está em Detalhes
 tags: [roblox, ideias, base-invaders]
 ---
@@ -111,6 +111,8 @@ Ordenado por status (ideias, planejadas, em andamento, feitas, descartadas) e, d
 | I-024 | Cooldown de pulo durante a partida (jogadores que se enfrentam) | ❌ descartada | 2026-12-11 |  |
 | I-047 | Animações de saque das armas como no CS2 (pistola = Desert Eagle, rifle = AK-47) | ❌ descartada | 2026-12-11 |  |
 | I-059 | Convidar no celular: tocar no jogador abre o botão CONVIDAR | ❌ descartada | 2026-12-12 |  |
+| I-094 | Base dividida por barreira invisível no teste, com duas entradas e diamante no meio | 💡 ideia | 2026-12-16 |  |
+| I-095 | Recarga e pose vistas pelos outros iguais às do próprio jogador | 💡 ideia | 2026-12-16 |  |
 
 ## Detalhes
 O texto completo de cada ideia fica em `Ideias/Detalhes/` (**15 ideias por arquivo**). **Ao registrar:** (1) linha nova na tabela acima; (2) bloco `### I-xxx · título` no arquivo da faixa do ID (crie `Ideias I-031 a I-045` quando passar de I-030, e assim por diante). Hoje: [[14 - Projetos/Base Invaders/Ideias/Detalhes/Ideias I-001 a I-015]] · [[14 - Projetos/Base Invaders/Ideias/Detalhes/Ideias I-016 a I-030]] · [[14 - Projetos/Base Invaders/Ideias/Detalhes/Ideias I-031 a I-045]] · [[14 - Projetos/Base Invaders/Ideias/Detalhes/Ideias I-046 a I-060]] · [[14 - Projetos/Base Invaders/Ideias/Detalhes/Ideias I-061 a I-075]] · [[14 - Projetos/Base Invaders/Ideias/Detalhes/Ideias I-076 a I-090]] · [[14 - Projetos/Base Invaders/Ideias/Detalhes/Ideias I-091 a I-105]].

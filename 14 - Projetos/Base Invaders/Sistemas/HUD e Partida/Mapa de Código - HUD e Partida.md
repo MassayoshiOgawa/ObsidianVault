@@ -3,7 +3,7 @@ tipo: referência
 status: ativo
 verificacao: n/a
 criado: 2026-12-12
-atualizado: 2026-12-15
+atualizado: 2026-12-16
 resumo: Scripts da organização da tela (menu com abas, Start Match, configuração da partida) no place das ilhas
 tags: [roblox, referencia, base-invaders]
 ---
@@ -23,6 +23,7 @@ Parte de [[14 - Projetos/Base Invaders/Sistemas/Mapa de Código]]. Área: organi
 | `StarterPlayerScripts/MatchSetupClient` | LocalScript | Cliente | `MatchGui`: botão **START MATCH** (esquerda, meio, sempre visível desde D-123), janela **MATCH SETUP** (DAY/NIGHT, slider de duas alças 1 a 6, aviso de game pass, CANCEL, START TEST: salva e pede o teste ao servidor; contagem `BASE TEST 0:59` sob o pop-up; pop-ups BASE VALIDATED! e de base inválida; mostra "BASE VALIDATED" na janela; com a base validada o botão vira START MATCH; pop-up grande NOT NOW / START MATCH para o dono após validar, D-130) e pop-up no topo (dono: "X WANTS TO START THE MATCH" + OPEN; membro: respostas do servidor) | Sistema - Matchmaking (Pareamento) |
 | `StarterPlayer/StarterPlayerScripts/MatchClient` | LocalScript | Cliente | A partida na tela (D-140): timer e papel no topo, aviso do carregador do diamante, tela VICTORY/DEFEAT com a contagem (BACK TO THE LOBBY ou BACK TO YOUR BASE, D-151), espectador (NEXT), câmera livre, botão `LeaveToLobby` de quem morreu (D-142); esconde a hotbar e trava a primeira pessoa enquanto `MatchPlaying` | [[14 - Projetos/Base Invaders/Sistemas/HUD e Partida/Sistema - Partida (Papéis, Timer e Fim)]] |
 | `StarterPlayer/StarterPlayerScripts/TestNight` | LocalScript | Cliente | Teste da base à noite (D-186): enquanto BaseTestActive e BaseTestNight estão ligados troca a iluminação para LightConfig.Night e volta ao que era quando o teste acaba | [[14 - Projetos/Base Invaders/Sistemas/Itens e Combate/Sistema - Escuridão e Luz]] |
+| `ServerScriptService/WalkSpeedServer` | Script | Servidor | Velocidade de andar: 16 construindo, 11,2 no teste da base e na partida (valores no CombatConfig.Movement) | [[14 - Projetos/Base Invaders/Sistemas/Combate/Sistema - Combate em Primeira Pessoa]] |
 
 ## Remotos (`ReplicatedStorage/MatchRemotes`, criados pelo MatchSetupServer)
 | Remoto | Direção | Parâmetros | Para quê |
@@ -87,5 +88,14 @@ Movido para [[14 - Projetos/Base Invaders/Sistemas/HUD e Partida/Mapa de Código
 ## Trava na busca e fim da partida (D-149 a D-151)
 
 - `BaseTestServer` e `MatchSetupClient` (D-154): sem Diamante ou sem Main Spawn o START TEST manda `TestEvent` "Missing" com o item (antes era só um aviso de texto); o cliente fecha a janela, mostra o pop-up e chama `BuildState.setHighlight`.
+
+## Ajustes de 2026-12-16 (D-191, D-192)
+
+- `MatchSetupClient`: marcadores do slider deslizam (RenderStepped, segue o dedo, encaixa no degrau ao soltar); janela 20% maior (`HudConfig.SetupExtraScale`). `AttackClient` (Lobby): mesmo slider suave no filtro de defensores.
+- `Hud` (Combate): botão WEAPON some com tool da hotbar na mão. `CombatClient`/`CombatConfig`: `Camera.WalkBobScale` 0,25. Diamante: `TakePrompt` com linha de visão. `SaveServer`/`SaveGuiController`/`SaveConfig`: histórico e lixeira (D-192).
+
+## Espera dos atacantes e Cancel Test (D-196, D-197)
+
+- `MatchQueueServer`: fases waiting/joining/loading (loadedOf, checkLoading, startJoining, startLoading, releaseSlot, sendAway); `MatchSetupServer`: novo remoto `AttackerReady`; `MatchSetupClient`: faixa Joining/Loading e aviso de pronto no fim do script; `MatchConfig`: JoinWindowSeconds, LoadSeconds, textos; `BaseTestServer`: START TEST de novo pelo dono = cancelar o teste (CANCEL TEST, TEST CANCELLED).
 
 Relacionados: [[14 - Projetos/Base Invaders/Sistemas/Mapa de Código]]

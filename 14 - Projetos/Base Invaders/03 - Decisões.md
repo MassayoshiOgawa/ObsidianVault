@@ -3,7 +3,7 @@ tipo: decisões
 status: ativo
 verificacao: n/a
 criado: 2026-12-10
-atualizado: 2026-12-15
+atualizado: 2026-12-16
 resumo: Índice das decisões D-001 em diante do Base Invaders (título, data e onde está o texto completo)
 tags: [roblox, decisões, base-invaders]
 ---
@@ -26,5 +26,13 @@ tags: [roblox, decisões, base-invaders]
 | D-187 | 2026-12-15 | Atacante filtra a partida por defensores no Lobby (I-042) | [[14 - Projetos/Base Invaders/Decisões/Decisões D-181 a D-190\|D-181 a D-190]] |
 | D-188 | 2026-12-15 | Botão ROTATE no celular (I-081) | [[14 - Projetos/Base Invaders/Decisões/Decisões D-181 a D-190\|D-181 a D-190]] |
 | D-189 | 2026-12-15 | Estado da porta no save; Start Test e partida recarregam o save (I-091) | [[14 - Projetos/Base Invaders/Decisões/Decisões D-181 a D-190\|D-181 a D-190]] |
+| D-190 | 2026-12-16 | Respostas às perguntas abertas (2026-12-16) | [[14 - Projetos/Base Invaders/Decisões/Decisões D-181 a D-190\|D-181 a D-190]] |
+| D-191 | 2026-12-16 | Ajustes de combate e menu (2026-12-16) | [[14 - Projetos/Base Invaders/Decisões/Decisões D-191 a D-200\|D-191 a D-200]] |
+| D-192 | 2026-12-16 | Histórico e lixeira de saves, prompt do diamante, slider suave, Match Setup maior (2026-12-16) | [[14 - Projetos/Base Invaders/Decisões/Decisões D-191 a D-200\|D-191 a D-200]] |
+| D-193 | 2026-12-16 | Match Setup volta ao tamanho de antes; slider não trava com marcadores juntos (2026-12-16) | [[14 - Projetos/Base Invaders/Decisões/Decisões D-191 a D-200\|D-191 a D-200]] |
+| D-194 | 2026-12-16 | Match Setup no celular: 10% maior e 5% mais alto (2026-12-16) | [[14 - Projetos/Base Invaders/Decisões/Decisões D-191 a D-200\|D-191 a D-200]] |
+| D-195 | 2026-12-16 | Velocidade: 16 na construção, 11,2 no teste e na partida (2026-12-16) | [[14 - Projetos/Base Invaders/Decisões/Decisões D-191 a D-200\|D-191 a D-200]] |
+| D-196 | 2026-12-16 | Cancelar o teste da base (2026-12-16) | [[14 - Projetos/Base Invaders/Decisões/Decisões D-191 a D-200\|D-191 a D-200]] |
+| D-197 | 2026-12-16 | Espera dos atacantes: janela de 30 s e carregamento de 15 s (2026-12-16) | [[14 - Projetos/Base Invaders/Decisões/Decisões D-191 a D-200\|D-191 a D-200]] |
 
 Relacionados: [[14 - Projetos/Base Invaders/05 - Mapa do Projeto]], [[14 - Projetos/Base Invaders/Perguntas e Pendências]]

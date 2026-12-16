@@ -3,7 +3,7 @@ tipo: sistema
 status: em-desenvolvimento
 verificacao: n/a
 criado: 2026-12-12
-atualizado: 2026-12-15
+atualizado: 2026-12-16
 resumo: Pareamento de atacantes com bases na fila: Start Match, fila por tempo, mínimo e máximo de atacantes, contagem e viagem; o que o usuário disse, o desenho, o que falta decidir
 tags: [roblox, sistema, base-invaders]
 ---
@@ -67,5 +67,29 @@ Depois de BASE VALIDATED!, só o dono vê um pop-up grande no centro (BASE VALID
 ## Filtro do atacante por defensores (D-187, 2026-12-15)
 
 Usuário disse: o atacante também filtra, como o defensor filtra atacantes. De 1 a 6 defensores, com aviso a partir de 5. No Lobby, o botão ATTACK abre a janela de filtro (faixa MIN e MAX, padrão 1 a 4) e SEARCH envia a faixa ao AttackServer. A entrada da base na fila ganhou defenders (dono mais party), renovado pela base. Entrada sem o campo passa pelo filtro. Valores em QueueConfig. Falta testar com 2 servidores reais.
+
+## Espera dos atacantes: janela de 30 s e carregamento de 15 s (D-197, 2026-12-16)
+
+Objetivo: a partida nunca começa antes de os atacantes terem carregado. Roda no servidor da base (`ServerScriptService/MatchQueueServer`, Ilhas); o Lobby não mudou (`AttackServer` continua teleportando quem reservou vaga assim que a base ganha `goAt`).
+
+**Fases (campo `phase` da sessão):**
+1. Espera (`nil`): abaixo do mínimo. Quem já está no servidor fica esperando sem limite; outros podem reservar vaga e entrar (o `goAt` fica ligado depois de atingir o mínimo uma vez).
+2. Janela (`"joining"`, `MatchConfig.JoinWindowSeconds` = 30): começa quando as vagas reservadas (`claimed`) chegam ao mínimo. Mais atacantes podem chegar. Termina antes se o máximo encher. Se o total cair abaixo do mínimo, volta à espera e os 30 s recomeçam depois.
+3. Carregamento (`"loading"`, `LoadSeconds` = 15): fecha as vagas (`host.state = "playing"`) e grava a lista `expected` (quem reservou, vinda de `host.parties`). Mostra LOADING PLAYERS carregados/total para atacantes e defensores. Acaba na hora quando todos da lista carregaram; senão a partida começa quando o tempo acaba.
+4. Partida: quem estava na lista mas não chegou fica de fora; se chegar depois, `onAttacker` o manda de volta ao Lobby (`sendAway`). Depois de começar ninguém novo entra e a vaga não é reposta.
+
+**Carregou** = o cliente do atacante termina de carregar o jogo, o personagem existe, a base ao redor do spawn foi transmitida (`RequestStreamAroundAsync`) e a interface (`MatchSetupClient`) foi criada; então dispara o remoto `MatchRemotes/AttackerReady`. O servidor guarda isso em `readyFlag` (pode chegar antes de `onAttacker`).
+
+**Saídas:** quem sai antes da partida tem a vaga devolvida (`releaseSlot`: tira o id da party em `host.parties`, `claimed` diminui, sai de `expected`) e `checkLoading` reavalia. A partida não é cancelada. Se todos da lista saírem durante o carregamento, as vagas reabrem e volta à espera.
+
+**Mensagens para os clientes (`QueueState`):** `Searching`(claimed, min, max), `Joining`(claimed, max, fimEm), `Loading`(carregados, total, fimEm), `Playing`, `Idle`, `Waiting`. O cliente mostra `queuePrefix + segundos` na faixa do topo (`WAITING FOR ATTACKERS 2/4  25` ou `LOADING PLAYERS 3/5  9`).
+
+**Cancelar a busca (dono):** recusado com TOO LATE se há fase ativa, partida, ou vagas reservadas depois do `goAt`; senão cancela e manda os atacantes que já estavam no servidor de volta ao Lobby.
+
+**Chave de teste:** `TestStartNow` pula direto para o carregamento (`force`): espera os 15 s e começa, sem checar a lista.
+
+**Ajustes futuros prováveis:** tempos em `MatchConfig` (JoinWindowSeconds, LoadSeconds); texto da faixa em `MatchConfig.Texts` (JoiningText, LoadingText); critério de "carregou" no fim de `MatchSetupClient`; a regra "quem chega depois volta ao Lobby" em `onAttacker`. O antigo `CountdownSeconds` (15 s) ficou sem uso.
+
+**Testado no Play (1 jogador, atacante simulado, MemoryStore):** entrada em Joining com a reserva, máximo cheio indo direto para Loading, 1/2 carregados esperando o tempo acabar e começando, 1/1 começando na hora. **Não testado:** teleporte real entre lugares, 2 ou mais jogadores, saída durante a janela ou o carregamento, atacante atrasado voltando ao Lobby, celular.
 
 Relacionados: [[14 - Projetos/Base Invaders/Sistemas/Lobby/Sistema - Lobby (Tela Inicial)]] · [[14 - Projetos/Base Invaders/05 - Mapa do Projeto]]

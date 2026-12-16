@@ -3,7 +3,7 @@ tipo: ideias-detalhes
 status: ativo
 verificacao: n/a
 criado: 2026-12-14
-atualizado: 2026-12-15
+atualizado: 2026-12-16
 resumo: Texto completo das ideias I-091 a I-105 do Base Invaders (tabela de campos de cada uma)
 tags: [roblox, ideias, base-invaders]
 ---
@@ -52,3 +52,29 @@ Resumo de todas as ideias (ID, título, status): [[14 - Projetos/Base Invaders/I
 **Descrição:** Usuário pediu (2026-12-15) para anotar como ideia: deixar o estilo da interface do jogo como Frutiger Aero.
 
 **Notas:** 2026-12-15: Não dito: onde aplicar (tudo ou só partes), referências, relação com a ideia do estilo retrô (são estilos opostos, o usuário decide qual). Só anotar.
+
+### I-094 · Base dividida por barreira invisível no teste, com duas entradas e diamante no meio
+| Campo | Valor |
+|---|---|
+| Status | 💡 ideia |
+| Origem | usuário |
+| Registrada | 2026-12-16 |
+| Concluída | |
+| Relacionada a | I-050, P-007 |
+
+**Descrição:** Usuário disse (2026-12-16): quando houver modo ranqueado, ou em algum momento do jogo, a validação do teste vai precisar que a base seja dividida no meio por uma barreira invisível durante o teste, e a base terá que ter 2 entradas: o jogador entra pela frente, pega o diamante, e entra por trás e pega o diamante. O diamante fica no meio da base para poder ser pego pelos dois lados.
+
+**Notas:** 2026-12-16: Não dito: se vale só no ranqueado ou em toda partida, onde fica a barreira, quantas vezes pegar o diamante, se a barreira some depois do teste. Só anotar.
+
+### I-095 · Recarga e pose vistas pelos outros iguais às do próprio jogador
+| Campo | Valor |
+|---|---|
+| Status | 💡 ideia |
+| Origem | usuário |
+| Registrada | 2026-12-16 |
+| Concluída | |
+| Relacionada a | P-026, D-174 |
+
+**Descrição:** Usuário disse (2026-12-16): a animação que o jogador faz (principalmente a recarga) deve ser a mesma, ou aproximada, que os outros jogadores veem. Hoje só a mão esquerda baixa para os outros.
+
+**Notas:** 2026-12-16: Junto, o usuário notou que quem vê o jogador não enxerga a arma na mão dele (rifle ou pistola): a investigar com 2 jogadores.
