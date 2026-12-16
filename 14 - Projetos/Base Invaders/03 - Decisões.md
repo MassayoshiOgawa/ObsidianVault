@@ -34,5 +34,8 @@ tags: [roblox, decisões, base-invaders]
 | D-195 | 2026-12-16 | Velocidade: 16 na construção, 11,2 no teste e na partida (2026-12-16) | [[14 - Projetos/Base Invaders/Decisões/Decisões D-191 a D-200\|D-191 a D-200]] |
 | D-196 | 2026-12-16 | Cancelar o teste da base (2026-12-16) | [[14 - Projetos/Base Invaders/Decisões/Decisões D-191 a D-200\|D-191 a D-200]] |
 | D-197 | 2026-12-16 | Espera dos atacantes: janela de 30 s e carregamento de 15 s (2026-12-16) | [[14 - Projetos/Base Invaders/Decisões/Decisões D-191 a D-200\|D-191 a D-200]] |
+| D-198 | 2026-12-16 | Bases não salvas: terceira lista no menu SAVES (2026-12-16) | [[14 - Projetos/Base Invaders/Decisões/Decisões D-191 a D-200\|D-191 a D-200]] |
+| D-199 | 2026-12-16 | Botões MENU e START MATCH trocam de lado | [[14 - Projetos/Base Invaders/Decisões/Decisões D-191 a D-200\|D-191 a D-200]] |
+| D-200 | 2026-12-16 | Sistema de economia: moedas por partida (base para a loja) | [[14 - Projetos/Base Invaders/Decisões/Decisões D-191 a D-200\|D-191 a D-200]] |
 
 Relacionados: [[14 - Projetos/Base Invaders/05 - Mapa do Projeto]], [[14 - Projetos/Base Invaders/Perguntas e Pendências]]

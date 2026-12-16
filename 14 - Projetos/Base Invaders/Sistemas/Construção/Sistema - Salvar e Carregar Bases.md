@@ -54,4 +54,8 @@ Abaixo dos 5 slots da aba SAVES há o título HISTORY AND TRASH e dois botões q
 - O meta guarda só as listas (`hist`, `trash`, `nextId`); a cópia de quem sai da lista é removida depois que o meta é gravado.
 - A mesma base salva duas vezes seguidas conta uma vez (HistorySkipSame). Ações novas no remoto SaveRequest: `HLoad` e `TRestore` (o segundo argumento é o id da entrada).
 
+## Bases não salvas (D-198)
+
+Terceira lista da aba SAVES, sob HISTORY AND TRASH: UNSAVED BASES (até 30, `SaveConfig.LostMax`). Ao sair do jogo, `SaveServer.recordLost` guarda a base da tela se ela difere da última salva ou carregada (`s.baseline`) e não está vazia; chave `u<id>_u<n>`, lista `meta.lost`. REWIND (ação `ULoad`) a põe no mundo sem mexer nos slots; SAVE a guarda. Não vale para membro de party nem durante partida (`MatchDirty`).
+
 Relacionados: [[14 - Projetos/Base Invaders/Sistemas/Construção/Construção - Regras e Dados]], [[14 - Projetos/Base Invaders/Sistemas/Construção/Sistema - Construção]]

@@ -3,7 +3,7 @@ tipo: índice
 status: ativo
 verificacao: n/a
 criado: 2026-12-10
-atualizado: 2026-12-14
+atualizado: 2026-12-16
 resumo: Lista dos sistemas do Base Invaders, seus status e dependências
 tags: [roblox, sistemas, índice, base-invaders]
 ---
@@ -47,6 +47,7 @@ Cada área tem as notas dos seus sistemas, as partes e o seu Mapa de Código. Es
 | [[14 - Projetos/Base Invaders/Sistemas/HUD e Partida/Mapa de Código - HUD e Partida\|Mapa de Código - HUD e Partida]] | ativo (2026-12-12) |  | Scripts da organização da tela (menu com abas, Start Match, configuração da partida) no place das ilhas |
 | [[14 - Projetos/Base Invaders/Sistemas/HUD e Partida/Mapa de Código - HUD e Partida (Ajustes de D-134 a D-137)\|Mapa de Código - HUD e Partida (Ajustes de D-134 a D-137)]] | em-desenvolvimento (2026-12-12) |  | Ajustes de tela, menu, janelas e botões feitos em D-134, D-136 e D-137 (continuação do Mapa de Código - HUD e Partida) |
 | [[14 - Projetos/Base Invaders/Sistemas/HUD e Partida/Sistema - Partida (Papéis, Timer e Fim)\|Partida (Papéis, Timer e Fim)]] | em-desenvolvimento (2026-12-12) |  | A partida de ataque: papéis, timer, diamante (pegar, carregar, soltar), mortes, espectador, vitória e derrota e volta ao Lobby (Fase 7B) |
+| [[14 - Projetos/Base Invaders/Sistemas/HUD e Partida/Sistema - Economia (Moedas)\|Economia (Moedas)]] | em-desenvolvimento (2026-12-16) |  | Moedas dos jogadores: recompensa por partida, armazenamento e exibição (D-200) |
 
 ## Planejado (ainda não implementado; vindo das ideias)
 Os sistemas abaixo saem das ideias do usuário; nenhum foi pedido ainda. Criar a nota de sistema só quando for implementar ([[00 - Guias/04 - Como Adicionar um Sistema]]).

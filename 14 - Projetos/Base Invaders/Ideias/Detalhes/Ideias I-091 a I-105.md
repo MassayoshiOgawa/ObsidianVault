@@ -78,3 +78,42 @@ Resumo de todas as ideias (ID, título, status): [[14 - Projetos/Base Invaders/I
 **Descrição:** Usuário disse (2026-12-16): a animação que o jogador faz (principalmente a recarga) deve ser a mesma, ou aproximada, que os outros jogadores veem. Hoje só a mão esquerda baixa para os outros.
 
 **Notas:** 2026-12-16: Junto, o usuário notou que quem vê o jogador não enxerga a arma na mão dele (rifle ou pistola): a investigar com 2 jogadores.
+
+### I-096 · Lojas que vendem blocos ou utilidades
+| Campo | Valor |
+|---|---|
+| Status | 💡 ideia |
+| Origem | usuário |
+| Registrada | 2026-12-16 |
+| Concluída | |
+| Relacionada a | I-096 |
+
+**Descrição:** Pedido do usuário (2026-12-16): lojas no jogo que vendem blocos de construção ou utilidades. Vem depois do sistema de economia (moedas), que prepara o terreno para a loja.
+
+**Notas:** 2026-12-16: Não dito: onde ficam as lojas, o que vende cada uma, preços, se é no lobby ou no jogo principal.
+
+### I-097 · Câmeras de vigilância com mesa de monitores
+| Campo | Valor |
+|---|---|
+| Status | 💡 ideia |
+| Origem | usuário |
+| Registrada | 2026-12-16 |
+| Concluída | |
+| Relacionada a |  |
+
+**Descrição:** Pedido do usuário (2026-12-16): posicionar câmeras na base e uma mesa com monitores; ao acessar a mesa o jogador vê as câmeras e troca entre elas com setinhas laterais (UI).
+
+**Notas:** 2026-12-16: Não dito: quem usa (defensor, atacante, ambos), quantas câmeras, se o jogador fica parado ao usar, custo, se entra na validação da base e no salvamento.
+
+### I-098 · Amigos do Roblox não caem um contra o outro no matchmaking
+| Campo | Valor |
+|---|---|
+| Status | 💡 ideia |
+| Origem | usuário |
+| Registrada | 2026-12-16 |
+| Concluída | |
+| Relacionada a |  |
+
+**Descrição:** Pedido do usuário (2026-12-16): no matchmaking, jogadores que são amigos no Roblox não podem ser sorteados um contra o outro (por exemplo, o atacante não cai na base de um amigo).
+
+**Notas:** 2026-12-16: Não dito: se vale também para amigos de amigos, o que acontece se só houver a base de um amigo na fila, se a regra vale para party e para defensores convidados.
