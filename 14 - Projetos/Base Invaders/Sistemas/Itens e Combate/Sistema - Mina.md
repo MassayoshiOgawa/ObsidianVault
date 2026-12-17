@@ -3,7 +3,7 @@ tipo: sistema
 status: implementado
 verificacao: parcial (testado por mim no Play, PC, com o jogador e medições; visual, som, celular e o usuário ainda não)
 criado: 2026-12-11
-atualizado: 2026-12-11
+atualizado: 2026-12-17
 resumo: Mina (Landmine): explode ao pisar, raio 18, dano 50 linear, raycast, quebra vidro, defensores levam 25% (D-059)
 tags: [roblox, sistema, mina, explosão, base-invaders]
 ---
@@ -37,3 +37,15 @@ O usuário aprovou a explosão simples por ora (2026-12-11); o VFX melhor com nu
 
 ## Pendências
 Visual e som da explosão, atraso ao pisar (se o usuário quiser), mina visível ou escondida para o atacante, limite por jogador (P-017), teste no celular, times (I-031), o que acontece com a mina fora da invasão (Fase 4).
+
+## Tiro, desativar e vida (D-205, D-206)
+
+**Pedido do usuário (2026-12-17) e feito:**
+- Mina: um tiro a faz explodir; qualquer jogador (inclusive defensor) pode atirar nela. Para começar a atirar o ponto central da mira tem de ficar na mina por 3 s: círculo e ponto fecham e vão suavemente de branco a vermelho (`Hud:setLock`); ao tirar, volta a branco em 0,5 s. Desativada: ao ser destruída a tiro não explode nem fere, só some.
+- Prompt de ligar/desligar (tecla E): para todos os jogadores, cooldown de 1 s, sem ver através de parede (RequiresLineOfSight; o prompt fica num `Attachment` `PromptPoint` 0,9 stud acima da placa para o corpo da mina não escondê-lo). Atributo `Disabled` na mina; o `StatusLED` fica cinza. Mina desativada não explode ao pisar. Só vale com `TrapsLive`.
+- Torreta: 5 tiros (rifle ou pistola igual), sem os 3 s: o círculo a puxa como a um inimigo (ponto de mira = peça `Hub`). Só atacantes. Efeitos: faíscas por tiro, fumaça a partir do 3º, explosão visual ao cair. Sem barra de vida.
+- Bloco quebrável: mesma mira de 3 s; a cada 2 tiros muda o estágio (rachaduras `Cracks` geradas no bloco, atributo `CrackStage`), no 8º tiro quebra com entulho. Só atacantes. O `BreakableBlock` de areia já tinha a cor do conjunto Adobe escolhido; os estágios são rachaduras por cima.
+- No teste da base (`BaseTestActive`) o que for destruído volta depois de 4 s; na partida fica destruído.
+- Valores em `ReplicatedStorage/Combat/Lib/ShotTargets` (Config). Servidor: `CombatServer.onFire` chama `ShotTargetsServer.hit` quando a bala não acerta corpo.
+**Testado no Play:** trava 3 s com cor branco→vermelho→branco; mina explode (dano) e mina desativada some sem dano; prompt E liga/desliga; torreta destruída em 5 tiros automáticos; bloco com estágios 1, 2, 3 nos tiros 2, 4, 6 e quebra no 8º; defensor não atira em torreta nem bloco; console sem erros.
+**Limite conhecido:** o servidor não confere os 3 s de mira (só o cliente); alcance e ângulo são conferidos.

@@ -3,7 +3,7 @@ tipo: roadmap
 status: ativo
 verificacao: n/a
 criado: 2026-12-10
-atualizado: 2026-12-12
+atualizado: 2026-12-17
 resumo: Roteiro linear das fases 0 a 11 até o lançamento, com o próximo passo
 tags: [roblox, roadmap, base-invaders]
 ---
@@ -15,8 +15,8 @@ tags: [roblox, roadmap, base-invaders]
 | Item | Valor |
 |---|---|
 | **Fase atual** | **Fase 5B · Teste de validação da base** (subiu de prioridade e vem antes do pareamento, D-115; Fases 0, 1, 3 e 5 concluídas; a Fase 4 espera a partida completa, D-077) |
-| **Próximo passo** | Publicar os dois lugares e testar a partida com 2 jogadores reais (tiros entre times, diamante largado, espectador, volta ao Lobby); depois recompensas e vitória do Lobby (Fase 7B) |
-| Atualizado em | 2026-12-12 |
+| **Próximo passo** | Atualização de sons (pedido de 2026-12-17); quando o usuário perguntar o próximo passo, lembrar também do sistema de personalização de botões no celular (I-101, arrastar e dimensionar) e dos pendentes do checklist de 2026-12-17 |
+| Atualizado em | 2026-12-17 |
 
 ## Como usar e atualizar
 1. **Ao terminar qualquer passo:** marque `[x]`, escreva a data entre parênteses e atualize a tabela "Onde estamos" e o [[14 - Projetos/Base Invaders/01 - Estado Atual]] ([[00 - Guias/05 - Como Atualizar a Documentação]]).
@@ -138,6 +138,7 @@ Pasta de apoio: [[09 - Economia e Monetização/_Índice]].
 - [ ] Revisão anti-exploit de todos os RemoteEvents
 - [ ] Teste final em PC e celular, controle e interface
 - [ ] Tutorial curto para o jogador novo
+- [ ] Atualização de sons: pôr som nas coisas (tiros, portas, minas, torretas, UI, passos, vitória e derrota) — próximo passo do roadmap, pedido pelo usuário em 2026-12-17
 
 ---
 

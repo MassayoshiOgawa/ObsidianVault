@@ -3,7 +3,7 @@ tipo: referência
 status: ativo
 verificacao: lido diretamente do Studio em 2026-12-11 (lista de scripts, pastas, tags e remotos conferida por código)
 criado: 2026-12-11
-atualizado: 2026-12-15
+atualizado: 2026-12-17
 resumo: Mapa de código, área Itens e Combate: porta, mina, arame farpado, torreta, lâmpada, estilo do prompt e armas (caminho, tipo, onde roda, o que faz, nota)
 tags: [roblox, arquitetura, mapa-de-código, consulta, base-invaders]
 ---
@@ -37,6 +37,8 @@ Parte de [[14 - Projetos/Base Invaders/Sistemas/Mapa de Código]] (dividido por 
 | `ReplicatedStorage/Prompt/PromptConfig` | ModuleScript | Cliente | **Só valores** do estilo (cor, tamanhos, tempos); ao lado, `PromptTemplate` (peça com prompt pronto para clonar) | idem |
 | `ServerStorage/PromptStyleCandidates/PromptStyles_13Candidates` | LocalScript (desligado) | — | Arquivo dos 13 candidatos de estilo | idem |
 | `ServerStorage/PromptStyleCandidates/PromptHoldCandidates_Archive` | LocalScript (desligado) | — | Arquivo das 15 animações de hold candidatas (D-137); o usuário escolheu a nº 14, CHARGE GLOW, que está no `PromptClient` (D-138). Antes era `StarterPlayerScripts/PromptHoldCandidates` | [[14 - Projetos/Base Invaders/Sistemas/Construção/Vitrine - Animações de Hold do Prompt]] |
+| `ReplicatedStorage/Combat/Lib/ShotTargets` | ModuleScript | Ambos | Estruturas hostis que levam tiro (D-205): valores (3 s de mira, 1 tiro mina, 5 torreta, 2 tiros por estágio e 3 estágios do bloco), itemOf (mina, torreta, bloco), isDefender e canShoot | [[14 - Projetos/Base Invaders/Sistemas/Itens e Combate/Sistema - Mina]] |
+| `ServerScriptService/ShotTargetsServer` | ModuleScript | Servidor | Dano às estruturas: mina explode (ou só some se desativada), torreta 5 tiros, bloco quebrável com rachaduras por estágio e quebra; no teste da base volta após 4 s. Chamado pelo CombatServer | [[14 - Projetos/Base Invaders/Sistemas/Itens e Combate/Sistema - Mina]] |
 
 - **Armadilhas inertes (D-129):** `MineServer`, `WireServer` e `TurretServer` só agem quando `ReplicatedStorage:GetAttribute("TrapsLive")` é verdadeiro (teste da base e partida). Na construção a torreta só gira, a mina não explode e o arame não dá dano (a lentidão do arame continua). Durante o teste `MineBlast.isDefender` devolve falso para todos (`BaseTestActive`).
 

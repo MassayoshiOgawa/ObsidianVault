@@ -3,7 +3,7 @@ tipo: ideias-detalhes
 status: ativo
 verificacao: n/a
 criado: 2026-12-14
-atualizado: 2026-12-16
+atualizado: 2026-12-17
 resumo: Texto completo das ideias I-091 a I-105 do Base Invaders (tabela de campos de cada uma)
 tags: [roblox, ideias, base-invaders]
 ---
@@ -117,3 +117,68 @@ Resumo de todas as ideias (ID, título, status): [[14 - Projetos/Base Invaders/I
 **Descrição:** Pedido do usuário (2026-12-16): no matchmaking, jogadores que são amigos no Roblox não podem ser sorteados um contra o outro (por exemplo, o atacante não cai na base de um amigo).
 
 **Notas:** 2026-12-16: Não dito: se vale também para amigos de amigos, o que acontece se só houver a base de um amigo na fila, se a regra vale para party e para defensores convidados.
+
+### I-099 · Torretas e minas com vida, destruídas a tiro
+| Campo | Valor |
+|---|---|
+| Status | ✅ feita (D-205, D-206) |
+| Origem | usuário |
+| Registrada | 2026-12-17 |
+| Concluída | 2026-12-17 |
+| Relacionada a | I-034, I-035, I-032 |
+
+**Descrição:** O usuário quer que se possa atirar nos blocos de construção (executáveis/destrutíveis), e que torretas e minas passem a ter vida: cada tiro da arma tira vida até serem destruídas.
+
+**Notas:** 2026-12-17: Não dito: quanto de vida cada um, dano por arma, se atacante e defensor podem atirar, efeito ao destruir, se a mina explode ao ser destruída, se há reparo.
+
+### I-100 · Passiva que permite desativar landmines
+| Campo | Valor |
+|---|---|
+| Status | 💡 ideia |
+| Origem | usuário |
+| Registrada | 2026-12-17 |
+| Concluída | |
+| Relacionada a | I-099 |
+
+**Descrição:** Futuramente, só quem tiver uma passiva poderá desativar landmines pelo prompt. Por enquanto todos os jogadores podem (D-205).
+
+**Notas:** 2026-12-17: Não dito: qual passiva, custo, como se obtém.
+
+### I-101 · Personalização de botões no celular e teclas no PC (aba nos Settings)
+| Campo | Valor |
+|---|---|
+| Status | 📌 planejada |
+| Origem | usuário |
+| Registrada | 2026-12-17 |
+| Concluída | |
+| Relacionada a |  |
+
+**Descrição:** Pedido do usuário (2026-12-17), a fazer como próximo passo. No Settings, uma aba que muda conforme a plataforma: no PC só define teclas (keybinds); no celular o jogador arrasta os botões da tela para onde quiser e dimensiona. Dois formatos de botão: circular (só aumenta e diminui, mantendo proporção, mais a posição) e retangular (dimensiona na horizontal e na vertical, mais a posição). Clicar no botão mostra quadradinhos nos cantos para escalar; segurar no meio arrasta. Categorias: Construção (botões que aparecem ao construir, como rotate) e Combate (botões da arma etc.). Botão Redefinir para o padrão.
+
+**Notas:** 2026-12-17: Não dito: onde salvar a configuração (DataStore por jogador, sugerido); limite de tamanho mínimo e máximo; se a categoria Combate inclui pulo e movimento.
+
+### I-102 · Game Pass: imagem nos botões (celular)
+| Campo | Valor |
+|---|---|
+| Status | 💡 ideia |
+| Origem | usuário |
+| Registrada | 2026-12-17 |
+| Concluída | |
+| Relacionada a | I-101 |
+
+**Descrição:** Pedido do usuário (2026-12-17): um Game Pass que deixa o jogador pôr uma imagem nos botões do celular (por exemplo imagem de pulo no botão de pulo, de pistola no botão da pistola), escolhida pelo ID do elemento (asset id). Depende da personalização de botões.
+
+**Notas:** 2026-12-17: Não dito: preço; moderação das imagens (usar só ids aprovados pelo Roblox).
+
+### I-103 · Recompensa para criadores de conteúdo
+| Campo | Valor |
+|---|---|
+| Status | 💡 ideia |
+| Origem | usuário |
+| Registrada | 2026-12-17 |
+| Concluída | |
+| Relacionada a |  |
+
+**Descrição:** Pedido do usuário (2026-12-17): dar alguma recompensa aos criadores de conteúdo que fazem vídeos sobre o jogo.
+
+**Notas:** 2026-12-17: Não dito: tipo de recompensa (item, moeda, título), como identificar o criador, requisitos.

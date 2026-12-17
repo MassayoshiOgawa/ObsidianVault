@@ -3,7 +3,7 @@ tipo: referência
 status: ativo
 verificacao: lido diretamente do Studio em 2026-12-11 (lista de scripts, pastas, tags e remotos conferida por código)
 criado: 2026-12-11
-atualizado: 2026-12-15
+atualizado: 2026-12-17
 resumo: Mapa de código, área Construção: BuildServer, módulos `Build*`, ferramentas (Build, Delete, Stretch, Move), interface e a Vitrine (caminho, tipo, onde roda, o que faz, nota)
 tags: [roblox, arquitetura, mapa-de-código, consulta, base-invaders]
 ---
@@ -39,6 +39,10 @@ Parte de [[14 - Projetos/Base Invaders/Sistemas/Mapa de Código]] (dividido por 
 | `StarterGui/SaveGui/SaveGuiController` | LocalScript | Cliente | Aba SAVES do menu (D-121; antes um botão no topo) com os 5 saves (nome, cor, LOAD, SAVE, EDIT, DEL com confirmação) | [[14 - Projetos/Base Invaders/Sistemas/Construção/Sistema - Salvar e Carregar Bases]] |
 | `ServerStorage/OldBuildGui_Backup` (com `BuildGuiController_Old`, desligado) | Folder | (guardado) | A interface antiga (Panel, Toast, modelos de botão) e o script antigo desligado | idem |
 | `Workspace/VitrineCandidatos` | Folder | (só visual) | 75 modelos candidatos numerados de 1 a 15 por item, sem scripts nem tags | [[14 - Projetos/Base Invaders/Sistemas/Construção/Vitrine - Modelos Candidatos]] |
+| `StarterGui/BuildGui` | ScreenGui | Cliente | Elementos da UI de construção: painel, barra de ferramentas, aviso, ROTATE e moldes (D-204) | [[14 - Projetos/Base Invaders/Sistemas/HUD e Partida/Sistema - Migração da UI para Elementos]] |
+| `ServerScriptService/SecurityDoorServer` | Script | Servidor | Porta de segurança deslizante: só em partida, quando um defensor passa para o outro lado e se afasta 7 studs, o Slider desliza (1,1 s, Quad) e fica fechado até o fim; reabre ao acabar (D-208). | [[14 - Projetos/Base Invaders/Sistemas/Construção/Sistema - Porta de Segurança Deslizante]] |
+| `ReplicatedStorage/Build/SecurityDoorConfig` | ModuleScript | Ambos | Números da porta de segurança: curso 3,76, 1,1 s, zona do vão, distância de afastar 7, raio de rastreio, luzes. | [[14 - Projetos/Base Invaders/Sistemas/Construção/Sistema - Porta de Segurança Deslizante]] |
+| `ServerScriptService/TrapdoorServer` | Script | Servidor | Alçapão funcional (tag Trapdoor): E abre e fecha a tampa 90 graus em volta da dobradiça fixa (Pivot * hingeLocal), recusa fechar com alguém em cima (D-209). | [[14 - Projetos/Base Invaders/Sistemas/Construção/Sistema - Alçapão]] |
 
 - **Travas (D-128, corrigido em D-149):** `BuildServer` ignora colocar, apagar, esticar, mover e girar enquanto o jogador tem o atributo `BuildLocked` (teste da base, busca, contagem, partida) ou `MatchPlaying` está ligado; o `BuildHistory` (desfazer, refazer, REMOVE ALL) e o `SaveServer` (LOAD e NEW, mensagem `SaveConfig.Messages.Locked`) também. Até D-149 eles liam o nome antigo `InBaseTest`, que nada ligava. `BuildGuiController`: `buildLocked()` esconde a hotbar (`ToolBar`), ignora as teclas 1 a 9 e guarda a ferramenta de construção (`applyLock`, ouve `BuildLocked` e `MatchPlaying`).
 
@@ -60,3 +64,9 @@ Parte de [[14 - Projetos/Base Invaders/Sistemas/Mapa de Código]] (dividido por 
 ## Mudanças desta sessão (D-156 a D-158)
 
 Movido para [[14 - Projetos/Base Invaders/Sistemas/Construção/Mapa de Código - Construção (Ajustes de D-156 a D-158)]] em 2026-12-14.
+
+## Mudanças de 2026-12-17 (D-208, D-209, D-212)
+
+- `BuildConfig`: itens `SecurityDoor` (8x8x2) e `Trapdoor` (4x1x4), com limites por base; ver [[Sistema - Porta de Segurança Deslizante]] e [[Sistema - Alçapão]].
+- `BuildClient`: modo do celular Legacy/Default (opção `MobileBuild`) e botão `BuildGui/ConfirmButton` (acende com bloco esperando); `BuildGuiController` põe o CONFIRM à esquerda do ROTATE. Ver [[Sistema - Opções do Jogador]].
+- Moldes novos em `ReplicatedStorage/Build/Templates`: `SecurityDoor` e `Trapdoor`. Mostruário `Workspace/VitrineNovas` (porta de segurança aberta e fechada).

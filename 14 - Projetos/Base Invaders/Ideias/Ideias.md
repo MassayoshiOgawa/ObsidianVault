@@ -3,7 +3,7 @@ tipo: ideias
 status: ativo
 verificacao: n/a
 criado: 2026-12-10
-atualizado: 2026-12-16
+atualizado: 2026-12-17
 resumo: Tabela-resumo das ideias do Base Invaders (ID, título, status); o texto completo está em Detalhes
 tags: [roblox, ideias, base-invaders]
 ---
@@ -27,9 +27,9 @@ Ordenado por status (ideias, planejadas, em andamento, feitas, descartadas) e, d
 | I-065 | Multiplicador de recompensa para o time menor                                                      | 💡 ideia                                                                                                                          | 2026-12-12 |            |
 | I-066 | Expandir a base com moedas, lado a lado, de 4 em 4 studs                                           | 💡 ideia                                                                                                                          | 2026-12-12 |            |
 | I-067 | Aumentar o limite de altura (eixo Y) com moedas                                                    | 💡 ideia                                                                                                                          | 2026-12-12 |            |
-| I-069 | Porta de fuga: fecha uma vez e não abre mais                                                       | 💡 ideia                                                                                                                          | 2026-12-12 |            |
+| I-069 | Porta de fuga: fecha uma vez e não abre mais | 🎨 10 conceitos na Vitrine (EscapeDoors) | 2026-12-12 |  |
 | I-070 | Dano de queda                                                                                      | 💡 ideia                                                                                                                          | 2026-12-12 |            |
-| I-071 | Alçapão (trapdoor) e variações                                                                     | 💡 ideia                                                                                                                          | 2026-12-12 |            |
+| I-071 | Alçapão (trapdoor) e variações | 🎨 10 conceitos na Vitrine (Trapdoors) | 2026-12-12 |  |
 | I-073 | Cargos na party (co-líder, perito etc.)                                                            | 💡 ideia                                                                                                                          | 2026-12-12 |            |
 | I-074 | Defensor fora da base causa metade do dano                                                         | 💡 ideia                                                                                                                          | 2026-12-12 |            |
 | I-075 | Atacantes começam dentro do baú de uma van                                                         | 💡 ideia                                                                                                                          | 2026-12-12 |            |
@@ -58,6 +58,11 @@ Ordenado por status (ideias, planejadas, em andamento, feitas, descartadas) e, d
 | I-096 | Lojas que vendem blocos ou utilidades | 💡 ideia | 2026-12-16 |  |
 | I-097 | Câmeras de vigilância com mesa de monitores | 💡 ideia | 2026-12-16 |  |
 | I-098 | Amigos do Roblox não caem um contra o outro no matchmaking | 💡 ideia | 2026-12-16 |  |
+| I-099 | Torretas e minas com vida, destruídas a tiro | ✅ feita (D-205, D-206) | 2026-12-17 | 2026-12-17 |
+| I-100 | Passiva que permite desativar landmines | 💡 ideia | 2026-12-17 |  |
+| I-101 | Personalização de botões no celular e teclas no PC (aba nos Settings) | 📌 planejada | 2026-12-17 |  |
+| I-102 | Game Pass: imagem nos botões (celular) | 💡 ideia | 2026-12-17 |  |
+| I-103 | Recompensa para criadores de conteúdo | 💡 ideia | 2026-12-17 |  |
 
 ## Detalhes
 O texto completo de cada ideia fica em `Ideias/Detalhes/` (**15 ideias por arquivo**). **Ao registrar:** (1) linha nova na tabela acima; (2) bloco `### I-xxx · título` no arquivo da faixa do ID (crie `Ideias I-031 a I-045` quando passar de I-030, e assim por diante). Hoje: [[14 - Projetos/Base Invaders/Ideias/Detalhes/Ideias I-001 a I-015]] · [[14 - Projetos/Base Invaders/Ideias/Detalhes/Ideias I-016 a I-030]] · [[14 - Projetos/Base Invaders/Ideias/Detalhes/Ideias I-031 a I-045]] · [[14 - Projetos/Base Invaders/Ideias/Detalhes/Ideias I-046 a I-060]] · [[14 - Projetos/Base Invaders/Ideias/Detalhes/Ideias I-061 a I-075]] · [[14 - Projetos/Base Invaders/Ideias/Detalhes/Ideias I-076 a I-090]] · [[14 - Projetos/Base Invaders/Ideias/Detalhes/Ideias I-091 a I-105]].

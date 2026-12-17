@@ -3,7 +3,7 @@ tipo: decisões
 status: ativo
 verificacao: n/a
 criado: 2026-12-10
-atualizado: 2026-12-16
+atualizado: 2026-12-17
 resumo: Índice das decisões D-001 em diante do Base Invaders (título, data e onde está o texto completo)
 tags: [roblox, decisões, base-invaders]
 ---
@@ -37,5 +37,17 @@ tags: [roblox, decisões, base-invaders]
 | D-198 | 2026-12-16 | Bases não salvas: terceira lista no menu SAVES (2026-12-16) | [[14 - Projetos/Base Invaders/Decisões/Decisões D-191 a D-200\|D-191 a D-200]] |
 | D-199 | 2026-12-16 | Botões MENU e START MATCH trocam de lado | [[14 - Projetos/Base Invaders/Decisões/Decisões D-191 a D-200\|D-191 a D-200]] |
 | D-200 | 2026-12-16 | Sistema de economia: moedas por partida (base para a loja) | [[14 - Projetos/Base Invaders/Decisões/Decisões D-191 a D-200\|D-191 a D-200]] |
+| D-201 | 2026-12-16 | Loja no estilo da referência e saldo no canto inferior direito | [[14 - Projetos/Base Invaders/Decisões/Decisões D-201 a D-210\|D-201 a D-210]] |
+| D-202 | 2026-12-16 | Menu maior em Scale com UIAspectRatioConstraint; loja com detalhes fixos e 4 por linha | [[14 - Projetos/Base Invaders/Decisões/Decisões D-201 a D-210\|D-201 a D-210]] |
+| D-203 | 2026-12-17 | Saldo de moedas usa o quadro de referência do usuário (tamanho em Scale) | [[14 - Projetos/Base Invaders/Decisões/Decisões D-201 a D-210\|D-201 a D-210]] |
+| D-204 | 2026-12-17 | Regra: toda a UI é feita com elementos do Roblox, nunca gerada por código | [[14 - Projetos/Base Invaders/Decisões/Decisões D-201 a D-210\|D-201 a D-210]] |
+| D-205 | 2026-12-17 | Tiro em torretas, minas e blocos quebráveis (regras do usuário) | [[14 - Projetos/Base Invaders/Decisões/Decisões D-201 a D-210\|D-201 a D-210]] |
+| D-206 | 2026-12-17 | Respostas finais sobre tiro em torretas, minas e blocos | [[14 - Projetos/Base Invaders/Decisões/Decisões D-201 a D-210\|D-201 a D-210]] |
+| D-207 | 2026-12-17 | Pacote de 2026-12-17: fim de partida, teste de base, dano, mira e câmera | [[14 - Projetos/Base Invaders/Decisões/Decisões D-201 a D-210\|D-201 a D-210]] |
+| D-208 | 2026-12-17 | Porta de segurança deslizante (item SecurityDoor) | [[14 - Projetos/Base Invaders/Decisões/Decisões D-201 a D-210\|D-201 a D-210]] |
+| D-209 | 2026-12-17 | Alçapão 1 vira item funcional; pasta SavedModels | [[14 - Projetos/Base Invaders/Decisões/Decisões D-201 a D-210\|D-201 a D-210]] |
+| D-210 | 2026-12-17 | Otimização automática transparente, ligada por padrão, com opção nas Settings | [[14 - Projetos/Base Invaders/Decisões/Decisões D-201 a D-210\|D-201 a D-210]] |
+| D-211 | 2026-12-17 | Espectador vê exatamente o que o espectado vê; mouse livre | [[14 - Projetos/Base Invaders/Decisões/Decisões D-211 a D-220\|D-211 a D-220]] |
+| D-212 | 2026-12-17 | Opções do jogador (Settings) e construção no celular Default/Legacy | [[14 - Projetos/Base Invaders/Decisões/Decisões D-211 a D-220\|D-211 a D-220]] |
 
 Relacionados: [[14 - Projetos/Base Invaders/05 - Mapa do Projeto]], [[14 - Projetos/Base Invaders/Perguntas e Pendências]]

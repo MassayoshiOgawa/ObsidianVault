@@ -3,7 +3,7 @@ tipo: índice
 status: ativo
 verificacao: n/a
 criado: 2026-12-16
-atualizado: 2026-12-16
+atualizado: 2026-12-17
 resumo: Parte antiga do índice: ideias I-001 a I-060 do Base Invaders
 tags: [roblox, ideias, índice, base-invaders]
 ---
@@ -21,7 +21,7 @@ Parte antiga de [[14 - Projetos/Base Invaders/Ideias/Ideias]] (separada para o �
 | I-022 | Área de base como efeito visual (no lugar das plataformas)                                         | 💡 ideia                                                                                                                          | 2026-12-11 |            |
 | I-023 | Habilidade: flashbang                                                                              | 💡 ideia                                                                                                                          | 2026-12-11 |            |
 | I-026 | Adicionar mais tipos de bloco (tijolo, metal etc.)                                                 | 💡 ideia (adiada pelo usuário; pular o 1.3 por ora)                                                                               | 2026-12-11 |            |
-| I-027 | Bloco quebrável com estágios de rachadura (quebra no estágio final)                                | 💡 ideia                                                                                                                          | 2026-12-11 |            |
+| I-027 | Bloco quebrável com estágios de rachadura (quebra no estágio final) | ✅ feita (D-205: 3 estágios de rachadura, quebra no 8º tiro) | 2026-12-11 | 2026-12-17 |
 | I-028 | Arrombar a porta (sistema de arrombamento)                                                         | 💡 ideia                                                                                                                          | 2026-12-11 |            |
 | I-029 | Lockpick (ferramenta para abrir portas trancadas)                                                  | 💡 ideia                                                                                                                          | 2026-12-11 |            |
 | I-030 | Sistema de passivas (atacante e defensor)                                                          | 💡 ideia (a desenvolver mais para a frente)                                                                                       | 2026-12-11 |            |

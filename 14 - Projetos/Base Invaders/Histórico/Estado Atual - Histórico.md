@@ -3,7 +3,7 @@ tipo: histórico
 status: ativo
 verificacao: n/a
 criado: 2026-12-11
-atualizado: 2026-12-15
+atualizado: 2026-12-17
 resumo: Linhas antigas do histórico do Estado Atual do Base Invaders (mais recente em cima)
 tags: [roblox, estado, histórico, base-invaders]
 ---
@@ -13,6 +13,10 @@ Linhas que saíram da seção Histórico de [[14 - Projetos/Base Invaders/01 - E
 
 | Data | O que mudou |
 |---|---|
+| 2026-12-14 | 2026-12-14: combate novo (D-161 a D-174): mira em círculo que atira sozinho e acompanha a mira livre, 60% menor na cintura, ponto vermelho só visual, bolinha roxa guardada (AimMode), recarga da pistola com as duas mãos. Handoff nº 6 escrito. Falta publicar e testar com 2 jogadores e no celular. |
+| 2026-12-14 | 2026-12-14: mira em círculo que atira sozinho (D-171) no lugar da bolinha roxa (guardada, AimMode); recarga da pistola com a mão direita. Falta Ctrl+S, celular e 2 jogadores. |
+| 2026-12-14 | Combate em 1ª pessoa (D-161 a D-164, 2026-12-14): torso visível ao olhar para baixo, tecla Y liga/desliga o teste sem partida, mão esquerda do rifle embaixo do guarda-mão em 1ª e 3ª pessoa (medido por profundidade das peças no braço, parado, girando, ADS, tiro, andando e recarga; só roça o guarda-mão e o encaixe do pente), zoom volta ao sair do combate. Testado no Play (PC, sozinho); celular e 2 jogadores não. Mapa de Código - Combate e Procedimento criados. Place não salvo: o usuário dá Ctrl+S. |
+| 2026-12-13 | D-160: pulo desligado durante o teste de validação da base (testado no Play; falta conferir a devolução do pulo no fim e Ctrl+S) |
 | 2026-12-13 | D-159: giro no próprio centro; Mover/Girar/Esticar sobrepõem, enterram e passam até 3 studs da base (testado no Play pelos remotos; falta Ctrl+S) |
 | 2026-12-13 | D-157 e D-158: tool 3 lembra o modo; giro de 45 graus nos três eixos para todos os itens; esticar no eixo do bloco (testado no Play pelos remotos; falta Ctrl+S e celular) |
 | 2026-12-13 | D-156: giro no centro e esticar blocos no ar (testado no Play, sem salvar) |

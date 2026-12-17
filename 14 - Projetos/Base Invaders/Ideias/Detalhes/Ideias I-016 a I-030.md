@@ -3,7 +3,7 @@ tipo: ideias-detalhes
 status: ativo
 verificacao: n/a
 criado: 2026-12-11
-atualizado: 2026-12-15
+atualizado: 2026-12-17
 resumo: Texto completo das ideias I-016 a I-030 do Base Invaders (tabela de campos de cada uma)
 tags: [roblox, ideias, base-invaders]
 ---
@@ -158,10 +158,10 @@ Resumo de todas as ideias (ID, título, status): [[14 - Projetos/Base Invaders/I
 ### I-027 · Bloco quebrável com estágios de rachadura
 | Campo | Valor |
 |---|---|
-| Status | 💡 ideia |
+| Status | ✅ feita (D-205: 3 estágios de rachadura, quebra no 8º tiro) |
 | Origem | usuário |
 | Registrada | 2026-12-11 |
-| Concluída | |
+| Concluída | 2026-12-17 |
 | Relacionada a | [[14 - Projetos/Base Invaders/05 - Mapa do Projeto]], I-012 |
 
 **Descrição:** O bloco quebrável (`BreakableBlock`) **não quebra de uma vez**: ele passa por **estágios de rachadura** conforme leva dano e, **ao chegar no estágio final, quebra**.

@@ -3,7 +3,7 @@ tipo: referência
 status: ativo
 verificacao: n/a
 criado: 2026-12-12
-atualizado: 2026-12-16
+atualizado: 2026-12-17
 resumo: Scripts da organização da tela (menu com abas, Start Match, configuração da partida) no place das ilhas
 tags: [roblox, referencia, base-invaders]
 ---
@@ -27,8 +27,24 @@ Parte de [[14 - Projetos/Base Invaders/Sistemas/Mapa de Código]]. Área: organi
 | `ReplicatedStorage/EconomyConfig` | ModuleScript | Cliente e Servidor | Valores da economia: recompensas e textos (cópia nos dois lugares) | [[14 - Projetos/Base Invaders/Sistemas/HUD e Partida/Sistema - Economia (Moedas)]] |
 | `ServerScriptService/EconomyService` | ModuleScript | Servidor | Saldo de moedas no DataStore: add, spend e carga ao entrar | [[14 - Projetos/Base Invaders/Sistemas/HUD e Partida/Sistema - Economia (Moedas)]] |
 | `ServerScriptService/EconomyServer` | Script | Servidor | Liga o EconomyService | [[14 - Projetos/Base Invaders/Sistemas/HUD e Partida/Sistema - Economia (Moedas)]] |
-| `StarterPlayer/StarterPlayerScripts/ShopClient` | LocalScript | Cliente | Aba SHOP do menu: saldo e COMING SOON | [[14 - Projetos/Base Invaders/Sistemas/HUD e Partida/Sistema - Economia (Moedas)]] |
+| `StarterPlayer/StarterPlayerScripts/ShopClient` | LocalScript | Cliente | Aba SHOP: grade de itens com imagem 3D, detalhes e BUY (sem efeito) | [[14 - Projetos/Base Invaders/Sistemas/HUD e Partida/Sistema - Economia (Moedas)]] |
 | `StarterGui/LobbyGui/CoinsDisplay` | LocalScript | Cliente | Lobby: escreve o saldo no campo de moedas do canto superior direito | [[14 - Projetos/Base Invaders/Sistemas/HUD e Partida/Sistema - Economia (Moedas)]] |
+| `StarterPlayer/StarterPlayerScripts/CoinHud` | LocalScript | Cliente | Saldo de moedas no canto inferior direito, escondido na partida | [[14 - Projetos/Base Invaders/Sistemas/HUD e Partida/Sistema - Economia (Moedas)]] |
+| `ReplicatedStorage/ShopConfig` | ModuleScript | Cliente | Itens da loja (blocos placeholder) e textos | [[14 - Projetos/Base Invaders/Sistemas/HUD e Partida/Sistema - Economia (Moedas)]] |
+| `ReplicatedStorage/UI/CoinIcon` | ModuleScript | Cliente | Moeda (imagem ou desenhada) e formato com vírgulas | [[14 - Projetos/Base Invaders/Sistemas/HUD e Partida/Sistema - Economia (Moedas)]] |
+| `ServerStorage/UIMigrationBackup/UISnapshot` | ModuleScript | Edit | Ferramenta da migração da UI (D-204), guardada fora do jogo depois do fim da migração (2026-12-17): copia a UI feita por código para elementos e mede antes e depois | [[14 - Projetos/Base Invaders/Sistemas/HUD e Partida/Mapa de Código - HUD e Partida]] |
+| `StarterGui/CoinHud` | ScreenGui | Cliente | Elementos do saldo de moedas (D-204); o script CoinHud só preenche | [[14 - Projetos/Base Invaders/Sistemas/HUD e Partida/Sistema - Economia (Moedas)]] |
+| `StarterGui/MenuGui` | ScreenGui | Cliente | Elementos do botão MENU (D-204); MenuShell só liga | [[14 - Projetos/Base Invaders/Sistemas/HUD e Partida/Sistema - Migração da UI para Elementos]] |
+| `StarterGui/MenuWindowGui` | ScreenGui | Cliente | Elementos da janela do menu: abas, faixas, fechar e páginas (D-204) | [[14 - Projetos/Base Invaders/Sistemas/HUD e Partida/Sistema - Migração da UI para Elementos]] |
+| `StarterGui/SaveGui/Templates` | Folder | Cliente | Moldes das linhas da aba SAVES, clonados pelo SaveGuiController (D-204) | [[14 - Projetos/Base Invaders/Sistemas/HUD e Partida/Sistema - Migração da UI para Elementos]] |
+| `StarterGui/MenuWindowGui/Templates` | Folder | Cliente | Moldes de UI da janela do menu: ShopCard, clonado pelo ShopClient (D-204) | [[14 - Projetos/Base Invaders/Sistemas/HUD e Partida/Sistema - Migração da UI para Elementos]] |
+| `StarterGui/MatchGui` | ScreenGui | Cliente | Elementos do START MATCH, pop-up, cronômetro do teste, faixa da fila e INFO (D-204); MatchSetupClient só liga | [[14 - Projetos/Base Invaders/Sistemas/HUD e Partida/Sistema - Migração da UI para Elementos]] |
+| `StarterGui/MatchCenterGui` | ScreenGui | Cliente | Janelas centrais MATCH SETUP, BASE VALIDATED e BASE LOG (D-204) | [[14 - Projetos/Base Invaders/Sistemas/HUD e Partida/Sistema - Migração da UI para Elementos]] |
+| `StarterGui/MatchHudGui` | ScreenGui | Cliente | Elementos do HUD da partida: cronômetro, aviso do portador, espectador e voltar ao lobby (D-204) | [[14 - Projetos/Base Invaders/Sistemas/HUD e Partida/Sistema - Migração da UI para Elementos]] |
+| `StarterGui/MatchResultGui` | ScreenGui | Cliente | Tela de VICTORY/DEFEAT com prêmio em moedas (D-204) | [[14 - Projetos/Base Invaders/Sistemas/HUD e Partida/Sistema - Migração da UI para Elementos]] |
+| `StarterGui/CombatGui` | ScreenGui | Cliente | Elementos do HUD de combate: mira, marca de acerto, munição e FIRE (D-204); Combat/Lib/Hud só liga | [[14 - Projetos/Base Invaders/Sistemas/HUD e Partida/Sistema - Migração da UI para Elementos]] |
+| `StarterGui/CombatPad` | ScreenGui | Cliente | Botões de arma do celular (D-179, D-204) | [[14 - Projetos/Base Invaders/Sistemas/HUD e Partida/Sistema - Migração da UI para Elementos]] |
+| `ReplicatedStorage/Prompt/PromptReticle` | BillboardGui | Cliente | Molde do visual dos prompts (D-056, D-204), clonado pelo PromptClient | [[14 - Projetos/Base Invaders/Sistemas/HUD e Partida/Sistema - Migração da UI para Elementos]] |
 
 ## Remotos (`ReplicatedStorage/MatchRemotes`, criados pelo MatchSetupServer)
 | Remoto | Direção | Parâmetros | Para quê |
@@ -53,24 +69,12 @@ Linhas da tabela para o `vault conferir-studio` achar cada script (o fluxo compl
 | `StarterPlayer/StarterPlayerScripts/SettingsClient` | LocalScript | Cliente | Aba SETTINGS do menu (D-121): BACK TO LOBBY com confirmação e DAY/NIGHT só de teste (luz só nesta tela) | [[14 - Projetos/Base Invaders/Sistemas/HUD e Partida/Sistema - Organização da Tela (HUD)]] |
 
 ## Mudanças em scripts de outras áreas (2026-12-12)
-- **D-123:** `BuildGuiController` põe o painel na **direita** e, no celular, pendura no topo acima do botão de pular (segue o `TouchGui/JumpButton`); hotbar do celular mais baixa (`HudConfig.TouchBarDrop`). `MenuShell` esconde o MENU com `Tool` na mão. `WeaponClient`: botões de arma do celular somem com `Tool` na mão e ficam à esquerda do MENU.
-- **D-124/D-125:** `PromptClient` mostra HOLD/TAP no celular (nunca a letra); `PromptConfig` textos 18/19; molde do diamante com `AccentColor` branco; painel do celular 25% mais alto para cima; Start Match sobe meia altura no celular.
-- **Diamante (D-123):** molde `ReplicatedStorage/Build/Templates/Diamond` (cópia da malha `Workspace/Diamond`, 8x8x8, tag `Diamond`, atributo `Objective`, `ProximityPrompt` "TakePrompt" no estilo Reticle: Take, segurar 3 s, alcance 10); item `Diamond` na categoria Utilities, grade 2; `BaseLimits` Diamond = 1 em Small, Medium e Big. O prompt só fica habilitado durante o START TEST, e segurá-lo ali valida a base (BaseTestServer, D-128).
-- `BuildGuiController`: painel com **tamanho fixo** (HudConfig), abas de categoria numa **linha em cima**, 3 colunas de células de 91 px, rodapé sempre visível; no celular a escala diminui para caber.
-- `BuildState.setPointerOverUI(valor, fonte?)`: agora conta várias fontes (painel, menu, Start Match); a UI só "solta" quando nenhuma está sob o ponteiro. `BuildState.resetPointerOverUI()` limpa todas (o `BuildClient` usa ao trocar mouse/toque).
-- `SaveGuiController`: o botão SAVES do topo saiu; a lista vai para a aba **SAVES** do menu (abrir a aba pede `Sync`).
-- `SettingsClient`: a engrenagem do canto saiu; o conteúdo vai para a aba **SETTINGS**; cores do UIStyle; o aviso do servidor (`Notice`) abre a aba na confirmação.
+
+Movido para [[14 - Projetos/Base Invaders/Sistemas/HUD e Partida/Mapa de Código - HUD e Partida - Histórico]] em 2026-12-17.
 
 ## Fila de pareamento: lado do defensor e da partida (Fase 7, D-131 a D-133)
-| Caminho | Tipo | O que faz |
-|---|---|---|
-| `ServerScriptService/MatchQueueServer` | Script | O servidor reservado da base é também o servidor da partida. `StartMatch` (só o dono, com a base validada **agora**, conferida pelo servidor) grava a base na fila e a renova a cada 3 s; trava a construção da party (`BuildLocked`); ao receber o mínimo de atacantes (`goAt`) faz a contagem de `CountdownSeconds` e começa a partida: `TrapsLive = true`, atacantes soltos, vagas fechadas. `CancelMatch` tira da fila (depois do `goAt` é tarde demais). Dono sai: encerra tudo. Atacantes chegam com `TeleportData.mode == "attack"`: sem terreno nem save (o `SaveServer` os pula), sem construir, congelados até a partida. Vitória e derrota são a Fase 7B |
-| `ServerScriptService/QueueStore` e `ReplicatedStorage/QueueConfig` | ModuleScript | Cópias idênticas às do Lobby (ver Mapa de Código - Lobby) |
-| `BaseTestServer` (mudança) | Script | Expõe `ServerStorage/BaseValidatedCheck` (BindableFunction: a base do dono está validada agora?); não deixa começar o teste com a fila ativa |
-| `MatchSetupClient` (mudança) | LocalScript | Pop-up de base validada para toda a party (membro pede ao dono); faixa `QueueStrip` (SEARCHING FOR ATTACKERS n/máx, CANCEL só para o dono, contagem MATCH STARTS IN) |
-Remotos novos em `MatchRemotes`: `StartMatch` (cliente→servidor), `CancelMatch` (cliente→servidor), `QueueState` (servidor→cliente: `Searching`, `Waiting`, `Countdown`, `Playing`, `Idle`).
-Atributos: `BuildLocked` (jogador; era `InBaseTest`, agora vale para teste, fila e partida), `MatchQueueActive` e `TrapsLive` (`ReplicatedStorage`), `MatchAttacker` (jogador). Teste no Studio: `ServerStorage/AttackerArrived` (BindableEvent) simula a chegada de um atacante.
 
+Movido para [[14 - Projetos/Base Invaders/Sistemas/HUD e Partida/Mapa de Código - HUD e Partida - Histórico]] em 2026-12-17.
 
 ## Ajustes da lista de teste no celular (D-134, 2026-12-12; testado no Studio, celular ainda não)
 
@@ -103,4 +107,11 @@ Movido para [[14 - Projetos/Base Invaders/Sistemas/HUD e Partida/Mapa de Código
 
 - `MatchQueueServer`: fases waiting/joining/loading (loadedOf, checkLoading, startJoining, startLoading, releaseSlot, sendAway); `MatchSetupServer`: novo remoto `AttackerReady`; `MatchSetupClient`: faixa Joining/Loading e aviso de pronto no fim do script; `MatchConfig`: JoinWindowSeconds, LoadSeconds, textos; `BaseTestServer`: START TEST de novo pelo dono = cancelar o teste (CANCEL TEST, TEST CANCELLED).
 
-Relacionados: [[14 - Projetos/Base Invaders/Sistemas/Mapa de Código]]
+## Migração da UI para elementos (D-204)
+
+Movido para [[14 - Projetos/Base Invaders/Sistemas/HUD e Partida/Sistema - Migração da UI para Elementos]] em 2026-12-17.
+
+## Mudanças de 2026-12-17 (D-207)
+
+- `MatchConfig`: `EndScreenSeconds` 5, `LobbyLeadSeconds` 2, `RespawnAfterReloadSeconds` 1, `ReloadSaveOnTest` false, `AuraSeconds` 10, `StartWeapon` "Pistol".
+- `MatchQueueServer`: aura azul do diamante, atacante vai ao lobby aos 2 s, espera 1 s após recarregar a base, não recarrega o save no START MATCH. `BaseTestServer`: não recarrega o save no START TEST; `onBaseEdit` invalida a base na hora. `MatchSetupClient.freeCamera`: câmera livre após o teste. `MatchClient`: morto com mouse livre (Classic) e `announceTarget`. `ShopClient`/`ShopConfig`: loja sem itens (NO ITEMS YET). `SettingsClient`: bloco de opções (`Block4`).

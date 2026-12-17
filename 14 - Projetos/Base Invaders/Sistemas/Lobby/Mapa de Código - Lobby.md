@@ -3,7 +3,7 @@ tipo: referência
 status: ativo
 verificacao: lido do Studio do lobby em 2026-12-12
 criado: 2026-12-12
-atualizado: 2026-12-15
+atualizado: 2026-12-17
 resumo: Scripts e objetos do place do lobby (placeId 104096778273519): LobbyGui, LobbyBackground, LobbyUIConfig, LobbyUIController
 tags: [roblox, referencia, base-invaders]
 ---
@@ -28,6 +28,7 @@ Place do lobby: **placeId 104096778273519** (mesma experiência das ilhas, unive
 | `PartyServer` (parte BUILD BASE) | Script | Servidor | Só o líder leva a party; avisa `Travel`, espera o fade, `ReserveServer` + `TeleportAsync` com `TeleportData {mode="build", leaderUserId, members, maxPlayers}`; erro volta com `TravelFailed` |
 | `ServerScriptService/LobbyServer` | Script | Servidor | Desliga `Players.CharacterAutoLoads` e copia `StarterGui` para o `PlayerGui` de cada jogador (sem personagem o Roblox não copia sozinho) |
 | `ReplicatedFirst/ArrivalScreen` | LocalScript | Cliente | Quem volta de uma base (`TeleportData.mode == "lobby"`) fica com a tela de loading até a `LobbyGui` aparecer (D-109) | [[14 - Projetos/Base Invaders/Sistemas/Lobby/Sistema - Lobby (Tela Inicial)]] |
+| `StarterGui/LobbyGui/Canvas` | Frame |  | Elementos do Lobby, incluindo Toast, InvitePrompt, SearchPanel, FilterPanel e AttackMessage (D-204) |
 
 **Limpeza (2026-12-12, D-096):** o place do lobby era cópia do das ilhas; foi limpo (mapa, vitrines, scripts de construção, armas, saves, `BuildGui`, `SaveGui`, ferramentas). Sobraram `Terrain` vazio, `LobbyBackground`, `LobbyGui` e `LobbyServer`. `Players.CharacterAutoLoads = false`; `StarterPlayer.DevTouchMovementMode` e `DevComputerMovementMode = Scriptable` (sem joystick nem andar, D-095).
 

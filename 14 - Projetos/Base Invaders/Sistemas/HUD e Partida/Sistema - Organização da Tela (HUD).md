@@ -3,7 +3,7 @@ tipo: sistema
 status: em-desenvolvimento
 verificacao: n/a
 criado: 2026-12-12
-atualizado: 2026-12-12
+atualizado: 2026-12-17
 resumo: Mapa de regiões da tela no place das ilhas (construção e partida): onde fica cada botão e painel, quando aparece, tamanhos; referência só de organização: Build a Boat for Treasure
 tags: [roblox, sistema, base-invaders]
 ---
@@ -54,5 +54,9 @@ tags: [roblox, sistema, base-invaders]
 
 ## Não dito
 Imagem em cima do texto Start Match (provisório: um diamante desenhado); cargos na party (I-073).
+
+## UI em elementos (D-204)
+
+Desde 2026-12-17 toda a UI é feita de elementos salvos no lugar, não de código. Onde está cada tela, os moldes e como mexer: [[14 - Projetos/Base Invaders/Sistemas/HUD e Partida/Sistema - UI em Elementos (Estrutura e Como Mexer)]].
 
 Relacionados: [[14 - Projetos/Base Invaders/Sistemas/Construção/Construção - Interface]] · [[14 - Projetos/Base Invaders/Sistemas/HUD e Partida/Sistema - Matchmaking (Pareamento)]] · [[14 - Projetos/Base Invaders/Sistemas/Construção/Sistema - Salvar e Carregar Bases]]

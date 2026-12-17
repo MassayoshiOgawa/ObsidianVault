@@ -3,7 +3,7 @@ tipo: referência
 status: ativo
 verificacao: n/a
 criado: 2026-12-14
-atualizado: 2026-12-14
+atualizado: 2026-12-17
 resumo: Mapa de código, área Combate: todos os scripts, remotos, modelos e atributos do combate em primeira pessoa (caminho, tipo, onde roda, o que faz)
 tags: [roblox, referencia, base-invaders]
 ---
@@ -41,6 +41,7 @@ Parte de [[14 - Projetos/Base Invaders/Sistemas/Mapa de Código]]. Área: o comb
 | `ServerStorage/CombatTools/OldWeaponSystem_Backup/WeaponClient` | LocalScript (desligado) | Nenhum | Idem |
 | `ServerStorage/CombatTools/OldWeaponSystem_Backup/WeaponModels` | ModuleScript | Nenhum | Idem |
 | `ServerStorage/CombatTools/OldWeaponSystem_Backup/WeaponConfig_Old` | ModuleScript | Nenhum | Idem (o `WeaponConfig` antigo inteiro) |
+| `ServerScriptService/SpectateRelayServer` | Script | Servidor | Espectador: guarda quem assiste quem (SpectateTarget, validado), liga BeingSpectated no espectado e retransmite ViewState só a quem assiste (D-211). |
 
 ## Remotos (`ReplicatedStorage/Combat/Remotes`)
 | Remoto | Direção | Para quê |
@@ -59,5 +60,12 @@ Parte de [[14 - Projetos/Base Invaders/Sistemas/Mapa de Código]]. Área: o comb
 - Na câmera do jogador (só no cliente): `CombatViewModel` (arma e braços) e `CombatBody` (torso).
 - No personagem: `WeaponWorld` (arma que os outros veem, soldada pelo `HandWeld`).
 - Atributos do jogador: `Weapon`, `CombatTest` (tecla Y), `AimPitch`, `Aiming`, `Reloading`. Do `ReplicatedStorage`: `CombatTest` (chave global de teste, **só em runtime**).
+
+## Mudanças de 2026-12-17 (D-207, D-211)
+
+- `CombatServer`: `damageScale(shooter, victimModel)` multiplica o dano de quem atira como defensor num atacante (`CombatConfig.DefenderDamage`: -70%, -5 pontos por defensor a mais até -80%, +10% por atacante a mais que defensores). Conta os jogadores com `Role` (mortos incluídos).
+- `CombatClient`: manda `ViewState` (câmera final, arma, mãos, marcas do HUD) a ~20 Hz quando o atributo `BeingSpectated` está ligado; trecho "spectator mirror" redesenha a imagem do espectado (atributos `SpecTarget` e `SpecMirror`). Ver [[Sistema - Espectador Espelhado]].
+- `ShotTargets.LockSeconds` 3 para 1,25 (mira em mina e bloco); `ShotTargetsServer`: farelos do bloco quebrável sem colisão com jogadores (grupos `Debris` e `PlayerBodies`), diminuem e somem (5 s + 3 s).
+- Remotos novos em `Combat/Remotes`: `ViewState` (UnreliableRemoteEvent) e `SpectateTarget` (RemoteEvent).
 
 Relacionados: [[14 - Projetos/Base Invaders/Sistemas/_Índice dos Sistemas]]
