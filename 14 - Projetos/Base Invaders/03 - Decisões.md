@@ -49,5 +49,12 @@ tags: [roblox, decisões, base-invaders]
 | D-210 | 2026-12-17 | Otimização automática transparente, ligada por padrão, com opção nas Settings | [[14 - Projetos/Base Invaders/Decisões/Decisões D-201 a D-210\|D-201 a D-210]] |
 | D-211 | 2026-12-17 | Espectador vê exatamente o que o espectado vê; mouse livre | [[14 - Projetos/Base Invaders/Decisões/Decisões D-211 a D-220\|D-211 a D-220]] |
 | D-212 | 2026-12-17 | Opções do jogador (Settings) e construção no celular Default/Legacy | [[14 - Projetos/Base Invaders/Decisões/Decisões D-211 a D-220\|D-211 a D-220]] |
+| D-213 | 2026-12-17 | Porta: trancar/destrancar não funciona através de parede | [[14 - Projetos/Base Invaders/Decisões/Decisões D-211 a D-220\|D-211 a D-220]] |
+| D-214 | 2026-12-17 | Alçapão: tampa aberta não colide; prompt personalizado com texto em cima (alçapão e minas) | [[14 - Projetos/Base Invaders/Decisões/Decisões D-211 a D-220\|D-211 a D-220]] |
+| D-215 | 2026-12-17 | Bloco de construção só gira com R | [[14 - Projetos/Base Invaders/Decisões/Decisões D-211 a D-220\|D-211 a D-220]] |
+| D-216 | 2026-12-17 | Porta de segurança: já fechada no teste de base e fecha mesmo com atacante por perto | [[14 - Projetos/Base Invaders/Decisões/Decisões D-211 a D-220\|D-211 a D-220]] |
+| D-217 | 2026-12-17 | Arame farpado: 2,5x de dano, só nos atacantes; partida acaba se os defensores saírem | [[14 - Projetos/Base Invaders/Decisões/Decisões D-211 a D-220\|D-211 a D-220]] |
+| D-218 | 2026-12-17 | Lobby: aviso de matchmaking demorado só com defensores 5 ou 6 | [[14 - Projetos/Base Invaders/Decisões/Decisões D-211 a D-220\|D-211 a D-220]] |
+| D-219 | 2026-12-17 | Showcases de UI na Vitrine: 4 estilos, ciclo por ProximityPrompt | [[14 - Projetos/Base Invaders/Decisões/Decisões D-211 a D-220\|D-211 a D-220]] |
 
 Relacionados: [[14 - Projetos/Base Invaders/05 - Mapa do Projeto]], [[14 - Projetos/Base Invaders/Perguntas e Pendências]]

@@ -33,3 +33,7 @@ Perguntas que dependem do usuário. **Pergunte só na hora de implementar** o si
 | P-033 | Espectador: clarão do cano, fumaça e cápsula ejetada do espectado não são espelhados (só câmera, braços, arma, mira, ponto, círculo, munição, recarga e tremida). Basta ou quer o resto? | Aberta |
 | P-034 | Otimização: o ganho real em fps ainda não foi medido (o Roblox já descarta o que está fora da tela). Quer uma rodada de medição em celular de verdade e outros módulos (sombras, animações longe)? | Aberta |
 | P-035 | Notas do Vault perto do limite: Mapa de Código - HUD e Partida (15,7 KB de 16) e Mapa de Código - Construção (13,1 KB). Posso dividir quando você mandar? | Aberta |
+| P-036 | A trava de parede vale só para trancar/destrancar; estender ao prompt de abrir a porta? | Aberta |
+| P-037 | Arame: o defensor mantém o dano anterior (1,25 por tick). Era essa a intenção? | Aberta |
+| P-038 | A porta de segurança fecha mesmo com atacante no vão (pode prender ou empurrar); aceitável? | Aberta |
+| P-039 | Showcases de UI: eram 3 ou 4? Qual estilo aplicar ao jogo e o que fazer com os demais? | Aberta |

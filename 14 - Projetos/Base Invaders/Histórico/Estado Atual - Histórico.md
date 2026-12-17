@@ -13,6 +13,7 @@ Linhas que saíram da seção Histórico de [[14 - Projetos/Base Invaders/01 - E
 
 | Data | O que mudou |
 |---|---|
+| 2026-12-14 | Armas novas substituem as antigas: partida de mãos vazias, teclas 1/2, botões PISTOL e RIFLE do celular na construção (D-179); falta testar no celular e em partida real |
 | 2026-12-14 | 2026-12-14: combate novo (D-161 a D-174): mira em círculo que atira sozinho e acompanha a mira livre, 60% menor na cintura, ponto vermelho só visual, bolinha roxa guardada (AimMode), recarga da pistola com as duas mãos. Handoff nº 6 escrito. Falta publicar e testar com 2 jogadores e no celular. |
 | 2026-12-14 | 2026-12-14: mira em círculo que atira sozinho (D-171) no lugar da bolinha roxa (guardada, AimMode); recarga da pistola com a mão direita. Falta Ctrl+S, celular e 2 jogadores. |
 | 2026-12-14 | Combate em 1ª pessoa (D-161 a D-164, 2026-12-14): torso visível ao olhar para baixo, tecla Y liga/desliga o teste sem partida, mão esquerda do rifle embaixo do guarda-mão em 1ª e 3ª pessoa (medido por profundidade das peças no braço, parado, girando, ADS, tiro, andando e recarga; só roça o guarda-mão e o encaixe do pente), zoom volta ao sair do combate. Testado no Play (PC, sozinho); celular e 2 jogadores não. Mapa de Código - Combate e Procedimento criados. Place não salvo: o usuário dá Ctrl+S. |

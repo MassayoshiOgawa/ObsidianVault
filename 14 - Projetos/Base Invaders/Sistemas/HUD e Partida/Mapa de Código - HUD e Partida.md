@@ -45,6 +45,7 @@ Parte de [[14 - Projetos/Base Invaders/Sistemas/Mapa de Código]]. Área: organi
 | `StarterGui/CombatGui` | ScreenGui | Cliente | Elementos do HUD de combate: mira, marca de acerto, munição e FIRE (D-204); Combat/Lib/Hud só liga | [[14 - Projetos/Base Invaders/Sistemas/HUD e Partida/Sistema - Migração da UI para Elementos]] |
 | `StarterGui/CombatPad` | ScreenGui | Cliente | Botões de arma do celular (D-179, D-204) | [[14 - Projetos/Base Invaders/Sistemas/HUD e Partida/Sistema - Migração da UI para Elementos]] |
 | `ReplicatedStorage/Prompt/PromptReticle` | BillboardGui | Cliente | Molde do visual dos prompts (D-056, D-204), clonado pelo PromptClient | [[14 - Projetos/Base Invaders/Sistemas/HUD e Partida/Sistema - Migração da UI para Elementos]] |
+| `StarterPlayer/StarterPlayerScripts/UIShowcaseClient` | LocalScript | Cliente | Ciclo dos showcases de UI na Vitrine: Match Setup, Menu, Lobby por ProximityPrompt; escala, hover, abas e animações | [[14 - Projetos/Base Invaders/Sistemas/HUD e Partida/Sistema - Showcases de UI]] |
 
 ## Remotos (`ReplicatedStorage/MatchRemotes`, criados pelo MatchSetupServer)
 | Remoto | Direção | Parâmetros | Para quê |

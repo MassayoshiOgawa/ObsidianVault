@@ -3,7 +3,7 @@ tipo: sistema
 status: em-desenvolvimento
 verificacao: n/a
 criado: 2026-12-12
-atualizado: 2026-12-12
+atualizado: 2026-12-17
 resumo: A partida de ataque: papéis, timer, diamante (pegar, carregar, soltar), mortes, espectador, vitória e derrota e volta ao Lobby (Fase 7B)
 tags: [roblox, sistema, base-invaders]
 ---
@@ -49,5 +49,9 @@ Recompensas (P-004); dano menor das armas do defensor (I-043, só ideia); dia/no
 - No Studio (sem Lobby) o atacante de teste é solto como antes.
 - **Testado:** partida curta só com o dono (defensor): hotbar escondida na partida, VICTORY com BACK TO YOUR BASE, renascimento no spawn normal, 4 ferramentas de volta, hotbar visível, base com os mesmos 18 itens, console limpo. **Não testado:** atacante real indo ao Lobby (precisa publicar), renascimento no My Spawn/Main Spawn depois da partida (a base de teste não tinha bloco de spawn), 2 jogadores, celular.
 - **Causas dos erros (eu achei, 2026-12-12):** o convidado construía na busca porque o servidor lia `InBaseTest` em vez de `BuildLocked` (D-149).
+
+## Ajuste 2026-12-17 (D-217)
+
+- Se todos os defensores saírem, a partida acaba na hora com vitória dos atacantes (`MatchQueueServer.checkEnd`, texto `ReasonDefendersLeft`). Feito, não testado no Play.
 
 Relacionados: [[14 - Projetos/Base Invaders/Sistemas/_Índice dos Sistemas]]

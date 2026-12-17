@@ -33,4 +33,9 @@ Se o atacante também fecha; se atacante parado na porta segura impede; limites 
 
 No código o comentário diz D-207 (o pacote do dia); a decisão é a D-208.
 
+## Ajuste 2026-12-17 (D-216)
+
+- No teste de validação da base ela começa já fechada (`shutAtOnce`, com `BaseTestActive`).
+- Fecha mesmo com atacante por perto; só precisa do defensor atravessando. Risco: fechar sobre um atacante no vão. Feito, não testado no Play.
+
 Relacionados: [[Mapa de Código - Construção]], [[Sistema - Alçapão]]

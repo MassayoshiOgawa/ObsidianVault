@@ -3,7 +3,7 @@ tipo: sistema
 status: implementado
 verificacao: parcial (testado por mim no Play, PC, com teclado real; celular, visual e o usuário ainda não)
 criado: 2026-12-11
-atualizado: 2026-12-11
+atualizado: 2026-12-17
 resumo: Porta funcional: abrir e fechar com prompt, trancar e destrancar pelo mesmo lado, giro para um lado só, luz da trava (D-055)
 tags: [roblox, sistema, porta, proximity-prompt, base-invaders]
 ---
@@ -47,3 +47,8 @@ Desde 2026-12-11 os dois prompts usam o estilo principal **Reticle** (D-056, [[1
 
 ## Pendências
 Celular (prompts por toque), visual (posição dos prompts), arrombar/destruir (I-028), quem pode usar a porta de quem na invasão (Fase 3).
+
+## Ajuste 2026-12-17 (D-213)
+
+- O prompt de trancar/destrancar não funciona através de parede (D-213): raio da cabeça do jogador até a peça do prompt, no servidor (`DoorServer.clearView`, recusa o pedido) e no cliente (`DoorClient.clearView`, esconde o prompt). Testado no Play: com parede no meio o prompt some.
+- Não dito: o prompt de abrir continua sem checagem de parede.

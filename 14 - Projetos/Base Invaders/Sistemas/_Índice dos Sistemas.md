@@ -57,6 +57,7 @@ Cada área tem as notas dos seus sistemas, as partes e o seu Mapa de Código. Es
 | [[14 - Projetos/Base Invaders/Sistemas/HUD e Partida/Sistema - Migração da UI para Elementos\|Migração da UI para Elementos]] | em-desenvolvimento (2026-12-17) |  | Regra D-204: UI feita com elementos; método, ferramenta UISnapshot e checklist das telas |
 | [[14 - Projetos/Base Invaders/Sistemas/HUD e Partida/Sistema - UI em Elementos (Estrutura e Como Mexer)\|UI em Elementos (Estrutura e Como Mexer)]] | ativo (2026-12-17) |  | Mapa de todas as telas feitas de elementos (nomes, caminhos, moldes), regras de como mexer, armadilhas e roteiro para criar ou mudar uma tela (D-204) |
 | [[14 - Projetos/Base Invaders/Sistemas/HUD e Partida/Checklist de Validação - 2026-12-17\|Checklist de Validação - 2026-12-17]] | em-desenvolvimento (2026-12-17) |  | O que o usuário deve testar do pacote de 2026-12-17 (D-207 a D-212), item por item, com o que esperar e o que foi ou não testado por mim. |
+| [[14 - Projetos/Base Invaders/Sistemas/HUD e Partida/Sistema - Showcases de UI\|Showcases de UI]] | em-desenvolvimento (2026-12-17) |  | Quatro estilos alternativos de Match Setup, Menu e Lobby na Vitrine, alternados por ProximityPrompt (só UI) |
 
 ## Planejado (ainda não implementado; vindo das ideias)
 Os sistemas abaixo saem das ideias do usuário; nenhum foi pedido ainda. Criar a nota de sistema só quando for implementar ([[00 - Guias/04 - Como Adicionar um Sistema]]).

@@ -72,11 +72,11 @@ Projeto novo, no começo: o conceito foi descrito (e mudou para **matchmaking** 
 ## Histórico
 | Data | O que mudou |
 |---|---|
+| 2026-12-17 | Pacote 2026-12-17 (2): showcases de UI na Vitrine (4 temas) e ajustes de porta, alçapão, prompts, bloco, arame, partida e lobby (D-213 a D-219); testado: showcases, alçapão, trava de parede; falta testar o resto no Play |
 | 2026-12-17 | 2026-12-17: pacote grande feito em Edit e testado em parte: fim de partida 5 s, teste de base sem recarregar o save, dano de defensor, aura do diamante, mira 1,25 s, farelos, porta de segurança, alçapão, SavedModels, loja vazia, espectador espelhado, Settings (otimização e celular), otimização automática. Falta o usuário validar com dois jogadores (ver checklist) e dar Ctrl+S. |
 | 2026-12-17 | Tiro em mina, torreta e bloco quebrável funcionando; prompt de ligar/desligar mina (testado no Play) |
 | 2026-12-17 | Vitrine: 10 conceitos de porta de fuga (I-069) e 10 de alçapão (I-071), sem escolha ainda |
 | 2026-12-17 | UI toda em elementos nos dois lugares (D-204); guia permanente: Sistema - UI em Elementos (Estrutura e Como Mexer). Falta Ctrl+S do usuário nos dois lugares. |
 | 2026-12-15 | 2026-12-15: ideias fechadas pelo usuário (I-003, 004, 006, 010, 011, 019, 020, 021, 031, 033, 040, 048 feitas; I-024, 047, 059 descartadas); feitos D-186 a D-189: teste da base à noite e mina reposta (I-041), filtro do atacante por defensores no Lobby (I-042), botão ROTATE no celular (I-081), estado da porta no save com recarga do save no Start Test e na partida (I-091). Falta Ctrl+S e publicar os dois lugares, e testar com 2 jogadores e no celular. |
-| 2026-12-14 | Armas novas substituem as antigas: partida de mãos vazias, teclas 1/2, botões PISTOL e RIFLE do celular na construção (D-179); falta testar no celular e em partida real |
 
 Linhas mais antigas: [[14 - Projetos/Base Invaders/Histórico/Estado Atual - Histórico]]. Regra: aqui ficam só as 6 últimas.

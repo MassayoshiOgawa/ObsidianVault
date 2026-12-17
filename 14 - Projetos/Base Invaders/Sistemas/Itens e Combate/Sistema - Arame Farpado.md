@@ -3,7 +3,7 @@ tipo: sistema
 status: implementado
 verificacao: parcial (testado por mim no Play, PC, com o jogador e medições; visual, celular e o usuário ainda não)
 criado: 2026-12-11
-atualizado: 2026-12-11
+atualizado: 2026-12-17
 resumo: Arame farpado (BarbedWireBlock): atravessável, lentidão de 70% e dano a cada 1 s dentro, defensor leva 25% (D-060)
 tags: [roblox, sistema, arame-farpado, base-invaders]
 ---
@@ -38,3 +38,7 @@ Atravessou o bloco andando (sem colisão) · velocidade 16 para 4,8 dentro e de 
 
 ## Pendências
 Som e efeito ao ferir, efeito visual (faíscas, sangue), teste no celular, o que o arame faz com veículos ou habilidades de velocidade (Fases 3 e 8), se um arame deve poder ser cortado (ideia de ferramenta).
+
+## Ajuste 2026-12-17 (D-217)
+
+- Dano por tick de 5 para 12,5 (2,5x) só nos atacantes; o defensor segue com 1,25 por tick (multiplicador 0,1 em `WireConfig`). Feito, não testado no Play.

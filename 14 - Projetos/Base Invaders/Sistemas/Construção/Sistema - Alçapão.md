@@ -24,4 +24,9 @@ Colocado em Small (y 2,5); E abre (tampa sobe a 6,06) e E fecha (2,84).
 ## Não dito (perguntas)
 Se terá trava como a porta; footprint e limites finais; se o prompt deve ficar igual ao da porta (DoorClient).
 
+## Ajuste 2026-12-17 (D-214)
+
+- A tampa só colide fechada; aberta, nenhuma peça colide (testado: 45 sólidas fechada, 0 de 47 aberta).
+- Prompt personalizado (Style Custom, escala 0,8) com o texto em cima do quadrado (`LabelAbove`); mesma estética nas minas.
+
 Relacionados: [[Mapa de Código - Construção]], [[Sistema - Porta de Segurança Deslizante]], [[Sistema - Modelos Guardados (SavedModels)]]
