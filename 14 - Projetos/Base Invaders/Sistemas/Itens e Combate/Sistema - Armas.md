@@ -3,7 +3,7 @@ tipo: sistema
 status: arquivado
 verificacao: parcial (testado por mim no Play, PC, com um boneco de teste; o jogo em si, o celular e o visual de perto só o usuário confere)
 criado: 2026-12-11
-atualizado: 2026-12-14
+atualizado: 2026-12-17
 resumo: Armas da Fase 3 (D-071 a D-074): pistola e rifle, primeira pessoa, tiro automático com círculo no centro, 100 de vida sem regeneração
 tags: [roblox, sistema, armas, combate, base-invaders]
 ---
@@ -43,3 +43,9 @@ Dois jogadores de verdade (times, dano entre eles, o traço visto por outro), ce
 
 ## Arquivos
 `ServerScriptService/WeaponServer`; `ReplicatedStorage/Weapons/WeaponConfig`, `WeaponModels` e `Remotes` (Equip, Fire, Reload, Tracer, HitConfirm); `StarterPlayer/StarterPlayerScripts/WeaponClient`; `StarterPlayer/StarterCharacterScripts/Health`.
+
+## Dano dos defensores por proporção, sem pernas e mira lenta (2026-12-17)
+
+- **D-223 (substitui D-207):** o dano do defensor no atacante é `EqualDamage (0,30) x atacantes / defensores`, com teto `MaxDamage` (1,0 = dano cheio da arma, escolha minha). 4x4 = 30%; dobro de defensores = 15%; dobro de atacantes = 60%. Mortos contam. Em `CombatConfig.DefenderDamage` e `CombatServer.damageScale`. Não testado no Play.
+- **D-226, pernas:** `CombatConfig.LegsHittable = false`. O círculo não puxa para pernas (`CombatClient.isAimPart`), o servidor não aceita perna como parte escolhida e tiro na perna não causa dano (nem HitConfirm). Testado: perna 100 -> 100, tronco 100 -> 89. Para trazer as pernas de volta: `LegsHittable = true`.
+- **D-226, mira lenta:** com ADS (atributo `Aiming`) o jogador anda `Movement.AimSpeedFactor = 0,8` (20% mais lento), atacante ou defensor. O `WalkSpeedServer` é o dono único do WalkSpeed: base x mira x `WireSlow` (atributo do Humanoid que o arame farpado agora publica). Testado: 11,2 -> 8,96.

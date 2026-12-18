@@ -3,7 +3,7 @@ tipo: referência
 status: ativo
 verificacao: lido diretamente do Studio em 2026-12-11 (lista de scripts, pastas, tags e remotos conferida por código)
 criado: 2026-12-11
-atualizado: 2026-12-17
+atualizado: 2026-12-18
 resumo: Mapa de código, área Construção: BuildServer, módulos `Build*`, ferramentas (Build, Delete, Stretch, Move), interface e a Vitrine (caminho, tipo, onde roda, o que faz, nota)
 tags: [roblox, arquitetura, mapa-de-código, consulta, base-invaders]
 ---
@@ -16,7 +16,7 @@ Parte de [[14 - Projetos/Base Invaders/Sistemas/Mapa de Código]] (dividido por 
 |---|---|---|---|---|
 | `ServerScriptService/BuildServer` | Script | Servidor | Recebe `PlaceItem`, `RemoveItem`, `StretchItem`, `MoveItem` e `RotateItem`; valida tudo (alcance, grade, base, altura, dono, espaço, apoio, limite por item, fichas de limite de taxa) e cria, apaga ou estica os itens em `Workspace/PlacedItems` | [[14 - Projetos/Base Invaders/Sistemas/Construção/Sistema - Construção]] |
 | `ReplicatedStorage/Build/BuildConfig` | ModuleScript | Ambos | **Só valores**: grade, alcance, limites provisórios (alcance, altura por plataforma, limite opcional por item), categorias, lista de itens, mensagens em inglês, parâmetros do esticar e do apagar | [[14 - Projetos/Base Invaders/Sistemas/Construção/Sistema - Construção]] |
-| `ReplicatedStorage/Build/BuildGrid` | ModuleScript | Ambos | Matemática da grade (centro, giro, pegada, altura `GridY`), `isOnBase`, **`isUnderHeightLimit` (altura máxima por plataforma)** e `validate` (regras de colocação) | [[14 - Projetos/Base Invaders/Sistemas/Construção/Sistema - Construção]] |
+| `ReplicatedStorage/Build/BuildGrid` | ModuleScript | Ambos | Matemática da grade (centro, giro, pegada, altura GridY), isOnBase, isUnderHeightLimit (altura máxima por plataforma), validate (regras de colocação), baseLimit (limite por base e por compra) e hangsFromCeiling (D-232: item CeilingDown pendurado no teto vira para baixo) | [[14 - Projetos/Base Invaders/Sistemas/Construção/Sistema - Construção]] |
 | `ReplicatedStorage/Build/BuildState` | ModuleScript | Cliente | Estado da construção: item escolhido, ferramenta equipada (`getTool`/`setTool`), se está ativo; `setHighlight`/`getHighlight` (D-154): item que a base ainda precisa, a barra abre a aba dele e o pisca vermelho até ser colocado | [[14 - Projetos/Base Invaders/Sistemas/Construção/Sistema - Construção]]; **`categoryBelongsToTool`** e troca de categoria ao equipar `Shape` |
 | `ReplicatedStorage/Build/BuildStretch` | ModuleScript | Ambos | Geometria e validação de esticar um bloco (eixo, sinal, comprimento, limites, obstáculos) | [[14 - Projetos/Base Invaders/Sistemas/Construção/Sistema - Construção]] |
 | `ReplicatedStorage/Build/BuildMove` | ModuleScript | Ambos | Regras de mover e girar: giro de 45 graus (turnedBox), caixa AABB e caixa girada (shapeOf, BoxRot/BoxLocal), passos inteiros da grade, pivô girado (D-158) | [[14 - Projetos/Base Invaders/Sistemas/Construção/Construção - Ferramenta Mover e Girar]] |
@@ -42,7 +42,8 @@ Parte de [[14 - Projetos/Base Invaders/Sistemas/Mapa de Código]] (dividido por 
 | `StarterGui/BuildGui` | ScreenGui | Cliente | Elementos da UI de construção: painel, barra de ferramentas, aviso, ROTATE e moldes (D-204) | [[14 - Projetos/Base Invaders/Sistemas/HUD e Partida/Sistema - Migração da UI para Elementos]] |
 | `ServerScriptService/SecurityDoorServer` | Script | Servidor | Porta de segurança deslizante: só em partida, quando um defensor passa para o outro lado e se afasta 7 studs, o Slider desliza (1,1 s, Quad) e fica fechado até o fim; reabre ao acabar (D-208). | [[14 - Projetos/Base Invaders/Sistemas/Construção/Sistema - Porta de Segurança Deslizante]] |
 | `ReplicatedStorage/Build/SecurityDoorConfig` | ModuleScript | Ambos | Números da porta de segurança: curso 3,76, 1,1 s, zona do vão, distância de afastar 7, raio de rastreio, luzes. | [[14 - Projetos/Base Invaders/Sistemas/Construção/Sistema - Porta de Segurança Deslizante]] |
-| `ServerScriptService/TrapdoorServer` | Script | Servidor | Alçapão funcional (tag Trapdoor): E abre e fecha a tampa 90 graus em volta da dobradiça fixa (Pivot * hingeLocal), recusa fechar com alguém em cima (D-209). | [[14 - Projetos/Base Invaders/Sistemas/Construção/Sistema - Alçapão]] |
+| `ServerScriptService/TrapdoorServer` | Script | Servidor | Alçapão: abre e fecha por prompt; tampa só colide fechada; fechar nunca é bloqueado (D-220) | [[14 - Projetos/Base Invaders/Sistemas/Construção/Sistema - Alçapão]] |
+| `ReplicatedStorage/Build/BuildPaste` | ModuleScript | Cliente e Servidor | Copiar e colar com forma: entrada {id, rot, size}, capture, shape, instantiate, placement, sanitize (servidor) e copyBlocked (D-230) | [[14 - Projetos/Base Invaders/Sistemas/Construção/Construção - Interface]] |
 
 - **Travas (D-128, corrigido em D-149):** `BuildServer` ignora colocar, apagar, esticar, mover e girar enquanto o jogador tem o atributo `BuildLocked` (teste da base, busca, contagem, partida) ou `MatchPlaying` está ligado; o `BuildHistory` (desfazer, refazer, REMOVE ALL) e o `SaveServer` (LOAD e NEW, mensagem `SaveConfig.Messages.Locked`) também. Até D-149 eles liam o nome antigo `InBaseTest`, que nada ligava. `BuildGuiController`: `buildLocked()` esconde a hotbar (`ToolBar`), ignora as teclas 1 a 9 e guarda a ferramenta de construção (`applyLock`, ouve `BuildLocked` e `MatchPlaying`).
 

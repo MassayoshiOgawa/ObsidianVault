@@ -3,7 +3,7 @@ tipo: índice
 status: ativo
 verificacao: n/a
 criado: 2026-12-10
-atualizado: 2026-12-17
+atualizado: 2026-12-18
 resumo: Lista dos sistemas do Base Invaders, seus status e dependências
 tags: [roblox, sistemas, índice, base-invaders]
 ---
@@ -34,6 +34,7 @@ Cada área tem as notas dos seus sistemas, as partes e o seu Mapa de Código. Es
 | [[14 - Projetos/Base Invaders/Sistemas/Construção/Vitrine - Modelos Candidatos|Modelos candidatos]] | implementado (2026-12-11) | parcial (z-fighting 0; o usuário escolhe) | 75 modelos na Vitrine: 15 portas, torretas, minas, arames e lâmpadas |
 | [[14 - Projetos/Base Invaders/Sistemas/Itens e Combate/Sistema - Armas|Armas e primeira pessoa]] | em desenvolvimento (2026-12-11) | parcial (testado no Play com boneco) | Pistola e rifle, tiro automático, 100 de vida sem regeneração |
 | [[14 - Projetos/Base Invaders/Sistemas/Itens e Combate/Sistema - Espectador Espelhado\|Espectador Espelhado]] | em-desenvolvimento (2026-12-17) |  | Quem morre vê exatamente o que o companheiro vê (câmera, braços, arma, HUD, shake) com o mouse livre; ViewState do cliente do espectado, retransmitido pelo servidor (D-211). |
+| [[14 - Projetos/Base Invaders/Sistemas/Itens e Combate/Sistema - Dispenser\|Dispenser]] | em-desenvolvimento (2026-12-18) |  | Item hostil da loja: bloco 2x2x2 escondido que atira 10% da vida em quem ficar 1 s na sua linha (D-232) |
 | [[14 - Projetos/Base Invaders/Sistemas/Mapa e Cenário/Sistema - Mapa Ilha Flutuante|Mapa - Ilha Flutuante]] | implementado (2026-12-10) | parcial (testado por mim no PC; o usuário ainda não viu; celular não testado) | Cenário: ilha flutuante de blocos com montanhas e 13 ilhas menores, gerada por ferramenta de edição |
 | [[14 - Projetos/Base Invaders/Sistemas/Mapa e Cenário/Sistema - Árvores|Árvores]] | implementado (2026-12-10) | parcial (medidas e captura por mim; usuário vai avaliar) | 10 árvores de blocos (15 a 45 studs, largura 20 a 60, sem raízes), na margem norte da ilha; cor das folhas sorteada por script |
 | [[14 - Projetos/Base Invaders/Sistemas/Mapa e Cenário/Sistema - Arbustos|Arbustos]] | implementado (2026-12-11) | parcial (medidas e capturas por mim; usuário vai avaliar) | 5 modelos de arbusto de blocos (`Workspace/Bushes`, na vitrine) e 90 espalhados pela ilha (`Workspace/BushesAroundMap`); cor da flor sorteada por script (6 cores) |
@@ -46,6 +47,7 @@ Cada área tem as notas dos seus sistemas, as partes e o seu Mapa de Código. Es
 | [[14 - Projetos/Base Invaders/Sistemas/Construção/Vitrine - Estágios dos Blocos Quebráveis\|Vitrine - Estágios dos Blocos Quebráveis]] | em-desenvolvimento (2026-12-17) |  | 9 modelos 4x4x4 (3 conjuntos x 3 estágios de quebra) na Vitrine para o usuário escolher |
 | [[14 - Projetos/Base Invaders/Sistemas/Construção/Sistema - Porta de Segurança Deslizante\|Porta de Segurança Deslizante]] | em-desenvolvimento (2026-12-17) |  | Item SecurityDoor 8x8x2 (vidro, Static fixo e Slider que desliza): fecha sozinha em partida quando um defensor passa para o outro lado e se afasta; não reabre até o fim (D-208). |
 | [[14 - Projetos/Base Invaders/Sistemas/Construção/Sistema - Alçapão\|Alçapão]] | em-desenvolvimento (2026-12-17) |  | Item Trapdoor (alçapão 1 da Vitrine): E abre e fecha a tampa 90 graus, suave, sem trava ainda (D-209). |
+| [[14 - Projetos/Base Invaders/Sistemas/Construção/Vitrine - Dispensers\|Vitrine - Dispensers]] | em-desenvolvimento (2026-12-18) |  | Os 10 desenhos candidatos do Dispenser na Vitrine (D-232); o 1 é o molde oficial |
 | [[14 - Projetos/Base Invaders/Sistemas/Lobby/Sistema - Lobby (Tela Inicial)\|Lobby (Tela Inicial)]] | implementado (2026-12-12) |  | Tela do lobby (só interface, sem funções): ATTACK, BUILD BASE, LOADOUT, RANKED, painel da party, lista de jogadores, barra de status; copiada da imagem de referência; hover, intro e layout de celular com abas |
 | [[14 - Projetos/Base Invaders/Sistemas/Lobby/Mapa de Código - Lobby\|Mapa de Código - Lobby]] | ativo (2026-12-12) |  | Scripts e objetos do place do lobby (placeId 104096778273519): LobbyGui, LobbyBackground, LobbyUIConfig, LobbyUIController |
 | [[14 - Projetos/Base Invaders/Sistemas/HUD e Partida/Sistema - Matchmaking (Pareamento)\|Matchmaking (Pareamento)]] | em-desenvolvimento (2026-12-12) |  | Pareamento de atacantes com bases na fila: Start Match, fila por tempo, mínimo e máximo de atacantes, contagem e viagem; o que o usuário disse, o desenho, o que falta decidir |

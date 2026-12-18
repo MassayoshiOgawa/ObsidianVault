@@ -3,7 +3,7 @@ tipo: decisões
 status: ativo
 verificacao: n/a
 criado: 2026-12-10
-atualizado: 2026-12-17
+atualizado: 2026-12-18
 resumo: Índice das decisões D-001 em diante do Base Invaders (título, data e onde está o texto completo)
 tags: [roblox, decisões, base-invaders]
 ---
@@ -56,5 +56,19 @@ tags: [roblox, decisões, base-invaders]
 | D-217 | 2026-12-17 | Arame farpado: 2,5x de dano, só nos atacantes; partida acaba se os defensores saírem | [[14 - Projetos/Base Invaders/Decisões/Decisões D-211 a D-220\|D-211 a D-220]] |
 | D-218 | 2026-12-17 | Lobby: aviso de matchmaking demorado só com defensores 5 ou 6 | [[14 - Projetos/Base Invaders/Decisões/Decisões D-211 a D-220\|D-211 a D-220]] |
 | D-219 | 2026-12-17 | Showcases de UI na Vitrine: 4 estilos, ciclo por ProximityPrompt | [[14 - Projetos/Base Invaders/Decisões/Decisões D-211 a D-220\|D-211 a D-220]] |
+| D-220 | 2026-12-17 | Alçapão fecha mesmo com alguém no alcance | [[14 - Projetos/Base Invaders/Decisões/Decisões D-211 a D-220\|D-211 a D-220]] |
+| D-221 | 2026-12-17 | Lobby: UI refeita pela imagem do usuário (pixelada), fundo é o mundo com blur e câmera orbitando BaseSize | [[14 - Projetos/Base Invaders/Decisões/Decisões D-221 a D-230\|D-221 a D-230]] |
+| D-222 | 2026-12-17 | Lobby e alçapão: o redesenho de D-221 foi desfeito | [[14 - Projetos/Base Invaders/Decisões/Decisões D-221 a D-230\|D-221 a D-230]] |
+| D-223 | 2026-12-17 | Dano dos defensores por proporção (substitui D-207) | [[14 - Projetos/Base Invaders/Decisões/Decisões D-221 a D-230\|D-221 a D-230]] |
+| D-224 | 2026-12-17 | Tela de loading dos atacantes ao voltar ao lobby | [[14 - Projetos/Base Invaders/Decisões/Decisões D-221 a D-230\|D-221 a D-230]] |
+| D-225 | 2026-12-17 | Árvores e arbustos viram uniões | [[14 - Projetos/Base Invaders/Decisões/Decisões D-221 a D-230\|D-221 a D-230]] |
+| D-226 | 2026-12-17 | Sem tiro nas pernas e 20% mais lento ao mirar | [[14 - Projetos/Base Invaders/Decisões/Decisões D-221 a D-230\|D-221 a D-230]] |
+| D-227 | 2026-12-17 | Ferramenta 3 vira EDIT, com copiar e colar | [[14 - Projetos/Base Invaders/Decisões/Decisões D-221 a D-230\|D-221 a D-230]] |
+| D-228 | 2026-12-17 | Spawn azul de convidado não é salvo | [[14 - Projetos/Base Invaders/Decisões/Decisões D-221 a D-230\|D-221 a D-230]] |
+| D-229 | 2026-12-17 | Modo Copy só copia; Paste troca para a Build | [[14 - Projetos/Base Invaders/Decisões/Decisões D-221 a D-230\|D-221 a D-230]] |
+| D-230 | 2026-12-17 | Colar mantém tamanho, rotação e tipo; itens únicos não duplicam | [[14 - Projetos/Base Invaders/Decisões/Decisões D-221 a D-230\|D-221 a D-230]] |
+| D-231 | 2026-12-18 | Loja real: porta de segurança, alçapão, bloco quebrável e treliça | [[14 - Projetos/Base Invaders/Decisões/Decisões D-231 a D-240\|D-231 a D-240]] |
+| D-232 | 2026-12-18 | Dispenser (item hostil da loja): atirador escondido 2x2x2 | [[14 - Projetos/Base Invaders/Decisões/Decisões D-231 a D-240\|D-231 a D-240]] |
+| D-233 | 2026-12-18 | Dispenser: modelo oficial é o 2 (Stone Brick), alcance 90, modelo 8 guardado, nada futurista | [[14 - Projetos/Base Invaders/Decisões/Decisões D-231 a D-240\|D-231 a D-240]] |
 
 Relacionados: [[14 - Projetos/Base Invaders/05 - Mapa do Projeto]], [[14 - Projetos/Base Invaders/Perguntas e Pendências]]

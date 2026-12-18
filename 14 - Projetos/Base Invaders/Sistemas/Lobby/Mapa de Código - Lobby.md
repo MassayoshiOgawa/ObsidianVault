@@ -26,7 +26,7 @@ Place do lobby: **placeId 104096778273519** (mesma experiência das ilhas, unive
 | `ReplicatedStorage/LoadingScreenUI` | ModuleScript | Cliente | Tela de loading (grade, logo inclinado, listras andando, barra amarela, texto). **Cópia idêntica** em `ReplicatedFirst/LoadingScreenUI` no place das ilhas |
 | `LobbyGui/TravelClient` | LocalScript | Cliente | Botão BUILD BASE (`BuildButton.Hit`) pede a viagem; ao receber `Travel` mostra o loading e entrega uma cópia à `TeleportService:SetTeleportGui`; `TravelFailed` tira o loading |
 | `PartyServer` (parte BUILD BASE) | Script | Servidor | Só o líder leva a party; avisa `Travel`, espera o fade, `ReserveServer` + `TeleportAsync` com `TeleportData {mode="build", leaderUserId, members, maxPlayers}`; erro volta com `TravelFailed` |
-| `ServerScriptService/LobbyServer` | Script | Servidor | Desliga `Players.CharacterAutoLoads` e copia `StarterGui` para o `PlayerGui` de cada jogador (sem personagem o Roblox não copia sozinho) |
+| `ServerScriptService/LobbyServer` | Script | Servidor | Lobby sem personagem: copia o StarterGui para o PlayerGui (CharacterAutoLoads desligado) |
 | `ReplicatedFirst/ArrivalScreen` | LocalScript | Cliente | Quem volta de uma base (`TeleportData.mode == "lobby"`) fica com a tela de loading até a `LobbyGui` aparecer (D-109) | [[14 - Projetos/Base Invaders/Sistemas/Lobby/Sistema - Lobby (Tela Inicial)]] |
 | `StarterGui/LobbyGui/Canvas` | Frame |  | Elementos do Lobby, incluindo Toast, InvitePrompt, SearchPanel, FilterPanel e AttackMessage (D-204) |
 

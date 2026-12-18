@@ -3,7 +3,7 @@ tipo: sistema
 status: em-desenvolvimento
 verificacao: n/a
 criado: 2026-12-16
-atualizado: 2026-12-17
+atualizado: 2026-12-18
 resumo: Moedas dos jogadores: recompensa por partida, armazenamento e exibição (D-200)
 tags: [roblox, sistema, base-invaders]
 ---
@@ -42,5 +42,15 @@ A loja (o que vende, preços), onde gastar, se há limite de saldo, recompensa e
 ## Altura da barra do saldo (D-203)
 
 Pedido do usuário (2026-12-17): a barra escura do saldo tem a mesma altura da moeda (antes 66% do quadro; agora 100%). O número ficou em 76% da altura da barra.
+
+## Loja real (D-231)
+
+A aba SHOP vende itens reais (ver D-231): `ReplicatedStorage/ShopConfig` (SecurityDoor 2.000 x1, Trapdoor 400 x5, BreakableBlock 300 x20, Truss 200 x10), compra pelo RemoteFunction `ShopBuy` tratado em `ServerScriptService/ShopServer`, que chama `EconomyService.buy`. As compras ficam em `owned` no registro `u<UserId>` do DataStore da economia e viram atributos `Owned_<id>`. O item só aparece no catálogo de construção depois de comprado e a quantidade colocada nunca passa da comprada. Nota: o limite da base pequena para alçapão (2) continua menor que o de compra (5).
+
+## Dispenser na loja e moedas do criador (D-232)
+
+- Item novo na loja: Dispenser, 600 moedas, no máximo 2 (ver [[Sistema - Dispenser]]).
+- O criador do lugar (game.CreatorId, só ele) sempre entra com pelo menos 5.000.000 moedas: `EconomyService` sobe o saldo na carga (principal e lobby, cópia idêntica). No Studio isso vale só para o DataStore de teste (`Studio_PlayerEconomy_v1`); no jogo publicado vale para o DataStore real na próxima vez que ele entrar. Para tirar, apagar `OWNER_MIN_COINS` e o bloco que o usa em `load`.
+- Teste de 2026-12-18: o saldo de teste ficou em 5.000.000 e sem compras (reposto por SetAsync no Studio_).
 
 Relacionados: [[14 - Projetos/Base Invaders/Sistemas/_Índice dos Sistemas]]

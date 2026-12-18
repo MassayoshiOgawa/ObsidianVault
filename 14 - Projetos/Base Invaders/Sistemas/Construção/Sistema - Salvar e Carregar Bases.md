@@ -3,7 +3,7 @@ tipo: sistema
 status: implementado
 verificacao: parcial
 criado: 2026-12-12
-atualizado: 2026-12-16
+atualizado: 2026-12-17
 resumo: Salvar e carregar bases (Fase 5): 5 saves por jogador com nome e cor, autosave, DataStore, janela SAVES, portas fechadas e armas recarregadas ao carregar
 tags: [roblox, sistema, base-invaders]
 ---
@@ -57,5 +57,9 @@ Abaixo dos 5 slots da aba SAVES há o título HISTORY AND TRASH e dois botões q
 ## Bases não salvas (D-198)
 
 Terceira lista da aba SAVES, sob HISTORY AND TRASH: UNSAVED BASES (até 30, `SaveConfig.LostMax`). Ao sair do jogo, `SaveServer.recordLost` guarda a base da tela se ela difere da última salva ou carregada (`s.baseline`) e não está vazia; chave `u<id>_u<n>`, lista `meta.lost`. REWIND (ação `ULoad`) a põe no mundo sem mexer nos slots; SAVE a guarda. Não vale para membro de party nem durante partida (`MatchDirty`).
+
+## Spawn azul de convidado não é salvo (D-228)
+
+Só o My Spawn (azul) colocado pelo **dono** da base entra no save. `SaveServer.snapshot` ignora `MySpawn` cujo `BuilderUserId` difere do dono, e `loadRaw` descarta `MySpawn` com campo `w` ao carregar um slot (saves antigos que já tinham spawn de convidado). Os snapshots internos (teste da base, recarga depois da partida) continuam guardando o spawn do convidado. Não testado com dois jogadores.
 
 Relacionados: [[14 - Projetos/Base Invaders/Sistemas/Construção/Construção - Regras e Dados]], [[14 - Projetos/Base Invaders/Sistemas/Construção/Sistema - Construção]]

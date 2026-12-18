@@ -3,7 +3,7 @@ tipo: sistema
 status: implementado
 verificacao: parcial (testado por mim no Play, PC, com clique real; o visual e o celular só o usuário confere)
 criado: 2026-12-11
-atualizado: 2026-12-11
+atualizado: 2026-12-18
 resumo: Interface das ferramentas de construção (D-068, visual novo D-069): cantos quadrados, grafite e amarelo, abas laterais, miniaturas 3D, barra tipo inventário
 tags: [roblox, sistema, interface, construção, base-invaders]
 ---
@@ -33,3 +33,19 @@ Visual novo (D-069): 0 `UICorner`; Build abriu o painel encostado na esquerda (B
 
 ## Arquivo
 A interface antiga (o `Panel`, o `Toast` e os modelos de botão) e uma cópia desligada do script antigo estão em `ServerStorage/OldBuildGui_Backup`.
+
+## Ferramenta 3 EDIT: Move, Rotate, Copy, Paste (D-227)
+
+A ferramenta 3 aparece como **EDIT** (nome interno continua `Move`). Em vez da fileira de abas, o painel tem `Body/EditList` com 4 botões empilhados que dividem a altura (MOVE, ROTATE, COPY, PASTE; molde `Templates/EditButton`) e o texto do modo escolhido embaixo (`Hint`, 96 px). Move, Rotate e Copy são modos (categorias `MoveMode`, `RotateMode`, `CopyMode`); Paste é uma ação.
+- **Copiar:** PC Ctrl+C copia o bloco sob o mouse; modo COPY (celular e PC) copia ao clicar. Só blocos da base do jogador (`OwnerUserId`). No modo COPY da ferramenta EDIT (ajuste de 2026-12-17, pedido do usuário) o clique só copia; depois o botão PASTE equipa a ferramenta Build com o bloco copiado como ghost. O Ctrl+C no PC continua copiando e colando na hora (ferramenta equipada e item selecionado).
+- **Colar:** Ctrl+V ou botão PASTE: o próximo bloco a posicionar é o copiado (`BuildState.paste`). Só o **id do item** é copiado: orientação e tamanho esticado não (escolha minha, virou pergunta).
+- Código: `BuildState` (clipboard, `copyFromItem`, `paste`, evento `ToolRequested`), `BuildGuiController` (botões, Ctrl+C/V, nome EDIT na barra), `MoveClient` (modo Copy). Testado no Play: Ctrl+C, botão COPY e botão PASTE.
+
+## Colar mantém tamanho, rotação e tipo (D-230)
+
+O que se copia é uma **entrada** `{ id, rot, size }` (módulo `Build/BuildPaste`): o tipo do item, a rotação da caixa (quartos de volta e os giros de 45 graus do Rotate) e o tamanho (bloco esticado: o tamanho dele; outros itens: o tamanho do molde). Ao colar, o ghost usa essa forma e o `BuildClient` envia `PasteItem(itemId, centro, gridY, rot, size)`; o `BuildServer` (`handlePlace`, as mesmas regras do `PlaceItem`) valida a rotação (só passos de 45 graus), o tamanho (0,5 a `StretchMax` e só para bloco), a posição e os limites, cria o item e grava `BoxRot`/`BoxLocal` quando inclinado. A tecla R gira o colado em quartos de volta.
+**Segurança contra duplicar:** não se copia item com `PerPlayerLimit`/`MaxPerPlayer` nem o que só existe 1 por base (Diamante, Main Spawn, My Spawn), com aviso na tela; o ghost fica vermelho se o limite da base já foi atingido; o servidor recusa pelo limite (`ItemLimit`). Testado no Play (parede 22x14x1, Door, WoodStairs, Diamond).
+
+## Itens da loja no catálogo (D-231)
+
+Porta de segurança, alçapão, bloco quebrável e treliça ficam escondidos no catálogo até serem comprados na loja. `BuildGrid.baseLimit(base, id, player)` vale o menor entre o limite da base e o que o jogador comprou; o `BuildServer` recusa item da loja não comprado ou acima do comprado (mesma regra vale ao colar). O contador do botão mostra "colocados/limite".

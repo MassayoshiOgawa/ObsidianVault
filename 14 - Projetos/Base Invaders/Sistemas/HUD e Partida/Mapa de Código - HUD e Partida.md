@@ -3,7 +3,7 @@ tipo: referência
 status: ativo
 verificacao: n/a
 criado: 2026-12-12
-atualizado: 2026-12-17
+atualizado: 2026-12-18
 resumo: Scripts da organização da tela (menu com abas, Start Match, configuração da partida) no place das ilhas
 tags: [roblox, referencia, base-invaders]
 ---
@@ -23,14 +23,14 @@ Parte de [[14 - Projetos/Base Invaders/Sistemas/Mapa de Código]]. Área: organi
 | `StarterPlayerScripts/MatchSetupClient` | LocalScript | Cliente | `MatchGui`: botão **START MATCH** (esquerda, meio, sempre visível desde D-123), janela **MATCH SETUP** (DAY/NIGHT, slider de duas alças 1 a 6, aviso de game pass, CANCEL, START TEST: salva e pede o teste ao servidor; contagem `BASE TEST 0:59` sob o pop-up; pop-ups BASE VALIDATED! e de base inválida; mostra "BASE VALIDATED" na janela; com a base validada o botão vira START MATCH; pop-up grande NOT NOW / START MATCH para o dono após validar, D-130) e pop-up no topo (dono: "X WANTS TO START THE MATCH" + OPEN; membro: respostas do servidor) | Sistema - Matchmaking (Pareamento) |
 | `StarterPlayer/StarterPlayerScripts/MatchClient` | LocalScript | Cliente | A partida na tela (D-140): timer e papel no topo, aviso do carregador do diamante, tela VICTORY/DEFEAT com a contagem (BACK TO THE LOBBY ou BACK TO YOUR BASE, D-151), espectador (NEXT), câmera livre, botão `LeaveToLobby` de quem morreu (D-142); esconde a hotbar e trava a primeira pessoa enquanto `MatchPlaying` | [[14 - Projetos/Base Invaders/Sistemas/HUD e Partida/Sistema - Partida (Papéis, Timer e Fim)]] |
 | `StarterPlayer/StarterPlayerScripts/TestNight` | LocalScript | Cliente | Teste da base à noite (D-186): enquanto BaseTestActive e BaseTestNight estão ligados troca a iluminação para LightConfig.Night e volta ao que era quando o teste acaba | [[14 - Projetos/Base Invaders/Sistemas/Itens e Combate/Sistema - Escuridão e Luz]] |
-| `ServerScriptService/WalkSpeedServer` | Script | Servidor | Velocidade de andar: 16 construindo, 11,2 no teste da base e na partida (valores no CombatConfig.Movement) | [[14 - Projetos/Base Invaders/Sistemas/Combate/Sistema - Combate em Primeira Pessoa]] |
+| `ServerScriptService/WalkSpeedServer` | Script | Servidor | Único dono do WalkSpeed: 16 construindo, 11,2 em teste e partida, x0,8 mirando (D-226), x WireSlow no arame | [[14 - Projetos/Base Invaders/Sistemas/Itens e Combate/Sistema - Armas]] |
 | `ReplicatedStorage/EconomyConfig` | ModuleScript | Cliente e Servidor | Valores da economia: recompensas e textos (cópia nos dois lugares) | [[14 - Projetos/Base Invaders/Sistemas/HUD e Partida/Sistema - Economia (Moedas)]] |
-| `ServerScriptService/EconomyService` | ModuleScript | Servidor | Saldo de moedas no DataStore: add, spend e carga ao entrar | [[14 - Projetos/Base Invaders/Sistemas/HUD e Partida/Sistema - Economia (Moedas)]] |
+| `ServerScriptService/EconomyService` | ModuleScript | Servidor | Saldo de moedas e compras no DataStore: add, spend, buy e carga ao entrar; o criador do lugar sempre tem pelo menos 5.000.000 moedas (D-232) | [[14 - Projetos/Base Invaders/Sistemas/HUD e Partida/Sistema - Economia (Moedas)]] |
 | `ServerScriptService/EconomyServer` | Script | Servidor | Liga o EconomyService | [[14 - Projetos/Base Invaders/Sistemas/HUD e Partida/Sistema - Economia (Moedas)]] |
-| `StarterPlayer/StarterPlayerScripts/ShopClient` | LocalScript | Cliente | Aba SHOP: grade de itens com imagem 3D, detalhes e BUY (sem efeito) | [[14 - Projetos/Base Invaders/Sistemas/HUD e Partida/Sistema - Economia (Moedas)]] |
+| `StarterPlayer/StarterPlayerScripts/ShopClient` | LocalScript | Cliente | Aba SHOP: cartões dos itens reais, detalhes e BUY de verdade (D-231) | [[14 - Projetos/Base Invaders/Sistemas/HUD e Partida/Sistema - Economia (Moedas)]] |
 | `StarterGui/LobbyGui/CoinsDisplay` | LocalScript | Cliente | Lobby: escreve o saldo no campo de moedas do canto superior direito | [[14 - Projetos/Base Invaders/Sistemas/HUD e Partida/Sistema - Economia (Moedas)]] |
 | `StarterPlayer/StarterPlayerScripts/CoinHud` | LocalScript | Cliente | Saldo de moedas no canto inferior direito, escondido na partida | [[14 - Projetos/Base Invaders/Sistemas/HUD e Partida/Sistema - Economia (Moedas)]] |
-| `ReplicatedStorage/ShopConfig` | ModuleScript | Cliente | Itens da loja (blocos placeholder) e textos | [[14 - Projetos/Base Invaders/Sistemas/HUD e Partida/Sistema - Economia (Moedas)]] |
+| `ReplicatedStorage/ShopConfig` | ModuleScript | Cliente e Servidor | Itens reais da loja (5, com o Dispenser de 600, D-232), owned/isLocked/limitFor (D-231) | [[14 - Projetos/Base Invaders/Sistemas/HUD e Partida/Sistema - Economia (Moedas)]] |
 | `ReplicatedStorage/UI/CoinIcon` | ModuleScript | Cliente | Moeda (imagem ou desenhada) e formato com vírgulas | [[14 - Projetos/Base Invaders/Sistemas/HUD e Partida/Sistema - Economia (Moedas)]] |
 | `ServerStorage/UIMigrationBackup/UISnapshot` | ModuleScript | Edit | Ferramenta da migração da UI (D-204), guardada fora do jogo depois do fim da migração (2026-12-17): copia a UI feita por código para elementos e mede antes e depois | [[14 - Projetos/Base Invaders/Sistemas/HUD e Partida/Mapa de Código - HUD e Partida]] |
 | `StarterGui/CoinHud` | ScreenGui | Cliente | Elementos do saldo de moedas (D-204); o script CoinHud só preenche | [[14 - Projetos/Base Invaders/Sistemas/HUD e Partida/Sistema - Economia (Moedas)]] |
@@ -46,6 +46,7 @@ Parte de [[14 - Projetos/Base Invaders/Sistemas/Mapa de Código]]. Área: organi
 | `StarterGui/CombatPad` | ScreenGui | Cliente | Botões de arma do celular (D-179, D-204) | [[14 - Projetos/Base Invaders/Sistemas/HUD e Partida/Sistema - Migração da UI para Elementos]] |
 | `ReplicatedStorage/Prompt/PromptReticle` | BillboardGui | Cliente | Molde do visual dos prompts (D-056, D-204), clonado pelo PromptClient | [[14 - Projetos/Base Invaders/Sistemas/HUD e Partida/Sistema - Migração da UI para Elementos]] |
 | `StarterPlayer/StarterPlayerScripts/UIShowcaseClient` | LocalScript | Cliente | Ciclo dos showcases de UI na Vitrine: Match Setup, Menu, Lobby por ProximityPrompt; escala, hover, abas e animações | [[14 - Projetos/Base Invaders/Sistemas/HUD e Partida/Sistema - Showcases de UI]] |
+| `ServerScriptService/ShopServer` | Script | Servidor | Compra da loja: RemoteFunction ShopBuy, acha o item em ShopConfig e chama EconomyService.buy (D-231) | [[14 - Projetos/Base Invaders/Sistemas/HUD e Partida/Sistema - Economia (Moedas)]] |
 
 ## Remotos (`ReplicatedStorage/MatchRemotes`, criados pelo MatchSetupServer)
 | Remoto | Direção | Parâmetros | Para quê |
@@ -58,16 +59,8 @@ Parte de [[14 - Projetos/Base Invaders/Sistemas/Mapa de Código]]. Área: organi
 | `TestEvent` | servidor -> cliente | `("Started", fimDoTeste)`, `"Validated"`, `"Failed"` ou `"Stopped"` | contagem e resultado do teste |
 
 ## Chegada do lobby e volta (place das ilhas, D-102 a D-109)
-Linhas da tabela para o `vault conferir-studio` achar cada script (o fluxo completo está em [[14 - Projetos/Base Invaders/Sistemas/Lobby/Mapa de Código - Lobby]], seção "Volta ao lobby e base da party").
 
-| Caminho no Studio | Tipo | Roda em | O que faz | Detalhe |
-|---|---|---|---|---|
-| `ReplicatedFirst/LoadingScreen` | LocalScript | Cliente | Quem chega do lobby (BUILD BASE) fica com a mesma tela de loading até a base ficar pronta; quem entra direto não vê (D-102, D-103, D-107) | [[14 - Projetos/Base Invaders/Sistemas/Lobby/Sistema - Lobby (Tela Inicial)]] |
-| `ReplicatedFirst/LoadingScreenUI` | ModuleScript | Cliente | Desenha a tela de loading; cópia idêntica de `ReplicatedStorage/LoadingScreenUI` do lobby | idem |
-| `ServerScriptService/BaseParty` | Script | Servidor | Dono da base de cada jogador: atributo `BaseOwnerId` = líder da party, vindo do `TeleportData` (D-108) | idem |
-| `ServerScriptService/SettingsServer` | Script | Servidor | BACK TO LOBBY: o líder (ou quem constrói sozinho) leva todos da base; o membro vai só; remotos em `ReplicatedStorage/SettingsRemotes` (D-109) | idem |
-| `ReplicatedStorage/SettingsConfig` | ModuleScript | Ambos | Só valores do BACK TO LOBBY (id do place do lobby) | idem |
-| `StarterPlayer/StarterPlayerScripts/SettingsClient` | LocalScript | Cliente | Aba SETTINGS do menu (D-121): BACK TO LOBBY com confirmação e DAY/NIGHT só de teste (luz só nesta tela) | [[14 - Projetos/Base Invaders/Sistemas/HUD e Partida/Sistema - Organização da Tela (HUD)]] |
+Movido para [[14 - Projetos/Base Invaders/Sistemas/HUD e Partida/Mapa de Código - HUD e Partida - Lobby e Fila]] em 2026-12-18.
 
 ## Mudanças em scripts de outras áreas (2026-12-12)
 

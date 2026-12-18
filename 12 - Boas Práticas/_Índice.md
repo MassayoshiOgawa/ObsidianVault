@@ -3,7 +3,7 @@ tipo: índice
 status: ativo
 verificacao: n/a
 criado: 2026-12-10
-atualizado: 2026-12-11
+atualizado: 2026-12-18
 tags: [roblox]
 ---
 # 12 · Boas Práticas
@@ -21,3 +21,4 @@ tags: [roblox]
 - [[12 - Boas Práticas/Idioma do Vault (Somente Português)]]
 - [[12 - Boas Práticas/Testar no Studio (Dicas e Armadilhas)]]
 - [[12 - Boas Práticas/Estilo do ProximityPrompt (Reticle)]]
+- [[12 - Boas Práticas/Estilo dos Modelos da Vitrine (Nada Futurista)]]

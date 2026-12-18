@@ -37,3 +37,5 @@ Perguntas que dependem do usuário. **Pergunte só na hora de implementar** o si
 | P-037 | Arame: o defensor mantém o dano anterior (1,25 por tick). Era essa a intenção? | Aberta |
 | P-038 | A porta de segurança fecha mesmo com atacante no vão (pode prender ou empurrar); aceitável? | Aberta |
 | P-039 | Showcases de UI: eram 3 ou 4? Qual estilo aplicar ao jogo e o que fazer com os demais? | Aberta |
+| P-040 | Lobby: a distância de 200 studs da câmera é horizontal (com 150 de altura, a distância real é 250). Era isso, ou 200 em linha reta? | Obsoleta: o redesenho do lobby foi desfeito (D-222) |
+| P-041 | Lobby: blur de 20% virou BlurEffect Size 12 (20% de 56). Está bom ou quer mais/menos? | Obsoleta: o redesenho do lobby foi desfeito (D-222) |

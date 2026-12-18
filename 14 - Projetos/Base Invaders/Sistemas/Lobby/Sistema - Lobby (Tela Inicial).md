@@ -3,7 +3,7 @@ tipo: sistema
 status: implementado
 verificacao: parcial
 criado: 2026-12-12
-atualizado: 2026-12-12
+atualizado: 2026-12-17
 resumo: Tela do lobby (só interface, sem funções): ATTACK, BUILD BASE, LOADOUT, RANKED, painel da party, lista de jogadores, barra de status; copiada da imagem de referência; hover, intro e layout de celular com abas
 tags: [roblox, sistema, base-invaders]
 ---
@@ -69,5 +69,17 @@ Feita no lobby: INVITE na lista ONLINE, aviso ACCEPT/DECLINE (15 s, com barra e 
 
 ## Prompt usado (primeira versão, antes das formas de paralelogramo e do LOADOUT)
 Medidas propostas na época (tela 1920x1080): barra do topo 80 px; coluna esquerda 560 px com ATTACK 560x130, BUILD BASE 560x130 e RANKED 560x90; party à direita 520 px com 4 espaços de 84 px, 2 travados por game pass e LEAVE PARTY; lista de jogadores com INVITE; toque mínimo 44 px. O texto do prompt (em inglês, para o ChatGPT) pedia: estilo de placa de alerta industrial, cantos retos, cores sólidas sem degradê nem brilho, paleta grafite e amarelo, fontes Oswald e Roboto Mono, diamante ciano apagado ao centro, e os mesmos textos da tela.
+
+## Redesenho de 2026-12-17 (D-221) — DESFEITO por pedido do usuário (D-222)
+
+- UI refeita pela imagem do usuário: fonte pixelada (Arcade), botões em paralelogramo (ATTACK amarelo, BUILD BASE verde, LOADOUT azul, RANKED cinza) com duas faixas à esquerda, barra do topo e de status inclinadas, painéis PARTY e ONLINE com cabeçalho amarelo. Mesmos nomes de elementos de antes, então os scripts seguem funcionando.
+- Fundo: o próprio mundo (sem painel preto), com `BlurEffect` LobbyBlur (Size 12) e câmera orbitando `Workspace.BaseSize` (`LobbyCamera`: raio 200 na horizontal, 150 acima, 20 s por volta).
+- O lobby não tem personagem; por isso `LobbyServer` pede `RequestStreamAroundAsync` em volta de BaseSize a cada 3 s, senão o mundo não carrega (StreamingEnabled).
+- Removidos: Grid, Diamond (e o código do diamante) e a tira de listras (`HazardStrip` está escondida).
+- Testado no Play do Lobby: visual, órbita (200/150/20 s medidos) e clique em ATTACK.
+
+## Ajuste de camadas (2026-12-17)
+
+Depois de reconstruir a tela do lobby (D-222), as janelas do ataque (`FilterPanel`, com o seletor de defensores, e `SearchPanel`, "SEARCHING FOR A BASE") ficaram com `ZIndex` 20, igual aos botões, e o `FilterPanel` aparecia atrás deles. Os dois agora têm `ZIndex` 30 (acima dos botões, abaixo de AttackMessage 40, Toast 60 e InvitePrompt 70). Conferido na captura de tela do Edit com cada painel visível. Se a tela do lobby for restaurada pelo Histórico de versões, conferir essas camadas de novo.
 
 Relacionados: [[14 - Projetos/Base Invaders/Sistemas/_Índice dos Sistemas]]

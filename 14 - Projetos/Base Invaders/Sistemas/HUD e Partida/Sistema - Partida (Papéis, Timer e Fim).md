@@ -54,4 +54,8 @@ Recompensas (P-004); dano menor das armas do defensor (I-043, só ideia); dia/no
 
 - Se todos os defensores saírem, a partida acaba na hora com vitória dos atacantes (`MatchQueueServer.checkEnd`, texto `ReasonDefendersLeft`). Feito, não testado no Play.
 
+## Loading dos atacantes ao voltar ao lobby (D-224)
+
+Ao receber `Ended`, o `MatchClient` de quem tem `Role = Attacker` cria a `LoadingScreenUI` (ReplicatedFirst) escondida, com o texto `Texts.LeavingToLobby` ("GOING BACK TO THE LOBBY"). Quando a contagem mostra 1 começa o fade (`MatchConfig.LeaveFadeSeconds = 0,7`), de modo que a tela está 100% antes do 0. Some no reset da partida. O teleporte continua saindo com `LobbyLeadSeconds = 2` restantes. Não testado no Play (precisa de partida completa).
+
 Relacionados: [[14 - Projetos/Base Invaders/Sistemas/_Índice dos Sistemas]]

@@ -3,7 +3,7 @@ tipo: ideias
 status: ativo
 verificacao: n/a
 criado: 2026-12-10
-atualizado: 2026-12-17
+atualizado: 2026-12-18
 resumo: Tabela-resumo das ideias do Base Invaders (ID, título, status); o texto completo está em Detalhes
 tags: [roblox, ideias, base-invaders]
 ---
@@ -63,6 +63,7 @@ Ordenado por status (ideias, planejadas, em andamento, feitas, descartadas) e, d
 | I-101 | Personalização de botões no celular e teclas no PC (aba nos Settings) | 📌 planejada | 2026-12-17 |  |
 | I-102 | Game Pass: imagem nos botões (celular) | 💡 ideia | 2026-12-17 |  |
 | I-103 | Recompensa para criadores de conteúdo | 💡 ideia | 2026-12-17 |  |
+| I-104 | Variações de blocos hostis (dispenser de lentidão e outras) | 💡 ideia | 2026-12-18 |  |
 
 ## Detalhes
 O texto completo de cada ideia fica em `Ideias/Detalhes/` (**15 ideias por arquivo**). **Ao registrar:** (1) linha nova na tabela acima; (2) bloco `### I-xxx · título` no arquivo da faixa do ID (crie `Ideias I-031 a I-045` quando passar de I-030, e assim por diante). Hoje: [[14 - Projetos/Base Invaders/Ideias/Detalhes/Ideias I-001 a I-015]] · [[14 - Projetos/Base Invaders/Ideias/Detalhes/Ideias I-016 a I-030]] · [[14 - Projetos/Base Invaders/Ideias/Detalhes/Ideias I-031 a I-045]] · [[14 - Projetos/Base Invaders/Ideias/Detalhes/Ideias I-046 a I-060]] · [[14 - Projetos/Base Invaders/Ideias/Detalhes/Ideias I-061 a I-075]] · [[14 - Projetos/Base Invaders/Ideias/Detalhes/Ideias I-076 a I-090]] · [[14 - Projetos/Base Invaders/Ideias/Detalhes/Ideias I-091 a I-105]].

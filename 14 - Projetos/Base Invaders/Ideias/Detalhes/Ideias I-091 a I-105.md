@@ -3,7 +3,7 @@ tipo: ideias-detalhes
 status: ativo
 verificacao: n/a
 criado: 2026-12-14
-atualizado: 2026-12-17
+atualizado: 2026-12-18
 resumo: Texto completo das ideias I-091 a I-105 do Base Invaders (tabela de campos de cada uma)
 tags: [roblox, ideias, base-invaders]
 ---
@@ -157,6 +157,16 @@ Resumo de todas as ideias (ID, título, status): [[14 - Projetos/Base Invaders/I
 
 **Notas:** 2026-12-17: Não dito: onde salvar a configuração (DataStore por jogador, sugerido); limite de tamanho mínimo e máximo; se a categoria Combate inclui pulo e movimento.
 
+**Detalhes ditados de novo (2026-12-17, usuário):**
+- O botão de edição não aparece hoje no celular: deve haver um botão nos Settings para entrar no modo de edição dos botões (tamanho e posição).
+- O jogador escolhe a forma de cada botão: círculo (só tamanho e posição) ou quadrado/retângulo (largura, altura e posição).
+- No modo de edição o fundo escurece (preto com cerca de 60% de transparência).
+- Há um controle visual tipo "range" (slider) para aumentar e diminuir o tamanho do botão. Ao clicar num botão aparecem quadradinhos nos 4 cantos: segurar e arrastar escala; segurar no centro/parte interna arrasta o botão.
+- O slider, a troca de forma (círculo/quadrado) e o botão SAVE ficam na parte superior, centralizados na horizontal.
+- Aba de saves de HUD: 2 saves para cada tipo de HUD; por enquanto os tipos são o HUD de construção e o HUD de combate.
+- Mantém: botão de redefinir para o padrão; categorias Construção e Combate.
+- Não dito: o que o SAVE faz exatamente (confirma e sai do modo de edição?); como se escolhe o slot dos 2 saves; o PC só edita teclas (sem arrastar).
+
 ### I-102 · Game Pass: imagem nos botões (celular)
 | Campo | Valor |
 |---|---|
@@ -182,3 +192,16 @@ Resumo de todas as ideias (ID, título, status): [[14 - Projetos/Base Invaders/I
 **Descrição:** Pedido do usuário (2026-12-17): dar alguma recompensa aos criadores de conteúdo que fazem vídeos sobre o jogo.
 
 **Notas:** 2026-12-17: Não dito: tipo de recompensa (item, moeda, título), como identificar o criador, requisitos.
+
+### I-104 · Variações de blocos hostis (dispenser de lentidão e outras)
+| Campo | Valor |
+|---|---|
+| Status | 💡 ideia |
+| Origem | usuário |
+| Registrada | 2026-12-18 |
+| Concluída | |
+| Relacionada a | I-035, I-071, D-232, D-233 |
+
+**Descrição:** Usuário disse: o conceito de variações de blocos como torretas, minas e outros, parecido com o que já existe na torreta (uma variação que fica presa vigiando um ângulo específico, I-035). Uma das variações: o dispenser, em vez de causar dano, causa lentidão. O modelo 8 (Ice) do dispenser foi guardado em ReplicatedStorage/SavedModels/Dispensers/Dispenser8 para essa variação.
+
+**Notas:** 2026-12-18: Não dito: como se escolhe a variação (aba, botão ou item separado na loja), preço, quanto de lentidão e por quanto tempo, se mina e arame também ganham variações
