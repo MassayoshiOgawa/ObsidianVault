@@ -48,10 +48,12 @@ Tempos em `UiMotion.Time`. Para scripts: `pop`, `hop`, `slide`, `page`, `count`,
 - O cronômetro do teste da base e a faixa da fila ficavam em cima do aviso do topo; agora descem para baixo dele enquanto ele está na tela.
 
 ## Testado (2026-12-30, Play em memória, sem erros no console)
-PC e celular simulado (Galaxy A16): menu e abas, painéis BUILD e EDIT, troca de ferramenta, janela da partida, teste da base, Saves com editor, confirmação de sair, resultado peça por peça, botões redondos no jogo e no editor; no lobby, busca de verdade com cancelar, estados simulados (base achada, erro), convite, grupo, moedas e contador.
+- **Só no PC (1920 x 1080):** troca de abas, painéis BUILD e EDIT e seus modos, troca de ferramenta, janela da partida, teste da base, Saves com editor, confirmação de sair, resultado peça por peça, contagem das moedas; no lobby, busca de verdade com cancelar.
+- **Só no celular simulado (Galaxy A16):** botões redondos no jogo e no editor, cronômetro descendo para baixo do aviso, convite e mensagem durante a busca.
+- **Nos dois:** abrir o menu, lobby parado, busca com o trapézio, contador do ATTACK.
 
 ## Não testado
-Celular de verdade; busca que termina em viagem no jogo publicado (é quando a primeira espera é gravada); os passos do tutorial com as janelas deslizando; jogador novo entrando na lista ONLINE.
+Celular de verdade; busca que termina em viagem no jogo publicado (é quando a primeira espera é gravada); os passos do tutorial com as janelas deslizando; jogador novo entrando na lista ONLINE; abrir as variantes de um bloco deslizando; telas do combate numa partida real (espectador, FORFEIT).
 
 ## Não animado de propósito
 Mira, marca de acerto e contagem de munição (precisam ser instantâneas).
