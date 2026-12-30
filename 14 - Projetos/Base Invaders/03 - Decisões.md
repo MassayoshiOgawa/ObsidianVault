@@ -3,7 +3,7 @@ tipo: decisões
 status: ativo
 verificacao: n/a
 criado: 2026-12-10
-atualizado: 2026-12-28
+atualizado: 2026-12-30
 resumo: Índice das decisões D-001 em diante do Base Invaders (título, data e onde está o texto completo)
 tags: [roblox, decisões, base-invaders]
 ---
@@ -71,5 +71,12 @@ tags: [roblox, decisões, base-invaders]
 | D-292 | 2026-12-27 | Tutorial: cenário do usuário, ATTACK travado, reação do bot, leitura do diamante e mira | [[14 - Projetos/Base Invaders/Decisões/Decisões D-291 a D-300\|D-291 a D-300]] |
 | D-293 | 2026-12-28 | Botão SKIP TUTORIAL só para o criador, no lobby e na base | [[14 - Projetos/Base Invaders/Decisões/Decisões D-291 a D-300\|D-291 a D-300]] |
 | D-294 | 2026-12-28 | Interface retrô: pixel, cinza e azul, em todas as telas | [[14 - Projetos/Base Invaders/Decisões/Decisões D-291 a D-300\|D-291 a D-300]] |
+| D-295 | 2026-12-30 | Bloco colocado pelo BUILD pode sair até 3 studs da borda | [[14 - Projetos/Base Invaders/Decisões/Decisões D-291 a D-300\|D-291 a D-300]] |
+| D-296 | 2026-12-30 | Celular: botões até a borda real da tela | [[14 - Projetos/Base Invaders/Decisões/Decisões D-291 a D-300\|D-291 a D-300]] |
+| D-297 | 2026-12-30 | Esticar com duas bolinhas ao mesmo tempo no celular | [[14 - Projetos/Base Invaders/Decisões/Decisões D-291 a D-300\|D-291 a D-300]] |
+| D-298 | 2026-12-30 | Letras maiores nas descrições do celular | [[14 - Projetos/Base Invaders/Decisões/Decisões D-291 a D-300\|D-291 a D-300]] |
+| D-299 | 2026-12-30 | Animações em todas as telas (partida e lobby) | [[14 - Projetos/Base Invaders/Decisões/Decisões D-291 a D-300\|D-291 a D-300]] |
+| D-300 | 2026-12-30 | Lobby: contador do ATTACK, busca pulsando e trapézio | [[14 - Projetos/Base Invaders/Decisões/Decisões D-291 a D-300\|D-291 a D-300]] |
+| D-301 | 2026-12-30 | Botão redondo com relevo próprio | [[14 - Projetos/Base Invaders/Decisões/Decisões D-301 a D-310\|D-301 a D-310]] |
 
 Relacionados: [[14 - Projetos/Base Invaders/05 - Mapa do Projeto]], [[14 - Projetos/Base Invaders/Perguntas e Pendências]]

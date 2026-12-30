@@ -21,6 +21,7 @@ Divididos por **área**, uma nota por área com a tabela completa (caminho, tipo
 - [[14 - Projetos/Base Invaders/Sistemas/Combate/Mapa de Código - Combate]]: combate em primeira pessoa da partida (armas, câmera, mira, recarga, poses em 3ª pessoa, tecla Y de teste), desde 2026-12-13
 
 - [[14 - Projetos/Base Invaders/Sistemas/Tutorial/Mapa de Código - Tutorial]]: tutorial obrigatório, bot atacante e modo de teste só em memória, desde 2026-12-27
+- [[14 - Projetos/Base Invaders/Sistemas/Interface/Mapa de Código - Interface]]: animações dos dois lugares, desde 2026-12-30
 - [[14 - Projetos/Base Invaders/Sistemas/Opções e Otimização/Mapa de Código - Opções e Otimização]]: otimização automática (OptimizerClient e módulos) e opções do jogador (PlayerSettings, PlayerSettingsServer), desde 2026-12-17
 
 **Área nova:** pasta `Sistemas/<Área>/` com `Mapa de Código - <Área>` e a mesma tabela (`vault nova-nota "Sistemas/<Área>" "Mapa de Código - <Área>" --tipo referência --resumo ...`); acrescente a linha acima. **Todo script tem linha na 1ª coluna de uma tabela** (é o que o `vault conferir-studio` lê; conferido com o Studio em 2026-12-12: tudo confere nos dois places).

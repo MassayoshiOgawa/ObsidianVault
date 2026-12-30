@@ -3,7 +3,7 @@ tipo: histórico
 status: ativo
 verificacao: n/a
 criado: 2026-12-11
-atualizado: 2026-12-28
+atualizado: 2026-12-30
 resumo: Linhas antigas do histórico do Estado Atual do Base Invaders (mais recente em cima)
 tags: [roblox, estado, histórico, base-invaders]
 ---
@@ -13,6 +13,9 @@ Linhas que saíram da seção Histórico de [[14 - Projetos/Base Invaders/01 - E
 
 | Data | O que mudou |
 |---|---|
+| 2026-12-27 | 2026-12-27: botão FORFEIT do dono da base quando todos os defensores morrem (D-291), testado com um jogador no PC e celular simulado; falta testar com mais de um e publicar o lugar da partida |
+| 2026-12-27 | 2026-12-27: tutorial agora obrigatório para todos (modo treino para quem já tinha base) e botão RESET TUTORIAL do dono (D-290); causa muito provável de o tutorial não abrir: Noob e Paredes Iniciais faltando no lugar publicado, recuperados em ServerStorage; testado em memória, falta publicar os dois lugares |
+| 2026-12-27 | 2026-12-27: tutorial obrigatório pronto no Studio nos dois lugares: 2 passos no lobby, 22 na base e a luta contra o bot Noob; mínimo de 15 blocos para a partida; save automático do iniciante (D-288, D-289); falta publicar os dois lugares e testar no jogo de verdade |
 | 2026-12-27 | Sons 18, 19 e 20 do medkit guardados em SavedModels/Sounds e Vitrine limpa (D-287, falta Ctrl+S); tutorial obrigatório com bot registrado como ideia com mapa de 21 passos, esperando a revisão do usuário (I-122), nada programado |
 | 2026-12-27 | 2026-12-27: estação de vigia (e portas) coloca colada em qualquer giro (D-283), som 10 no medkit e candidatos 11 a 20 (D-284), OOF na morte (D-285), ideia do fio de armadilha (I-121); testado no Studio, falta Ctrl+S e publicar |
 | 2026-12-27 | 2026-12-27: tiro para em toda peça visível de item e na face inteira do arame (D-280, D-282), compra na loja sem espera (D-281); testado no Studio, falta Ctrl+S e publicar |

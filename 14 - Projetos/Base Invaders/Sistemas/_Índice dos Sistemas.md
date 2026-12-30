@@ -19,6 +19,7 @@ Cada área tem as notas dos seus sistemas, as partes e o seu Mapa de Código. Es
 - `Lobby/`: tela do lobby (outro place) · [[14 - Projetos/Base Invaders/Sistemas/Lobby/Mapa de Código - Lobby|Mapa de Código]]
 - `HUD e Partida/`: organização da tela, Start Match, pareamento · [[14 - Projetos/Base Invaders/Sistemas/HUD e Partida/Mapa de Código - HUD e Partida|Mapa de Código]]
 - `Tutorial/`: tutorial da primeira vez e bot atacante · [[14 - Projetos/Base Invaders/Sistemas/Tutorial/Mapa de Código - Tutorial|Mapa de Código]]
+- `Interface/`: animações · [[14 - Projetos/Base Invaders/Sistemas/Interface/Mapa de Código - Interface|Mapa de Código]]
 
 Área nova: `vault nova-nota "Sistemas/<Área>" "Sistema - X" --tipo sistema ...` e uma linha acima.
 
@@ -73,6 +74,7 @@ Cada área tem as notas dos seus sistemas, as partes e o seu Mapa de Código. Es
 | [[14 - Projetos/Base Invaders/Sistemas/Tutorial/Sistema - Tutorial Obrigatório\|Tutorial Obrigatório]] | em-desenvolvimento (2026-12-27) |  | Primeira vez do jogador: 2 passos no lobby e 22 na base, até vencer o bot (D-288, D-289) |
 | [[14 - Projetos/Base Invaders/Sistemas/Tutorial/Sistema - Bot Atacante (Noob)\|Bot Atacante (Noob)]] | em-desenvolvimento (2026-12-27) |  | Bot que ataca a base como um jogador; serve de base para a I-110 |
 | [[14 - Projetos/Base Invaders/Sistemas/Tutorial/Mapa de Código - Tutorial\|Mapa de Código - Tutorial]] | ativo (2026-12-27) |  | Scripts do tutorial e do bot, e o que mudou em outras áreas |
+| [[14 - Projetos/Base Invaders/Sistemas/Interface/Sistema - Animações da Interface\|Animações da Interface]] | em-desenvolvimento (2026-12-30) |  | Animação de telas e botões e a busca do lobby (D-299 a D-301) |
 
 ## Planejado (ainda não implementado; vindo das ideias)
 

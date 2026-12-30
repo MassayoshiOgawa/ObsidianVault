@@ -3,7 +3,7 @@ tipo: referência
 status: ativo
 verificacao: lido do Studio do lobby em 2026-12-12
 criado: 2026-12-12
-atualizado: 2026-12-28
+atualizado: 2026-12-30
 resumo: Scripts e objetos do place do lobby (placeId 78887852201083): LobbyGui, LobbyBackground, LobbyUIConfig, LobbyUIController
 tags: [roblox, referencia, base-invaders]
 ---
@@ -53,5 +53,9 @@ Ilhas (outro place): `ReplicatedStorage/SettingsConfig` (id do lobby), `Settings
 ## Tutorial no lobby (D-288, D-289, 2026-12-27)
 
 `AttackServer` recusa a busca de quem deve o tutorial (ou tem alguém na party que deve); `PartyServer` recusa convite mandado, recebido e aceito, e não refaz a party com quem deve; `AttackClient` avisa no lugar de abrir o filtro. BUILD BASE nunca é barrado. Cópias de antes, desligadas: `ServerStorage/OldTemplates_Backup/AttackServer_D288_before`, `PartyServer_D288_before` e `AttackClient_D288_before`. Teste no Studio: `ExecutePlayModeAsync({SaveInMemory=true, Gate='{"live":true}'})` faz o jogador parecer novo.
+
+## Mudanças de 2026-12-30 (D-299, D-300)
+
+`AttackClient` passou a barra e o texto da busca para o `SearchView` e ganhou a lupa com a bolinha que pulsa (`BasesBadge/Lens`, `Dot`, `Halo`); `AttackServer` manda o filtro de defensores no evento `Searching` e grava a espera pelo `SearchWaits`; `LobbyUIController` e `PartyClient` deixaram a animação dos botões pequenos com o `UiMotion`; `CoinsDisplay` conta as moedas. Detalhes: [[Sistema - Animações da Interface]].
 
 Relacionados: [[14 - Projetos/Base Invaders/Sistemas/_Índice dos Sistemas]]

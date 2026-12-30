@@ -3,7 +3,7 @@ tipo: referência
 status: ativo
 verificacao: lido diretamente do Studio em 2026-12-11 (lista de scripts, pastas, tags e remotos conferida por código)
 criado: 2026-12-11
-atualizado: 2026-12-28
+atualizado: 2026-12-30
 resumo: Mapa de código, área Construção: BuildServer, módulos `Build*`, ferramentas (Build, Delete, Stretch, Move), interface e a Vitrine (caminho, tipo, onde roda, o que faz, nota)
 tags: [roblox, arquitetura, mapa-de-código, consulta, base-invaders]
 ---
@@ -63,8 +63,7 @@ Parte de [[14 - Projetos/Base Invaders/Sistemas/Mapa de Código]] (dividido por 
 
 ## Mudanças desta sessão (D-154, D-155)
 
-- `BuildGuiController` (D-154): `focusAlert` equipa Build, abre a aba do item e o seleciona; o quadro vermelho `Alert` de cada bloco pisca em `paintAlertBlink` (RenderStepped) e `clearAlertIfPlaced` (a cada 0,4 s) para quando o item existe na base.
-- `MoveClient` e `StretchClient` (D-155): o `onAction` trata o estado Change do toque à parte (antes, o primeiro movimento do dedo encerrava o arrasto no celular); setas, anéis e alças ficam 50% transparentes quando uma está segurada.
+Movido para [[14 - Projetos/Base Invaders/Sistemas/Construção/Mapa de Código - Construção (Ajustes de D-156 a D-158)]] em 2026-12-30.
 
 ## Mudanças desta sessão (D-156 a D-158)
 
@@ -75,3 +74,10 @@ Movido para [[14 - Projetos/Base Invaders/Sistemas/Construção/Mapa de Código 
 - `BuildConfig`: itens `SecurityDoor` (8x8x2) e `Trapdoor` (4x1x4), com limites por base; ver [[Sistema - Porta de Segurança Deslizante]] e [[Sistema - Alçapão]].
 - `BuildClient`: modo do celular Legacy/Default (opção `MobileBuild`) e botão `BuildGui/ConfirmButton` (acende com bloco esperando); `BuildGuiController` põe o CONFIRM à esquerda do ROTATE. Ver [[Sistema - Opções do Jogador]].
 - Moldes novos em `ReplicatedStorage/Build/Templates`: `SecurityDoor` e `Trapdoor`. Mostruário `Workspace/VitrineNovas` (porta de segurança aberta e fechada).
+
+## Mudanças de 2026-12-30 (D-295, D-297)
+
+- `BuildGrid`: `isOnBase` e `isUnderHeightLimit` recebem uma folga opcional em X e Z; o `validate` passa `Config.OverhangTolerance` (3), menos para diamante e spawns. `countOnBase` conta também o que está para fora. `BuildServer` e `BuildClient` usam a mesma folga ao achar a base.
+- `StretchClient`: `drags` (até 2, um por dedo) no lugar de um só; `live` é a caixa atual, e cada dedo soma o próprio avanço (`applied`) nela; `freezeCamera` e `releaseCamera` param a câmera e o zoom enquanto há bolinha segurada por toque; `others` guarda dedos que não começaram numa bolinha.
+- Testado: colocar 1 e 3 studs fora (aceito) e 4 (recusado); dois arrastos ao mesmo tempo por gancho temporário (já removido), servidor igual à tela; um dedo com toque simulado; mouse e Ctrl no PC. Não testado: dois dedos num celular de verdade.
+- `StretchClient`: um dedo por eixo (a bolinha oposta do mesmo eixo é recusada). O fim do toque chega duas vezes; `others` marca o dedo já solto para não encerrar o outro. Testado pelos dois caminhos.

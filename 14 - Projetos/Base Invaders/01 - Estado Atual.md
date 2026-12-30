@@ -3,7 +3,7 @@ tipo: estado
 status: ativo
 verificacao: parcial (Studio conferido em 2026-12-10: sistema de construção com scripts, testado no PC por mim)
 criado: 2026-12-10
-atualizado: 2026-12-28
+atualizado: 2026-12-30
 resumo: Onde o Base Invaders está agora: o que funciona, o que falta, problemas e últimas mudanças
 tags: [roblox, estado, continuidade, base-invaders]
 ---
@@ -72,11 +72,11 @@ Projeto novo, no começo: o conceito foi descrito (e mudou para **matchmaking** 
 ## Histórico
 | Data | O que mudou |
 |---|---|
+| 2026-12-30 | Animações em todas as telas e botões dos dois lugares; lobby com lupa e contador no ATTACK, barra pulsando e trapézio da busca com estimativa; botão redondo do celular com visual próprio (D-299 a D-301). Testado no Studio, falta celular de verdade. Próximo: ajustes do usuário nas animações e depois os sons de passar o mouse e clicar. |
+| 2026-12-30 | Celular: botões até a borda real (D-296), esticar com duas bolinhas e câmera parada (D-297), letras maiores nas descrições (D-298); BUILD aceita até 3 studs fora da borda (D-295). Testado no Studio; falta celular de verdade com dois dedos. |
+| 2026-12-30 | Moeda do canto agora fica dentro da caixa do saldo, com metade do tamanho; vista no computador e no celular simulado, falta publicar |
 | 2026-12-28 | Visual retrô em todas as telas dos dois lugares (D-294): letra pixelada, cinza e azul, 4 botões do lobby iguais, moedas e foto no menu, limite de 999.999 moedas e SAVED/apagar na hora; testado no Studio (computador e celular simulado), falta publicar |
 | 2026-12-28 | Botão SKIP TUTORIAL só para o criador, na base e no lobby (D-293); feito no Studio, falta publicar |
 | 2026-12-27 | Tutorial ajustado no Studio (D-292): cenário do usuário, ATTACK travado até terminar, bot reage em 1,8 s recuando, 5 s de leitura no diamante e mira instantânea; falta publicar os dois lugares |
-| 2026-12-27 | 2026-12-27: botão FORFEIT do dono da base quando todos os defensores morrem (D-291), testado com um jogador no PC e celular simulado; falta testar com mais de um e publicar o lugar da partida |
-| 2026-12-27 | 2026-12-27: tutorial agora obrigatório para todos (modo treino para quem já tinha base) e botão RESET TUTORIAL do dono (D-290); causa muito provável de o tutorial não abrir: Noob e Paredes Iniciais faltando no lugar publicado, recuperados em ServerStorage; testado em memória, falta publicar os dois lugares |
-| 2026-12-27 | 2026-12-27: tutorial obrigatório pronto no Studio nos dois lugares: 2 passos no lobby, 22 na base e a luta contra o bot Noob; mínimo de 15 blocos para a partida; save automático do iniciante (D-288, D-289); falta publicar os dois lugares e testar no jogo de verdade |
 
 Linhas mais antigas: [[14 - Projetos/Base Invaders/Histórico/Estado Atual - Histórico]]. Regra: aqui ficam só as 6 últimas.

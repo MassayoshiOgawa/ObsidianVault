@@ -1,0 +1,23 @@
+---
+tipo: referência
+status: ativo
+verificacao: n/a
+criado: 2026-12-30
+atualizado: 2026-12-30
+resumo: Scripts das animações da interface, nos dois lugares (D-299)
+tags: [roblox, referencia, base-invaders]
+---
+# Mapa de Código - Interface
+
+Área criada em 2026-12-30 (D-299). Nota do sistema: [[Sistema - Animações da Interface]]. O visual (`Retro`) está em [[Mapa de Código - HUD e Partida]] e no [[Mapa de Código - Lobby]].
+
+## Scripts
+| Caminho | Tipo | Onde roda | O que faz | Nota |
+|---|---|---|---|---|
+| `ReplicatedStorage/UI/UiMotion` | ModuleScript |  | Animações de botões e telas pelos atributos Motion (D-299); no lobby é ReplicatedStorage/UiMotion, cópia igual | [[14 - Projetos/Base Invaders/Sistemas/Interface/Sistema - Animações da Interface]] |
+| `ReplicatedStorage/UiMotion` | ModuleScript |  | Lobby: cópia igual ao ReplicatedStorage/UI/UiMotion | [[14 - Projetos/Base Invaders/Sistemas/Interface/Sistema - Animações da Interface]] |
+| `StarterPlayer/StarterPlayerScripts/UiMotionClient` | LocalScript |  | Liga o UiMotion; o mesmo script nos dois lugares | [[14 - Projetos/Base Invaders/Sistemas/Interface/Sistema - Animações da Interface]] |
+| `StarterGui/LobbyGui/SearchView` | ModuleScript |  | Lobby: barra que pulsa, segundos, trapézio com a luz e estimativa de uma busca (D-300) | [[14 - Projetos/Base Invaders/Sistemas/Interface/Sistema - Animações da Interface]] |
+| `ServerScriptService/SearchWaits` | ModuleScript |  | Lobby: guarda as últimas 21 esperas reais e publica a do meio em SearchEstimate (D-300) | [[14 - Projetos/Base Invaders/Sistemas/Interface/Sistema - Animações da Interface]] |
+
+Relacionados: [[14 - Projetos/Base Invaders/Sistemas/_Índice dos Sistemas - Planejado]]

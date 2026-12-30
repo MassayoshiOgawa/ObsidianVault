@@ -3,7 +3,7 @@ tipo: índice
 status: ativo
 verificacao: n/a
 criado: 2026-12-27
-atualizado: 2026-12-27
+atualizado: 2026-12-30
 resumo: Parte de _Índice dos Sistemas: Planejado (ainda não implementado; vindo das ideias)
 tags: [roblox, sistemas, índice, base-invaders]
 ---

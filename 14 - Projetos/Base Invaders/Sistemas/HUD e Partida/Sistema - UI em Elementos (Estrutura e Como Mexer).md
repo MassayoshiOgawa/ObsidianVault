@@ -3,7 +3,7 @@ tipo: sistema
 status: ativo
 verificacao: n/a
 criado: 2026-12-17
-atualizado: 2026-12-28
+atualizado: 2026-12-30
 resumo: Mapa de todas as telas feitas de elementos (nomes, caminhos, moldes), regras de como mexer, armadilhas e roteiro para criar ou mudar uma tela (D-204)
 tags: [roblox, sistema, base-invaders]
 ---
@@ -86,10 +86,20 @@ Celular (toque), uma partida real de ponta a ponta, o teleporte entre os dois lu
 
 - **Onde moram as cores e a letra:** módulo `ReplicatedStorage/UI/Retro` (partida) e `ReplicatedStorage/Retro` (lobby), iguais. O `UIStyle` aponta para ele. O relevo e os contornos são `UIStroke` salvos nos elementos (atributo `Px` = espessura em 1080p); o `RetroClient` ajusta à tela e afina a letra pequena.
 - **Mudar a cor de tudo:** a tabela `Retro.Color` só vale para o que o script pinta; a cor parada fica salva em cada elemento.
-- **Telas novas ou refeitas:** `MenuWindowGui/WindowFrame/Window/TabBar/Wallet` (Coin, Amount, Divider, Avatar: moedas e foto no canto direito, preenchidas pelo `MenuShell`); `CoinHud/Balance` como na imagem; no lobby, `Canvas/Coin/Picture` (a moeda do jogo), `LogoEdge` e os 4 botões do mesmo tamanho. O que saiu do desenho (listras, sombra, grade) está escondido, não apagado.
+- **Telas novas ou refeitas:** `MenuWindowGui/WindowFrame/Window/TabBar/Wallet` (Coin, Amount, Divider, Avatar: moedas e foto no canto direito, preenchidas pelo `MenuShell`); `CoinHud/Balance` com a moeda **dentro** da caixa e com metade do tamanho (pedido do usuário em 2026-12-30: `Coin` 0,130 x 0,5 da caixa, posição 0,19); no lobby, `Canvas/Coin/Picture` (a moeda do jogo), `LogoEdge` e os 4 botões do mesmo tamanho. O que saiu do desenho (listras, sombra, grade) está escondido, não apagado.
 - **Cópia do visual antigo:** `ServerStorage/OldTemplates_Backup/UI_antes_D294` nos dois lugares.
 - **Aviso de tecla (`PromptClient`):** a letra nova dá erro em `GetTextSize`; a largura agora é calculada (0,362 do tamanho por letra) e as letras subiram para 24 e 26.
 - **Testado (Studio, só memória):** menu, saves, loja, construção, partida curta com o fim VICTORY, tutorial e lobby no computador e no Galaxy A16 simulado; aviso de tecla nos dois. **Só vistas ligando à mão:** Spectate, LeaveToLobby, Forfeit, câmera, MATCH SETUP e RECOVERY no celular, READY, LOG (vazia), escolha do fim do tutorial e o monitor da Estação de Câmeras. **Não testado:** aparelho real, dois jogadores, viagem do lobby para a partida já publicada.
 - **Falta de propósito:** animação e som das telas (o usuário pede depois). Constraint a pôr pelo usuário: as 4 peças da `Wallet` e a própria `Wallet`, e `Canvas/Coin/Picture` no lobby.
+
+## Celular: borda da tela e letras (D-296, D-298)
+
+- `CombatGui`, `CombatPad` e `BuildGui` têm `ClipToDeviceSafeArea` desligado: um botão personalizado aparece inteiro até a borda real. Não ligar de novo.
+- Letras maiores no toque: mudar o atributo `DText` (e `DH` para altura) e chamar `UiFit.refresh`; mexer direto no `Size` ou no `MaxTextSize` não adianta, o `UiFit` refaz. Feito no `ShopClient` (descrição, imagem do painel some) e no `BuildGuiController` (nome do item e instrução).
+- O editor de botões testado no Studio grava em `Studio_HudLayouts_v1` mesmo no Play em memória.
+
+## Animações (D-299, 2026-12-30)
+
+Janela nova recebe o atributo `Motion` (`Top`, `Bottom`, `Left`, `Right` ou `Page`); botão transparente ou de fundo recebe `NoPress`. O módulo só mexe no Offset, então Position e margens salvas devem ficar em Scale. Tabela completa: [[Sistema - Animações da Interface]].
 
 Relacionados: [[14 - Projetos/Base Invaders/Sistemas/HUD e Partida/Sistema - Organização da Tela (HUD)]] · [[14 - Projetos/Base Invaders/Sistemas/HUD e Partida/Sistema - Migração da UI para Elementos]] · [[14 - Projetos/Base Invaders/Sistemas/HUD e Partida/Mapa de Código - HUD e Partida]]
