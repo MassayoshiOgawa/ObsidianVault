@@ -3,7 +3,7 @@ tipo: sistema
 status: ativo
 verificacao: n/a
 criado: 2026-12-17
-atualizado: 2026-12-18
+atualizado: 2026-12-27
 resumo: Pasta ReplicatedStorage/SavedModels: modelos da Vitrine que o usuário achou interessantes, guardados para skin ou outro uso; como guardar e usar (D-209).
 tags: [roblox, sistema, base-invaders]
 ---
@@ -43,5 +43,39 @@ Para usar como skin: clonar de `SavedModels` para onde for preciso; nunca mexer 
 ## Dispensers (2026-12-18, D-233)
 
 `Dispensers/Dispenser8`: o desenho 8 (Ice) do dispenser, guardado para a variação que dá lentidão em vez de dano (I-104). O 2 (Stone Brick) virou o molde oficial; os outros 8 seguem só na Vitrine (`Workspace/VitrineDispensers`). Atributos: `Source`, `Concept`, `Number` = 8, `SavedOn`.
+
+## Estações e câmeras (2026-12-22, D-245)
+
+| Categoria | Modelo | Objetos |
+|---|---|---|
+| WatchStations | WatchStation2 | 206 |
+| WatchStations | WatchStation3 | 198 |
+| WatchStations | WatchStation4 | 251 |
+| SecurityCameras | SecurityCamera4 | 38 |
+| SecurityCameras | SecurityCamera8 | 42 |
+| SecurityCameras | SecurityCamera10 | 35 |
+
+Pedidos pelo usuário para talvez virarem skins (ideia de origem: I-107). Os originais continuam na Vitrine.
+
+## Medkits (2026-12-27)
+
+| Categoria | Modelo | Peças |
+|---|---|---|
+| Medkits | Medkit7 (Frozen) | 77 |
+| Medkits | Medkit9 (Field Pack) | 62 |
+
+O modelo 1 (Classic Case) não está aqui: foi o escolhido para o item do jogo (I-120), já com o ajuste do usuário na Vitrine (sem as quatro linguetas dos fechos).
+
+## Sons (2026-12-27, D-287)
+
+Os três candidatos do som do medkit que o usuário pediu para guardar "para usar depois, caso precise". São objetos `Sound` prontos (trecho e volume já ajustados), na subpasta `Sounds`.
+
+| Categoria | Som | Id | Trecho (s) | Volume |
+|---|---|---|---|---|
+| Sounds | Sound18_SoftChimeA | 9114301515 | 0,15 a 0,90 | 2,08 |
+| Sounds | Sound19_SoftChimeB | 9114302200 | 0,14 a 1,14 | 1,12 |
+| Sounds | Sound20_SoftChimeC | 9114302474 | 0,14 a 0,92 | 1,18 |
+
+Atributos próprios: `FadeSeconds` = 0,35 (tempo em que o volume desce no fim; o campo `fade` do `SoundKit`, D-284) e `Peak` (altura do som medida na onda). Os originais saíram da Vitrine: aqui está a única cópia.
 
 Relacionados: [[Mapa de Código - Mapa e Cenário]]

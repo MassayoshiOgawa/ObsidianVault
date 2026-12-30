@@ -3,13 +3,13 @@ tipo: referência
 status: ativo
 verificacao: lido do Studio do lobby em 2026-12-12
 criado: 2026-12-12
-atualizado: 2026-12-17
-resumo: Scripts e objetos do place do lobby (placeId 104096778273519): LobbyGui, LobbyBackground, LobbyUIConfig, LobbyUIController
+atualizado: 2026-12-28
+resumo: Scripts e objetos do place do lobby (placeId 78887852201083): LobbyGui, LobbyBackground, LobbyUIConfig, LobbyUIController
 tags: [roblox, referencia, base-invaders]
 ---
 # Mapa de Código - Lobby
 
-Place do lobby: **placeId 104096778273519** (mesma experiência das ilhas, universeId 10784126123). Nota do sistema: [[14 - Projetos/Base Invaders/Sistemas/Lobby/Sistema - Lobby (Tela Inicial)]].
+Place do lobby: **placeId 78887852201083** (mesma experiência das ilhas, universeId 10784126123). Nota do sistema: [[14 - Projetos/Base Invaders/Sistemas/Lobby/Sistema - Lobby (Tela Inicial)]].
 
 | Caminho | Tipo | Onde roda | O que faz |
 |---|---|---|---|
@@ -22,15 +22,19 @@ Place do lobby: **placeId 104096778273519** (mesma experiência das ilhas, unive
 | `ReplicatedStorage/PartyConfig` | ModuleScript | Ambos | Só valores da party: tamanho 4, +2 com game pass (`GamePassId` 0 até existir), convite 15 s |
 | `ServerScriptService/PartyServer` | Script | Servidor | Dono da party (o servidor decide): convidar, aceitar/recusar, KICK, LEAVE, passar a liderança ao mais antigo, desfazer party de 1; cria `ReplicatedStorage/PartyRemotes` (Invite, Respond, Kick, Leave, Ready, Update, Incoming, Notice) |
 | `LobbyGui/PartyClient` | LocalScript | Cliente | Desenha as linhas da party (líder, membros com KICK, vagas, travadas), INVITE da lista ONLINE (só líder, ou quem não tem party), aviso ACCEPT/DECLINE com barra de tempo, mensagens curtas (toast) |
-| `ReplicatedStorage/TravelConfig` | ModuleScript | Ambos | Id do place das ilhas (78887852201083) e o tempo de fade antes do teleporte |
+| `ReplicatedStorage/TravelConfig` | ModuleScript | Ambos | Id do place das ilhas (104096778273519, trocado na D-269) e o tempo de fade antes do teleporte |
 | `ReplicatedStorage/LoadingScreenUI` | ModuleScript | Cliente | Tela de loading (grade, logo inclinado, listras andando, barra amarela, texto). **Cópia idêntica** em `ReplicatedFirst/LoadingScreenUI` no place das ilhas |
 | `LobbyGui/TravelClient` | LocalScript | Cliente | Botão BUILD BASE (`BuildButton.Hit`) pede a viagem; ao receber `Travel` mostra o loading e entrega uma cópia à `TeleportService:SetTeleportGui`; `TravelFailed` tira o loading |
 | `PartyServer` (parte BUILD BASE) | Script | Servidor | Só o líder leva a party; avisa `Travel`, espera o fade, `ReserveServer` + `TeleportAsync` com `TeleportData {mode="build", leaderUserId, members, maxPlayers}`; erro volta com `TravelFailed` |
 | `ServerScriptService/LobbyServer` | Script | Servidor | Lobby sem personagem: copia o StarterGui para o PlayerGui (CharacterAutoLoads desligado) |
 | `ReplicatedFirst/ArrivalScreen` | LocalScript | Cliente | Quem volta de uma base (`TeleportData.mode == "lobby"`) fica com a tela de loading até a `LobbyGui` aparecer (D-109) | [[14 - Projetos/Base Invaders/Sistemas/Lobby/Sistema - Lobby (Tela Inicial)]] |
 | `StarterGui/LobbyGui/Canvas` | Frame |  | Elementos do Lobby, incluindo Toast, InvitePrompt, SearchPanel, FilterPanel e AttackMessage (D-204) |
+| `ServerScriptService/TutorialGate` | ModuleScript |  | Quem ainda deve o tutorial: lê o registro, as chaves live/everyone e os saves; atributo TutorialLocked (New, Back ou nil); resetado trava de novo; erro de leitura espera e relê (D-292); só escreve no SKIP TUTORIAL do criador (D-293) |
+| `StarterGui/TutorialGui` | ScreenGui |  | Tela do tutorial no lobby (DisplayOrder 60): luz, paredes de toque, escuro e caixa da frase, iguais aos do lugar das ilhas |
+| `StarterGui/TutorialGui/TutorialGuide` | LocalScript |  | Os dois passos do lobby: apresentação de 3 s e a luz no BUILD BASE com o resto travado; some enquanto há tela de loading e volta se a viagem falhar |
+| `ReplicatedStorage/Retro` | ModuleScript |  | Visual retrô (D-294): cópia igual ao ReplicatedStorage/UI/Retro da partida |
 
-**Limpeza (2026-12-12, D-096):** o place do lobby era cópia do das ilhas; foi limpo (mapa, vitrines, scripts de construção, armas, saves, `BuildGui`, `SaveGui`, ferramentas). Sobraram `Terrain` vazio, `LobbyBackground`, `LobbyGui` e `LobbyServer`. `Players.CharacterAutoLoads = false`; `StarterPlayer.DevTouchMovementMode` e `DevComputerMovementMode = Scriptable` (sem joystick nem andar, D-095).
+**Limpeza (2026-12-12, D-096):** o place do lobby era cópia do das ilhas; foi limpo (mapa, vitrines, scripts de construção, armas, saves, `BuildGui`, `SaveGui`, ferramentas). Sobraram `Terrain` vazio, `LobbyBackground`, `LobbyGui` e `LobbyServer`. `Players.CharacterAutoLoads = false`; `StarterPlayer.DevTouchMovementMode` e `DevComputerMovementMode = Scriptable` (sem joystick nem andar, D-095). **Em 2026-12-25 (D-271) havia de novo uma cópia antiga do mapa neste lugar:** `MapIsland` (10.914 objetos), `Trees`, `TreesAroundBig`, `BushesAroundMap` e 126 scripts de cor de folha e flor. Não chega ao jogador (o cliente recebe 1 peça) e não custa fps; não apaguei nada, o usuário decide.
 
 ## Volta ao lobby e base da party (2026-12-12, D-108, D-109)
 Lobby: `ReplicatedFirst/ArrivalScreen` (LocalScript) mantém a tela de loading quando o jogador volta de uma base (`TeleportData.mode == "lobby"`) até a `LobbyGui` aparecer; `PartyServer` (função `reunite`) refaz a party com `TeleportData.leaderId` e `members`.
@@ -41,9 +45,13 @@ Ilhas (outro place): `ReplicatedStorage/SettingsConfig` (id do lobby), `Settings
 |---|---|---|
 | `ReplicatedStorage/QueueConfig` | ModuleScript | Só valores da fila (nomes dos mapas do MemoryStore, ids dos dois lugares, tempos). **Cópia idêntica** no lugar das Ilhas: manter as duas iguais |
 | `ServerScriptService/QueueStore` | ModuleScript | Única porta da fila no MemoryStore (anúncio da base, reserva atômica de vagas, desistir). Sem acesso à API no Studio usa um substituto em memória. **Cópia idêntica** nas Ilhas |
-| `ServerScriptService/AttackServer` | Script | Botão ATTACK: só o líder (ou quem está sozinho); procura a base mais antiga com vagas e com defensores dentro da faixa pedida (D-187), para a party inteira (nunca divide), reserva as vagas, espera o mínimo e teleporta a party para o servidor reservado da base com `TeleportData {mode="attack", ownerId}`. Remotos em `ReplicatedStorage/AttackRemotes` (`Search`, `Cancel`, `State`) |
-| `StarterGui/LobbyGui/AttackClient` | LocalScript | Tela de busca (centro) com MINIMIZE e CANCEL e status no rodapé (`StatusBar`); clicar na barra reabre a tela minimizada; o botão ATTACK abre antes a janela FilterPanel com a faixa de defensores de 1 a 6 e aviso a partir de 5 (D-187) |
+| `ServerScriptService/AttackServer` | Script | Botão ATTACK: procura base na fila, reserva vaga e teleporta (D-113, D-116, D-132, D-133); D-238: a cada 5 s conta as bases abertas com vaga e publica em ReplicatedStorage.BasesSearching |
+| `StarterGui/LobbyGui/AttackClient` | LocalScript | Cliente do botão ATTACK: filtro de defensores, busca, cancelar, mensagens; D-238: selo com o número de bases esperando (BasesBadge) |
 | `PartyServer` (mudança) | Script | BUILD BASE grava o código do servidor reservado na fila (`QueueStore.setCode`) e expõe `ServerStorage/PartyOf` (BindableFunction: líder e membros) |
 
+
+## Tutorial no lobby (D-288, D-289, 2026-12-27)
+
+`AttackServer` recusa a busca de quem deve o tutorial (ou tem alguém na party que deve); `PartyServer` recusa convite mandado, recebido e aceito, e não refaz a party com quem deve; `AttackClient` avisa no lugar de abrir o filtro. BUILD BASE nunca é barrado. Cópias de antes, desligadas: `ServerStorage/OldTemplates_Backup/AttackServer_D288_before`, `PartyServer_D288_before` e `AttackClient_D288_before`. Teste no Studio: `ExecutePlayModeAsync({SaveInMemory=true, Gate='{"live":true}'})` faz o jogador parecer novo.
 
 Relacionados: [[14 - Projetos/Base Invaders/Sistemas/_Índice dos Sistemas]]

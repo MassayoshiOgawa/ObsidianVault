@@ -3,7 +3,7 @@ tipo: sistema
 status: ativo
 verificacao: n/a
 criado: 2026-12-17
-atualizado: 2026-12-17
+atualizado: 2026-12-28
 resumo: Mapa de todas as telas feitas de elementos (nomes, caminhos, moldes), regras de como mexer, armadilhas e roteiro para criar ou mudar uma tela (D-204)
 tags: [roblox, sistema, base-invaders]
 ---
@@ -17,7 +17,7 @@ tags: [roblox, sistema, base-invaders]
 | Tela | Elementos | Script que liga | Notas |
 |---|---|---|---|
 | Moedas | `CoinHud` | `StarterPlayerScripts/CoinHud` | a moeda usa `EconomyConfig.CoinImage` |
-| Menu (botão e janela) | `MenuGui`, `MenuWindowGui` (`WindowFrame/Window/Pages/Inner/...`) | `ReplicatedStorage/UI/MenuShell` | a faixa MENU só fica amarela com o menu aberto (normal) |
+| Menu (botão e janela) | `MenuGui`, `MenuWindowGui` (`WindowFrame/Window/Pages/Inner/...`) | `ReplicatedStorage/UI/MenuShell` | a faixa MENU só fica azul com o menu aberto (normal); moedas e foto em `TabBar/Wallet` (D-294) |
 | Aba SETTINGS | `MenuWindowGui/.../Settings/SettingsBody` (Block2, Block3) | `SettingsClient` | a tela de viagem usa o `LoadingScreenUI` |
 | Aba SAVES | `SaveGui` (`Saves/SavesBody`), moldes em `SaveGui/Templates` (SlotRow, EmptyRow, Editor, Toggle, Entry, EmptyList) | `SaveGui/SaveGuiController` | função `clone(mould,name,order)` |
 | Aba SHOP | `.../Pages/Inner/Shop/Grid`, `ShopDetail`, molde `MenuWindowGui/Templates/ShopCard` | `ShopClient` | os blocos 3D de cada cartão são montados pelo script (`picture`) |
@@ -25,8 +25,9 @@ tags: [roblox, sistema, base-invaders]
 | Janelas SETUP, READY, LOG | `MatchCenterGui` (DisplayOrder 26, sem inset) | `MatchSetupClient` (`panelOf(name)`) | cada janela: TitleBar, Stripes, Body; escala Setup 1.84, outras 1.15 |
 | HUD da partida | `MatchHudGui` (24): MatchTimer, MatchNotice, Spectate, LeaveToLobby | `MatchClient` | |
 | Resultado | `MatchResultGui` (30, sem inset) | `MatchClient` | |
+| Soltar o mouse (Z) | `MouseGui` (35): MouseHint, MouseFree | `MouseUnlockClient` | fica por cima do resultado (D-265) |
 | Combate (mira, munição, FIRE) | `CombatGui` (5) | `ReplicatedStorage/Combat/Lib/Hud` | cor e espessura da mira vêm do `CombatConfig` |
-| Botões de arma do celular | `CombatPad` (5): PISTOL, RIFLE, WEAPON, UNEQUIP, RELOAD, AIM | `Combat/Lib/Hud` (`layout`) | arma nova em `CombatConfig.Order` ganha botão copiado do PISTOL |
+| Botões de arma do celular | `CombatPad` (4): WEAPON, UNEQUIP (fora da partida), RELOAD, AIM; um botão de arma só desde a D-247 | `Combat/Lib/Hud` (`layout`) | o WEAPON alterna só entre as 2 primeiras armas de `CombatConfig.Order` (arma nova: ajustar no CombatClient) |
 | Construção | `BuildGui`: Panel, ToolBar, Toast, RotateButton; moldes em `BuildGui/Templates` (Tile, Tab, Return, Slot, Icons/Build, Shape, Move, Stretch, Delete, Letter) | `BuildGui/BuildGuiController` | ícones: peças com atributo `Ink` recebem a cor do espaço |
 | Prompts de interação | molde `ReplicatedStorage/Prompt/PromptReticle` (BillboardGui) | `StarterPlayerScripts/PromptClient` | valores em `Prompt/PromptConfig`; cada prompt mostrado ganha uma cópia |
 | Tela de carregamento | ScreenGui `LoadingScreen` **dentro** do módulo `ReplicatedFirst/LoadingScreenUI` | `LoadingScreen`, `SettingsClient` (`create`, `setText`, `fade`, `animate`) | `create(visible)` entrega uma cópia |
@@ -66,8 +67,29 @@ Auditoria completa do Lobby (2026-12-17): todos os scripts do lugar foram varrid
 - Durante o Play o Edit fica indisponível; pare o Play antes de editar.
 - Para medir um estado de saves sem tocar nos dados reais, use um estado falso enviado só à tela (`SaveState:FireClient`).
 - Salvar o lugar (Ctrl+S) é do usuário, sempre, nos dois lugares.
+- **Molde em `Folder` dentro de `ScreenGui` aparece na tela** (D-250): a pasta não esconde nada. Deixe o molde com `Visible = false` e ligue `Visible = true` no clone. Foi assim que os moldes do painel RECOVERY viraram uma linha cinza no topo.
 
 ## 6. Não testado ainda
 Celular (toque), uma partida real de ponta a ponta, o teleporte entre os dois lugares, convite de grupo entre dois jogadores reais, busca real de partida (no Lobby o convite, o aviso, a tela de busca, MINIMIZE e a barra de status foram testados com eventos simulados pelo servidor de teste e cliques reais).
+
+## 7. Prévia na edição e constraint manual (D-273)
+
+- **Regra:** quem coloca o `UIAspectRatioConstraint` é o usuário. Criou uma tela ou elemento novo: deixar sem a constraint e **lembrar o usuário** de colocar, dizendo o endereço.
+- **Prévia desligada em 2026-12-25 (D-275):** o usuário pediu para voltar como estava; conferido em 444 peças, visibilidade igual à cópia `UI_antes_D273`. O script `PreviaDeTelas` foi apagado.
+- **Aguardando o teste no celular (D-275):** as telas do lugar principal estão em Scale com constraint em cada peça; ver [[14 - Projetos/Base Invaders/Sistemas/HUD e Partida/Sistema - Telas em Scale (UiFit)]]. Se o usuário confirmar, a regra acima muda. Os itens abaixo descrevem como era antes da D-275.
+- **Constraints tiradas** (valores, se o usuário quiser repor): `CoinHud/Balance` 3,842 ScaleWithParentSize Width · `CoinHud/Balance/Coin` 1 FitWithinMaxSize Height · `MenuWindowGui/WindowFrame` 1,216 FitWithinMaxSize Width. A do lobby (`LobbyGui/Canvas`) foi reposta (D-274). Ficaram as das vitrines `ReplicatedStorage/UIShowcases`.
+- **Sem elas:** a moeda do canto fica esticada por cima do número (visto no Play, PC 1920x1080). E no celular a janela do menu (`MenuFrameTouch` 0,72 x 0,94, com o conteúdo escalado só pela largura) passa da tela em aparelho mais largo que ~16:10 (conta pelo código, não visto em aparelho).
+- **Causa provável dos botões enormes (achada no código, não reproduzida em celular):** o redimensionamento automático tem piso: `math.clamp(math.min(largura/1280, altura/760), 0.66, 1.15)` no toque (`UIStyle.autoScale`, `MenuShell.screenScale`, `BuildGuiController`, `MatchClient`, e o `rescale` do `MatchSetupClient`). Numa tela lógica de 640x360 o certo seria 0,47 e o piso força 0,66 (40% maior). Enquanto ele existir, ajustar só o Size não resolve: o `UIScale` multiplica por cima.
+- **Scripts que sobrescrevem posição ou tamanho em jogo:** BuildGui (Panel, ToolBar, Toast, RotateButton, ConfirmButton), MatchGui (StartMatch, QueueStrip, TestTimer), janelas do MatchCenterGui, MatchHudGui (LeaveToLobby, Spectate, MatchNotice), CombatPad (os 4), WindowFrame do menu (só em toque). O lobby não usa redimensionamento por script.
+
+## 8. Visual retrô (D-294, 2026-12-28)
+
+- **Onde moram as cores e a letra:** módulo `ReplicatedStorage/UI/Retro` (partida) e `ReplicatedStorage/Retro` (lobby), iguais. O `UIStyle` aponta para ele. O relevo e os contornos são `UIStroke` salvos nos elementos (atributo `Px` = espessura em 1080p); o `RetroClient` ajusta à tela e afina a letra pequena.
+- **Mudar a cor de tudo:** a tabela `Retro.Color` só vale para o que o script pinta; a cor parada fica salva em cada elemento.
+- **Telas novas ou refeitas:** `MenuWindowGui/WindowFrame/Window/TabBar/Wallet` (Coin, Amount, Divider, Avatar: moedas e foto no canto direito, preenchidas pelo `MenuShell`); `CoinHud/Balance` como na imagem; no lobby, `Canvas/Coin/Picture` (a moeda do jogo), `LogoEdge` e os 4 botões do mesmo tamanho. O que saiu do desenho (listras, sombra, grade) está escondido, não apagado.
+- **Cópia do visual antigo:** `ServerStorage/OldTemplates_Backup/UI_antes_D294` nos dois lugares.
+- **Aviso de tecla (`PromptClient`):** a letra nova dá erro em `GetTextSize`; a largura agora é calculada (0,362 do tamanho por letra) e as letras subiram para 24 e 26.
+- **Testado (Studio, só memória):** menu, saves, loja, construção, partida curta com o fim VICTORY, tutorial e lobby no computador e no Galaxy A16 simulado; aviso de tecla nos dois. **Só vistas ligando à mão:** Spectate, LeaveToLobby, Forfeit, câmera, MATCH SETUP e RECOVERY no celular, READY, LOG (vazia), escolha do fim do tutorial e o monitor da Estação de Câmeras. **Não testado:** aparelho real, dois jogadores, viagem do lobby para a partida já publicada.
+- **Falta de propósito:** animação e som das telas (o usuário pede depois). Constraint a pôr pelo usuário: as 4 peças da `Wallet` e a própria `Wallet`, e `Canvas/Coin/Picture` no lobby.
 
 Relacionados: [[14 - Projetos/Base Invaders/Sistemas/HUD e Partida/Sistema - Organização da Tela (HUD)]] · [[14 - Projetos/Base Invaders/Sistemas/HUD e Partida/Sistema - Migração da UI para Elementos]] · [[14 - Projetos/Base Invaders/Sistemas/HUD e Partida/Mapa de Código - HUD e Partida]]

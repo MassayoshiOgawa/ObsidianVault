@@ -3,7 +3,7 @@ tipo: sistema
 status: em-desenvolvimento
 verificacao: parcial (testado por mim no Play, PC, sozinho; celular, 2 jogadores e mouse real só o usuário confere)
 criado: 2026-12-13
-atualizado: 2026-12-14
+atualizado: 2026-12-24
 resumo: Combate em 1ª pessoa da partida: viewmodel com os braços do jogador, torso ao olhar para baixo, mira livre, recuo, recarga, momentum, poses em 3ª pessoa, tecla Y de teste
 tags: [roblox, sistema, base-invaders]
 ---
@@ -45,5 +45,20 @@ FOV 80; tiro manual (clique ou segurar, como nos vídeos) em vez do tiro sozinho
 
 ## Pendente
 Respostas do usuário às perguntas acima; sons (ids); corrida (preparada, não ligada); apagar `Workspace/TestDummies` antes de lançar.
+
+## Botões de arma do celular (D-247, 2026-12-23)
+
+Vale no lugar do que a D-180 dizia sobre PISTOL e RIFLE: há **um só botão de arma**, `CombatPad.WEAPON`, na preparação e na partida. Sem arma na mão mostra **WEAPON**; com arma, **SWITCH**. Cada toque saca rifle, pistola, rifle... Na partida **UNEQUIP não aparece**; fora dela continua. Layouts salvos antes usam a posição antiga do PISTOL (`HudLayout.clean`).
+**Testado (Play, celular simulado):** preparação e partida trocam de arma; editor CUSTOMIZE BUTTONS mostra só um botão de arma. **Não testado:** celular de verdade.
+
+## Mais leve e sem a arma sumir (D-249, 2026-12-23)
+
+- **Erro corrigido:** depois de uma travada longa a arma sumia da tela até trocar de arma. A conta da mola (`Combat/Lib/Spring`) estourava com um quadro muito comprido; agora ela anda em passos curtos. A sensação da arma não muda.
+- **Mais leve:** o `CombatClient` lança um raio por quadro onde lançava dois iguais (sob o ponto de mira) e reaproveita a lista de exclusão; o `BodyPoser` guarda o ponto da mão de cada arma (de 25,5 para 19,7 µs por personagem). Mira, alvos e dano: mesma regra, conferida contra o código antigo.
+
+## Munição só no ataque (D-250, 2026-12-24)
+
+- A caixa de munição (nome da arma, contagem e barra de recarga) só aparece atacando: partida (`MatchPlaying`) ou teste da base (`BaseTestActive`). Na construção, com a arma na mão, fica escondida (pedido do usuário; o teste da base contar como ataque foi escolha minha).
+- Testado no Play no PC: na construção com arma, escondida; partida e teste simulados ligando os atributos no cliente (não joguei uma partida real). Celular não testado.
 
 Relacionados: [[14 - Projetos/Base Invaders/Sistemas/_Índice dos Sistemas]]

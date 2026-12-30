@@ -3,7 +3,7 @@ tipo: sistema
 status: implementado
 verificacao: parcial
 criado: 2026-12-12
-atualizado: 2026-12-17
+atualizado: 2026-12-28
 resumo: Salvar e carregar bases (Fase 5): 5 saves por jogador com nome e cor, autosave, DataStore, janela SAVES, portas fechadas e armas recarregadas ao carregar
 tags: [roblox, sistema, base-invaders]
 ---
@@ -32,7 +32,7 @@ tags: [roblox, sistema, base-invaders]
 - No Play, pelo cliente: criar, renomear (nome e cor), criar um segundo save, trocar de save (a base mudada foi guardada sozinha no save anterior e o carregado ficou idêntico, porta fechada), salvar por cima, apagar o save em uso, recusa de espaço vazio, de nome ruim e de cor ruim, pedidos inválidos ignorados, autosave criando o save depois de uma mudança e **não** recriando o apagado. Janela conferida por foto (lista, editor, "SURE?").
 
 ## O que **não** foi testado
-- **DataStore de verdade:** o acesso às APIs no Studio está desligado; os testes usaram um modo de **memória** (que o `SaveServer` ativa sozinho só no Studio). Para testar de verdade: Game Settings > Security > "Enable Studio Access to API Services".
+- **DataStore de verdade:** o acesso às APIs no Studio estava desligado nos primeiros testes e usaram um modo de **memória** (desde 2026-12-19 está LIGADO: o Studio grava nos mesmos saves reais, veja D-240) (que o `SaveServer` ativa sozinho só no Studio). Para testar de verdade: Game Settings > Security > "Enable Studio Access to API Services".
 - Sair e voltar de verdade (a carga ao entrar usa o mesmo caminho do botão LOAD), salvar ao sair e ao fechar o servidor, celular, e vários jogadores ao mesmo tempo.
 
 ## Não dito e pendências
@@ -58,8 +58,52 @@ Abaixo dos 5 slots da aba SAVES há o título HISTORY AND TRASH e dois botões q
 
 Terceira lista da aba SAVES, sob HISTORY AND TRASH: UNSAVED BASES (até 30, `SaveConfig.LostMax`). Ao sair do jogo, `SaveServer.recordLost` guarda a base da tela se ela difere da última salva ou carregada (`s.baseline`) e não está vazia; chave `u<id>_u<n>`, lista `meta.lost`. REWIND (ação `ULoad`) a põe no mundo sem mexer nos slots; SAVE a guarda. Não vale para membro de party nem durante partida (`MatchDirty`).
 
-## Spawn azul de convidado não é salvo (D-228)
+## Spawn azul de convidado: regra antiga (D-228, substituída pela D-267)
 
-Só o My Spawn (azul) colocado pelo **dono** da base entra no save. `SaveServer.snapshot` ignora `MySpawn` cujo `BuilderUserId` difere do dono, e `loadRaw` descarta `MySpawn` com campo `w` ao carregar um slot (saves antigos que já tinham spawn de convidado). Os snapshots internos (teste da base, recarga depois da partida) continuam guardando o spawn do convidado. Não testado com dois jogadores.
+**Não vale mais desde a D-267** (seção mais abaixo). Antes: só o My Spawn (azul) colocado pelo **dono** da base entrava no save. `SaveServer.snapshot` ignora `MySpawn` cujo `BuilderUserId` difere do dono, e `loadRaw` descarta `MySpawn` com campo `w` ao carregar um slot (saves antigos que já tinham spawn de convidado). Os snapshots internos (teste da base, recarga depois da partida) continuam guardando o spawn do convidado. Não testado com dois jogadores.
+
+## Save com blocos sobrepostos não carrega (D-236)
+
+Usuário disse: se algum bloco do save sobrepuser outro, a base não carrega; a conferência usa as caixas reais dos blocos, não só a posição.
+Como funciona: `SaveServer.loadRaw` chama `Serializer.findOverlaps(data)` antes de apagar a base atual. A função monta a caixa de cada registro (centro `c`, tamanho `s`; se tem `r`+`l` usa a caixa girada) e compara pares que dividem uma célula de grade de 8 studs, primeiro por caixas alinhadas e depois pelo teste dos eixos separadores (15 eixos). Só conta sobreposição quando a penetração passa de 0,2 stud em todos os eixos (encostar vale). Exceção (D-239): com a base vazia, sem nenhum item posicionado (por exemplo depois de REMOVE ALL), qualquer save carrega, sobreposto ou não. Se achar, devolve a mensagem `LoadOverlap` ("This save has overlapping blocks, so it cannot be loaded") com o número de pares e o primeiro par; a base continua como está. Só vale para carregar (slot, histórico de versões, recarga do teste/partida); não mexe em quem já está construindo.
+Testado com casos sintéticos (cruz de blocos compridos com centros diferentes, só encostar, mesma posição, separados, inclinado); NÃO testado com um save real com sobreposição dentro do jogo.
+
+## Trava de sessão e painel de recuperação (D-240)
+
+Resumo (texto completo e testes na decisão D-240): chave `u<id>_lock` por jogador (renovada a cada 30 s, vale 120 s); servidor sem a trava fica só leitura (New, Save, Edit, Delete, lixeira e lista de não salvos recusados); tenta tomar de volta a cada batida e recarrega o save mais novo se a base não mudou. Painel RECOVERY do criador (`RecoveryServer`, `StarterGui/RecoveryGui`): cópias de 1 por hora por 30 dias de cada chave, com backup `_rb` antes de restaurar. Mensagens novas em `SaveConfig.Messages`: ReadOnly, ReadOnlyLost, ReadOnlyFree, ReadOnlyRejoin. Autosave segue desligado (D-184).
+
+## Correções da revisão da trava (D-240)
+
+- **Comparação da base:** "a base não foi tocada" compara com `s.cleanSnap` (o que `snapshot` devolveu logo depois de carregar, salvar ou entrar), não com `s.baseline` (o texto guardado), porque reconstruir uma base carregada pode dar um texto diferente do guardado e a sessão ficaria presa em só leitura.
+- **Base mudada enquanto estava só leitura:** quando a trava volta, o servidor pega a lista nova, mantém a base do jogador e avisa "Press SAVE to keep your changes" (`ReadOnlyKeep`). Antes pedia para entrar de novo e perdia o trabalho; isso foi trocado.
+- **Sem conseguir renovar a trava** por cerca de 60 s (erro de DataStore), o servidor passa a só leitura (`ReadOnlyOffline`) antes que outro servidor possa tomá-la.
+- **Trava de teste do Studio** (`s = true` na chave): vale 70 s em vez de 120 s, porque parar o Play no Studio nem sempre solta a trava a tempo (aconteceu uma vez). Atenção: toda Play no Studio grava `u<id>_lock` no store real `BaseSaves_v1` (chave de trava, não é save), pois o usuário escolheu manter o Studio nos saves reais.
+- **Painel:** mensagem amigável quando o DataStore limita as consultas; 9 consultas de cópias em sequência no Studio não foram limitadas.
+- Sobras de teste: chaves da conta falsa 999000111 no store `Studio_PlayerEconomy_v1` e chaves de teste em `BaseSaves_TEST_D240` e `BaseSaves_TEST_D240b` (stores só de teste, inofensivos).
+
+## Spawn azul de cada jogador no save (D-267, 2026-12-25)
+
+**Usuário disse:** o spawn azul do amigo é salvo com a base; ao carregar, é gerado se ele estiver presente e não é gerado se não estiver.
+
+- **Presente** = está neste servidor construindo nesta base (`BaseOwnerId` igual ao dono).
+- `BaseSerializer.encode` grava `w` (quem colocou). `GuestSpawns.take` separa esses registros antes da conferência de sobreposição; depois de carregar, `GuestSpawns.release` constrói os de quem está presente e os outros esperam em memória (`waiting`). `SaveServer.snapshot` junta os que esperam (`records`), com o mesmo texto de quando estão de pé.
+- Laço de 1 s no `SaveServer`: quem chega depois recebe o spawn quando a base está livre (sem `BuildLocked`, `BaseLoading`, `MatchPlaying`, `MatchDirty`).
+- Fica fora do save se o lugar foi ocupado ou se o convidado já tem outro. REMOVE ALL limpa os que esperam.
+- Convidado salvando a base do líder nos saves dele: o spawn dele vira o próprio, o do líder vira o de convidado (`viewer`).
+- A impressão digital da validação (`"lock"`) ignora os spawns azuis de convidados.
+- **Bases não salvas:** `recordLost` compara também com `cleanSnap` (texto tirado logo depois de carregar ou salvar).
+- **Testes (Studio, 3 jogadores, saves em memória):** carregar com e sem o convidado, salvar sem ele, ele chegar depois, lugar ocupado, REMOVE ALL, convidado salvando para si, nascer no próprio spawn na partida e na revanche. Save real do usuário carregado só para leitura: 131 itens, idêntico ao gravado. **Não testado:** jogo publicado.
+- **Saves feitos antes da D-267 não têm spawn de convidado** (a D-228 os retirava): o convidado coloca o dele uma vez e o dono salva de novo.
+- **Limite conhecido:** REMOVE ALL, desfazer e salvar traz a base de volta sem o spawn do convidado ausente.
+
+## Save automático de quem fez o tutorial (D-288, 2026-12-27)
+
+Quem aprendeu a salvar no tutorial tem `meta.auto`: a base é gravada a cada 60 s e ao sair, e os automáticos seguidos ocupam uma linha só do histórico. Para os outros o automático continua desligado (D-184). Detalhes: [[Sistema - Tutorial Obrigatório]].
+
+## Salvar e apagar na hora (D-294, 2026-12-28)
+
+- **Usuário disse:** SAVE vira CONFIRM; ao confirmar aparece SAVED na hora, mesmo que ainda esteja gravando. Igual para o DEL.
+- **Eu fiz (`SaveGuiController`):** a janela mostra o resultado antes da resposta do servidor; pedidos rápidos entram em fila (o servidor recusa dois seguidos sem intervalo). Se o servidor recusar, a tela volta ao que era e o botão mostra FAILED por 3 s. Sem resposta, avisa para conferir a lista antes de sair.
+- **Testado (só memória):** SAVED no mesmo instante, apagar, dois NEW SAVE seguidos, recusa simulada com FAILED e volta para SAVE.
 
 Relacionados: [[14 - Projetos/Base Invaders/Sistemas/Construção/Construção - Regras e Dados]], [[14 - Projetos/Base Invaders/Sistemas/Construção/Sistema - Construção]]

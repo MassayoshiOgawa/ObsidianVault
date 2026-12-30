@@ -3,7 +3,7 @@ tipo: guia
 status: ativo
 verificacao: n/a
 criado: 2026-12-10
-atualizado: 2026-12-14
+atualizado: 2026-12-25
 resumo: Porta de entrada para IAs: o que ler, onde registrar e as regras do projeto
 tags: [vault, guia, onboarding, ia]
 ---
@@ -42,7 +42,7 @@ Rode **`vault inicio`** (cerca de 1 KB e sempre atual: fase, próximo passo, úl
 
 ## Passo 3: regras inegociáveis do projeto
 Cada regra vive em uma nota própria (fonte única). Leia a que se aplica:
-- **UI:** Scale em vez de Offset, `UIAspectRatioConstraint`, `AnchorPoint` 0.5,0.5 quando centralizado: [[03 - Interface (UI)/Regra de Ouro - Responsividade Mobile]]. Reafirmada pelo usuário como regra do jogo em 2026-12-10 (D-017): **o jogo é jogável em celular e PC, e todo sistema se adapta ao dispositivo.**
+- **UI:** Scale e `AnchorPoint` 0.5,0.5 se centralizado; a constraint de proporção é o usuário que põe (D-273): [[03 - Interface (UI)/Regra de Ouro - Responsividade Mobile]]. Reafirmada pelo usuário como regra do jogo em 2026-12-10 (D-017): **o jogo é jogável em celular e PC, e todo sistema se adapta ao dispositivo.**
 - **Todo sistema funciona em PC e celular.** Ao adaptar um dispositivo, **não altere o fluxo que já funciona**; crie o novo ao lado e teste os dois: [[12 - Boas Práticas/Um Sistema, Vários Dispositivos (Mobile e PC)]].
 - **Todo jogo é 100% em inglês** (UI, itens, mensagens, tudo que o jogador vê). Português só se o usuário pedir uma tradução completa de um jogo terminado; o Vault e a conversa seguem em português: [[12 - Boas Práticas/Idioma dos Jogos (Tudo em Inglês)]].
 - **Sem z-fighting:** duas faces **no mesmo plano** piscam; corrija sempre ([[12 - Boas Práticas/Peças Sem Sobreposição (Z-Fighting)]]) e, ao gerar modelos por código, siga [[12 - Boas Práticas/Gerar Modelos por Código Sem Z-Fighting]] sem esperar pedido.

@@ -3,7 +3,7 @@ tipo: histórico
 status: ativo
 verificacao: n/a
 criado: 2026-12-11
-atualizado: 2026-12-18
+atualizado: 2026-12-28
 resumo: Linhas antigas do histórico do Estado Atual do Base Invaders (mais recente em cima)
 tags: [roblox, estado, histórico, base-invaders]
 ---
@@ -13,6 +13,59 @@ Linhas que saíram da seção Histórico de [[14 - Projetos/Base Invaders/01 - E
 
 | Data | O que mudou |
 |---|---|
+| 2026-12-27 | Sons 18, 19 e 20 do medkit guardados em SavedModels/Sounds e Vitrine limpa (D-287, falta Ctrl+S); tutorial obrigatório com bot registrado como ideia com mapa de 21 passos, esperando a revisão do usuário (I-122), nada programado |
+| 2026-12-27 | 2026-12-27: estação de vigia (e portas) coloca colada em qualquer giro (D-283), som 10 no medkit e candidatos 11 a 20 (D-284), OOF na morte (D-285), ideia do fio de armadilha (I-121); testado no Studio, falta Ctrl+S e publicar |
+| 2026-12-27 | 2026-12-27: tiro para em toda peça visível de item e na face inteira do arame (D-280, D-282), compra na loja sem espera (D-281); testado no Studio, falta Ctrl+S e publicar |
+| 2026-12-27 | 2026-12-27: tiro para em toda peça visível de item, com ou sem colisão (D-280), e compra na loja sem espera (D-281); feito e testado no Studio, falta Ctrl+S e publicar |
+| 2026-12-27 | D-278: medkit no jogo (loja 350, até 2, cura 25% na partida), testado no Studio com 1 jogador; falta escolher o som entre os 10 da Vitrine, Ctrl+S, publicar e testar no celular |
+| 2026-12-25 | D-277: ROTATE no celular não apaga mais o bloco em espera, Ctrl no STRETCH estica os dois lados no PC, mirar deixa 60% mais lento (testados no Studio). I-120: 10 modelos do medkit na Vitrine, esperando a escolha. Falta: Ctrl+S, publicar, celular de verdade |
+| 2026-12-25 | D-275 revisada e D-276: letras acompanham o tamanho das caixas no celular, botões de arma e avisos de interação em Scale, abas do menu no meio e nenhuma janela embaixo dos botões do Roblox; testado no Studio (A16, iPhone 7, iPad, PC), falta o celular de verdade |
+| 2026-12-25 | D-275: telas da partida e tela de carregamento em Scale, com constraint em cada peça; prévia da D-273 desligada (visibilidade como antes). Testado no Studio (PC, Galaxy A16, iPhone 7, iPad simulados). Falta: Ctrl+S, publicar e o usuário testar no celular. |
+| 2026-12-25 | D-274: lobby voltou como estava (testado no Play). A prévia para ajuste à mão segue só no lugar principal: não publicar esse lugar antes das constraints. |
+| 2026-12-25 | D-273: telas visíveis na edição e 4 constraints tiradas (dois lugares); o usuário vai ajustar à mão. NÃO publicar antes: sem as constraints a moeda fica esticada e, no celular, a janela do menu passa da tela. Desligar a prévia quando ele pedir. |
+| 2026-12-25 | D-272: Developer Products de slot e espaço ligados e testados com compra de teste; falta Ctrl+S, publicar e uma compra real. |
+| 2026-12-25 | Terceira rodada de otimização (D-271): na qualidade 1 o jogo já estava no limite de 60 fps e ganhou folga; na 21, de 29,1 para 32,8 fps (+12%); pedra e pegadas escondidas saem da tela, arma em corpos soldados, mira mais leve. Lobby medido, não precisa. Falta: Ctrl+S e publicar, celular e 2 jogadores |
+| 2026-12-25 | Modo de teste dos passes para o criador: RESET GAME PASSES e USE REAL PASSES nas configurações (D-270). |
+| 2026-12-25 | Lugares invertidos (Lobby é o lugar inicial) e teleporte ajustado; compras com Robux na loja, slots com moedas, som de abate e histórico do save sobrescrito (D-269). Falta: Ctrl+S, publicar os dois lugares, criar 2 Developer Products e testar teleporte e compra no jogo publicado. |
+| 2026-12-25 | Revanche não trava mais quem espectava (D-266) e o spawn azul de cada jogador é salvo e volta só com ele presente (D-267) |
+| 2026-12-24 | 2026-12-24: D-265 Z solta o mouse também na partida e na tela final; testado no Play sozinho. Falta: salvar o lugar, 2 jogadores, celular. |
+| 2026-12-24 | 2026-12-24: D-264 língua de terra na beira da área funda removida (peça `remover`). Falta: salvar o lugar, partida, 2 jogadores e celular. |
+| 2026-12-24 | 2026-12-24: D-263 pedras da área funda refeitas com outro desenho (encostas, montes, pedras soltas); rampa igual; andado no Play sozinho. Falta: salvar o lugar, partida, 2 jogadores e celular. |
+| 2026-12-24 | 2026-12-24: D-262 área funda dos atacantes redonda, com pedra, terra e grama em degraus; rampa igual; andado no Play sozinho. Falta: salvar o lugar, partida, 2 jogadores e celular. |
+| 2026-12-24 | 2026-12-24: D-261 agachar removido do jogo e da Vitrine, a pedido do usuário; conferido no Play sozinho. Falta: salvar o lugar, 2 jogadores e celular. |
+| 2026-12-24 | 2026-12-24: D-260 agachar para vãos de 5 studs, tecla C e 10 estilos novos pelas imagens, testado no Play sozinho. Falta: usuário confirmar o andar com C, escolher o estilo, salvar o lugar, 2 jogadores e celular. |
+| 2026-12-24 | 2026-12-24: D-259 na partida o diamante é entregue no spawn geral, testado no Play sozinho. Falta: usuário escolher o estilo de agachar, salvar o lugar, 2 jogadores e celular. |
+| 2026-12-24 | 2026-12-24: D-258 agachar sem travar e 10 estilos na Vitrine, testado no Play sozinho. Falta: usuário escolher o estilo, salvar o lugar, 2 jogadores e celular. |
+| 2026-12-24 | 2026-12-24: D-257 (dois spawns, partida +20 s) feito e testado no Play sozinho, com partida inteira e revanche. Falta: salvar o lugar, 2 jogadores e celular. |
+| 2026-12-24 | 2026-12-24: D-255 e D-256 testados no Play sozinho (pulo, Z, teste da base, agachar, câmeras, torreta, rampa, sobreposição). Falta: salvar o lugar, partida com 2 jogadores e celular. |
+| 2026-12-24 | 2026-12-24: agachar, área funda dos atacantes na ilha, Z solta o mouse no teste, teste de 90 s, pulo corrigido depois do teste (D-255) e madeira/pedra/vidro com sobreposição livre (D-256): feito no Studio, FALTA testar no Play e salvar o lugar. |
+| 2026-12-24 | D-253 e D-254: dano sem teto, arame e mina não ferem defensor, mira 0,2 s conferida no servidor, noite na partida, nuvens, seta no EDIT, blocos quebráveis quebrados no teste; lista de sons em TXT entregue; roteiro revisado |
+| 2026-12-24 | D-252: seta laranja de mira ao colocar a câmera; sons de grama, saque do rifle, recarga da pistola e desativar mina trocados/criados; base = pedra, spawn azul = amarelo, mina sem passos (testado sozinho, não ouvido) |
+| 2026-12-24 | 2026-12-24: sons do jogo feitos e testados no Studio (D-251, Sistema - Sons), com dano de queda na partida; falta ouvir, discutir alcance e quem ouve, e o Ctrl+S |
+| 2026-12-24 | Na construção a munição não aparece mais (só na partida e no teste da base) e saiu a linha cinza do topo, que era um molde do painel RECOVERY (D-250); testado no Play no PC, falta Ctrl+S |
+| 2026-12-23 | Otimização, 2ª rodada (D-249): na partida, no PC do usuário, qualidade máxima de 33 para 44 fps e média quase sempre em 60; pegar o diamante não trava mais; a arma não some depois de uma travada. Testado em Plays novos; falta Ctrl+S, celular e partida com mais jogadores |
+| 2026-12-23 | D-248: loja em blocos (bundle na linha inteira), carregador sem colidir com jogador, noite 0% e visão 100% (de dia também); testado no Play no PC, falta Ctrl+S e celular |
+| 2026-12-23 | Celular (D-247): um botão de arma só (WEAPON/SWITCH) e sem UNEQUIP na partida; testado no Play, falta Ctrl+S e testar no celular |
+| 2026-12-22 | Otimização (D-246): mapa com a pedra e a terra escondidas fundidas, pegadas, mira e otimizador mais leves; em frente à torreta na partida foi de 25 para 58 fps no PC do usuário (mesma câmera). Testado no Play; falta Ctrl+S, medir em celular e conferir o lobby |
+| 2026-12-22 | D-245 (2026-12-22): kit de vigilância por último, compra única e 2 câmeras; A/D trocam e E sai; aviso branco só com câmera; reset da loja só do criador; som próprio da mina; editor de botões do celular. Testado no Play com mouse; falta toque de verdade. Falta o Ctrl+S do usuário. |
+| 2026-12-22 | Câmeras de vigilância no jogo (D-244): estação e câmera (chão, parede e teto, giro de 45°), conjunto de 1.200 moedas na loja e som do giro da torreta só de perto; testado no Play, falta Ctrl+S, compra real, celular e 2 jogadores |
+| 2026-12-22 | D-243: 5 estações de vigia e 10 câmeras na Vitrine, esperando a escolha do usuário; giro da torreta com laço de 6,6 s; falta o Ctrl+S no principal |
+| 2026-12-22 | D-242: sons da torreta (giro, aviso de mira, 5 tiros sem repetir) testados no Play; falta o usuário ouvir e o Ctrl+S no principal |
+| 2026-12-19 | D-241: primeira pessoa travada no teste da base e economia sem perda de moeda (nos dois places, testada no principal); falta Ctrl+S no principal e no lobby |
+| 2026-12-19 | D-241: primeira pessoa travada no teste da base e economia sem perda de moeda (aplicada nos dois places, testada no principal); falta Ctrl+S no principal e no lobby |
+| 2026-12-19 | D-240 corrigido após revisão (cleanSnap, base mudada mantém e pede SAVE, trava do Studio 70 s) e testado no Play com save carregado; falta Ctrl+S no principal |
+| 2026-12-19 | D-240 feito no Studio: trava de sessão dos saves e painel RECOVERY do criador, testado no Play com store de teste; falta Ctrl+S no principal e testar com dois servidores reais |
+| 2026-12-19 | D-239: base vazia carrega qualquer save mesmo sobreposto; falta Ctrl+S (principal) e testar o clique de carregar |
+| 2026-12-19 | Contador de bases procurando atacantes feito no lobby (D-238), testado no Play; falta Ctrl+S nos dois places |
+| 2026-12-19 | D-237 feito no Studio: teste exige levar o diamante ao spawn, queda no teste, portas/alçapões travados no teste, porta trancada quebrável, alçapão com trava de corpo, diamante e spawns protegidos, validação por noite e pegadas verdes; falta Ctrl+S e testar numa partida real |
+| 2026-12-19 | Checklist D-236 feito no Studio (histórico por jogador, bloqueio de save sobreposto, teste 1,3x sem treliça, torreta e vidro, painel do criador); falta Ctrl+S e testes com 2 jogadores |
+| 2026-12-19 | Rematch feito (D-235): votação de 15 s, base restaurada, recompensa pela metade; tela de saída suave para o lobby |
+| 2026-12-18 | Dispenser: modelo oficial 2 (Stone Brick), alcance 90, modelo 8 guardado, regra nada futurista (D-233, I-104) |
+| 2026-12-18 | Dispenser feito (D-232): item hostil de 600 moedas, 2 por base, atira 10% em quem ficar 1 s na linha; testado no Play; 10 designs na Vitrine; 5 milhões de moedas para o criador |
+| 2026-12-18 | Loja real feita (D-231): porta de segurança, alçapão, bloco quebrável e treliça comprados com moedas; testada no Play do principal; falta celular e comprar treliça/bloco |
+| 2026-12-17 | 2026-12-17: dano por proporção (D-223), loading dos atacantes (D-224), árvores/arbustos em uniões (D-225), sem pernas e mira lenta (D-226), ferramenta EDIT com copiar/colar (D-227), spawn azul de convidado não salva (D-228). Nada salvo no Studio |
+| 2026-12-17 | Redesenho do lobby (D-221) desfeito a pedido do usuário (D-222): lobby de volta ao desenho antigo; diamante recriado de forma aproximada; alçapão segue fechando sempre (D-220) |
+| 2026-12-17 | Lobby refeito pela nova imagem (pixelado, câmera orbitando BaseSize, blur) e alçapão fecha sempre (D-220, D-221); testado no Play do Lobby |
 | 2026-12-17 | Pacote 2026-12-17 (2): showcases de UI na Vitrine (4 temas) e ajustes de porta, alçapão, prompts, bloco, arame, partida e lobby (D-213 a D-219); testado: showcases, alçapão, trava de parede; falta testar o resto no Play |
 | 2026-12-17 | 2026-12-17: pacote grande feito em Edit e testado em parte: fim de partida 5 s, teste de base sem recarregar o save, dano de defensor, aura do diamante, mira 1,25 s, farelos, porta de segurança, alçapão, SavedModels, loja vazia, espectador espelhado, Settings (otimização e celular), otimização automática. Falta o usuário validar com dois jogadores (ver checklist) e dar Ctrl+S. |
 | 2026-12-17 | Tiro em mina, torreta e bloco quebrável funcionando; prompt de ligar/desligar mina (testado no Play) |

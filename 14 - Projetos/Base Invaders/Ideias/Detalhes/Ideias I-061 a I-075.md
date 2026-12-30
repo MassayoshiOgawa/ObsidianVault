@@ -3,7 +3,7 @@ tipo: ideias-detalhes
 status: ativo
 verificacao: n/a
 criado: 2026-12-12
-atualizado: 2026-12-17
+atualizado: 2026-12-24
 resumo: Texto completo das ideias I-061 a I-075 do Base Invaders (tabela de campos de cada uma)
 tags: [roblox, ideias, base-invaders]
 ---
@@ -131,15 +131,15 @@ Resumo de todas as ideias (ID, título, status): [[14 - Projetos/Base Invaders/I
 ### I-070 · Dano de queda
 | Campo | Valor |
 |---|---|
-| Status | 💡 ideia |
+| Status | ✅ feita (D-251) |
 | Origem | usuário |
 | Registrada | 2026-12-12 |
-| Concluída | |
+| Concluída | 2026-12-24 |
 | Relacionada a | D-115 |
 
 **Descrição:** Conceito de dano de queda no jogo (cair de altura causa dano), que o usuário acha que muda um pouco a mecânica. Anotado para elaborar; no teste de validação da base o jogador não recebe dano nenhum, nem de queda (D-115).
 
-**Notas:** 2026-12-12: Não dito: quanto dano por altura, se afeta atacante e defensor, se há item que reduz.
+**Notas:** 2026-12-12: Não dito: quanto dano por altura, se afeta atacante e defensor, se há item que reduz. 2026-12-24: Números escolhidos pelo Claude: só na partida, 8 studs = 10% da vida, +3,75% por stud (32 = morte), igual para os dois times; detalhe em Sistema - Sons
 
 ### I-071 · Alçapão (trapdoor) e variações
 | Campo | Valor |

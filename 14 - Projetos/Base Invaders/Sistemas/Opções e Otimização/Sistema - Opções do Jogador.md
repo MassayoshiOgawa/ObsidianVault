@@ -3,7 +3,7 @@ tipo: sistema
 status: em-desenvolvimento
 verificacao: n/a
 criado: 2026-12-17
-atualizado: 2026-12-17
+atualizado: 2026-12-22
 resumo: Opções do jogador na aba Settings: Optimization e MobileBuild (Legacy/Default); PlayerSettings, PlayerSettingsServer, construção no celular com CONFIRM (D-212).
 tags: [roblox, sistema, base-invaders]
 ---
@@ -26,5 +26,15 @@ Settings mostra a linha da otimização (ON); a seta direita desliga (cliente e 
 Se o padrão do celular deve ser Default; o texto da linha ("PHONE BUILDING", inglês, escolhido por mim).
 
 No código o comentário diz D-207 (o pacote do dia); a decisão é a D-212.
+
+## Personalização dos botões no celular (D-245, I-101)
+
+- **Onde:** Settings, botão `CUSTOMIZE BUTTONS` (`Block6`, só em tela de toque). Tela: `StarterGui/HudEditorGui`; código: `HudEditorClient`; dados e geometria: `ReplicatedStorage/UI/HudLayout`; salvar: `HudLayoutServer` (remoto `Settings/SaveHudLayout`, DataStore `HudLayouts_v1`; no Studio, `Studio_HudLayouts_v1`).
+- **Uso:** o fundo escurece (60%) e aparecem cópias dos botões. Tocar seleciona, arrastar o meio move, os 4 quadradinhos dos cantos esticam. `CIRCLE` mantém a proporção; `RECTANGLE` estica nos dois sentidos; `SIZE` aumenta e diminui sem mudar a proporção. `LAYOUT 1/2`, `RESET TO DEFAULT` (layout da tela), `SAVE`, `EXIT` (avisa `NOT SAVED!`). A barra some ao arrastar e com `HIDE THIS BAR`, para usar também o topo da tela.
+- **Categorias:** construção = ROTATE e CONFIRM; combate = PISTOL, RIFLE, UNEQUIP, RELOAD e AIM (FIRE só se `AimMode` deixar de ser `Circle`). O botão WEAPON/SWITCH da fase de construção usa o lugar do PISTOL.
+- **Dados:** centro em fração da tela e tamanho em fração da altura; só os botões mudados são guardados, os outros seguem o padrão do código. O servidor só aceita nomes conhecidos e números dentro dos limites, e nunca grava antes de ter lido.
+- **Botão novo no celular:** pôr o nome em `HudLayout.Names` e, no código que o posiciona, chamar `HudLayout.setDefault` e `HudLayout.apply` e refazer o layout em `HudLayout.Changed`.
+- **Testado (Play, mouse, 1920×1080):** abrir, mover, esticar, círculo, slider, 2 layouts, salvar, recarregar, voltar ao padrão e os botões reais no lugar escolhido. **Não testado:** toque num celular de verdade e telas pequenas.
+- **Falta de I-101:** definir as teclas no PC.
 
 Relacionados: [[Sistema - Otimização Automática]], [[Mapa de Código - Opções e Otimização]]

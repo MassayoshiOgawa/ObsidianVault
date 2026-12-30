@@ -3,7 +3,7 @@ tipo: estado
 status: ativo
 verificacao: parcial (Studio conferido em 2026-12-10: sistema de construção com scripts, testado no PC por mim)
 criado: 2026-12-10
-atualizado: 2026-12-18
+atualizado: 2026-12-28
 resumo: Onde o Base Invaders está agora: o que funciona, o que falta, problemas e últimas mudanças
 tags: [roblox, estado, continuidade, base-invaders]
 ---
@@ -72,11 +72,11 @@ Projeto novo, no começo: o conceito foi descrito (e mudou para **matchmaking** 
 ## Histórico
 | Data | O que mudou |
 |---|---|
-| 2026-12-18 | Dispenser: modelo oficial 2 (Stone Brick), alcance 90, modelo 8 guardado, regra nada futurista (D-233, I-104) |
-| 2026-12-18 | Dispenser feito (D-232): item hostil de 600 moedas, 2 por base, atira 10% em quem ficar 1 s na linha; testado no Play; 10 designs na Vitrine; 5 milhões de moedas para o criador |
-| 2026-12-18 | Loja real feita (D-231): porta de segurança, alçapão, bloco quebrável e treliça comprados com moedas; testada no Play do principal; falta celular e comprar treliça/bloco |
-| 2026-12-17 | 2026-12-17: dano por proporção (D-223), loading dos atacantes (D-224), árvores/arbustos em uniões (D-225), sem pernas e mira lenta (D-226), ferramenta EDIT com copiar/colar (D-227), spawn azul de convidado não salva (D-228). Nada salvo no Studio |
-| 2026-12-17 | Redesenho do lobby (D-221) desfeito a pedido do usuário (D-222): lobby de volta ao desenho antigo; diamante recriado de forma aproximada; alçapão segue fechando sempre (D-220) |
-| 2026-12-17 | Lobby refeito pela nova imagem (pixelado, câmera orbitando BaseSize, blur) e alçapão fecha sempre (D-220, D-221); testado no Play do Lobby |
+| 2026-12-28 | Visual retrô em todas as telas dos dois lugares (D-294): letra pixelada, cinza e azul, 4 botões do lobby iguais, moedas e foto no menu, limite de 999.999 moedas e SAVED/apagar na hora; testado no Studio (computador e celular simulado), falta publicar |
+| 2026-12-28 | Botão SKIP TUTORIAL só para o criador, na base e no lobby (D-293); feito no Studio, falta publicar |
+| 2026-12-27 | Tutorial ajustado no Studio (D-292): cenário do usuário, ATTACK travado até terminar, bot reage em 1,8 s recuando, 5 s de leitura no diamante e mira instantânea; falta publicar os dois lugares |
+| 2026-12-27 | 2026-12-27: botão FORFEIT do dono da base quando todos os defensores morrem (D-291), testado com um jogador no PC e celular simulado; falta testar com mais de um e publicar o lugar da partida |
+| 2026-12-27 | 2026-12-27: tutorial agora obrigatório para todos (modo treino para quem já tinha base) e botão RESET TUTORIAL do dono (D-290); causa muito provável de o tutorial não abrir: Noob e Paredes Iniciais faltando no lugar publicado, recuperados em ServerStorage; testado em memória, falta publicar os dois lugares |
+| 2026-12-27 | 2026-12-27: tutorial obrigatório pronto no Studio nos dois lugares: 2 passos no lobby, 22 na base e a luta contra o bot Noob; mínimo de 15 blocos para a partida; save automático do iniciante (D-288, D-289); falta publicar os dois lugares e testar no jogo de verdade |
 
 Linhas mais antigas: [[14 - Projetos/Base Invaders/Histórico/Estado Atual - Histórico]]. Regra: aqui ficam só as 6 últimas.

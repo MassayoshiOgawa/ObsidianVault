@@ -3,7 +3,7 @@ tipo: sistema
 status: implementado
 verificacao: parcial (gerado e testado por mim no Play em PC; o usuário ainda não viu nem aprovou o visual; celular e desempenho no celular NÃO testados)
 criado: 2026-12-10
-atualizado: 2026-12-10
+atualizado: 2026-12-24
 dependências: []
 resumo: Mapa: ilha flutuante de blocos com ilhas menores, gerada por ferramenta de edição
 tags: [roblox, sistema, mapa, terreno, ilha-flutuante, base-invaders]
@@ -130,4 +130,29 @@ Lago como na referência, nuvens e céu temáticos, parede invisível ou água e
 **Por mim, no Studio:** geração sem erro (simulação e real); capturas de 5 ângulos (visão geral, de baixo, de perto da montanha, de cima); **Play:** o personagem nasce em R6 no spawn e fica em pé; o topo do chão é **y = 1,00 (Grass)** em 6 pontos da zona plana; **construí** Wood e Landmine no plano e Stone e Glass em degraus da montanha (y = 17 e y = 25; o servidor aceitou, 0 peças soltas, a grade vertical seguiu o piso); **subi a montanha grande** pulando (7,5 studs de pulo, chegou ao topo y = 53 em cerca de 5 s); console sem erro de script.
 **Não testado:** desempenho no celular, outros jogadores, `Medium` e `Big` sobre a ilha, z-fighting visto de perto no chão, queda pela borda, o usuário ainda não viu.
 
-Relacionados: [[00 - Guias/04 - Como Adicionar um Sistema]], [[14 - Projetos/Base Invaders/03 - Decisões]] (D-023 a D-026)
+## Fusão das peças escondidas (D-246, 2026-12-22)
+
+Movido para [[14 - Projetos/Base Invaders/Sistemas/Opções e Otimização/Otimização - Números e Testes]] em 2026-12-23.
+
+## Menos desenhos e placas escondidas na grama (D-249, 2026-12-23)
+
+Segunda rodada de otimização ([[Sistema - Otimização Automática]]). **Aparência e colisão iguais.**
+- **Pedra e terra: 308 uniões viraram 43.** O `IslandMerger` ganhou uma segunda passada, que junta as uniões vizinhas em quadrados de 120 studs (`JoinSize`). Cada união custa um desenho por quadro. Com 120, a colisão é tão fiel quanto antes (24 mil raios contra as colunas originais); com 200 já piora.
+- **`Workspace/MapIsland/HiddenFloor`:** 78 placas finas (`FloorPlate`) de plástico liso **dentro** da laje de grama, 0,3 stud abaixo do topo, sem colisão, toque, raio nem sombra. São desenhadas primeiro, e a placa de vídeo deixa de pintar a pedra e a terra que estão embaixo da grama. Ninguém as vê; só de mais de 600 studs, na qualidade mais baixa, o verde delas aparece no lugar do marrom (câmera livre ou construção).
+- **Ferramenta:** `ServerStorage/MapTools/HiddenFloor`. O `IslandGenerator` chama sozinho no fim. **Mexeu na grama à mão?** Rodar de novo, no modo Edit: `print(require(game.ServerStorage.MapTools.HiddenFloor).build(workspace.MapIsland))`.
+- **Na partida**, a terra e a pedra não projetam sombra na tela de quem está vivo (módulo `GroundShadows`); a grama continua projetando.
+- **Lobby:** se ele usar a mesma ilha, falta fazer lá também (D-246 e D-249).
+- **Mexer na pedra ou na terra à mão:** partir do mapa original completo, `ServerStorage/MapIsland_PartsBackup` (10.914 objetos, **não apagar**), e fundir de novo com o `IslandMerger`.
+- **Voltar atrás:** as 308 uniões e as plantas de antes estão em `ServerStorage/OldTemplates_Backup/Map_D249_before`. **Não apagar.**
+
+## Área funda dos atacantes (D-255, 2026-12-24)
+
+Movido para [[14 - Projetos/Base Invaders/Sistemas/Mapa e Cenário/Sistema - Mapa Ilha Flutuante - Área Funda]] em 2026-12-24.
+
+## Área funda: testes no Play (D-255)
+
+Movido para [[14 - Projetos/Base Invaders/Sistemas/Mapa e Cenário/Sistema - Mapa Ilha Flutuante - Área Funda]] em 2026-12-24.
+
+## Área funda redonda (D-262, 2026-12-24)
+
+Movido para [[14 - Projetos/Base Invaders/Sistemas/Mapa e Cenário/Sistema - Mapa Ilha Flutuante - Área Funda]] em 2026-12-24.

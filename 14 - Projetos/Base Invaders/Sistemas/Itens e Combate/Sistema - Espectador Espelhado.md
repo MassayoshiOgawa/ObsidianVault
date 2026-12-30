@@ -3,7 +3,7 @@ tipo: sistema
 status: em-desenvolvimento
 verificacao: n/a
 criado: 2026-12-17
-atualizado: 2026-12-17
+atualizado: 2026-12-25
 resumo: Quem morre vê exatamente o que o companheiro vê (câmera, braços, arma, HUD, shake) com o mouse livre; ViewState do cliente do espectado, retransmitido pelo servidor (D-211).
 tags: [roblox, sistema, base-invaders]
 ---
@@ -27,5 +27,13 @@ Mouse livre quando morto (não preso no centro). O espectador vê **exatamente**
 Com um jogador só: pacotes sintéticos enviados pelo servidor ao próprio cliente (câmera, arma, mãos, círculo, ponto, munição 12/15): a imagem apareceu certa (braços com a skin, pistola, círculo, ponto, munição), `SpecMirror` virou true e voltou a false. **Não testado:** com dois jogadores de verdade; o mouse livre do morto; a troca de alvo.
 
 No código o comentário diz D-207 (o pacote do dia); a decisão é a D-211.
+
+## Câmera presa depois da revanche (D-266, 2026-12-25)
+
+Quem espectava um colega com arma na mão voltava na revanche com a câmera `Scriptable` parada. Ordem dentro do quadro: `MatchSpectate` (Camera+2) devolvia a câmera e `CombatMirrorStep` (Camera+3) a prendia de novo; o sinal de `SpecTarget` só chega depois.
+
+- `mirrorStep` para se `MatchDead` não for verdadeiro ou `SpecTarget` for 0; `mirrorLive(false)` devolve o campo de visão; `stopMirror` devolve a câmera a quem está vivo; `activate` para o espelho antes de ligar a arma.
+- `MatchClient`: `settling` confere a câmera até o personagem novo estar vivo (menos com `WatchingCameras`).
+- **Testes (Studio, 3 jogadores):** convidado defensor e atacante morrem, espectam, revanche: câmera livre no corpo novo, sem âncora, andando com W. **Não testado:** jogo publicado e celular.
 
 Relacionados: [[Mapa de Código - Combate]] (CombatClient, SpectateRelayServer), [[Mapa de Código - HUD e Partida]] (MatchClient)

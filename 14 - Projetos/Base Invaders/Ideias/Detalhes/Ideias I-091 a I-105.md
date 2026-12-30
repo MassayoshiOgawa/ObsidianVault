@@ -3,7 +3,7 @@ tipo: ideias-detalhes
 status: ativo
 verificacao: n/a
 criado: 2026-12-14
-atualizado: 2026-12-18
+atualizado: 2026-12-22
 resumo: Texto completo das ideias I-091 a I-105 do Base Invaders (tabela de campos de cada uma)
 tags: [roblox, ideias, base-invaders]
 ---
@@ -147,7 +147,7 @@ Resumo de todas as ideias (ID, título, status): [[14 - Projetos/Base Invaders/I
 ### I-101 · Personalização de botões no celular e teclas no PC (aba nos Settings)
 | Campo | Valor |
 |---|---|
-| Status | 📌 planejada |
+| Status | 🟡 celular feito (D-245); teclas do PC planejadas |
 | Origem | usuário |
 | Registrada | 2026-12-17 |
 | Concluída | |
@@ -205,3 +205,16 @@ Resumo de todas as ideias (ID, título, status): [[14 - Projetos/Base Invaders/I
 **Descrição:** Usuário disse: o conceito de variações de blocos como torretas, minas e outros, parecido com o que já existe na torreta (uma variação que fica presa vigiando um ângulo específico, I-035). Uma das variações: o dispenser, em vez de causar dano, causa lentidão. O modelo 8 (Ice) do dispenser foi guardado em ReplicatedStorage/SavedModels/Dispensers/Dispenser8 para essa variação.
 
 **Notas:** 2026-12-18: Não dito: como se escolhe a variação (aba, botão ou item separado na loja), preço, quanto de lentidão e por quanto tempo, se mina e arame também ganham variações
+
+### I-105 · Rematch ao fim da partida (defensor e atacante concordam; recompensa cai pela metade)
+| Campo | Valor |
+|---|---|
+| Status | ✅ feita (D-235), falta testar com vários jogadores |
+| Origem | usuário |
+| Registrada | 2026-12-19 |
+| Concluída | 2026-12-19 |
+| Relacionada a | D-151, D-200, D-207 |
+
+**Descrição:** Usuário disse: ao terminar a partida, haver um botão de rematch para refazer a partida sem o atacante ter que voltar ao lobby e ir de novo para a base. Defensor e atacante precisam concordar para o rematch começar. A cada rematch a recompensa diminui pela metade; quando chegar a 1, vira 0.
+
+**Notas:** 2026-12-19: Não dito: quem precisa aceitar (todos ou maioria), prazo para aceitar, o que acontece com a base e as armadilhas, quem fica atacante, a conta da recompensa de vitória e derrota, limite de rematches. Perguntas feitas ao usuário em 2026-12-19 2026-12-19: Respostas do usuário em 2026-12-19, ver D-234

@@ -3,7 +3,7 @@ tipo: referência
 status: ativo
 verificacao: n/a
 criado: 2026-12-17
-atualizado: 2026-12-17
+atualizado: 2026-12-28
 resumo: Parte de Mapa de Código - HUD e Partida: Fila de pareamento: lado do defensor e da partida (Fase 7, D-131 a D-133)
 tags: [roblox, referencia, base-invaders]
 ---
@@ -14,7 +14,7 @@ Parte de [[14 - Projetos/Base Invaders/Sistemas/HUD e Partida/Mapa de Código - 
 ## Fila de pareamento: lado do defensor e da partida (Fase 7, D-131 a D-133)
 | Caminho | Tipo | O que faz |
 |---|---|---|
-| `ServerScriptService/MatchQueueServer` | Script | O servidor reservado da base é também o servidor da partida. `StartMatch` (só o dono, com a base validada **agora**, conferida pelo servidor) grava a base na fila e a renova a cada 3 s; trava a construção da party (`BuildLocked`); ao receber o mínimo de atacantes (`goAt`) faz a contagem de `CountdownSeconds` e começa a partida: `TrapsLive = true`, atacantes soltos, vagas fechadas. `CancelMatch` tira da fila (depois do `goAt` é tarde demais). Dono sai: encerra tudo. Atacantes chegam com `TeleportData.mode == "attack"`: sem terreno nem save (o `SaveServer` os pula), sem construir, congelados até a partida. Vitória e derrota são a Fase 7B |
+| `ServerScriptService/MatchQueueServer` | Script | Servidor da partida: fila, fases joining e loading, regras, diamante, fim, votação de REMATCH (D-235), FORFEIT do dono (remoto ForfeitMatch, atributo CanForfeit, D-291) e volta dos atacantes ao lobby |
 | `ServerScriptService/QueueStore` e `ReplicatedStorage/QueueConfig` | ModuleScript | Cópias idênticas às do Lobby (ver Mapa de Código - Lobby) |
 | `BaseTestServer` (mudança) | Script | Expõe `ServerStorage/BaseValidatedCheck` (BindableFunction: a base do dono está validada agora?); não deixa começar o teste com a fila ativa |
 | `MatchSetupClient` (mudança) | LocalScript | Pop-up de base validada para toda a party (membro pede ao dono); faixa `QueueStrip` (SEARCHING FOR ATTACKERS n/máx, CANCEL só para o dono, contagem MATCH STARTS IN) |
@@ -29,3 +29,18 @@ Atributos: `BuildLocked` (jogador; era `InBaseTest`, agora vale para teste, fila
 - `BuildState.setPointerOverUI(valor, fonte?)`: agora conta várias fontes (painel, menu, Start Match); a UI só "solta" quando nenhuma está sob o ponteiro. `BuildState.resetPointerOverUI()` limpa todas (o `BuildClient` usa ao trocar mouse/toque).
 - `SaveGuiController`: o botão SAVES do topo saiu; a lista vai para a aba **SAVES** do menu (abrir a aba pede `Sync`).
 - `SettingsClient`: a engrenagem do canto saiu; o conteúdo vai para a aba **SETTINGS**; cores do UIStyle; o aviso do servidor (`Notice`) abre a aba na confirmação.
+
+## Trava na busca e fim da partida (D-149 a D-151, 2026-12-12)
+- `MatchQueueServer`: `putAwayBuildTools` (tira a ferramenta de construção da mão) em `lockParty` e `onAttacker`; o `loop` cancela a busca antes da contagem se `BaseValidatedCheck` disser que a base mudou (`MatchConfig.Texts.BaseChanged`); `sendToLobby()` manda **só os atacantes** (com novas tentativas); `cleanupMatch` mantém os atacantes travados fora do Studio e faz `LoadCharacter` de todos os defensores, levando cada um ao `defenderSpawnCFrame` (agora declarado antes, junto com `cleanupMatch`); `StartMatch` renova o código de acesso com `Queue.setCode`.
+- `BaseTestServer.begin`: guarda a ferramenta de construção dos participantes.
+- `MatchClient`: a contagem da tela de resultado usa `MatchConfig.Texts.BackToBase` para defensores e `BackToLobby` para atacantes.
+- `MatchConfig.Texts`: `BackToBase`, `BaseChanged`.
+
+## Ajustes de 2026-12-16 (D-191, D-192)
+
+- `MatchSetupClient`: marcadores do slider deslizam (RenderStepped, segue o dedo, encaixa no degrau ao soltar); janela 20% maior (`HudConfig.SetupExtraScale`). `AttackClient` (Lobby): mesmo slider suave no filtro de defensores.
+- `Hud` (Combate): botão WEAPON some com tool da hotbar na mão. `CombatClient`/`CombatConfig`: `Camera.WalkBobScale` 0,25. Diamante: `TakePrompt` com linha de visão. `SaveServer`/`SaveGuiController`/`SaveConfig`: histórico e lixeira (D-192).
+
+## Trava na busca e fim da partida (D-149 a D-151)
+
+- `BaseTestServer` e `MatchSetupClient` (D-154): sem Diamante ou sem Main Spawn o START TEST manda `TestEvent` "Missing" com o item (antes era só um aviso de texto); o cliente fecha a janela, mostra o pop-up e chama `BuildState.setHighlight`.

@@ -3,7 +3,7 @@ tipo: sistema
 status: implementado
 verificacao: parcial (versão 2 medida e vista por captura; o script de cor foi testado no Play na versão 1, e é o mesmo; o usuário vai analisar)
 criado: 2026-12-10
-atualizado: 2026-12-11
+atualizado: 2026-12-23
 dependências: []
 resumo: Árvores de blocos com folhas de cor sorteada, espalhadas pela ilha
 tags: [roblox, sistema, árvores, cenário, base-invaders]
@@ -70,5 +70,9 @@ Cenário estático (47 a 82 peças por árvore, cerca de 640 no total). Desempen
 ## Testes realizados
 **Por mim:** medidas (tabela), captura de tela, verificação de formas (todas blocos). O script de cor foi testado no Play na versão 1 (10 números diferentes, de 14 a 99, cores do escuro ao claro); o código é o mesmo, **mas não rodei de novo o Play na versão 2**.
 **Não testado:** o usuário ainda não viu; celular.
+
+## Malhas divididas (D-249, 2026-12-23)
+
+As árvores iguais dividem a mesma malha, para o motor desenhá-las juntas: ver [[Sistema - Arbustos]], seção com o mesmo título.
 
 Relacionados: [[14 - Projetos/Base Invaders/Sistemas/Mapa e Cenário/Sistema - Mapa Ilha Flutuante]], [[00 - Guias/04 - Como Adicionar um Sistema]]

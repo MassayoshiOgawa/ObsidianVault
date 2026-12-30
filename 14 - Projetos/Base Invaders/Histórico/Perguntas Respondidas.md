@@ -3,7 +3,7 @@ tipo: histórico
 status: ativo
 verificacao: n/a
 criado: 2026-12-17
-atualizado: 2026-12-17
+atualizado: 2026-12-24
 resumo: Perguntas já respondidas do Base Invaders (a resposta aponta a decisão)
 tags: [roblox, perguntas, histórico, base-invaders]
 ---
@@ -30,3 +30,4 @@ Saíram de [[14 - Projetos/Base Invaders/Perguntas e Pendências]] para ela fica
 | P-024 | Fase 10 (performance): trocar os 126 scripts iguais que sorteiam a cor das árvores (LeafColor, 39) e das flores dos arbustos (FlowerColor, 87) por um script só no servidor que acha os modelos por tag (CollectionService)? Hoje funcionam e estão documentados; a troca mexe no gerador e nos moldes. | ✅ Respondida em 2026-12-16 (D-190): trocar por um script só na Fase 10 |
 | P-025 | Pistola: o pulo reto para cima vale também no quadril (hoje no quadril ainda tem a inclinação para os lados dos vídeos)? E o rifle, também reto? | ✅ Usuário disse (2026-12-14): 'pode deixar como está' (o pulo no quadril continua como era). |
 | P-026 | Combate (perguntas acumuladas, 2026-12-14): (1) o círculo na cintura ficou 60% menor (D-173): o tamanho agora está bom para detectar inimigos? (2) o círculo deve subir com o recuo (Aim.Circle.FollowRecoil, hoje não)? (3) a mira com botão direito (ADS) continua no modo círculo: manter? (4) o ponto vermelho (D-174) mostra onde a bala cai: manter sempre visível, só ao mirar ou só no teste? (5) a recarga da pistola vista pelos outros jogadores só baixa a mão esquerda: precisa da mão direita no ferrolho também? (6) teclas Y/H em servidor real: só o dono do jogo? mostrar um rótulo no HUD? (7) velocidade de andar, tempos de sacar e recarregar, FOV 80 e escala da arma na 3ª pessoa: conferir com o usuário. (8) celular: layout dos botões do combate e AIM sem o FIRE. | ✅ Respondida em 2026-12-16 (D-191): itens 1 a 8 resolvidos; ajustes de velocidade, balanço, tamanho da arma para os outros, botão WEAPON e abas do menu feitos; falta a recarga igual para os outros (I-095) |
+| P-034 | Otimização: o ganho real em fps ainda não foi medido (o Roblox já descarta o que está fora da tela). Quer uma rodada de medição em celular de verdade e outros módulos (sombras, animações longe)? | ✅ Medido no PC do usuário (D-246): a técnica antiga de esconder cenário piorava o fps e foi removida; o ganho veio de fundir o mapa. Celular ainda não medido. |

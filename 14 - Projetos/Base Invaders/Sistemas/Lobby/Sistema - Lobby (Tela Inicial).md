@@ -3,7 +3,7 @@ tipo: sistema
 status: implementado
 verificacao: parcial
 criado: 2026-12-12
-atualizado: 2026-12-17
+atualizado: 2026-12-28
 resumo: Tela do lobby (só interface, sem funções): ATTACK, BUILD BASE, LOADOUT, RANKED, painel da party, lista de jogadores, barra de status; copiada da imagem de referência; hover, intro e layout de celular com abas
 tags: [roblox, sistema, base-invaders]
 ---
@@ -20,7 +20,7 @@ tags: [roblox, sistema, base-invaders]
 **Sucesso:** o usuário viu a tela no Studio e disse que ficou **idêntica à imagem, muito boa e responsiva**, e que a IA ficou muito boa em montar UI (D-094). Ele já salvou o lugar. O método está em [[03 - Interface (UI)/Técnica - Formas Inclinadas e Tela Única]]: repetir em telas novas.
 
 ## Onde está
-- Place do lobby: placeId `104096778273519` (mesma experiência). Tudo em `StarterGui`: `LobbyBackground` (fundo de tela cheia), `LobbyGui` (a tela) com `LobbyUIConfig` (valores) e `LobbyUIController` (só aparência e movimento).
+- Place do lobby: placeId `78887852201083` (lugar inicial do jogo desde a D-269) (mesma experiência). Tudo em `StarterGui`: `LobbyBackground` (fundo de tela cheia), `LobbyGui` (a tela) com `LobbyUIConfig` (valores) e `LobbyUIController` (só aparência e movimento).
 - **Tela única de 1672x941** (o tamanho da imagem): `LobbyGui.Canvas` com `UIAspectRatioConstraint` 1,777; cada peça está nas **mesmas coordenadas da imagem**, convertidas para Scale. `ScreenInsets = CoreUISafeInsets`, então nada fica embaixo dos botões do Roblox no topo.
 
 ## Cores (tiradas da imagem, pixel a pixel)
@@ -49,7 +49,7 @@ Em tela de toque com área útil abaixo de 560 pontos de altura: o diamante some
 - **Lista ONLINE real:** mostra todos os jogadores do servidor (você primeiro, depois em ordem alfabética); título `ONLINE n/máximo`, com o máximo vindo de `Players.MaxPlayers` (o usuário vai configurar 25 nas configurações da experiência). INVITE ainda não faz nada.
 - **Nome e foto:** já mostram o nome real e a foto de perfil do jogador (conferido no Play).
 - **Layout de celular novo:** as abas saíram; PARTY (direita) e ONLINE (à esquerda) ficam altos, de cima a baixo. Valores em `LobbyUIConfig` (`PhonePanel*`). Altura de toque do KICK ainda ~19 pontos num celular pequeno: **não testado em celular de verdade**.
-- Place limpo (D-096).
+- Place limpo (D-096). Em 2026-12-25 havia de novo uma cópia antiga do mapa nele, sem custo para o jogador: ver [[Mapa de Código - Lobby]].
 
 ## Party (2026-12-12, D-101 e D-105)
 Feita no lobby: INVITE na lista ONLINE, aviso ACCEPT/DECLINE (15 s, com barra e animação), KICK e LEAVE PARTY, vagas e travadas por game pass, mensagens curtas. Só o líder convida e dá KICK; o líder que sai passa a vez ao membro mais antigo. **Testado:** a tela com estados simulados pelo servidor (um jogador só). **Não testado:** convidar, aceitar, kick e saída com **2 ou mais jogadores de verdade**. A party ainda **não viaja** com o jogador (falta o teleporte, BUILD BASE).
@@ -81,5 +81,13 @@ Medidas propostas na época (tela 1920x1080): barra do topo 80 px; coluna esquer
 ## Ajuste de camadas (2026-12-17)
 
 Depois de reconstruir a tela do lobby (D-222), as janelas do ataque (`FilterPanel`, com o seletor de defensores, e `SearchPanel`, "SEARCHING FOR A BASE") ficaram com `ZIndex` 20, igual aos botões, e o `FilterPanel` aparecia atrás deles. Os dois agora têm `ZIndex` 30 (acima dos botões, abaixo de AttackMessage 40, Toast 60 e InvitePrompt 70). Conferido na captura de tela do Edit com cada painel visível. Se a tela do lobby for restaurada pelo Histórico de versões, conferir essas camadas de novo.
+
+## Tutorial (D-288, D-289, 2026-12-27)
+
+Na primeira vez, o lobby mostra uma frase de apresentação e depois só o BUILD BASE aceso; ATTACK e party ficam travados até o tutorial terminar. Detalhes: [[Sistema - Tutorial Obrigatório]].
+
+## Visual atual: retrô (D-294, 2026-12-28)
+
+Cores, fontes e listras descritas acima são do visual antigo. O atual está em [[Sistema - UI em Elementos (Estrutura e Como Mexer)]], seção 8: 4 botões do mesmo tamanho (ATTACK amarelo, BUILD BASE verde, LOADOUT azul, RANKED cinza com COMING SOON), nome BASE INVADERS com borda vermelha, letra pixelada, listras paradas e escondidas.
 
 Relacionados: [[14 - Projetos/Base Invaders/Sistemas/_Índice dos Sistemas]]

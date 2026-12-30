@@ -3,7 +3,7 @@ tipo: sistema
 status: em-desenvolvimento
 verificacao: n/a
 criado: 2026-12-17
-atualizado: 2026-12-17
+atualizado: 2026-12-24
 resumo: Item SecurityDoor 8x8x2 (vidro, Static fixo e Slider que desliza): fecha sozinha em partida quando um defensor passa para o outro lado e se afasta; não reabre até o fim (D-208).
 tags: [roblox, sistema, base-invaders]
 ---
@@ -37,5 +37,9 @@ No código o comentário diz D-207 (o pacote do dia); a decisão é a D-208.
 
 - No teste de validação da base ela começa já fechada (`shutAtOnce`, com `BaseTestActive`).
 - Fecha mesmo com atacante por perto; só precisa do defensor atravessando. Risco: fechar sobre um atacante no vão. Feito, não testado no Play.
+
+## No teste da base (conferido em 2026-12-24)
+
+Já começa fechada no teste da base (D-207). Confirmado no Play.
 
 Relacionados: [[Mapa de Código - Construção]], [[Sistema - Alçapão]]

@@ -3,7 +3,7 @@ tipo: boas-práticas
 status: ativo
 verificacao: parcial (testado por mim no Play, PC, na porta; o visual e o celular só o usuário vê)
 criado: 2026-12-11
-atualizado: 2026-12-11
+atualizado: 2026-12-28
 resumo: Estilo principal do ProximityPrompt do jogo ("Reticle", D-056): como ele é feito, onde está guardado e como criar um prompt novo
 tags: [roblox, boas-práticas, ui, proximity-prompt, base-invaders]
 ---
@@ -45,3 +45,7 @@ A **porta** ([[14 - Projetos/Base Invaders/Sistemas/Itens e Combate/Sistema - Po
 
 ## Não dito
 Cores por tipo de item (ex.: laranja para itens hostis), versão compacta, som ao apertar. Teste de visual e de celular: do usuário.
+
+## Cores e letra desde a D-294 (2026-12-28)
+
+O desenho e a animação são os mesmos; agora em azul, com letra pixelada (tecla 24, texto 26) e largura calculada por letra. Ver [[Sistema - UI em Elementos (Estrutura e Como Mexer)]], seção 8.

@@ -3,7 +3,7 @@ tipo: sistema
 status: implementado
 verificacao: parcial (testado por mim no Play, PC, com o jogador e medições; visual, som, celular e o usuário ainda não)
 criado: 2026-12-11
-atualizado: 2026-12-17
+atualizado: 2026-12-24
 resumo: Mina (Landmine): explode ao pisar, raio 18, dano 50 linear, raycast, quebra vidro, defensores levam 25% (D-059)
 tags: [roblox, sistema, mina, explosão, base-invaders]
 ---
@@ -49,3 +49,14 @@ Visual e som da explosão, atraso ao pisar (se o usuário quiser), mina visível
 - Valores em `ReplicatedStorage/Combat/Lib/ShotTargets` (Config). Servidor: `CombatServer.onFire` chama `ShotTargetsServer.hit` quando a bala não acerta corpo.
 **Testado no Play:** trava 3 s com cor branco→vermelho→branco; mina explode (dano) e mina desativada some sem dano; prompt E liga/desliga; torreta destruída em 5 tiros automáticos; bloco com estágios 1, 2, 3 nos tiros 2, 4, 6 e quebra no 8º; defensor não atira em torreta nem bloco; console sem erros.
 **Limite conhecido:** o servidor não confere os 3 s de mira (só o cliente); alcance e ângulo são conferidos.
+
+## Som e efeito próprios (D-245)
+
+- A instância `Explosion` saiu, porque sempre traz o som padrão do Roblox. O servidor avisa por `Build/Remotes/MineBlast` e o `MineBlastClient` faz o efeito em cada tela: fogo, fumaça, terra, clarão e som.
+- Som em 3 camadas (`MineConfig.Sound`): estalo `112627943804905` (enviado por GleonoffG na Creator Store), estrondo grave `9114224354` e terra caindo `9114034463` (os dois da Pro Sound Effects), com tom um pouco diferente a cada vez. São carregados ao entrar: o primeiro som sai em menos de 0,1 s.
+- Partículas emitidas pelo servidor com `Emit` numa peça recém-criada não aparecem para o jogador (visto na captura). O `burst` do `ShotTargetsServer` usa o mesmo jeito: conferir.
+- Dano, raio e quebra de vidro não mudaram.
+
+## Defensor não dispara nem leva dano (D-253)
+
+Na partida o defensor (e o dono) não dispara a mina nem leva dano dela ou do arame (o arame ainda deixa lento). No teste da base todos contam como atacantes e levam dano normal. Testado no Play.

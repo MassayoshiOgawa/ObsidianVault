@@ -3,7 +3,7 @@ tipo: sistema
 status: implementado
 verificacao: parcial (testado por mim no Play, PC, com o jogador e medições; visual, celular e o usuário ainda não)
 criado: 2026-12-11
-atualizado: 2026-12-17
+atualizado: 2026-12-27
 resumo: Arame farpado (BarbedWireBlock): atravessável, lentidão de 70% e dano a cada 1 s dentro, defensor leva 25% (D-060)
 tags: [roblox, sistema, arame-farpado, base-invaders]
 ---
@@ -42,3 +42,13 @@ Som e efeito ao ferir, efeito visual (faíscas, sangue), teste no celular, o que
 ## Ajuste 2026-12-17 (D-217)
 
 - Dano por tick de 5 para 12,5 (2,5x) só nos atacantes; o defensor segue com 1,25 por tick (multiplicador 0,1 em `WireConfig`). Feito, não testado no Play.
+
+## Sem dano no defensor (D-253)
+
+Desde 2026-12-24 `WireConfig.DefenderDamageMultiplier = 0`: o defensor não leva dano (antes 1,25 por vez), mas continua lento. No teste da base todos contam como atacantes. Testado no Play.
+
+## Tiro (D-280)
+
+Desde 2026-12-27 o tiro **não atravessa a face do arame**, nem pelos vãos (jogador, torreta e dispenser); o corpo continua atravessando e quem está dentro do arame continua levando tiro. Quem responde a clique e tiro é a peça invisível `Hitbox` (4 x 4 x 0,2, no plano do arame, D-282): os fios são só enfeite (`CanQuery` desligado). Assim o apagar e o editar pegam o arame clicando em qualquer vão.
+
+Testado no Play: 380 de 380 tiros em grade param, dos dois lados; boneco atrás não perde vida e boneco dentro perde; torreta não acerta atrás e acerta dentro; clique real no vão com APAGAR removeu só o arame e o bloco de trás ficou; lentidão aplicada dentro. **Não testado:** celular, 2 jogadores, ferramentas de editar, mover e copiar no arame.

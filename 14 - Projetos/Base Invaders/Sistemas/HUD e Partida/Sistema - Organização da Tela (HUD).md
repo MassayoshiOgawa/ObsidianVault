@@ -3,7 +3,7 @@ tipo: sistema
 status: em-desenvolvimento
 verificacao: n/a
 criado: 2026-12-12
-atualizado: 2026-12-17
+atualizado: 2026-12-24
 resumo: Mapa de regiões da tela no place das ilhas (construção e partida): onde fica cada botão e painel, quando aparece, tamanhos; referência só de organização: Build a Boat for Treasure
 tags: [roblox, sistema, base-invaders]
 ---
@@ -60,3 +60,13 @@ Imagem em cima do texto Start Match (provisório: um diamante desenhado); cargos
 Desde 2026-12-17 toda a UI é feita de elementos salvos no lugar, não de código. Onde está cada tela, os moldes e como mexer: [[14 - Projetos/Base Invaders/Sistemas/HUD e Partida/Sistema - UI em Elementos (Estrutura e Como Mexer)]].
 
 Relacionados: [[14 - Projetos/Base Invaders/Sistemas/Construção/Construção - Interface]] · [[14 - Projetos/Base Invaders/Sistemas/HUD e Partida/Sistema - Matchmaking (Pareamento)]] · [[14 - Projetos/Base Invaders/Sistemas/Construção/Sistema - Salvar e Carregar Bases]]
+
+## Z solta o mouse na partida e no fim (D-265, 2026-12-24)
+
+- **Script:** `MouseUnlockClient`. Aviso no canto só com teclado e mouse; o texto troca entre soltar e prender.
+- **Cursor:** o `CombatClient` esconde o cursor ao sacar a arma; com o mouse solto ele volta a aparecer.
+- **Fim e revanche:** se o mouse já estava solto na partida, continua solto na tela final; a revanche começa com ele preso.
+- **Testado no Play (PC, sozinho, tecla e clique simulados):** soltar e prender na partida, trocar de arma com ele solto, soltar na tela VICTORY e clicar em REMATCH, revanche presa, teste da base igual, sem aviso para o morto (estado simulado); 0 erros. **Não testado:** 2 jogadores, celular, jogo publicado.
+- **Antes:** `OldTemplates_Backup/MatchSetupClient_D265_before`.
+
+Relacionados: [[14 - Projetos/Base Invaders/Sistemas/_Índice dos Sistemas]]

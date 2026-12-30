@@ -3,7 +3,7 @@ tipo: sistema
 status: implementado
 verificacao: parcial (espalhamento conferido por código e capturas; medidas, 0 faces sobrepostas por código e capturas por mim no Studio em edição; script de cor ainda não rodou no Play; o usuário vai avaliar)
 criado: 2026-12-11
-atualizado: 2026-12-17
+atualizado: 2026-12-23
 dependências: []
 resumo: Arbustos de blocos com flores de cor sorteada, espalhados pelo mapa; e a correção do z-fighting
 tags: [roblox, sistema, arbustos, cenário, base-invaders]
@@ -67,5 +67,9 @@ O usuário viu blocos piscando ao girar a câmera em volta dos arbustos. **Causa
 ## Árvores e arbustos viraram uniões (D-225)
 
 Nos dois places, as pastas `Trees`, `TreesAroundBig` e `BushesAroundMap` deixaram de ter Models: cada árvore ou arbusto é uma Folder com uma UnionOperation por grupo (nome + material + colisão). Árvore: Leaf (LeafyGrass), Trunk (Wood, com colisão), Branch (Wood). Arbusto: Leaf (LeafyGrass, uma união com colisão e outra sem), Flower e FlowerCenter. Material e cor mantidos; Leaf da árvore e Flower usam `UsePartColor` para os scripts `LeafColor` e `FlowerColor` seguirem pintando. Partes em Trees: 1007 -> 54. Os modelos originais estão em `ServerStorage/TreesBushesBackup` (não apagar).
+
+## Malhas divididas (D-249, 2026-12-23)
+
+As uniões iguais de árvores e arbustos agora usam a mesma malha (`SubstituteGeometry`): 465 uniões, 149 malhas. O motor junta num desenho só as peças de mesma malha. Forma, cor, material e colisão não mudaram, e os scripts `LeafColor` e `FlowerColor` continuam pintando cada uma. **Planta nova:** duplicar uma que já existe em vez de refazer a união. As de antes estão em `ServerStorage/OldTemplates_Backup/Map_D249_before` (não apagar).
 
 Relacionados: [[14 - Projetos/Base Invaders/Sistemas/Mapa e Cenário/Sistema - Árvores]], [[14 - Projetos/Base Invaders/Sistemas/Mapa e Cenário/Sistema - Mapa Ilha Flutuante]]

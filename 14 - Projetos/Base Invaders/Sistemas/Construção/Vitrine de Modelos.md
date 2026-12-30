@@ -3,7 +3,7 @@ tipo: sistema
 status: implementado
 verificacao: parcial (criada e vista por captura no Studio em edição; o usuário vai avaliar o lugar e o tamanho)
 criado: 2026-12-11
-atualizado: 2026-12-11
+atualizado: 2026-12-27
 dependências: []
 resumo: Bloco no Workspace onde o Claude coloca tudo o que cria para o usuário avaliar
 tags: [roblox, sistema, vitrine, organização, base-invaders]
@@ -43,5 +43,9 @@ O bloco está **girado 90 graus**: a medida X da peça (276) corre no eixo **Z**
 ## Não testado / pendências
 - O usuário ainda vai ver o lugar e o tamanho.
 - A vitrine é uma peça **visível no jogo**; antes de publicar, decidir se fica, se vira área de testes escondida ou se é retirada (não ditado).
+
+## Vazia desde 2026-12-27 (D-287)
+
+O usuário pediu para apagar tudo o que restava em cima dela (os 10 medkits e os 20 sons). Sobrou só o bloco, pronto para as próximas criações. As pastas `VitrineCameras`, `VitrineFormatos`, `VitrineCandidatos`, `VitrineNovas`, `VitrineUI`, `VitrineEstacoes`, `VitrineDispensers`, `VitrinePegadas`, `Vitrine - Armas do Combate` e `Bushes` continuam no Workspace, vazias. As tabelas acima descrevem 2026-12-11 e valem só como histórico.
 
 Relacionados: [[14 - Projetos/Base Invaders/Sistemas/Mapa e Cenário/Sistema - Arbustos]], [[14 - Projetos/Base Invaders/Sistemas/Mapa e Cenário/Sistema - Árvores]]

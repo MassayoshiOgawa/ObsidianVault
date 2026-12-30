@@ -3,7 +3,7 @@ tipo: ideias-detalhes
 status: ativo
 verificacao: n/a
 criado: 2026-12-11
-atualizado: 2026-12-15
+atualizado: 2026-12-22
 resumo: Texto completo das ideias I-031 a I-045 do Base Invaders (tabela de campos de cada uma)
 tags: [roblox, ideias, base-invaders]
 ---
@@ -53,10 +53,10 @@ Resumo de todas as ideias (ID, título, status): [[14 - Projetos/Base Invaders/I
 ### I-034 · Sons da torreta
 | Campo | Valor |
 |---|---|
-| Status | 💡 ideia (conforme o projeto avançar) |
+| Status | ✅ feita (D-242) |
 | Origem | usuário |
 | Registrada | 2026-12-11 |
-| Concluída | |
+| Concluída | 2026-12-22 |
 | Relacionada a | D-061, [[14 - Projetos/Base Invaders/Sistemas/Itens e Combate/Sistema - Torreta]] |
 
 **Descrição:** Colocar **sons** na torreta: um quando **detecta** um jogador, um para os **tiros** e um para ela **girando**.

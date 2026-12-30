@@ -3,7 +3,7 @@ tipo: sistema
 status: implementado
 verificacao: parcial (testado por mim no Play, PC, com clique real; o visual e o celular só o usuário confere)
 criado: 2026-12-11
-atualizado: 2026-12-18
+atualizado: 2026-12-25
 resumo: Interface das ferramentas de construção (D-068, visual novo D-069): cantos quadrados, grafite e amarelo, abas laterais, miniaturas 3D, barra tipo inventário
 tags: [roblox, sistema, interface, construção, base-invaders]
 ---
@@ -49,3 +49,8 @@ O que se copia é uma **entrada** `{ id, rot, size }` (módulo `Build/BuildPaste
 ## Itens da loja no catálogo (D-231)
 
 Porta de segurança, alçapão, bloco quebrável e treliça ficam escondidos no catálogo até serem comprados na loja. `BuildGrid.baseLimit(base, id, player)` vale o menor entre o limite da base e o que o jogador comprou; o `BuildServer` recusa item da loja não comprado ou acima do comprado (mesma regra vale ao colar). O contador do botão mostra "colocados/limite".
+
+## STRETCH com Ctrl e ROTATE no celular (D-277)
+
+- **Ctrl no STRETCH (só PC):** estica os dois lados do eixo por igual, 1 stud em cada um, com o centro parado; para nos dois lados quando um deles chega ao limite. Apertar no meio do arrasto conta na hora; soltar só conta quando o mouse anda de novo (soltar o Ctrl um instante antes do mouse não desfaz nada). O painel RESIZE mostra "Hold Ctrl to resize both sides." no PC.
+- **ROTATE no celular:** gira o bloco que está esperando no chão e ele continua lá. Trocar de item, de aba ou de ferramenta continua tirando o bloco.

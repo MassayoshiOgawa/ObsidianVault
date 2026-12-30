@@ -53,7 +53,7 @@ ServerStorage
 ```
 **Plataformas de base:** as peças `Small`, `Medium` e `Big` (as do Workspace e as cópias em `BaseSizes`) têm a tag `BuildBase`; só se constrói em cima delas (D-032).
 Os modelos originais continuam no Workspace como cenário (e **bloqueiam** a construção onde estão). Os templates em `ReplicatedStorage/Build/Templates` são cópias: mudar o original não muda o que é colocado.
-(Também existem `Terrain` (vazio), `SpawnLocation` e `Small`, do cenário. O antigo `GrassGround` foi **substituído** pela ilha em 2026-12-10 e está em `ServerStorage`.)
+(Também existem `Terrain` (vazio), `SpawnLocationNormal`, `SpawnLocationAtacantes` (D-257) e `Small`, do cenário. O antigo `GrassGround` foi **substituído** pela ilha em 2026-12-10 e está em `ServerStorage`.)
 
 ## Modelos de armas e armadilhas (só visuais, sem script)
 - **TripodTurret** (2026-12-10): tripé de 3 pernas com minigun de 6 canos. Cabe em **4 x 4 x 4** (medido 4.00 x 3.74 x 4.00). Frente = -Z. Partes principais: `Hub`, `Leg1..3`, `Foot1..3`, `Column`, `Cradle`, `GunBody`, `MuzzleHousing`, `Barrel1..6`, `BarrelRing`, `AmmoBox`, `AmmoFeed`, `GripBar`, `GripPostL/R`.

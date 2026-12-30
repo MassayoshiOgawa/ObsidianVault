@@ -3,7 +3,7 @@ tipo: referência
 status: ativo
 verificacao: lido diretamente do Studio em 2026-12-11 (lista de scripts, pastas, tags e remotos conferida por código)
 criado: 2026-12-11
-atualizado: 2026-12-17
+atualizado: 2026-12-27
 resumo: Índice de consulta: todo script, remoto, pasta e tag do Base Invaders e a nota de cada um
 tags: [roblox, arquitetura, mapa-de-código, consulta, base-invaders]
 ---
@@ -16,10 +16,11 @@ Divididos por **área**, uma nota por área com a tabela completa (caminho, tipo
 - [[14 - Projetos/Base Invaders/Sistemas/Construção/Mapa de Código - Construção]]: BuildServer, módulos `Build*`, ferramentas (Build, Delete, Stretch, Move), interface e a Vitrine
 - [[14 - Projetos/Base Invaders/Sistemas/Itens e Combate/Mapa de Código - Itens e Combate]]: porta, mina, arame farpado, torreta, lâmpada, estilo do prompt e o sistema antigo de armas (guardado)
 - [[14 - Projetos/Base Invaders/Sistemas/Mapa e Cenário/Mapa de Código - Mapa e Cenário]]: gerador da ilha, árvores e arbustos
-- [[14 - Projetos/Base Invaders/Sistemas/Lobby/Mapa de Código - Lobby]]: o place do lobby (placeId 104096778273519), a tela inicial e o script de animação
+- [[14 - Projetos/Base Invaders/Sistemas/Lobby/Mapa de Código - Lobby]]: o place do lobby (placeId 78887852201083), a tela inicial e o script de animação
 - [[14 - Projetos/Base Invaders/Sistemas/HUD e Partida/Mapa de Código - HUD e Partida]]: organização da tela das ilhas (menu com abas, painel de tamanho único), Start Match e configuração da partida
 - [[14 - Projetos/Base Invaders/Sistemas/Combate/Mapa de Código - Combate]]: combate em primeira pessoa da partida (armas, câmera, mira, recarga, poses em 3ª pessoa, tecla Y de teste), desde 2026-12-13
 
+- [[14 - Projetos/Base Invaders/Sistemas/Tutorial/Mapa de Código - Tutorial]]: tutorial obrigatório, bot atacante e modo de teste só em memória, desde 2026-12-27
 - [[14 - Projetos/Base Invaders/Sistemas/Opções e Otimização/Mapa de Código - Opções e Otimização]]: otimização automática (OptimizerClient e módulos) e opções do jogador (PlayerSettings, PlayerSettingsServer), desde 2026-12-17
 
 **Área nova:** pasta `Sistemas/<Área>/` com `Mapa de Código - <Área>` e a mesma tabela (`vault nova-nota "Sistemas/<Área>" "Mapa de Código - <Área>" --tipo referência --resumo ...`); acrescente a linha acima. **Todo script tem linha na 1ª coluna de uma tabela** (é o que o `vault conferir-studio` lê; conferido com o Studio em 2026-12-12: tudo confere nos dois places).
@@ -51,7 +52,8 @@ O servidor sempre decide; o cliente só envia a intenção (regra geral, D-021).
 | `Workspace/MoveTool` | Só no cliente, criada pelo `MoveClient`: a peça invisível `MoveProxy`, o contorno e os adornos das setas e anéis |
 | `Workspace/VitrineFormatos` | Pasta sobre a Vitrine com as 9 formas (`Showcase_...`) e a treliça (`Showcase_Truss`), só para ver |
 | `Workspace/Vitrine de Modelos` | Bloco onde o Claude coloca o que cria ([[14 - Projetos/Base Invaders/Sistemas/Construção/Vitrine de Modelos]]) |
-| `Workspace/SpawnLocation` | Ponto de nascimento |
+| `Workspace/SpawnLocationNormal` | Ponto de nascimento de todos e do teste da base (D-257) |
+| `Workspace/SpawnLocationAtacantes` | Só os atacantes na partida; `Enabled` desligado (D-257) |
 | `ServerStorage/Door_OriginalBackup`, `GrassGround_OriginalBackup` | Cópias de segurança de objetos antigos |
 | `Workspace/TestDummies` | 6 bonecos de teste das armas (só teste; apagar antes de lançar, [[14 - Projetos/Base Invaders/Sistemas/Itens e Combate/Sistema - Armas]]) |
 | `ServerStorage/LunarSoundSaves` | **Dado de plugin do Studio** (pasta `Scenes` vazia), nos dois places; não é do jogo. Não mexer sem o usuário (conferido em 2026-12-12) |

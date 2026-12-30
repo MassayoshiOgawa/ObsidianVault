@@ -5,7 +5,7 @@ tags: [roblox, regras, leia-primeiro]
 status: ativo
 verificacao: n/a
 criado: 2026-12-10
-atualizado: 2026-12-10
+atualizado: 2026-12-25
 ---
 # LEIA PRIMEIRO: regras do cofre
 
@@ -40,7 +40,7 @@ Esta nota é a referência de como o cofre funciona. Quem for adicionar ou mudar
 Qualquer sistema em que o jogador aponta para o mundo (construir, selecionar, mirar, interagir) deve ter fluxo de toque desde o início. Siga [[12 - Boas Práticas/Mobile - Input por Toque em Sistemas Interativos]] e o checklist dela antes de dar o sistema por pronto. Ao adaptar para outro dispositivo, **não altere o fluxo que já funciona**: crie o novo ao lado, com estado e guarda de modo próprios, e teste os dois ([[12 - Boas Práticas/Um Sistema, Vários Dispositivos (Mobile e PC)]]).
 
 ## 3. Exceções à regra de UI
-A regra "todo elemento de UI tem UIAspectRatioConstraint e Size só com Scale" não deve ser aplicada cegamente. Exceções e cuidados:
+A regra "todo elemento de UI tem UIAspectRatioConstraint e Size só com Scale" não deve ser aplicada cegamente. Desde a D-273 (2026-12-25) o Claude **não coloca** a constraint: quem coloca é o usuário, e o Claude o lembra. Exceções e cuidados:
 - **Filhos de UIListLayout / UIGridLayout:** o layout controla posição e tamanho.
 - **Frames de tela cheia** (Size 1, 1 em Scale): normalmente não precisam de constraint de proporção.
 - **Textos:** use TextScaled ou UITextSizeConstraint. A constraint só se o texto estiver dentro de uma caixa de proporção fixa.

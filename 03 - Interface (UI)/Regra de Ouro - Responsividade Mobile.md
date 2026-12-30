@@ -4,7 +4,7 @@ tags: [roblox, ui, mobile, responsividade]
 status: ativo
 verificacao: verificado (docs/best practices, 2026-12-10)
 criado: 2026-12-10
-atualizado: 2026-12-10
+atualizado: 2026-12-25
 ---
 # Regra de Ouro: UI responsiva para mobile
 
@@ -12,6 +12,8 @@ atualizado: 2026-12-10
 > 1. Ter um **UIAspectRatioConstraint** como filho.
 > 2. Ter **Size** definido **somente com Scale** (Offset = 0).
 > 3. Usar **AnchorPoint = (0.5, 0.5)** quando for centralizado (ou outro ponto, se fizer sentido, ex.: canto).
+
+> **D-273 (2026-12-25), pedido do usuário:** o Claude **não coloca** o UIAspectRatioConstraint; quem coloca é o usuário, à mão. Toda vez que o Claude criar uma UI, deve **lembrar o usuário** de colocar. O item 1 abaixo e o exemplo com `Instance.new("UIAspectRatioConstraint")` valem para o usuário, não para o Claude.
 
 > **Regra do jogo Base Invaders (D-017, 2026-12-10):** pedido do usuário. Toda UI do jogo segue esta regra e o jogo é jogável em **celular e PC**; os sistemas também se adaptam ao dispositivo ([[12 - Boas Práticas/Um Sistema, Vários Dispositivos (Mobile e PC)]]). Exemplo aplicado: [[14 - Projetos/Base Invaders/Sistemas/Construção/Sistema - Construção]].
 

@@ -3,7 +3,7 @@ tipo: ideias-detalhes
 status: ativo
 verificacao: n/a
 criado: 2026-12-11
-atualizado: 2026-12-15
+atualizado: 2026-12-25
 resumo: Texto completo das ideias I-046 a I-060 do Base Invaders (tabela de campos de cada uma)
 tags: [roblox, ideias, base-invaders]
 ---
@@ -53,7 +53,7 @@ Resumo de todas as ideias (ID, título, status): [[14 - Projetos/Base Invaders/I
 ### I-049 · Game pass para aumentar a party de 4 para 6 jogadores
 | Campo | Valor |
 |---|---|
-| Status | 💡 ideia |
+| Status | ⏸️ adiada (D-268) |
 | Origem | usuário |
 | Registrada | 2026-12-12 |
 | Concluída | |
@@ -61,7 +61,7 @@ Resumo de todas as ideias (ID, título, status): [[14 - Projetos/Base Invaders/I
 
 **Descrição:** Uma game pass que aumenta o tamanho da party de 4 (padrão) para 6 jogadores. Com a game pass nos dois lados, o servidor privado chega a 12 jogadores (6 defensores e 6 atacantes).
 
-**Notas:** 2026-12-12: 2026-12-12: dito pelo usuário; para salvar como ideia, não é para implementar agora. **Não dito:** preço, se vale só para quem compra ou para a party inteira dele, se o líder precisa ter a game pass, e como o limite de itens da base se comporta com 6 construtores (decidido: continua o da base).
+**Notas:** 2026-12-12: 2026-12-12: dito pelo usuário; para salvar como ideia, não é para implementar agora. **Não dito:** preço, se vale só para quem compra ou para a party inteira dele, se o líder precisa ter a game pass, e como o limite de itens da base se comporta com 6 construtores (decidido: continua o da base). 2026-12-25: 2026-12-25: usuário adiou até a base ser maior; sistema guardado e desligado.
 
 ### I-050 · Modo ranqueado
 | Campo | Valor |

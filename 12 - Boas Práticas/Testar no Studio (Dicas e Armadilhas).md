@@ -3,7 +3,7 @@ tipo: boas-práticas
 status: ativo
 verificacao: verificado (aprendido testando no Studio em 2026-12-11)
 criado: 2026-12-11
-atualizado: 2026-12-14
+atualizado: 2026-12-27
 resumo: Armadilhas ao testar no Studio com as ferramentas MCP: mouse com desvio de 58 px, require separado, captura sem adornos, sintaxe
 tags: [roblox, boas-práticas, testes, studio]
 ---
@@ -49,3 +49,50 @@ Relacionadas: [[12 - Boas Práticas/Peças Sem Sobreposição (Z-Fighting)]], [[
 - **Medir o tempo até o primeiro tiro:** peça o `workspace:GetServerTimeNow()` no mesmo `execute_luau` do Cliente que muda o alvo e compare com o registro do servidor.
 - **Amostrar os braços da primeira pessoa:** `workspace.CurrentCamera.CombatViewModel.Arms` ("Left Arm", "Right Arm") em `RenderStepped`, em coordenadas da câmera, mostra a recarga sem depender de captura de tela.
 
+## Studio travado ou fechado no meio do trabalho (2026-12-23)
+
+- **Nada se perde:** o lugar é de Team Create, então cada edição vai na hora para o servidor do Roblox. Depois de uma queda, abrir o lugar de novo e conferir.
+- **Duas janelas do Studio dividem o mesmo navegador interno** (WebView2). Se uma está congelada, a outra congela ao começar o Play. Saída: abrir a segunda com a variável `WEBVIEW2_USER_DATA_FOLDER` apontando para outra pasta.
+- **`OutOfMemoryGraphics` no fim do log** (`%LOCALAPPDATA%/Roblox/logs`): faltou memória. Ver o `dwm` (ver [[Medir FPS no Studio (Método e Lições)]]).
+- Uma chamada ao Studio travado demora até 30 minutos para dar erro. Antes de uma série longa, conferir `Get-Process RobloxStudioBeta` (coluna `Responding`).
+
+## Studio minimizado e Play preso (2026-12-24)
+
+- Com a janela minimizada o Play não inicia, a captura fica congelada e o pedido fica preso ("Start play hasn't finished yet") mesmo depois de restaurar. Saída: `game:GetService("StudioTestService"):ExecutePlayModeAsync({})` no Edit (dentro de `task.spawn`) e `EndTest("done")` no Server para parar.
+- `Character:GetPivot()` devolve a cabeça (1,5 acima do `HumanoidRootPart`): para altura, use o `HumanoidRootPart`.
+- Os sons do jogo são `AudioPlayer`, não `Sound`.
+
+## Teste com vários jogadores e câmera (2026-12-25)
+
+- `StudioTestService:ExecuteMultiplayerTestAsync(n, args)` pelo Edit (em `task.spawn`) abre um servidor e `n` jogadores em janelas próprias; levam 40 a 60 s. `list_roblox_studios` mostra um id para cada um; os jogadores aceitam `execute_luau` Client, teclado e mouse; o **servidor não aceita comandos**.
+- Para mandar no servidor: `Script` temporário no `ServerScriptService` com um `RemoteFunction`, ligado só se `GetTestArgs()` trouxer a marca. **Apagar no fim.**
+- `args = { SaveInMemory = true }` faz o `SaveServer` usar só memória (também em `ExecutePlayModeAsync`). Desde a D-288 vale para os saves, a validação da base, as moedas e o registro do tutorial (`TestMode`); antes era só para os saves. Com vários jogadores os ids são negativos e não atingem o usuário; num Play sozinho o id é o dele: sem `SaveInMemory`, não valide a base nem termine partida.
+- Ids dos jogadores são -1, -2, -3. Atacante: `ServerStorage.AttackerArrived:Fire(jogador)` **antes** do `StartMatch` e com ele vivo.
+- Fechar tudo: `StudioTestService:EndTest("done")` pelo servidor.
+- **Armadilha:** o `execute_luau` devolve, ao terminar, a câmera que havia no começo do comando. Comando que atravessa uma troca de câmera deixa a câmera presa e parece bug. Use um gravador interno (`Heartbeat` numa tabela) e leia depois.
+- **Teste de 2 jogadores (`ExecuteMultiplayerTestAsync`) com os dois Studios abertos deixa 0,3 GB de memória livre neste PC** (D-271). Fechar um Studio antes, ou testar no jogo publicado.
+- **Atacante sozinho:** disparar `ServerStorage.AttackerArrived` **antes** do `StartMatch`.
+
+## Teste sem tocar em saves e viagem entre lugares (D-288, 2026-12-27)
+
+- **Teste limpo:** no lugar das ilhas, `execute_luau` (Edit) com `task.spawn(function() game:GetService("StudioTestService"):ExecutePlayModeAsync({ SaveInMemory = true }) end)`. O jogador parece novo: saves, validação, moedas e registro do tutorial ficam só na memória (`ServerScriptService/TestMode`). Confira primeiro `ReplicatedStorage:GetAttribute("MemoryMode")`. `Step = "Searching"` vai direto aos alvos de treino e ao bot (`Find` não serve de começo: espera a base validada); `Seed` devolve o que `ServerStorage.MemoryDump:Invoke()` guardou. Um Play comum usa os **saves reais**.
+- **O Studio viaja de verdade** entre o lobby e as ilhas durante o Play, e leva junto os argumentos do teste. Cuidado: um Play comum no lobby, seguido de BUILD BASE, abre a base com os saves reais.
+- **O destino da viagem vem da nuvem:** é a última versão salva pelo Team Create, que pode estar alguns minutos atrás do que está aberto. Mudou agora e a viagem mostra o comportamento velho? Espere uns 5 minutos e repita.
+- **`previous one is still in progress`:** o teste anterior ainda está fechando. Espere 2 a 3 s depois de parar.
+- **Esperas:** `sleep` no Bash não segura as chamadas do Studio da mesma mensagem. Espere com `task.wait` dentro de um `execute_luau` (Edit) do mesmo Studio, que também funciona durante o Play.
+- **Command Bar:** roda com Ctrl+Enter ou no botão Correr. Colar código abre um aviso de segurança que pede uma frase de confiança: é do usuário, não escrever por ele. Para testar, usar o `execute_luau`.
+- **Os dois lugares usam Team Create:** o que é editado vai para o servidor na hora; fechar ou travar o Studio não perde nada. Falta só publicar, que é do usuário.
+
+## Recuperar o que foi apagado de um lugar
+
+- **Janela > Histórico da versão > ⋮ > Abrir cópia local** abre a versão antiga em outra janela, sem restaurar nada; ela aparece em `list_roblox_studios`. Copiar (Ctrl+C) e colar (Ctrl+V, com o foco no cenário) entre as janelas funciona; a colagem vai para perto da câmera: reposicionar pelas medidas lidas na cópia. Fechar a cópia com **Não salvar**.
+- `game:GetObjects("rbxassetid://<lugar>&version=N")` **não traz o Workspace**: não serve para procurar modelos do mapa.
+- O menu do Studio não aceita clique em segundo plano: precisa do controle da tela.
+
+## Toque no celular simulado
+
+- No Galaxy A16 simulado, o `user_mouse_input` chega **47 pontos à esquerda** do enviado (recorte da tela): envie `x + 47`, mesmo `y` do `AbsolutePosition` do botão. Confira escutando `UserInputService.InputBegan` no Cliente. Um clique sem efeito no celular simulado não prova defeito no jogo.
+
+## Teste com vários jogadores derruba este PC
+
+- `StudioTestService:ExecuteMultiplayerTestAsync(3, ...)` com o lobby e a base já abertos derrubou o driver de vídeo (erro `0x887a0020`) e fechou o Studio de edição. **Não repetir** neste computador sem o usuário pedir e fechar antes o que puder. As edições não se perderam (Team Create). Para reabrir: `RobloxStudioBeta.exe -task EditPlace -placeId <lugar> -universeId <jogo>`.

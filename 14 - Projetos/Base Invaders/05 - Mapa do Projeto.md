@@ -3,7 +3,7 @@ tipo: roadmap
 status: ativo
 verificacao: n/a
 criado: 2026-12-10
-atualizado: 2026-12-17
+atualizado: 2026-12-28
 resumo: Roteiro linear das fases 0 a 11 até o lançamento, com o próximo passo
 tags: [roblox, roadmap, base-invaders]
 ---
@@ -15,8 +15,8 @@ tags: [roblox, roadmap, base-invaders]
 | Item | Valor |
 |---|---|
 | **Fase atual** | **Fase 5B · Teste de validação da base** (subiu de prioridade e vem antes do pareamento, D-115; Fases 0, 1, 3 e 5 concluídas; a Fase 4 espera a partida completa, D-077) |
-| **Próximo passo** | Atualização de sons (pedido de 2026-12-17); quando o usuário perguntar o próximo passo, lembrar também do sistema de personalização de botões no celular (I-101, arrastar e dimensionar) e dos pendentes do checklist de 2026-12-17 |
-| Atualizado em | 2026-12-17 |
+| **Próximo passo** | Usuário: publicar o lugar da partida e depois o lobby, reiniciar os servidores antigos, conferir o visual novo no celular de verdade (D-294) e o tutorial com conta nova (D-290); pôr a UIAspectRatioConstraint na Wallet do menu, na moeda do lobby e nos botões RESET TUTORIAL e FORFEIT; testar o FORFEIT com outra pessoa (D-291). Depois: animação das telas e, em seguida, os sons (pedidos dele) |
+| Atualizado em | 2026-12-28 |
 
 ## Como usar e atualizar
 1. **Ao terminar qualquer passo:** marque `[x]`, escreva a data entre parênteses e atualize a tabela "Onde estamos" e o [[14 - Projetos/Base Invaders/01 - Estado Atual]] ([[00 - Guias/05 - Como Atualizar a Documentação]]).
@@ -43,6 +43,7 @@ Objetivo: o que o defensor coloca na base funciona. Ideias: I-003, I-018, I-012,
 - [x] **Escuridão e luz**: lâmpada destrutível por tiro e mina (o botão Dia/Noite foi **removido**, D-065; volta como I-040 e I-041) *(2026-12-11, feito; testado por mim no Play; **o usuário, o visual e o celular ainda não**; visão noturna (I-013) fica para depois; D-062; [[14 - Projetos/Base Invaders/Sistemas/Itens e Combate/Sistema - Escuridão e Luz]])*
 - [x] Como o defensor **obtém e posiciona** cada item: **limite por base conforme o tamanho**, contador "2/5" no botão, remover devolve *(2026-12-11, feito; testado por mim no Play; o usuário e o celular ainda não; D-063; recompra com dinheiro: I-038)*
 - [ ] Documentado e testado; o usuário validou
+- [x] Itens novos da loja: porta de segurança, alçapão, treliça, dispenser, câmeras de vigilância e bloco quebrável *(2026-12-24, testado por mim no Play; o usuário e o celular ainda não validaram (revisão 2026-12-24))*
 
 ---
 
@@ -75,7 +76,7 @@ Objetivo: provar que a base salva é **possível e justa** antes de poder ser ho
 
 ## Fase 6 · Lobby
 Objetivo: o place inicial onde o jogador escolhe o que fazer. Ideias: I-006, I-011.
-- [ ] Place do lobby criado dentro da mesma experiência
+- [x] Place do lobby criado dentro da mesma experiência *(2026-12-24, o lugar existe; teleporte testado no Studio; revisão 2026-12-24)*
 - [-] ~~Mapa do lobby, spawn e visual~~ (cancelado em 2026-12-11, D-039: o lobby é só uma **tela**, o jogador não anda por um mapa)
 - [ ] Interface **JOGAR** (a **tela do lobby**, sem mapa): escolher **atacar** ou **hostear uma base** (inglês, PC e celular) *(parcial, 2026-12-12: **tela pronta só como interface** (D-093), copiada da imagem de referência, com LOADOUT; PC testado, celular testado só no Studio; os botões ainda não fazem nada; [[14 - Projetos/Base Invaders/Sistemas/Lobby/Sistema - Lobby (Tela Inicial)]])*
 - [ ] **Party**: formar grupo antes de buscar partida ([[12 - Boas Práticas/Um Sistema, Vários Dispositivos (Mobile e PC)]]; usar `Player.PartyId` e `SocialService`)
@@ -123,7 +124,7 @@ Ideias: I-014, I-015, I-016.
 ## Fase 9 · Economia e progressão
 Pasta de apoio: [[09 - Economia e Monetização/_Índice]].
 - [ ] Definir moedas, recompensas e progressão
-- [ ] Loja de blocos e itens
+- [x] Loja de blocos e itens *(2026-12-24, loja e saldo testados no Play (D-201); pagamento real não testado)*
 - [ ] **`BreakableBlock` comprado com dinheiro** (D-040) e quantidade limitada de torreta, mina, porta e arame (números a perguntar)
 - [ ] **Como se libera Medium e Big** (progressão da plataforma, D-038)
 - [ ] Monetização (gamepasses e produtos, se houver) sem pay-to-win injusto
@@ -137,8 +138,8 @@ Pasta de apoio: [[09 - Economia e Monetização/_Índice]].
 - [ ] Performance (muitos blocos e peças): [[10 - Performance/_Índice]]
 - [ ] Revisão anti-exploit de todos os RemoteEvents
 - [ ] Teste final em PC e celular, controle e interface
-- [ ] Tutorial curto para o jogador novo
-- [ ] Atualização de sons: pôr som nas coisas (tiros, portas, minas, torretas, UI, passos, vitória e derrota) — próximo passo do roadmap, pedido pelo usuário em 2026-12-17
+- [ ] Tutorial obrigatório para o jogador novo, com luta contra um bot (I-122, D-289; pronto no Studio nos dois lugares, falta publicar e testar no jogo de verdade)
+- [x] Atualização de sons: pôr som nas coisas (tiros, portas, minas, torretas, UI, passos, vitória e derrota) — próximo passo do roadmap, pedido pelo usuário em 2026-12-17 *(2026-12-24, D-251 e D-252, testada por mim sem ouvir; usuário vai ajustar pela lista de sons)*
 
 ---
 
@@ -153,3 +154,7 @@ Ver [[11 - Teste e Publicação/Checklist de Lançamento]].
 
 ## Histórico do mapa
 Tabela de mudanças do mapa: [[14 - Projetos/Base Invaders/Histórico/Mapa - Fase 0 e Histórico do Mapa]]. Última mudança: 2026-12-11, Move concluída (D-049 a D-051) e Mapa dividido.
+
+## Revisão de 2026-12-24
+
+Feito, mas sem marcar porque falta teste com 2 ou mais jogadores (Fases 6, 7 e 7B): party no lobby, BUILD BASE e viagem, fila e servidor reservado, espectador, diamante, vitória e derrota, rematch.

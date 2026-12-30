@@ -3,7 +3,7 @@ tipo: sistema
 status: implementado
 verificacao: parcial (testado por mim no Play, PC; visual da noite e da luz, celular e o usuário ainda não)
 criado: 2026-12-11
-atualizado: 2026-12-15
+atualizado: 2026-12-23
 resumo: Lâmpada Lamp 2x1x2 destrutível por tiro da torreta e mina (D-062); botão Dia/Noite removido (D-065), volta nas configurações da base
 tags: [roblox, sistema, luz, noite, lâmpada, base-invaders]
 ---
@@ -39,3 +39,15 @@ Ajustar a noite e a luz com o usuário; o que acontece com a escolha ao salvar a
 ## Teste da base à noite (D-186, 2026-12-15)
 
 Usuário disse: se o dono escolheu NOITE para o ataque, ao iniciar o Start Test a base fica de noite e, quando o teste acaba, volta a ficar de dia. Feito: BaseTestServer liga BaseTestNight (a partir do atributo MatchNight do dono) junto com BaseTestActive e desliga ao fim; o LocalScript TestNight faz a troca da iluminação com LightConfig.Night. Não aplicado ainda à partida de verdade (só ao teste). Testado no Play: noite e volta ao dia.
+
+## Painel do criador da noite (D-236)
+
+Usuário pediu: na aba Settings, um bloco visível só para o criador, com sliders de teste de quão escura fica a noite e quanta claridade/visão noturna tem, para ele achar as porcentagens; depois ele pede para tirar.
+Como funciona: `StarterGui/MenuWindowGui/.../SettingsBody/Block5` (visível só se `player.UserId == game.CreatorId`) tem dois sliders: NIGHT DARKNESS (padrão 100%, 0% = visual do dia) e NIGHT VISION (padrão 0%). Os valores ficam nos atributos locais `CreatorNightDark` e `CreatorNightVision` do jogador; `LightConfig.nightLook(dia, escuridão, visão)` calcula o visual (mistura com `LightConfig.Night`; a visão levanta Ambient, Brightness e Exposure com um tom verde). `SettingsClient.setNight` e `TestNight` usam essa função; mexer no slider com a noite ligada atualiza na hora. É só tela local; nada vai ao servidor. Para tirar depois: apagar Block5, o trecho "CREATOR TESTS" do SettingsClient e voltar `nightLook` aos valores escolhidos em `LightConfig.Night`.
+NÃO testado na tela (só a sintaxe e a conta); o usuário vai testar.
+
+## Padrões e visão noturna de dia (D-248, 2026-12-23)
+
+Vale no lugar dos padrões da D-236: **NIGHT DARKNESS 0%** e **NIGHT VISION 100%** (`LightConfig`). A visão noturna também vale de dia: `LightConfig.dayLook` levanta só o `Ambient` (sombras e lugares fechados). Todo visual sai de `LightConfig.rawDay()`, o dia do lugar lido antes de qualquer mudança. `SettingsClient` aplica o dia ao entrar; `TestNight` usa a mesma conta.
+**Testado (Play, PC):** dia, prévia de noite, volta ao dia e teste noturno, sem somar duas vezes. O clareamento de dia num quarto fechado é discreto.
+**Falta:** a partida real não aplica DAY/NIGHT.

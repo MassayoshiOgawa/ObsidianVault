@@ -3,7 +3,7 @@ tipo: sistema
 status: em-desenvolvimento
 verificacao: n/a
 criado: 2026-12-16
-atualizado: 2026-12-18
+atualizado: 2026-12-28
 resumo: Moedas dos jogadores: recompensa por partida, armazenamento e exibição (D-200)
 tags: [roblox, sistema, base-invaders]
 ---
@@ -50,7 +50,45 @@ A aba SHOP vende itens reais (ver D-231): `ReplicatedStorage/ShopConfig` (Securi
 ## Dispenser na loja e moedas do criador (D-232)
 
 - Item novo na loja: Dispenser, 600 moedas, no máximo 2 (ver [[Sistema - Dispenser]]).
-- O criador do lugar (game.CreatorId, só ele) sempre entra com pelo menos 5.000.000 moedas: `EconomyService` sobe o saldo na carga (principal e lobby, cópia idêntica). No Studio isso vale só para o DataStore de teste (`Studio_PlayerEconomy_v1`); no jogo publicado vale para o DataStore real na próxima vez que ele entrar. Para tirar, apagar `OWNER_MIN_COINS` e o bloco que o usa em `load`.
+- O criador do lugar (game.CreatorId, só ele) sempre entra com pelo menos 999.999 moedas (o limite do jogo desde a D-294; antes 5.000.000): `EconomyService` sobe o saldo na carga (principal e lobby, cópia idêntica). No Studio isso vale só para o DataStore de teste (`Studio_PlayerEconomy_v1`); no jogo publicado vale para o DataStore real na próxima vez que ele entrar. Para tirar, apagar `OWNER_MIN_COINS` e o bloco que o usa em `load`.
 - Teste de 2026-12-18: o saldo de teste ficou em 5.000.000 e sem compras (reposto por SetAsync no Studio_).
+
+## Reset dos itens da loja (só o criador, D-245)
+
+- Settings, bloco CREATOR TESTS, `RESET SHOP ITEMS` (segundo toque confirma). O `CreatorServer` confere no servidor se é o dono do jogo (`game.CreatorId`, 2730186661) e chama `Economy.returnAll`: compras a zero e moedas de volta na mesma gravação. Depois tira da base os itens comprados e esvazia o desfazer.
+- Carregar um save antigo traz de volta os itens da loja que estavam nele. O Studio e o jogo publicado têm dados separados: resetar um não reseta o outro.
+- Testado: conta das moedas com DataStore falso (com uma repetição) e a retirada da base com economia falsa (6 trusses não compradas ficaram; estação e câmera saíram), recusa durante teste. Não testado: o reset de verdade.
+- **Pendente:** a cópia do `EconomyService` no lobby ainda não tem o `returnAll` (não faz falta lá; copiar quando o lobby estiver aberto, para as duas voltarem a ser iguais).
+
+## Cópia do EconomyService no lobby (D-270)
+
+O `EconomyService` do lobby é uma cópia mais antiga e curta: lá ele só mostra as moedas e preserva os outros campos do registro. As partes de Robux e do modo de teste (D-269, D-270) existem só no lugar das ilhas. Se o lobby ganhar loja, copie a versão das ilhas para lá.
+
+## Developer Products (D-272)
+
+- IDs em `ReplicatedStorage/RobuxConfig`: Extra Save Slot `3752322317` (49), More Recovery Storage `3752322666` (79). Passes continuam valendo 1 compra cada.
+- Entrega: `RobuxServer` (`ProcessReceipt`) → `EconomyService.grantRobux` (recibo e +1 gravados juntos). Só o lugar das ilhas processa; compra pendente é entregue quando o jogador entra na base.
+- `ShopClient`: depois de pago, o card espera o número novo (até 60 s) para não passar do limite.
+- Correções da revisão: a espera zera quando uma janela nova abre (antes, comprar e depois cancelar prendia o botão por 60 s); o título do painel usa TextScaled com margem de 2 px (nome curto no tamanho de antes, nome longo cabe). A espera com o recibo ainda pendente não foi testada (no Studio a entrega é quase imediata).
+- Teste no Studio: a janela diz "compra de teste"; o registro de teste (`Studio_...`) foi limpo depois.
+- Os 2 passes antigos seguem à venda na página do jogo no Roblox (cada um vale +1); tirar da venda é escolha do usuário.
+- Cópias antes: `OldTemplates_Backup/*_D272_before`.
+
+## Compra sem espera (D-281)
+
+`Economy.buy` não espera o DataStore: confere e aplica nos atributos na hora e põe a compra numa fila por jogador, gravada em seguida (cliques feitos durante a gravação vão juntos, no máximo uma gravação por segundo depois da primeira). Cada lote tem um identificador, então repetir não cobra duas vezes; falhou 30 vezes, devolve na tela. Toda gravação de um jogador passa por `locked()`, e todo número mostrado desconta o que está na fila. No cliente, o `ShopClient` conta o clique na hora e o `CoinHud` lê `CoinsExpected`.
+
+Testado no Studio (com prefixo de banco de teste, depois restaurado): 10 cliques seguidos = 10 treliças e 2.000 moedas; rajada além do máximo recusada; sem moedas recusada; gravação falhando de propósito e depois voltando; prêmio de moedas no meio; compra feita logo antes de parar o Play ficou salva. **Não testado:** jogo publicado, celular, saída do jogador no meio de uma fila longa.
+
+## Prêmio do tutorial (D-289, 2026-12-27)
+
+200 moedas ao vencer o bot do tutorial, uma única vez por jogador (`TutorialConfig.Reward`; a confirmar pelo usuário, P-044).
+
+## Limite de moedas (D-294, 2026-12-28)
+
+- **Usuário disse:** ninguém passa de 999.999 moedas. `EconomyConfig.MaxCoins` (igual nos dois lugares).
+- **Eu fiz:** o `EconomyService` corta no limite ao carregar, ao somar e ao gravar. Quem tem mais fica com 999.999 na próxima vez que entrar (hoje só o criador, com os 5.000.000 de teste).
+- **Testado (só memória):** 5.000.000 virou 999.999; com o saldo no limite, a vitória de +120 deixou 999.999 na tela e no registro.
+- **Atenção:** no limite, a tela de vitória ainda mostra `+120 COINS`, mesmo sem somar.
 
 Relacionados: [[14 - Projetos/Base Invaders/Sistemas/_Índice dos Sistemas]]

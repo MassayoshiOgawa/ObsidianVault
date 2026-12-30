@@ -3,7 +3,7 @@ tipo: sistema
 status: implementado
 verificacao: parcial (PC testado por mim no Studio com mouse real e RemoteEvent; celular NÃO testado em dispositivo; o usuário ainda não validou)
 criado: 2026-12-10
-atualizado: 2026-12-11
+atualizado: 2026-12-24
 dependências: [Input Action System]
 resumo: Sistema de construção do Base Invaders: colocar, apagar e esticar blocos na plataforma, grade, ferramentas, menu e validação no servidor
 tags: [roblox, sistema, construção, grade, base-invaders]
@@ -108,5 +108,29 @@ Itens atuais: `Wood`, `Stone`, `Glass`, `BreakableBlock` (categoria Blocks, grad
 ## Testes, problemas e melhorias (nota própria)
 Problemas e soluções, melhorias futuras e testes realizados: [[14 - Projetos/Base Invaders/Sistemas/Construção/Construção - Testes e Problemas]]. **Para registrar um teste ou problema novo, escreva lá.**
 
+
+## Desfazer/refazer só das próprias ações (D-236)
+
+Usuário disse: Ctrl+Z e Ctrl+Y devem valer para blocos posicionados e apagados, e só para os do próprio jogador; se um colega constrói, o meu Ctrl+Z não apaga o bloco dele e o dele não apaga o meu.
+Como funciona: o histórico continua um só por base (`BuildHistory`), mas cada ação ganhou `by` (UserId de quem fez), passado por `BuildServer` em `recordPlace`, `recordRemoved` e `recordChange`, e por `removeAll`. `stepBack` procura da mais recente para trás a primeira ação do próprio jogador (ação sem `by`, de save antigo, conta como do dono da base) e só ela vai e volta entre as listas `u` e `r`; os contadores enviados ao cliente (`mine`) também contam só as ações do jogador. Mover/esticar seguidos só se juntam se forem do mesmo jogador. `by` entra no histórico gravado junto do save (`plain`/`cleanList`).
+Testado só o caminho sem colega; NÃO testado com dois jogadores. Caso de borda: se a ação de um colega mexeu no mesmo bloco, o passo pode não casar e é descartado com o aviso de histórico mudado.
+
+## Diamante e spawns protegidos; alçapão (D-237)
+
+Usuário disse: só o diamante, o MainSpawn (amarelo) e o MySpawn (azul) não podem ter sobreposição, nem ficar abaixo da plataforma de construção (em cima de blocos pode). O resto continua com as regras livres de D-159.
+Como funciona: `BuildGrid.protectedClash(itemId, caixa, tamanho, centro, aabb, ignorar)` recusa (`ProtectedOverlap`) se a caixa encosta por dentro em outra peça quando uma das duas é protegida, e (`ProtectedOffBase`) se a protegida não passa no `isOnBase`. Chamado em `BuildGrid.validate` quando a colocação é livre (mover e girar) e em `BuildStretch.validate`. Testado: mover o diamante para dentro de um bloco e enterrado foi recusado; para lugar livre, aceito; mover um bloco para dentro do diamante, recusado; encostar, aceito.
+Alçapão (substitui D-220): todos usam, mas não fecha com alguém no vão embaixo e não abre com alguém em cima (`bodyNear` com a caixa da tampa fechada); ninguém usa durante o teste. Testado: em cima não abriu; do lado abriu e fechou.
+
+## Sobreposição livre de madeira, pedra e vidro (D-256)
+
+`BuildConfig.OverlapFree = { Wood, Stone, Glass }` (vale para a família: rampas e escadas também). `BuildGrid.mayOverlap(item)` é usado por `BuildGrid.validate` (fantasma no cliente e decisão no servidor): esses itens não recebem mais "Something is in the way" nem "A player is in the way".
+- Continua recusado: dentro do diamante ou dos spawns (D-237), sem apoio nenhum, e a peça **idêntica no mesmo lugar exato** (`hasTwin`), para um clique duplo não criar um bloco invisível dentro do outro.
+- Os outros itens (Breakable Block, porta, torreta...) seguem a regra antiga.
+- `BaseSerializer.findOverlaps` ignora esses pares, então o save carrega (exceção ao D-236). `BuildHistory` guarda uma lista por ponto e escolhe o bloco pelo registro completo, para o Ctrl+Z não tirar o bloco errado.
+- Conferido no Edit chamando `BuildGrid.validate` como servidor (9 casos).
+
+## Testes de D-256 (2026-12-24)
+
+No Play, pelo servidor: Stone e Glass no mesmo lugar de um Wood e Wood em cima do próprio jogador aceitos; peça idêntica e Breakable Block recusados; desfazer tirou a peça certa; a conferência do save não acusou sobreposição. A torreta movida com o mouse no EDIT andou inteira (base e arma).
 
 Relacionados: [[00 - Guias/04 - Como Adicionar um Sistema]], [[99 - Arquivo/Place2 (fase de testes)/Sistemas/Sistema - Construção em Grid]] (referência antiga, não é este sistema)

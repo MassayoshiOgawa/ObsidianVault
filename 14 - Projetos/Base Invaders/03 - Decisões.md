@@ -3,7 +3,7 @@ tipo: decisões
 status: ativo
 verificacao: n/a
 criado: 2026-12-10
-atualizado: 2026-12-18
+atualizado: 2026-12-28
 resumo: Índice das decisões D-001 em diante do Base Invaders (título, data e onde está o texto completo)
 tags: [roblox, decisões, base-invaders]
 ---
@@ -13,62 +13,63 @@ tags: [roblox, decisões, base-invaders]
 
 **Como usar:** ache o ID ou o título aqui e abra **só** o arquivo da coluna "Texto". **Nova decisão:** `vault decisao` (escreve a linha completa no arquivo da faixa, cria a faixa nova de 10 se precisar e põe **uma linha** neste índice; as linhas antigas saem em blocos de 60 para `Decisões/Índice ...` quando este índice passa de 12 KB). **Perguntas em aberto (P-xxx):** [[14 - Projetos/Base Invaders/Perguntas e Pendências]].
 
-**Índices antigos:** [[14 - Projetos/Base Invaders/Decisões/Índice D-001 a D-060|D-001 a D-060]] · [[14 - Projetos/Base Invaders/Decisões/Índice D-061 a D-120|D-061 a D-120]] · [[14 - Projetos/Base Invaders/Decisões/Índice D-121 a D-180|D-121 a D-180]]
+**Índices antigos:** [[14 - Projetos/Base Invaders/Decisões/Índice D-001 a D-060|D-001 a D-060]] · [[14 - Projetos/Base Invaders/Decisões/Índice D-061 a D-120|D-061 a D-120]] · [[14 - Projetos/Base Invaders/Decisões/Índice D-121 a D-180|D-121 a D-180]] · [[14 - Projetos/Base Invaders/Decisões/Índice D-181 a D-240|D-181 a D-240]]
 
 | ID | Data | Título | Texto |
 |---|---|---|---|
-| D-181 | 2026-12-14 | Botão WEAPON vira SWITCH com a arma na mão | [[14 - Projetos/Base Invaders/Decisões/Decisões D-181 a D-190\|D-181 a D-190]] |
-| D-182 | 2026-12-14 | Nenhum passo faz barulho por enquanto (sistema de passos guardado) | [[14 - Projetos/Base Invaders/Decisões/Decisões D-181 a D-190\|D-181 a D-190]] |
-| D-183 | 2026-12-14 | Stretch estica mesmo com jogador no caminho | [[14 - Projetos/Base Invaders/Decisões/Decisões D-181 a D-190\|D-181 a D-190]] |
-| D-184 | 2026-12-14 | Save automático desligado: o save só muda quando o jogador salva | [[14 - Projetos/Base Invaders/Decisões/Decisões D-181 a D-190\|D-181 a D-190]] |
-| D-185 | 2026-12-14 | Pulo quádruplo na fase de construção (todos os jogadores) | [[14 - Projetos/Base Invaders/Decisões/Decisões D-181 a D-190\|D-181 a D-190]] |
-| D-186 | 2026-12-15 | Teste da base à noite e mina reposta (I-041) | [[14 - Projetos/Base Invaders/Decisões/Decisões D-181 a D-190\|D-181 a D-190]] |
-| D-187 | 2026-12-15 | Atacante filtra a partida por defensores no Lobby (I-042) | [[14 - Projetos/Base Invaders/Decisões/Decisões D-181 a D-190\|D-181 a D-190]] |
-| D-188 | 2026-12-15 | Botão ROTATE no celular (I-081) | [[14 - Projetos/Base Invaders/Decisões/Decisões D-181 a D-190\|D-181 a D-190]] |
-| D-189 | 2026-12-15 | Estado da porta no save; Start Test e partida recarregam o save (I-091) | [[14 - Projetos/Base Invaders/Decisões/Decisões D-181 a D-190\|D-181 a D-190]] |
-| D-190 | 2026-12-16 | Respostas às perguntas abertas (2026-12-16) | [[14 - Projetos/Base Invaders/Decisões/Decisões D-181 a D-190\|D-181 a D-190]] |
-| D-191 | 2026-12-16 | Ajustes de combate e menu (2026-12-16) | [[14 - Projetos/Base Invaders/Decisões/Decisões D-191 a D-200\|D-191 a D-200]] |
-| D-192 | 2026-12-16 | Histórico e lixeira de saves, prompt do diamante, slider suave, Match Setup maior (2026-12-16) | [[14 - Projetos/Base Invaders/Decisões/Decisões D-191 a D-200\|D-191 a D-200]] |
-| D-193 | 2026-12-16 | Match Setup volta ao tamanho de antes; slider não trava com marcadores juntos (2026-12-16) | [[14 - Projetos/Base Invaders/Decisões/Decisões D-191 a D-200\|D-191 a D-200]] |
-| D-194 | 2026-12-16 | Match Setup no celular: 10% maior e 5% mais alto (2026-12-16) | [[14 - Projetos/Base Invaders/Decisões/Decisões D-191 a D-200\|D-191 a D-200]] |
-| D-195 | 2026-12-16 | Velocidade: 16 na construção, 11,2 no teste e na partida (2026-12-16) | [[14 - Projetos/Base Invaders/Decisões/Decisões D-191 a D-200\|D-191 a D-200]] |
-| D-196 | 2026-12-16 | Cancelar o teste da base (2026-12-16) | [[14 - Projetos/Base Invaders/Decisões/Decisões D-191 a D-200\|D-191 a D-200]] |
-| D-197 | 2026-12-16 | Espera dos atacantes: janela de 30 s e carregamento de 15 s (2026-12-16) | [[14 - Projetos/Base Invaders/Decisões/Decisões D-191 a D-200\|D-191 a D-200]] |
-| D-198 | 2026-12-16 | Bases não salvas: terceira lista no menu SAVES (2026-12-16) | [[14 - Projetos/Base Invaders/Decisões/Decisões D-191 a D-200\|D-191 a D-200]] |
-| D-199 | 2026-12-16 | Botões MENU e START MATCH trocam de lado | [[14 - Projetos/Base Invaders/Decisões/Decisões D-191 a D-200\|D-191 a D-200]] |
-| D-200 | 2026-12-16 | Sistema de economia: moedas por partida (base para a loja) | [[14 - Projetos/Base Invaders/Decisões/Decisões D-191 a D-200\|D-191 a D-200]] |
-| D-201 | 2026-12-16 | Loja no estilo da referência e saldo no canto inferior direito | [[14 - Projetos/Base Invaders/Decisões/Decisões D-201 a D-210\|D-201 a D-210]] |
-| D-202 | 2026-12-16 | Menu maior em Scale com UIAspectRatioConstraint; loja com detalhes fixos e 4 por linha | [[14 - Projetos/Base Invaders/Decisões/Decisões D-201 a D-210\|D-201 a D-210]] |
-| D-203 | 2026-12-17 | Saldo de moedas usa o quadro de referência do usuário (tamanho em Scale) | [[14 - Projetos/Base Invaders/Decisões/Decisões D-201 a D-210\|D-201 a D-210]] |
-| D-204 | 2026-12-17 | Regra: toda a UI é feita com elementos do Roblox, nunca gerada por código | [[14 - Projetos/Base Invaders/Decisões/Decisões D-201 a D-210\|D-201 a D-210]] |
-| D-205 | 2026-12-17 | Tiro em torretas, minas e blocos quebráveis (regras do usuário) | [[14 - Projetos/Base Invaders/Decisões/Decisões D-201 a D-210\|D-201 a D-210]] |
-| D-206 | 2026-12-17 | Respostas finais sobre tiro em torretas, minas e blocos | [[14 - Projetos/Base Invaders/Decisões/Decisões D-201 a D-210\|D-201 a D-210]] |
-| D-207 | 2026-12-17 | Pacote de 2026-12-17: fim de partida, teste de base, dano, mira e câmera | [[14 - Projetos/Base Invaders/Decisões/Decisões D-201 a D-210\|D-201 a D-210]] |
-| D-208 | 2026-12-17 | Porta de segurança deslizante (item SecurityDoor) | [[14 - Projetos/Base Invaders/Decisões/Decisões D-201 a D-210\|D-201 a D-210]] |
-| D-209 | 2026-12-17 | Alçapão 1 vira item funcional; pasta SavedModels | [[14 - Projetos/Base Invaders/Decisões/Decisões D-201 a D-210\|D-201 a D-210]] |
-| D-210 | 2026-12-17 | Otimização automática transparente, ligada por padrão, com opção nas Settings | [[14 - Projetos/Base Invaders/Decisões/Decisões D-201 a D-210\|D-201 a D-210]] |
-| D-211 | 2026-12-17 | Espectador vê exatamente o que o espectado vê; mouse livre | [[14 - Projetos/Base Invaders/Decisões/Decisões D-211 a D-220\|D-211 a D-220]] |
-| D-212 | 2026-12-17 | Opções do jogador (Settings) e construção no celular Default/Legacy | [[14 - Projetos/Base Invaders/Decisões/Decisões D-211 a D-220\|D-211 a D-220]] |
-| D-213 | 2026-12-17 | Porta: trancar/destrancar não funciona através de parede | [[14 - Projetos/Base Invaders/Decisões/Decisões D-211 a D-220\|D-211 a D-220]] |
-| D-214 | 2026-12-17 | Alçapão: tampa aberta não colide; prompt personalizado com texto em cima (alçapão e minas) | [[14 - Projetos/Base Invaders/Decisões/Decisões D-211 a D-220\|D-211 a D-220]] |
-| D-215 | 2026-12-17 | Bloco de construção só gira com R | [[14 - Projetos/Base Invaders/Decisões/Decisões D-211 a D-220\|D-211 a D-220]] |
-| D-216 | 2026-12-17 | Porta de segurança: já fechada no teste de base e fecha mesmo com atacante por perto | [[14 - Projetos/Base Invaders/Decisões/Decisões D-211 a D-220\|D-211 a D-220]] |
-| D-217 | 2026-12-17 | Arame farpado: 2,5x de dano, só nos atacantes; partida acaba se os defensores saírem | [[14 - Projetos/Base Invaders/Decisões/Decisões D-211 a D-220\|D-211 a D-220]] |
-| D-218 | 2026-12-17 | Lobby: aviso de matchmaking demorado só com defensores 5 ou 6 | [[14 - Projetos/Base Invaders/Decisões/Decisões D-211 a D-220\|D-211 a D-220]] |
-| D-219 | 2026-12-17 | Showcases de UI na Vitrine: 4 estilos, ciclo por ProximityPrompt | [[14 - Projetos/Base Invaders/Decisões/Decisões D-211 a D-220\|D-211 a D-220]] |
-| D-220 | 2026-12-17 | Alçapão fecha mesmo com alguém no alcance | [[14 - Projetos/Base Invaders/Decisões/Decisões D-211 a D-220\|D-211 a D-220]] |
-| D-221 | 2026-12-17 | Lobby: UI refeita pela imagem do usuário (pixelada), fundo é o mundo com blur e câmera orbitando BaseSize | [[14 - Projetos/Base Invaders/Decisões/Decisões D-221 a D-230\|D-221 a D-230]] |
-| D-222 | 2026-12-17 | Lobby e alçapão: o redesenho de D-221 foi desfeito | [[14 - Projetos/Base Invaders/Decisões/Decisões D-221 a D-230\|D-221 a D-230]] |
-| D-223 | 2026-12-17 | Dano dos defensores por proporção (substitui D-207) | [[14 - Projetos/Base Invaders/Decisões/Decisões D-221 a D-230\|D-221 a D-230]] |
-| D-224 | 2026-12-17 | Tela de loading dos atacantes ao voltar ao lobby | [[14 - Projetos/Base Invaders/Decisões/Decisões D-221 a D-230\|D-221 a D-230]] |
-| D-225 | 2026-12-17 | Árvores e arbustos viram uniões | [[14 - Projetos/Base Invaders/Decisões/Decisões D-221 a D-230\|D-221 a D-230]] |
-| D-226 | 2026-12-17 | Sem tiro nas pernas e 20% mais lento ao mirar | [[14 - Projetos/Base Invaders/Decisões/Decisões D-221 a D-230\|D-221 a D-230]] |
-| D-227 | 2026-12-17 | Ferramenta 3 vira EDIT, com copiar e colar | [[14 - Projetos/Base Invaders/Decisões/Decisões D-221 a D-230\|D-221 a D-230]] |
-| D-228 | 2026-12-17 | Spawn azul de convidado não é salvo | [[14 - Projetos/Base Invaders/Decisões/Decisões D-221 a D-230\|D-221 a D-230]] |
-| D-229 | 2026-12-17 | Modo Copy só copia; Paste troca para a Build | [[14 - Projetos/Base Invaders/Decisões/Decisões D-221 a D-230\|D-221 a D-230]] |
-| D-230 | 2026-12-17 | Colar mantém tamanho, rotação e tipo; itens únicos não duplicam | [[14 - Projetos/Base Invaders/Decisões/Decisões D-221 a D-230\|D-221 a D-230]] |
-| D-231 | 2026-12-18 | Loja real: porta de segurança, alçapão, bloco quebrável e treliça | [[14 - Projetos/Base Invaders/Decisões/Decisões D-231 a D-240\|D-231 a D-240]] |
-| D-232 | 2026-12-18 | Dispenser (item hostil da loja): atirador escondido 2x2x2 | [[14 - Projetos/Base Invaders/Decisões/Decisões D-231 a D-240\|D-231 a D-240]] |
-| D-233 | 2026-12-18 | Dispenser: modelo oficial é o 2 (Stone Brick), alcance 90, modelo 8 guardado, nada futurista | [[14 - Projetos/Base Invaders/Decisões/Decisões D-231 a D-240\|D-231 a D-240]] |
+| D-241 | 2026-12-19 | Primeira pessoa travada no teste de validação da base; economia sem perder nem contar moeda em dobro | [[14 - Projetos/Base Invaders/Decisões/Decisões D-241 a D-250\|D-241 a D-250]] |
+| D-242 | 2026-12-22 | Sons da torreta de ferro: giro, aviso de mira e tiros variados | [[14 - Projetos/Base Invaders/Decisões/Decisões D-241 a D-250\|D-241 a D-250]] |
+| D-243 | 2026-12-22 | Câmeras de vigilância: 5 estações e 10 câmeras para escolher; giro da torreta mais longo | [[14 - Projetos/Base Invaders/Decisões/Decisões D-241 a D-250\|D-241 a D-250]] |
+| D-244 | 2026-12-22 | Câmeras de vigilância no jogo: estação 1, câmera 3, chão, parede e teto, e conjunto na loja | [[14 - Projetos/Base Invaders/Decisões/Decisões D-241 a D-250\|D-241 a D-250]] |
+| D-245 | 2026-12-22 | Kit por último, teclas A/D/E nas câmeras, reset da loja do criador, som da mina e botões do celular personalizáveis | [[14 - Projetos/Base Invaders/Decisões/Decisões D-241 a D-250\|D-241 a D-250]] |
+| D-246 | 2026-12-22 | Otimização refeita: mapa fundido, pegadas, mira e controlador leve | [[14 - Projetos/Base Invaders/Decisões/Decisões D-241 a D-250\|D-241 a D-250]] |
+| D-247 | 2026-12-23 | Celular: um botão de arma só e sem UNEQUIP na partida | [[14 - Projetos/Base Invaders/Decisões/Decisões D-241 a D-250\|D-241 a D-250]] |
+| D-248 | 2026-12-23 | Loja por blocos, carregador sem colisão e visão noturna de dia | [[14 - Projetos/Base Invaders/Decisões/Decisões D-241 a D-250\|D-241 a D-250]] |
+| D-249 | 2026-12-23 | Otimização, segunda rodada: placa de vídeo, rede e travadinhas | [[14 - Projetos/Base Invaders/Decisões/Decisões D-241 a D-250\|D-241 a D-250]] |
+| D-250 | 2026-12-24 | Munição só no ataque; linha cinza do topo removida | [[14 - Projetos/Base Invaders/Decisões/Decisões D-241 a D-250\|D-241 a D-250]] |
+| D-251 | 2026-12-24 | Atualização de sons: o que entra | [[14 - Projetos/Base Invaders/Decisões/Decisões D-251 a D-260\|D-251 a D-260]] |
+| D-252 | 2026-12-24 | Seta de mira da câmera e troca de sons | [[14 - Projetos/Base Invaders/Decisões/Decisões D-251 a D-260\|D-251 a D-260]] |
+| D-253 | 2026-12-24 | Respostas das pendências: dano, armadilhas, porta, mira, nuvens | [[14 - Projetos/Base Invaders/Decisões/Decisões D-251 a D-260\|D-251 a D-260]] |
+| D-254 | 2026-12-24 | Blocos quebráveis já quebrados no teste da base | [[14 - Projetos/Base Invaders/Decisões/Decisões D-251 a D-260\|D-251 a D-260]] |
+| D-255 | 2026-12-24 | Área funda dos atacantes, agachar e ajustes do teste da base | [[14 - Projetos/Base Invaders/Decisões/Decisões D-251 a D-260\|D-251 a D-260]] |
+| D-256 | 2026-12-24 | Madeira, pedra e vidro podem sobrepor blocos e jogadores | [[14 - Projetos/Base Invaders/Decisões/Decisões D-251 a D-260\|D-251 a D-260]] |
+| D-257 | 2026-12-24 | Dois spawns e partida 20 s mais longa | [[14 - Projetos/Base Invaders/Decisões/Decisões D-251 a D-260\|D-251 a D-260]] |
+| D-258 | 2026-12-24 | Agachar: travamento corrigido e 10 estilos para escolher | [[14 - Projetos/Base Invaders/Decisões/Decisões D-251 a D-260\|D-251 a D-260]] |
+| D-259 | 2026-12-24 | Na partida, o diamante é entregue no spawn geral | [[14 - Projetos/Base Invaders/Decisões/Decisões D-251 a D-260\|D-251 a D-260]] |
+| D-260 | 2026-12-24 | Agachar: buracos de 5 studs, tecla C e 10 estilos novos pelas imagens | [[14 - Projetos/Base Invaders/Decisões/Decisões D-251 a D-260\|D-251 a D-260]] |
+| D-261 | 2026-12-24 | Agachar removido do jogo | [[14 - Projetos/Base Invaders/Decisões/Decisões D-261 a D-270\|D-261 a D-270]] |
+| D-262 | 2026-12-24 | Área funda dos atacantes mais redonda, com pedra, terra e grama em degraus | [[14 - Projetos/Base Invaders/Decisões/Decisões D-261 a D-270\|D-261 a D-270]] |
+| D-263 | 2026-12-24 | Pedras da área funda refeitas com outro desenho | [[14 - Projetos/Base Invaders/Decisões/Decisões D-261 a D-270\|D-261 a D-270]] |
+| D-264 | 2026-12-24 | Língua de terra na beira da área funda removida | [[14 - Projetos/Base Invaders/Decisões/Decisões D-261 a D-270\|D-261 a D-270]] |
+| D-265 | 2026-12-24 | Z solta o mouse também na partida e na tela final | [[14 - Projetos/Base Invaders/Decisões/Decisões D-261 a D-270\|D-261 a D-270]] |
+| D-266 | 2026-12-25 | Quem morreu não trava mais na revanche | [[14 - Projetos/Base Invaders/Decisões/Decisões D-261 a D-270\|D-261 a D-270]] |
+| D-267 | 2026-12-25 | Spawn azul do convidado é salvo e só aparece com ele presente | [[14 - Projetos/Base Invaders/Decisões/Decisões D-261 a D-270\|D-261 a D-270]] |
+| D-268 | 2026-12-25 | Party de 6 adiada; filtros de 1 a 4; regras das compras com Robux | [[14 - Projetos/Base Invaders/Decisões/Decisões D-261 a D-270\|D-261 a D-270]] |
+| D-269 | 2026-12-25 | Lugares invertidos; compras com Robux; slots com moedas; save sobrescrito vai ao histórico | [[14 - Projetos/Base Invaders/Decisões/Decisões D-261 a D-270\|D-261 a D-270]] |
+| D-270 | 2026-12-25 | Modo de teste dos passes, só para o criador | [[14 - Projetos/Base Invaders/Decisões/Decisões D-261 a D-270\|D-261 a D-270]] |
+| D-271 | 2026-12-25 | Terceira rodada de otimização: escondidos saem da tela | [[14 - Projetos/Base Invaders/Decisões/Decisões D-271 a D-280\|D-271 a D-280]] |
+| D-272 | 2026-12-25 | Developer Products ligados (slot e espaço de recuperação) | [[14 - Projetos/Base Invaders/Decisões/Decisões D-271 a D-280\|D-271 a D-280]] |
+| D-273 | 2026-12-25 | Constraint de proporção: só o usuário coloca; o Claude lembra | [[14 - Projetos/Base Invaders/Decisões/Decisões D-271 a D-280\|D-271 a D-280]] |
+| D-274 | 2026-12-25 | Lobby volta como estava; só a tela da partida será refeita à mão | [[14 - Projetos/Base Invaders/Decisões/Decisões D-271 a D-280\|D-271 a D-280]] |
+| D-275 | 2026-12-25 | Telas da partida em Scale com constraint em cada peça | [[14 - Projetos/Base Invaders/Decisões/Decisões D-271 a D-280\|D-271 a D-280]] |
+| D-276 | 2026-12-25 | Celular: abas no meio e nada embaixo dos botões do Roblox | [[14 - Projetos/Base Invaders/Decisões/Decisões D-271 a D-280\|D-271 a D-280]] |
+| D-277 | 2026-12-25 | ROTATE não apaga o bloco no celular, Ctrl no STRETCH e mira 60% mais lenta | [[14 - Projetos/Base Invaders/Decisões/Decisões D-271 a D-280\|D-271 a D-280]] |
+| D-278 | 2026-12-27 | Medkit: modelo 1, pedestal fica vazio, indestrutível, sem coleta no teste, 10 sons para escolher | [[14 - Projetos/Base Invaders/Decisões/Decisões D-271 a D-280\|D-271 a D-280]] |
+| D-279 | 2026-12-27 | Regra: sempre lembrar o usuário quando algo novo puder ter som | [[14 - Projetos/Base Invaders/Decisões/Decisões D-271 a D-280\|D-271 a D-280]] |
+| D-280 | 2026-12-27 | Tiro para em tudo que se vê nos itens, mesmo sem colisão | [[14 - Projetos/Base Invaders/Decisões/Decisões D-271 a D-280\|D-271 a D-280]] |
+| D-281 | 2026-12-27 | Compra na loja sem espera | [[14 - Projetos/Base Invaders/Decisões/Decisões D-281 a D-290\|D-281 a D-290]] |
+| D-282 | 2026-12-27 | Arame farpado: a área de clique e de tiro é um quadrado fino | [[14 - Projetos/Base Invaders/Decisões/Decisões D-281 a D-290\|D-281 a D-290]] |
+| D-283 | 2026-12-27 | Estação de vigia e portas: a checagem de espaço não gira mais duas vezes | [[14 - Projetos/Base Invaders/Decisões/Decisões D-281 a D-290\|D-281 a D-290]] |
+| D-284 | 2026-12-27 | Medkit: som 10 no jogo e outros 10 candidatos com final suave | [[14 - Projetos/Base Invaders/Decisões/Decisões D-281 a D-290\|D-281 a D-290]] |
+| D-285 | 2026-12-27 | Morte usa o OOF oficial do Roblox | [[14 - Projetos/Base Invaders/Decisões/Decisões D-281 a D-290\|D-281 a D-290]] |
+| D-286 | 2026-12-27 | Medkit: o som de coleta é o candidato 10 | [[14 - Projetos/Base Invaders/Decisões/Decisões D-281 a D-290\|D-281 a D-290]] |
+| D-287 | 2026-12-27 | Sons 18, 19 e 20 guardados e Vitrine limpa | [[14 - Projetos/Base Invaders/Decisões/Decisões D-281 a D-290\|D-281 a D-290]] |
+| D-288 | 2026-12-27 | Tutorial aprovado: o que muda no mapa antes de programar | [[14 - Projetos/Base Invaders/Decisões/Decisões D-281 a D-290\|D-281 a D-290]] |
+| D-289 | 2026-12-27 | Tutorial pronto no Studio: escolhas minhas a confirmar | [[14 - Projetos/Base Invaders/Decisões/Decisões D-281 a D-290\|D-281 a D-290]] |
+| D-290 | 2026-12-27 | Tutorial obrigatório para todos (por enquanto) e botão RESET TUTORIAL | [[14 - Projetos/Base Invaders/Decisões/Decisões D-281 a D-290\|D-281 a D-290]] |
+| D-291 | 2026-12-27 | Botão FORFEIT do dono quando todos os defensores morrem | [[14 - Projetos/Base Invaders/Decisões/Decisões D-291 a D-300\|D-291 a D-300]] |
+| D-292 | 2026-12-27 | Tutorial: cenário do usuário, ATTACK travado, reação do bot, leitura do diamante e mira | [[14 - Projetos/Base Invaders/Decisões/Decisões D-291 a D-300\|D-291 a D-300]] |
+| D-293 | 2026-12-28 | Botão SKIP TUTORIAL só para o criador, no lobby e na base | [[14 - Projetos/Base Invaders/Decisões/Decisões D-291 a D-300\|D-291 a D-300]] |
+| D-294 | 2026-12-28 | Interface retrô: pixel, cinza e azul, em todas as telas | [[14 - Projetos/Base Invaders/Decisões/Decisões D-291 a D-300\|D-291 a D-300]] |
 
 Relacionados: [[14 - Projetos/Base Invaders/05 - Mapa do Projeto]], [[14 - Projetos/Base Invaders/Perguntas e Pendências]]
