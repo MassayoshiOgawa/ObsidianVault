@@ -3,7 +3,7 @@ tipo: sistema
 status: em-desenvolvimento
 verificacao: n/a
 criado: 2026-12-30
-atualizado: 2026-12-30
+atualizado: 2026-12-31
 resumo: Como todas as telas e botões se animam nos dois lugares: módulo UiMotion, atributos Motion, busca do lobby com trapézio e estimativa (D-299 a D-301)
 tags: [roblox, sistema, base-invaders]
 ---
@@ -11,7 +11,7 @@ tags: [roblox, sistema, base-invaders]
 
 ## O que o usuário pediu (2026-12-30)
 - Animação em tudo, nos dois lugares: apertar botão, tela que surge ou some, troca de aba, troca de modo no EDIT. Depois ele diz o que muda e o que fica; em seguida vêm os sons (passar o mouse e clicar).
-- Lobby: contador do ATTACK sem fundo (lupa, número, bolinha verde), barra de baixo pulsando em amarelo com os segundos, trapézio de ponta cabeça no topo com uma luz girando num trapézio menor por dentro (D-300).
+- Lobby: contador do ATTACK sem fundo (lupa e número; a bolinha verde saiu na D-341), barra de baixo pulsando em amarelo com os segundos, trapézio de ponta cabeça no topo com uma luz girando num trapézio menor por dentro (D-300).
 - Botão redondo do celular com visual só dele (D-301).
 
 ## Como funciona o `UiMotion`

@@ -3,7 +3,7 @@ tipo: referência
 status: ativo
 verificacao: n/a
 criado: 2026-12-17
-atualizado: 2026-12-28
+atualizado: 2026-12-31
 resumo: Scripts da otimização automática (OptimizerClient e módulos) e das opções do jogador (PlayerSettings, PlayerSettingsServer), desde 2026-12-17.
 tags: [roblox, referencia, base-invaders]
 ---
@@ -21,7 +21,7 @@ tags: [roblox, referencia, base-invaders]
 | `ReplicatedStorage/UI/HudLayout` | ModuleScript |  | Layouts dos botões do celular (D-245): dados, limites, conversão para pixels e aplicar num botão |
 | `StarterPlayer/StarterPlayerScripts/HudEditorClient` | LocalScript |  | Editor dos botões do celular (D-245): arrastar, esticar, forma, 2 layouts, salvar e padrão |
 | `ServerScriptService/HudLayoutServer` | Script |  | Lê, valida e salva os layouts dos botões (HudLayouts_v1, D-245) |
-| `ServerScriptService/CreatorServer` | Script |  | Ferramentas só do criador: RESET SHOP ITEMS (CreatorResetShop, D-245), resetar Game Passes (CreatorPassTest, D-270), RESET TUTORIAL (CreatorResetTutorial, D-290) e pular o tutorial (CreatorSkipTutorial, D-293) |
+| `ServerScriptService/CreatorServer` | Script |  | Ferramentas só do criador: RESET SHOP ITEMS (CreatorResetShop, D-245), resetar Game Passes (CreatorPassTest, D-270), RESET TUTORIAL (CreatorResetTutorial, D-290), pular o tutorial (CreatorSkipTutorial, D-293) e CLEAR MY ROBUX (CreatorClearDonations, D-330) |
 | `ReplicatedStorage/Optimization/Modules/WallCores` | ModuleScript |  | Módulo (D-249): um bloco de plástico liso escondido dentro de cada bloco sólido da base, para a placa de vídeo não pintar o que está atrás das paredes; só enquanto ninguém constrói; nunca na câmera livre de quem morreu; sai enquanto a câmera está dentro do bloco (D-271). |
 | `ReplicatedStorage/Optimization/Modules/GroundShadows` | ModuleScript |  | Módulo (D-249): na partida, para quem está vivo, a terra e a pedra embaixo da grama (52 peças) deixam de projetar sombra nesta tela; a grama continua (Keep); volta tudo no fim, na morte ou ao desligar a opção. |
 | `ReplicatedStorage/Optimization/Modules/HiddenGround` | ModuleScript |  | Módulo (D-271): as uniões de pedra e terra de dentro da ilha saem desta tela enquanto a câmera (e o personagem) não pode vê-las e voltam no mesmo quadro em que poderiam aparecer; mapa das células sem grama, sem raios; na dúvida a peça fica. |

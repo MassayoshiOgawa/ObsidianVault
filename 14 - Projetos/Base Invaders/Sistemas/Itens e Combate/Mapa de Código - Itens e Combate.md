@@ -3,7 +3,7 @@ tipo: referência
 status: ativo
 verificacao: lido diretamente do Studio em 2026-12-11 (lista de scripts, pastas, tags e remotos conferida por código)
 criado: 2026-12-11
-atualizado: 2026-12-30
+atualizado: 2026-12-31
 resumo: Mapa de código, área Itens e Combate: porta, mina, arame farpado, torreta, lâmpada, estilo do prompt e armas (caminho, tipo, onde roda, o que faz, nota)
 tags: [roblox, arquitetura, mapa-de-código, consulta, base-invaders]
 ---
@@ -15,7 +15,7 @@ Parte de [[14 - Projetos/Base Invaders/Sistemas/Mapa de Código]] (dividido por 
 | Caminho no Studio | Tipo | Roda em | O que faz | Detalhe |
 |---|---|---|---|---|
 | ~~ServerScriptService/WeaponServer~~ (removido em 2026-12-13) | Script | Nenhum | Sistema antigo de armas: guardado desligado em `ServerStorage/CombatTools/OldWeaponSystem_Backup`; substituído pelo `CombatServer` | [[14 - Projetos/Base Invaders/Sistemas/Combate/Mapa de Código - Combate]] |
-| `Workspace/TestDummies/DummyRespawn` | Script | Servidor | **Só para teste:** os 6 bonecos das armas (tag `WeaponDummy`) voltam 3 s depois de morrer; apagar a pasta `TestDummies` antes de lançar | [[14 - Projetos/Base Invaders/Sistemas/Itens e Combate/Sistema - Armas]] |
+| `Workspace/TestDummies/DummyRespawn` | Script | Servidor | **Só para teste:** os bonecos das armas (tag `WeaponDummy`) voltam 3 s depois de morrer (os 2 especiais, com `DamageAs`, em 0,5 s: D-340); apagar a pasta `TestDummies` antes de lançar | [[14 - Projetos/Base Invaders/Sistemas/Itens e Combate/Sistema - Armas]] |
 | ~~ReplicatedStorage/Weapons/WeaponConfig~~ (movido em 2026-12-13) | ModuleScript | Ambos | Agora é a camada de compatibilidade do combate novo; a linha está em [[14 - Projetos/Base Invaders/Sistemas/Combate/Mapa de Código - Combate]] | [[14 - Projetos/Base Invaders/Sistemas/Combate/Mapa de Código - Combate]] |
 | ~~ReplicatedStorage/Weapons/WeaponModels~~ (removido em 2026-12-13) | ModuleScript | Nenhum | Guardado no backup do sistema antigo; os modelos novos estão em `ReplicatedStorage/Combat/Models` | [[14 - Projetos/Base Invaders/Sistemas/Combate/Mapa de Código - Combate]] |
 | ~~ReplicatedStorage/Weapons/Remotes~~ (removido em 2026-12-13) | Folder | Nenhum | Os remotos novos estão em `ReplicatedStorage/Combat/Remotes` | [[14 - Projetos/Base Invaders/Sistemas/Combate/Mapa de Código - Combate]] |
@@ -47,8 +47,8 @@ Parte de [[14 - Projetos/Base Invaders/Sistemas/Mapa de Código]] (dividido por 
 | `ServerScriptService/SurveillanceServer` | Script | Servidor | Estação de vigia (D-244): quem pode assistir e quais câmeras da base existem; aviso só com câmera colocada (D-245); remoto Surveillance | [[14 - Projetos/Base Invaders/Sistemas/Itens e Combate/Sistema - Câmeras de Vigilância]] |
 | `StarterPlayer/StarterPlayerScripts/SurveillanceClient` | LocalScript | Cliente | Tela das câmeras (D-244): câmera na lente, trocar (A/D) e sair (E), personagem parado, atalhos escondidos | [[14 - Projetos/Base Invaders/Sistemas/Itens e Combate/Sistema - Câmeras de Vigilância]] |
 | `StarterPlayer/StarterPlayerScripts/MineBlastClient` | LocalScript | Cliente | Efeito e som próprios da explosão da mina em cada tela (D-245) | [[14 - Projetos/Base Invaders/Sistemas/Itens e Combate/Sistema - Mina]] |
-| `ReplicatedStorage/GameSounds/SoundConfig` | ModuleScript | Cliente e Servidor | Ids, cortes, volumes e distâncias de todos os sons (D-251) | [[14 - Projetos/Base Invaders/Sistemas/Itens e Combate/Sistema - Sons]] |
-| `ReplicatedStorage/GameSounds/SoundKit` | ModuleScript | Cliente | Toca um conjunto sem repetir o anterior, com reaproveitamento de tocadores e emissores (API de áudio) | [[14 - Projetos/Base Invaders/Sistemas/Itens e Combate/Sistema - Sons]] |
+| `ReplicatedStorage/GameSounds/SoundConfig` | ModuleScript | Cliente e Servidor | Ids, cortes, volumes e distâncias de todos os sons (D-251); junta os do `GunSounds` (D-340) | [[14 - Projetos/Base Invaders/Sistemas/Itens e Combate/Sistema - Sons]] |
+| `ReplicatedStorage/GameSounds/SoundKit` | ModuleScript | Cliente | Toca um conjunto sem repetir o anterior, com reaproveitamento de tocadores e emissores (API de áudio); até 8 vozes por som | [[14 - Projetos/Base Invaders/Sistemas/Itens e Combate/Sistema - Sons]] |
 | `ServerScriptService/SoundEvents` | ModuleScript | Servidor | O servidor manda os clientes tocarem um conjunto num ponto, para todos ou para um jogador | [[14 - Projetos/Base Invaders/Sistemas/Itens e Combate/Sistema - Sons]] |
 | `StarterPlayer/StarterPlayerScripts/SoundClient` | LocalScript | Cliente | Passos por piso, pulo, pouso, escada, gemido, morte, fundo de dia e noite, e o que o servidor manda | [[14 - Projetos/Base Invaders/Sistemas/Itens e Combate/Sistema - Sons]] |
 | `ReplicatedStorage/FallConfig` | ModuleScript | Cliente e Servidor | Números do dano de queda (8 studs = 10%, +3,75% por stud) | [[14 - Projetos/Base Invaders/Sistemas/Itens e Combate/Sistema - Sons]] |
@@ -63,6 +63,9 @@ Parte de [[14 - Projetos/Base Invaders/Sistemas/Mapa de Código]] (dividido por 
 | `Workspace/VitrineSonsMedkit/PlayOnPrompt` | Script | Servidor | Só na Vitrine e só no Studio: apertar E toca o candidato a som do medkit (D-278) | [[14 - Projetos/Base Invaders/Sistemas/Itens e Combate/Sistema - Medkit]] |
 | `ServerScriptService/DamageFrom` | ModuleScript | Servidor | Conta ao jogador atingido de onde veio o dano: `tell(personagem, fonte, lugar)` (D-316) | [[14 - Projetos/Base Invaders/Sistemas/Itens e Combate/Sistema - Indicador de Dano]] |
 | `StarterPlayerScripts/DamageFromClient` | LocalScript | Cliente | Desenha a meia-lua vermelha em volta da mira, uma por fonte, girando com a câmera; tela `DamageGui` (D-316) | [[14 - Projetos/Base Invaders/Sistemas/Itens e Combate/Sistema - Indicador de Dano]] |
+| `ReplicatedStorage/GameSounds/GunSounds` | ModuleScript | Cliente e Servidor | 3 opções para cada som de cada arma; `CHOICE` diz qual vale (D-340) | [[14 - Projetos/Base Invaders/Sistemas/Itens e Combate/Sistema - Sons]] |
+| `Workspace/VitrineSonsArmas/PlayOnPrompt` | Script | Cliente | Toca o som da caixa (rajada curta nas automáticas) (D-340) | [[14 - Projetos/Base Invaders/Sistemas/Itens e Combate/Sistema - Sons]] |
+| `Workspace/TestDummies/DummyHealthBar` | Script | Cliente | Só para teste: barra de vida dos 2 bonecos especiais, aberta a até 20 studs (D-341) | [[14 - Projetos/Base Invaders/Sistemas/Itens e Combate/Sistema - Armas]] |
 
 - **Armadilhas inertes (D-129):** `MineServer`, `WireServer` e `TurretServer` só agem quando `ReplicatedStorage:GetAttribute("TrapsLive")` é verdadeiro (teste da base e partida). Na construção a torreta só gira, a mina não explode e o arame não dá dano (a lentidão do arame continua). Durante o teste `MineBlast.isDefender` devolve falso para todos (`BaseTestActive`).
 

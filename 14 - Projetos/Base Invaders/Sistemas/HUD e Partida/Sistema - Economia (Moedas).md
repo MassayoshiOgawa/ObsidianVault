@@ -3,7 +3,7 @@ tipo: sistema
 status: em-desenvolvimento
 verificacao: n/a
 criado: 2026-12-16
-atualizado: 2026-12-30
+atualizado: 2026-12-31
 resumo: Moedas dos jogadores: recompensa por partida, armazenamento e exibição (D-200)
 tags: [roblox, sistema, base-invaders]
 ---
@@ -96,5 +96,13 @@ Testado no Studio (com prefixo de banco de teste, depois restaurado): 10 cliques
 - A caixa de moedas do canto (`CoinHud`) saiu da tela; o saldo aparece só na barra do MENU.
 - Preços: Surveillance Kit 800, Security Door 1000, Dispenser 400, Medkit 150, Trapdoor 120, Breakable Block 80, Truss 80.
 - Bigger Party: Game Pass 2135427622, R$ 149. Developer Products conferidos: More Recovery Storage 3752322666 e Extra Save Slot 3752322317.
+
+## Almofada na SHOP (D-329)
+
+`Cushion`: 60 moedas, até 3 por jogador, começa em zero. Quem cai nela não se machuca (atacantes também).
+
+## Destaque da Game Pass na SHOP (D-340)
+
+Quando um botão leva à SHOP para mostrar uma Game Pass, o cartão e o botão de compra pulsam e piscam 3 vezes (0,5 s cada). Trocar de item ou de aba para na hora. `flashItem` no `ShopClient`. Testado no PC e no Galaxy A16 simulado.
 
 Relacionados: [[14 - Projetos/Base Invaders/Sistemas/_Índice dos Sistemas]]

@@ -3,7 +3,7 @@ tipo: sistema
 status: implementado
 verificacao: parcial
 criado: 2026-12-12
-atualizado: 2026-12-30
+atualizado: 2026-12-31
 resumo: Salvar e carregar bases (Fase 5): 5 saves por jogador com nome e cor, autosave, DataStore, janela SAVES, portas fechadas e armas recarregadas ao carregar
 tags: [roblox, sistema, base-invaders]
 ---
@@ -109,5 +109,13 @@ Quem aprendeu a salvar no tutorial tem `meta.auto`: a base é gravada a cada 60 
 ## Ordem dos saves (D-313)
 
 Ver [[14 - Projetos/Base Invaders/Sistemas/Construção/Sistema - Ordem dos Saves]]: a posição na lista não é mais o número do arquivo da base.
+
+## Histórico e lixeira numa caixa só (D-340, 2026-12-31)
+
+- `SavesBody/LowerBox` (título HISTORY AND TRASH) abraça as 3 listas e cresce quando uma abre.
+- Lista bloqueada: molde `SaveGui/Templates/LockedToggle`, com `N STORED` em amarelo e o botão UNLOCK (LIBERAR em português). Só o botão leva à SHOP; tocar na linha não faz nada.
+- **Testado** no PC e no Galaxy A16 simulado: bloqueada, liberada, listas abertas, save novo aparecendo no histórico.
+- A linha LOCKED SAVES fica acima da caixa, com o mesmo botão (conferida com um estado simulado).
+- **D-341:** LOAD (CARREGAR) 30% mais largo que os outros três botões. Testado no PC e no Galaxy A16 simulado.
 
 Relacionados: [[14 - Projetos/Base Invaders/Sistemas/Construção/Construção - Regras e Dados]], [[14 - Projetos/Base Invaders/Sistemas/Construção/Sistema - Construção]]

@@ -3,7 +3,7 @@ tipo: referência
 status: ativo
 verificacao: n/a
 criado: 2026-12-30
-atualizado: 2026-12-30
+atualizado: 2026-12-31
 resumo: Scripts das animações da interface, nos dois lugares (D-299)
 tags: [roblox, referencia, base-invaders]
 ---
@@ -14,7 +14,7 @@ tags: [roblox, referencia, base-invaders]
 ## Scripts
 | Caminho | Tipo | Onde roda | O que faz | Nota |
 |---|---|---|---|---|
-| `ReplicatedStorage/UI/UiMotion` | ModuleScript |  | Animações de botões e telas pelos atributos Motion (D-299); no lobby é ReplicatedStorage/UiMotion, cópia igual | [[14 - Projetos/Base Invaders/Sistemas/Interface/Sistema - Animações da Interface]] |
+| `ReplicatedStorage/UI/UiMotion` | ModuleScript |  | Animações de botões e telas pelos atributos Motion (D-299); no lobby é ReplicatedStorage/UiMotion, cópia igual; `pop` pode ser mudo (D-340) | [[14 - Projetos/Base Invaders/Sistemas/Interface/Sistema - Animações da Interface]] |
 | `ReplicatedStorage/UiMotion` | ModuleScript |  | Lobby: cópia igual ao ReplicatedStorage/UI/UiMotion | [[14 - Projetos/Base Invaders/Sistemas/Interface/Sistema - Animações da Interface]] |
 | `StarterPlayer/StarterPlayerScripts/UiMotionClient` | LocalScript |  | Liga o UiMotion; o mesmo script nos dois lugares | [[14 - Projetos/Base Invaders/Sistemas/Interface/Sistema - Animações da Interface]] |
 | `StarterGui/LobbyGui/SearchView` | ModuleScript |  | Lobby: barra que pulsa, segundos, trapézio com a luz e estimativa de uma busca (D-300) | [[14 - Projetos/Base Invaders/Sistemas/Interface/Sistema - Animações da Interface]] |

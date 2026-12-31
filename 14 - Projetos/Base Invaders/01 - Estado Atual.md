@@ -3,7 +3,7 @@ tipo: estado
 status: ativo
 verificacao: parcial (Studio conferido em 2026-12-10: sistema de construção com scripts, testado no PC por mim)
 criado: 2026-12-10
-atualizado: 2026-12-30
+atualizado: 2026-12-31
 resumo: Onde o Base Invaders está agora: o que funciona, o que falta, problemas e últimas mudanças
 tags: [roblox, estado, continuidade, base-invaders]
 ---
@@ -72,11 +72,11 @@ Projeto novo, no começo: o conceito foi descrito (e mudou para **matchmaking** 
 ## Histórico
 | Data | O que mudou |
 |---|---|
-| 2026-12-30 | Skins dos times, indicador de dano, ordem dos saves, menu no SHOP com preços novos, Z em toda primeira pessoa, lobby preto com paralelogramos, 10 imagens dos itens de Robux (D-310 a D-317). Testado no Studio e no celular simulado; falta publicar e testar com jogadores de verdade. |
-| 2026-12-30 | Teclas personalizáveis no PC, REDEEM CODE, party de 3 (4 com passe ou código), busca do lobby sem janela com X e porcentagens, 10 sons de colocar na Vitrine (D-303 a D-309). Testado no Studio e no celular simulado; falta publicar, escolher o som e criar o Game Pass da party |
-| 2026-12-30 | Animações em todas as telas e botões dos dois lugares; lobby com lupa e contador no ATTACK, barra pulsando e trapézio da busca com estimativa; botão redondo do celular com visual próprio (D-299 a D-301). Testado no Studio, falta celular de verdade. Próximo: ajustes do usuário nas animações e depois os sons de passar o mouse e clicar. |
-| 2026-12-30 | Celular: botões até a borda real (D-296), esticar com duas bolinhas e câmera parada (D-297), letras maiores nas descrições (D-298); BUILD aceita até 3 studs fora da borda (D-295). Testado no Studio; falta celular de verdade com dois dedos. |
-| 2026-12-30 | Moeda do canto agora fica dentro da caixa do saldo, com metade do tamanho; vista no computador e no celular simulado, falta publicar |
-| 2026-12-28 | Visual retrô em todas as telas dos dois lugares (D-294): letra pixelada, cinza e azul, 4 botões do lobby iguais, moedas e foto no menu, limite de 999.999 moedas e SAVED/apagar na hora; testado no Studio (computador e celular simulado), falta publicar |
+| 2026-12-31 | D-343: as 8 armas novas entraram no LOADOUT (10 no total, livres), FAMAS 2 oficial, medidas dele aplicadas; menu do lobby 80% escuro, AJUSTES à esquerda, SETTINGS sem engrenagem |
+| 2026-12-31 | D-342: lobby com SETTINGS (menu com SHOP e AJUSTES, fundo escuro), sons das 10 armas e bipe escolhidos, brilho suave no LOADOUT, 2 FAMAS + Glock + M4A1 em pedestais; roteiro fixo de arma nova na nota Combate - Como Fazer. Espera o usuário: FAMAS 1 ou 2, armas do LOADOUT, medidas da Glock e da M4A1. |
+| 2026-12-31 | D-341 feito e testado: capas de doação com pilha por valor, barra de vida nos bonecos, CARREGAR mais largo, ATTACK sem a bolinha. Falta o usuário salvar, publicar e escolher os sons. |
+| 2026-12-31 | D-340 feito e testado no Studio (PC e Galaxy A16 simulado): armas equilibradas, 2 bonecos especiais, AWM especial, 237 sons de arma e 5 bipes na Vitrine para escolher, capas finais, SAVES e SHOP. Falta o usuário salvar, publicar e escolher os sons. |
+| 2026-12-31 | 8 armas novas em teste na Vitrine, 10 capas de doação, sons em todas as telas, códigos, edição de save e tecla do jogador no tutorial feitos e testados no Studio (D-335 a D-339). Falta: Ctrl+S e publicar os dois lugares; o usuário escolher sons, capa e armas |
+| 2026-12-31 | Almofada 9, sons do Loadout, 5 capas de doação novas, outdoors claros, pódio 1, suporte do GLOBAL, botão CLEAR MY ROBUX, imagens dos passes na SHOP e teclas I/O feitos e testados no Studio (D-329 a D-334). Falta o usuário escolher a capa e o som do GLOBAL, salvar e publicar. |
 
 Linhas mais antigas: [[14 - Projetos/Base Invaders/Histórico/Estado Atual - Histórico]]. Regra: aqui ficam só as 6 últimas.

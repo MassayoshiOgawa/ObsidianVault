@@ -3,7 +3,7 @@ tipo: referência
 status: ativo
 verificacao: n/a
 criado: 2026-12-14
-atualizado: 2026-12-27
+atualizado: 2026-12-31
 resumo: Mapa de código, área Combate: todos os scripts, remotos, modelos e atributos do combate em primeira pessoa (caminho, tipo, onde roda, o que faz)
 tags: [roblox, referencia, base-invaders]
 ---
@@ -26,14 +26,14 @@ Parte de [[14 - Projetos/Base Invaders/Sistemas/Mapa de Código]]. Área: o comb
 | `ReplicatedStorage/Combat/Lib/CameraEffects` | ModuleScript | Cliente | Tremor do tiro e balanço da câmera |
 | `ReplicatedStorage/Combat/Lib/Movement` | ModuleScript | Cliente | Momentum (acelera e freia em vez de parar seco). Lê `StarterPlayer.PlayerModule...CharacterContext.MoveAction` (PlayerModule novo) e reescreve `Humanoid:Move` |
 | `ReplicatedStorage/Combat/Lib/BodyPoser` | ModuleScript | Cliente | Poses em 3ª pessoa de todos os personagens em combate, em todos os clientes (`Motor6D.Transform` no `PreSimulation`): pernas andando, braços na arma, pescoço; mão esquerda no `LeftGrip` da arma (`leftOnGun`); pernas do jogador local (`setLocalBodyBack`); `combatOn(player)`; ponto da mão guardado por arma (`gripOf`, D-249) |
-| `ReplicatedStorage/Combat/Lib/Effects` | ModuleScript | Cliente | Fumaça no cano, clarão, cartucho, rastro, impacto, pente caindo (dura 4 s) |
+| `ReplicatedStorage/Combat/Lib/Effects` | ModuleScript | Cliente | Fumaça no cano, clarão, cartucho, rastro, impacto, pente caindo; `fadeAway` some com as peças do chão depois de 2 s (D-340) |
 | `ReplicatedStorage/Combat/Lib/Sounds` | ModuleScript | Cliente | Sons de combate: a arma diz o nome do conjunto (`PistolShot`) e o SoundKit toca; id `rbxassetid` direto também vale; vazio = mudo (D-251) |
 | `ReplicatedStorage/Combat/Lib/Hud` | ModuleScript | Cliente | Ponto roxo, marcador de acerto, munição, botões de toque (seguem o layout do jogador, D-245). A caixa de munição só aparece atacando: MatchPlaying ou BaseTestActive (D-250) |
 | `ReplicatedStorage/Combat/Lib/CombatInput` | ModuleScript | Cliente | Ações de teclado, mouse e toque (atirar, mirar, recarregar, trocar) |
 | `ReplicatedStorage/Combat/Lib/Ballistics` | ModuleScript | Ambos | Raio do tiro, o mesmo nos dois lados; stops() decide o que para o tiro: sólido, corpo e peça visível de item colocado, com ou sem colisão (D-280) |
 | `ReplicatedStorage/Combat/Lib/Curve` `ReplicatedStorage/Combat/Lib/Spring` `ReplicatedStorage/Combat/Lib/ScreenMath` | ModuleScript | Ambos | Matemática: curvas das animações, molas (em passos curtos desde a D-249: uma travada longa não some mais com a arma), projeção na tela |
-| `ServerScriptService/CombatServer` | Script | Servidor | **O servidor decide:** equipar (arma do mundo soldada na mão direita, `HandWeld` com `ThirdPerson.Grip`), tiro, dano, munição, recarga. Tecla Y (`TestToggle`): para todos os jogadores na construção (`TestKey.Everyone = true`, D-179; `false` = só Studio ou o dono); na partida a remota `Equip` puxa a arma (1 = pistola, 2 = rifle) e a mesma tecla guarda; `s.last` guarda a última arma; o teste acaba ao começar partida ou teste da base e ao renascer |
-| `StarterPlayer/StarterPlayerScripts/CombatClient` | LocalScript | Cliente | Orquestra o cliente (contas por quadro enxutas na D-246, na D-249 e na D-271: `foesNow`, `mayTouchCircle`, `ownGunParts`, um raio só sob o ponto de mira): liga o combate (partida, chave global `CombatTest` ou atributo `CombatTest` do jogador), 1ª pessoa travada, FOV, viewmodel, corpo, efeitos, HUD; tecla Y; J/K/L só em teste; ao sair volta o modo Classic e o zoom |
+| `ServerScriptService/CombatServer` | Script | Servidor | **O servidor decide:** equipar (arma do mundo soldada na mão direita, `HandWeld` com `ThirdPerson.Grip`), tiro, dano, munição, recarga. Tecla Y (`TestToggle`): para todos os jogadores na construção (`TestKey.Everyone = true`, D-179; `false` = só Studio ou o dono); na partida a remota `Equip` puxa a arma (1 = pistola, 2 = rifle) e a mesma tecla guarda; `s.last` guarda a última arma; o teste acaba ao começar partida ou teste da base e ao renascer; boneco com `DamageAs` recebe o dano do papel (D-340) |
+| `StarterPlayer/StarterPlayerScripts/CombatClient` | LocalScript | Cliente | Orquestra o cliente (contas por quadro enxutas na D-246, na D-249 e na D-271: `foesNow`, `mayTouchCircle`, `ownGunParts`, um raio só sob o ponto de mira): liga o combate (partida, chave global `CombatTest` ou atributo `CombatTest` do jogador), 1ª pessoa travada, FOV, viewmodel, corpo, efeitos, HUD; tecla Y; J/K/L só em teste; ao sair volta o modo Classic e o zoom; cadência exata e luneta 50% também no toque (D-340) |
 | `ReplicatedStorage/Weapons/WeaponConfig` | ModuleScript | Ambos | Camada de compatibilidade: `SaveServer`, `BaseTestServer` e `MatchQueueServer` ainda leem o formato antigo |
 | `ServerStorage/CombatTools/ModelBuilder` | ModuleScript | Edição | Constrói por código os modelos M4A1, M4A1Mag, Glock17 e Glock17Mag |
 | `ServerStorage/CombatTools/ZFightCheck` | ModuleScript | Edição | Procura z-fighting nos modelos |
@@ -42,6 +42,22 @@ Parte de [[14 - Projetos/Base Invaders/Sistemas/Mapa de Código]]. Área: o comb
 | `ServerStorage/CombatTools/OldWeaponSystem_Backup/WeaponModels` | ModuleScript | Nenhum | Idem |
 | `ServerStorage/CombatTools/OldWeaponSystem_Backup/WeaponConfig_Old` | ModuleScript | Nenhum | Idem (o `WeaponConfig` antigo inteiro) |
 | `ServerScriptService/SpectateRelayServer` | Script | Servidor | Espectador: guarda quem assiste quem (SpectateTarget, validado), liga BeingSpectated no espectado e retransmite ViewState só a quem assiste (D-211). |
+| `ReplicatedStorage/Combat/Lib/TurretAim` | ModuleScript | Cliente e Servidor | Pontos visíveis da torreta para a mira e o tiro: qualquer pedaço à vista pode ser acertado (D-319) |
+| `ReplicatedStorage/LoadoutConfig` | ModuleScript | Cliente e Servidor | Armas de cada slot, números do cartão e sons da tela; cópia idêntica no lobby e na partida (D-322) |
+| `ServerScriptService/PlayerLoadout` | ModuleScript | Servidor | Partida: lê a escolha do teleporte (ou do save) e diz qual arma o jogador tem em cada slot (D-322); no Studio, o atributo TestLoadout do jogador troca na hora (D-343) |
+| `ReplicatedStorage/Combat/Lib/WeaponMoves` | ModuleScript | Ambos | Poses, recuo e animações comuns das armas novas, feitos pelas medidas de cada uma (`pistol`, `rifle`, `seconds`, `streamRecoil`) e nomes dos sons de cada uma (`sounds`, D-340) |
+| `ReplicatedStorage/Combat/Weapons/DesertEagle` | ModuleScript | Ambos | Definição em teste (`Trial`): Desert Eagle, forte e lenta |
+| `ReplicatedStorage/Combat/Weapons/Beretta93R` | ModuleScript | Ambos | Definição em teste (`Trial`): Beretta 93R, rajada de 3 |
+| `ReplicatedStorage/Combat/Weapons/Revolver357` | ModuleScript | Ambos | Definição em teste (`Trial`): revólver .357, tambor |
+| `ReplicatedStorage/Combat/Weapons/TEC9` | ModuleScript | Ambos | Definição em teste (`Trial`): TEC-9, automática fraca |
+| `ReplicatedStorage/Combat/Weapons/AK47` | ModuleScript | Ambos | Definição em teste (`Trial`): AK-47 |
+| `ReplicatedStorage/Combat/Weapons/FAMAS` | ModuleScript | Ambos | Definição em teste (`Trial`): FAMAS, rajada de 3 |
+| `ReplicatedStorage/Combat/Weapons/SCARH` | ModuleScript | Ambos | Definição em teste (`Trial`): SCAR-H, pesada |
+| `ReplicatedStorage/Combat/Weapons/AWM` | ModuleScript | Ambos | Definição em teste (`Trial`): AWM, ferrolho e luneta |
+| `ServerScriptService/WeaponTrialServer` | Script | Servidor | Pedestais das armas em teste: só o criador pega e devolve com E |
+| `Workspace/VitrineArmas/OnlyCreator` | Script | Cliente (RunContext) | Esconde o botão dos pedestais de armas de quem não é o criador |
+| `ServerStorage/CombatTools/TrialModels` | ModuleScript | Edit | Constrói os modelos das 8 armas em teste e os pentes (`build(nome)`) |
+| `ServerStorage/CombatTools/FamasModels` | ModuleScript | Edit (ferramenta) | Constrói as duas FAMAS detalhadas a partir de contornos em pixels da foto; molde para as próximas armas (D-342, D-343) |
 
 ## Remotos (`ReplicatedStorage/Combat/Remotes`)
 | Remoto | Direção | Para quê |

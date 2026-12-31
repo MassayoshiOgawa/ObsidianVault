@@ -3,7 +3,7 @@ tipo: sistema
 status: em-desenvolvimento
 verificacao: n/a
 criado: 2026-12-24
-atualizado: 2026-12-30
+atualizado: 2026-12-31
 resumo: Todos os sons do jogo (menos a interface): onde ficam os ids, quem toca, quem ouve, dano de queda e o que falta
 tags: [roblox, sistema, base-invaders]
 ---
@@ -56,5 +56,49 @@ A morte toca o OOF oficial do Roblox (79348298352567). Um conjunto do `SoundConf
 ## Som de colocar blocos (D-310, 2026-12-30)
 
 Um som só para todos os itens (Soft pop, 132078503796732), ouvido apenas por quem coloca. Som novo do jogo toca por `AudioPlayer`, não por `Sound`: para conferir num teste, procure o AudioPlayer com o ID. Testado: o pedido chega ao cliente e o áudio está carregado; ouvir é com o usuário.
+
+## Queda que machuca (D-323, 2026-12-31)
+
+Osso (`Bone`) e baque (`FallThud`) vão para todos os jogadores, até 100 studs (faixa `Fall`), na partida e no teste da base. `LandThud` ficou só para o pulo normal.
+
+## Sons de cada arma e bipes da busca (D-340, 2026-12-31)
+
+- **Armas:** `GameSounds/GunSounds` tem 3 opções para cada som de 10 armas (237 no total: tiro, sem bala, sacar, guardar, pente sai e entra, ferrolho). `CHOICE` diz qual vale: 0 = som antigo (Glock 17 e M4A1, até o usuário escolher); as 8 novas usam a opção 1, provisória (até a D-342: hoje todas têm escolha). O `SoundConfig` junta tudo com o nome `<Arma>_<Som>`.
+- **Ouvir:** `Workspace/VitrineSonsArmas`, 10 blocos; colunas são os sons e as fileiras 1, 2 e 3 são as opções. Arma automática toca uma rajada curta.
+- Tudo da biblioteca Pro Sound Effects (licenciada pelo Roblox), escolhido por nome e pelo desenho da onda, **não de ouvido**.
+- **Telas (escolha do usuário, nos dois lugares):** clique 2, fechar 2, janela abre 3, janela fecha 3, régua 1, deu certo 3, recusado 2, começo da busca 3. Bipe da busca: 5 (D-342).
+- Equipar, guardar ou trocar de ferramenta não faz som de tela (por tecla e por clique).
+- **Testado:** as 237 caixas disparam (primeiro toque num Play novo medido em 12: soa em até 0,07 s); a Glock 17, a M4A1 e as 8 novas usam os seus sons ao sacar, atirar e recarregar, sem erros; clique na aba = um som só; no lobby: início da busca, bipes nos segundos 1, 2 e 3, cancelar e parar. **Não testado:** como soam (só o usuário ouve) e outro jogador ouvindo.
+
+## Quando cada som de arma toca (D-341)
+
+| Placa | Quando toca |
+|---|---|
+| SHOT | A cada tiro |
+| NO BULLETS | Apertar o tiro com o pente vazio (a recarga começa logo depois) |
+| TAKE OUT | Ao sacar a arma |
+| PUT AWAY | Ao guardar a arma ou trocar por outra (a que sai da mão) |
+| MAGAZINE OUT / IN | Na recarga: o pente sai / o novo encaixa (.357: abre o tambor / entram as 6 balas) |
+| SLIDE BACK / FORWARD | Pistolas, no fim da recarga: puxa a parte de cima / ela volta (.357: só FORWARD, o tambor fechando) |
+| BOLT BACK / FORWARD | Rifles: puxa a alavanca / ela volta; ao sacar e no fim da recarga. M4A1: só ao sacar. AWM: também depois de cada tiro |
+
+## Sons escolhidos das 10 armas (D-342, 2026-12-31)
+
+Opção escolhida pelo usuário para cada som (`GunSounds.CHOICE`):
+
+| Arma | Tiro | Sem bala | Sacar | Guardar | Pente sai | Pente entra | Ferrolho trás | Ferrolho solta | Alavanca trás | Alavanca solta |
+|---|---|---|---|---|---|---|---|---|---|---|
+| GLOCK 17 | 3 | 1 | 3 | 2 | 3 | 2 | 2 | 1 | – | – |
+| DESERT EAGLE | 1 | 3 | 1 | 2 | 3 | 3 | 2 | 3 | – | – |
+| BERETTA 93R | 3 | 2 | 3 | 2 | 3 | 3 | 2 | 3 | – | – |
+| .357 MAGNUM | 2 | 2 | 2 | 2 | 2 | 2 | – | 1 | – | – |
+| TEC-9 | 3 | 1 | 1 | 3 | 3 | 1 | 1 | 2 | – | – |
+| M4A1 | 1 | 3 | 2 | 3 | 3 | 2 | – | – | 1 | 3 |
+| AK-47 | 1 | 3 | 1 | 1 | 3 | 2 | – | – | 3 | 2 |
+| FAMAS | 1 | 2 | 1 | 2 | 2 | 1 | – | – | 2 | 1 |
+| SCAR-H | 1 | 2 | 1 | 2 | 3 | 1 | – | – | 3 | 1 |
+| AWM | 2 | 3 | 1 | 2 | 3 | 2 | – | – | 1 | 1 |
+
+As caixas `VitrineSonsArmas` e `VitrineSonsInterface` saíram do mapa e estão em `ServerStorage/OldTemplates_Backup/Tudo_antes_D342`. **Testado (Play):** cada arma dispara os sons com o nome dela ao sacar, atirar, ficar sem bala, recarregar e guardar; bipe 5 nos segundos 1, 2 e 3 da busca. **Não testado:** de ouvido, e outro jogador ouvindo.
 
 Relacionados: [[Mapa de Código - Itens e Combate]]

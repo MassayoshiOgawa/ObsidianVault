@@ -3,7 +3,7 @@ tipo: ideias-detalhes
 status: ativo
 verificacao: n/a
 criado: 2026-12-27
-atualizado: 2026-12-30
+atualizado: 2026-12-31
 resumo: Texto completo das ideias I-121 a I-135 do Base Invaders (tabela de campos de cada uma)
 tags: [roblox, ideias, base-invaders]
 ---
@@ -98,3 +98,29 @@ Luz = tela escura com o círculo claro no alvo; Livre = tela normal, com frase n
 **Descrição:** Recompensas de ranqueada, tipo blocos de decoração, por exemplo, um troféu.
 
 **Notas:** 2026-12-30: Não dito: quais blocos e em que posição se ganha.
+
+### I-125 · Upgrades nas armas
+| Campo | Valor |
+|---|---|
+| Status | 💡 ideia |
+| Origem | usuário |
+| Registrada | 2026-12-31 |
+| Concluída | |
+| Relacionada a | I-090 |
+
+**Descrição:** Ideia do usuário (2026-12-31): melhorar partes das armas, como o pente, a mira e a cadência de tiros. Cada melhoria tem um custo no jeito de jogar: por exemplo, com um pente maior o jogador fica mais lerdo.
+
+**Notas:** 2026-12-31: Não dito: como se ganha ou compra cada upgrade, quais peças existem, quantas por arma e os números. Perguntar só na hora de implementar.
+
+### I-126 · Item decorativo para quem gasta Robux
+| Campo | Valor |
+|---|---|
+| Status | 💡 ideia |
+| Origem | usuário |
+| Registrada | 2026-12-31 |
+| Concluída | |
+| Relacionada a |  |
+
+**Descrição:** Se o jogador gastar qualquer quantia de Robux no jogo, ganha um item decorativo para colocar na base e mostrar que gastou Robux no jogo.
+
+**Notas:** 2026-12-31: Não dito: qual é o item, se cresce com o valor gasto, se quem já gastou ganha também, limite por base

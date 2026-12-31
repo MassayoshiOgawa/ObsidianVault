@@ -3,7 +3,7 @@ tipo: sistema
 status: em-desenvolvimento
 verificacao: n/a
 criado: 2026-12-17
-atualizado: 2026-12-22
+atualizado: 2026-12-31
 resumo: Opções do jogador na aba Settings: Optimization e MobileBuild (Legacy/Default); PlayerSettings, PlayerSettingsServer, construção no celular com CONFIRM (D-212).
 tags: [roblox, sistema, base-invaders]
 ---
@@ -36,5 +36,9 @@ No código o comentário diz D-207 (o pacote do dia); a decisão é a D-212.
 - **Botão novo no celular:** pôr o nome em `HudLayout.Names` e, no código que o posiciona, chamar `HudLayout.setDefault` e `HudLayout.apply` e refazer o layout em `HudLayout.Changed`.
 - **Testado (Play, mouse, 1920×1080):** abrir, mover, esticar, círculo, slider, 2 layouts, salvar, recarregar, voltar ao padrão e os botões reais no lugar escolhido. **Não testado:** toque num celular de verdade e telas pequenas.
 - **Falta de I-101:** definir as teclas no PC.
+
+## Também no lobby (D-342)
+
+O lobby abre as mesmas opções pelo botão SETTINGS, menos voltar ao lobby, hora do dia e sair da base: [[Sistema - Menu no Lobby (SETTINGS)]].
 
 Relacionados: [[Sistema - Otimização Automática]], [[Mapa de Código - Opções e Otimização]]

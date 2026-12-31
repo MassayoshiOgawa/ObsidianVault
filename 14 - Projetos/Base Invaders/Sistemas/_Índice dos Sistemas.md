@@ -3,7 +3,7 @@ tipo: índice
 status: ativo
 verificacao: n/a
 criado: 2026-12-10
-atualizado: 2026-12-30
+atualizado: 2026-12-31
 resumo: Lista dos sistemas do Base Invaders, seus status e dependências
 tags: [roblox, sistemas, índice, base-invaders]
 ---
@@ -40,7 +40,7 @@ Cada área tem as notas dos seus sistemas, as partes e o seu Mapa de Código. Es
 | [[14 - Projetos/Base Invaders/Sistemas/Itens e Combate/Sistema - Câmeras de Vigilância\|Câmeras de Vigilância]] | em-desenvolvimento (2026-12-22) |  | Conjunto da loja com estação de vigia e câmera (D-243): 5 estações e 10 câmeras na Vitrine, esperando a escolha do usuário |
 | [[14 - Projetos/Base Invaders/Sistemas/Itens e Combate/Sistema - Sons\|Sons]] | em-desenvolvimento (2026-12-24) |  | Todos os sons do jogo (menos a interface): onde ficam os ids, quem toca, quem ouve, dano de queda e o que falta |
 | [[14 - Projetos/Base Invaders/Sistemas/Itens e Combate/Sistema - Medkit\|Medkit]] | em-desenvolvimento (2026-12-27) |  | Medkit da loja (I-120, D-278): pedestal com maleta flutuando que cura 25% na partida |
-| [[14 - Projetos/Base Invaders/Sistemas/Mapa e Cenário/Sistema - Mapa Ilha Flutuante|Mapa - Ilha Flutuante]] | implementado (2026-12-10) | parcial (testado por mim no PC; o usuário ainda não viu; celular não testado) | Cenário: ilha flutuante de blocos com 13 ilhas menores (as montanhas saíram na D-027), gerada por ferramenta de edição |
+| [[14 - Projetos/Base Invaders/Sistemas/Mapa e Cenário/Sistema - Mapa Ilha Flutuante|Mapa - Ilha Flutuante]] | implementado (2026-12-10) | parcial (testado por mim no PC; o usuário ainda não viu; celular não testado) | Ilha flutuante de blocos com 13 ilhas menores (D-027) |
 | [[Sistema - Mapa Ilha Flutuante - Área Funda|Mapa - Área Funda]] | implementado (2026-12-24) | parcial | Bacia e pedras (D-263) |
 | [[14 - Projetos/Base Invaders/Sistemas/Mapa e Cenário/Sistema - Árvores|Árvores]] | implementado (2026-12-10) | parcial (medidas e captura por mim; usuário vai avaliar) | 10 árvores de blocos (15 a 45 studs, largura 20 a 60, sem raízes), na margem norte da ilha; cor das folhas sorteada por script |
 | [[14 - Projetos/Base Invaders/Sistemas/Mapa e Cenário/Sistema - Arbustos|Arbustos]] | implementado (2026-12-11) | parcial (medidas e capturas por mim; usuário vai avaliar) | 5 modelos de arbusto de blocos (`Workspace/Bushes`, na vitrine) e 90 espalhados pela ilha (`Workspace/BushesAroundMap`); cor da flor sorteada por script (6 cores) |
@@ -52,11 +52,11 @@ Cada área tem as notas dos seus sistemas, as partes e o seu Mapa de Código. Es
 | [[14 - Projetos/Base Invaders/Sistemas/Construção/Vitrine - Animações de Hold do Prompt\|Vitrine - Animações de Hold do Prompt]] | em-desenvolvimento (2026-12-12) |  | 15 candidatos de animação de segurar (hold) do Proximity Prompt Reticle, na Vitrine de Modelos, para o usuário escolher pelo número |
 | [[14 - Projetos/Base Invaders/Sistemas/Construção/Vitrine - Portas de Fuga e Alçapões\|Vitrine - Portas de Fuga e Alçapões]] | em-desenvolvimento (2026-12-17) |  | Catálogo numerado de 10 portas de fuga (I-069) e 10 alçapões (I-071) na Vitrine; só visuais, para o usuário escolher |
 | [[14 - Projetos/Base Invaders/Sistemas/Construção/Vitrine - Estágios dos Blocos Quebráveis\|Vitrine - Estágios dos Blocos Quebráveis]] | em-desenvolvimento (2026-12-17) |  | 9 modelos 4x4x4 (3 conjuntos x 3 estágios de quebra) na Vitrine para o usuário escolher |
-| [[14 - Projetos/Base Invaders/Sistemas/Construção/Sistema - Porta de Segurança Deslizante\|Porta de Segurança Deslizante]] | em-desenvolvimento (2026-12-17) |  | Item SecurityDoor 8x8x2 (vidro, Static fixo e Slider que desliza): fecha sozinha em partida quando um defensor passa para o outro lado e se afasta; não reabre até o fim (D-208). |
+| [[14 - Projetos/Base Invaders/Sistemas/Construção/Sistema - Porta de Segurança Deslizante\|Porta de Segurança Deslizante]] | em-desenvolvimento (2026-12-17) |  | Item SecurityDoor 8x8x2: fecha sozinha na partida depois que um defensor passa (D-208). |
 | [[14 - Projetos/Base Invaders/Sistemas/Construção/Sistema - Alçapão\|Alçapão]] | em-desenvolvimento (2026-12-17) |  | Item Trapdoor (alçapão 1 da Vitrine): E abre e fecha a tampa 90 graus, suave, sem trava ainda (D-209). |
 | [[14 - Projetos/Base Invaders/Sistemas/Construção/Vitrine - Dispensers\|Vitrine - Dispensers]] | em-desenvolvimento (2026-12-18) |  | Os 10 desenhos candidatos do Dispenser na Vitrine (D-232); o 1 é o molde oficial |
 | [[14 - Projetos/Base Invaders/Sistemas/Construção/Vitrine - Medkits\|Vitrine - Medkits]] | em-desenvolvimento (2026-12-25) |  | Os 10 candidatos do Medkit (I-120): o 1 virou o item do jogo, 7 e 9 guardados, fila retirada da Vitrine (D-287) |
-| [[14 - Projetos/Base Invaders/Sistemas/Lobby/Sistema - Lobby (Tela Inicial)\|Lobby (Tela Inicial)]] | implementado (2026-12-12) |  | Tela do lobby (só interface): botões, party, lista de jogadores e barra de status; layout de celular com abas |
+| [[14 - Projetos/Base Invaders/Sistemas/Lobby/Sistema - Lobby (Tela Inicial)\|Lobby (Tela Inicial)]] | implementado (2026-12-12) |  | Botões, party, lista de jogadores, barra de status; celular com abas |
 | [[14 - Projetos/Base Invaders/Sistemas/Lobby/Mapa de Código - Lobby\|Mapa de Código - Lobby]] | ativo (2026-12-12) |  | Scripts e objetos do place do lobby (placeId 78887852201083): LobbyGui, LobbyBackground, LobbyUIConfig, LobbyUIController |
 | [[14 - Projetos/Base Invaders/Sistemas/HUD e Partida/Sistema - Matchmaking (Pareamento)\|Matchmaking (Pareamento)]] | em-desenvolvimento (2026-12-12) |  | Pareamento de atacantes com bases na fila: Start Match, fila por tempo, mínimo e máximo de atacantes, contagem e viagem; o que o usuário disse, o desenho, o que falta decidir |
 | [[14 - Projetos/Base Invaders/Sistemas/HUD e Partida/Sistema - Organização da Tela (HUD)\|Organização da Tela (HUD)]] | em-desenvolvimento (2026-12-12) |  | Mapa de regiões da tela no place das ilhas: onde fica cada botão e painel, quando aparece, tamanhos |
@@ -80,7 +80,9 @@ Cada área tem as notas dos seus sistemas, as partes e o seu Mapa de Código. Es
 
 ## Planejado, dependências e resumo dos sistemas de 2026-12-30
 
-Em [[14 - Projetos/Base Invaders/Sistemas/_Índice dos Sistemas - Planejado]]. Sistemas novos: [[14 - Projetos/Base Invaders/Sistemas/HUD e Partida/Sistema - Skins dos Times (Partida)]], [[14 - Projetos/Base Invaders/Sistemas/HUD e Partida/Sistema - Imagens dos Itens de Robux]], [[14 - Projetos/Base Invaders/Sistemas/Itens e Combate/Sistema - Indicador de Dano]], [[14 - Projetos/Base Invaders/Sistemas/Construção/Sistema - Ordem dos Saves]].
+Em [[14 - Projetos/Base Invaders/Sistemas/_Índice dos Sistemas - Planejado]]. Sistemas novos: [[Sistema - Menu no Lobby (SETTINGS)]], [[Sistema - Skins dos Times (Partida)]], [[Sistema - Imagens dos Itens de Robux]], [[Sistema - Indicador de Dano]], [[Sistema - Ordem dos Saves]], [[Sistema - Loadout]].
+- [[14 - Projetos/Base Invaders/Sistemas/HUD e Partida/Sistema - Tradução para Português]]
+- [[14 - Projetos/Base Invaders/Sistemas/HUD e Partida/Sistema - Doações em Robux (Ranking e Pódio)]]
 
 ## Notas de Combate e de Otimização
 

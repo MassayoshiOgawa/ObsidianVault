@@ -3,7 +3,7 @@ tipo: sistema
 status: em-desenvolvimento
 verificacao: n/a
 criado: 2026-12-27
-atualizado: 2026-12-28
+atualizado: 2026-12-31
 resumo: Tutorial da primeira vez, com 24 passos (2 no lobby e 22 na base): quem faz, como a tela funciona, o que o servidor trava, save automático do iniciante, mínimo de 15 blocos, como testar como jogador novo
 tags: [roblox, sistema, base-invaders]
 ---
@@ -113,5 +113,13 @@ Ver a pergunta P-044.
 - **Testado no Studio (2026-12-28, modo memória):** pular no passo do diamante, no meio do teste da base e no meio da luta (nos dois, também com base salva na memória: a base salva volta e o save não muda); no lobby o ATTACK libera; posição no computador e no Galaxy A16.
 - **Não testado:** gravação real do registro pelo lobby (usei registro falso), jogo publicado, conta que não é a do criador.
 - **Cópia dos scripts de antes:** `ServerStorage/OldTemplates_Backup/Scripts_antes_D293` nos dois lugares.
+
+## Bot com a skin do top 1 (D-327)
+
+`TutorialBase.template()` devolve `ServerStorage/TopDonorR6` quando há um maior doador, senão o molde de antes. Sempre R6. Os alvos de madeira continuam com o molde antigo.
+
+## Tecla do jogador nos textos (D-335)
+
+Os textos "PRESS KEY FOR THE RIFLE" e "HOLD KEY TO TAKE THE DIAMOND" usam a tecla de CUSTOMIZE KEYBINDS. **Testado (2026-12-31):** com o rifle em G e depois em K, o texto mudou na hora ("PRESS K", "APERTE G"); com OPEN / USE em H, "HOLD H".
 
 Relacionados: [[Sistema - Bot Atacante (Noob)]] · [[Mapa de Código - Tutorial]] · [[14 - Projetos/Base Invaders/Sistemas/_Índice dos Sistemas]]

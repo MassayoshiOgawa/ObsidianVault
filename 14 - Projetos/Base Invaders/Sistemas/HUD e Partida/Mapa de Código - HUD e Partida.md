@@ -3,7 +3,7 @@ tipo: referência
 status: ativo
 verificacao: n/a
 criado: 2026-12-12
-atualizado: 2026-12-30
+atualizado: 2026-12-31
 resumo: Scripts da organização da tela (menu com abas, Start Match, configuração da partida) no place das ilhas
 tags: [roblox, referencia, base-invaders]
 ---
@@ -27,7 +27,7 @@ Parte de [[14 - Projetos/Base Invaders/Sistemas/Mapa de Código]]. Área: organi
 | `ReplicatedStorage/EconomyConfig` | ModuleScript | Cliente e Servidor | Valores da economia: recompensas, limite MaxCoins e textos (cópia nos dois lugares) | [[14 - Projetos/Base Invaders/Sistemas/HUD e Partida/Sistema - Economia (Moedas)]] |
 | `ServerScriptService/EconomyService` | ModuleScript | Servidor | Saldo e compras no DataStore; ninguém passa de EconomyConfig.MaxCoins (999.999, D-294) e o criador entra com esse valor; id de transação por operação (D-241); Economy.buy aplica na hora e grava por fila (D-281) | [[14 - Projetos/Base Invaders/Sistemas/HUD e Partida/Sistema - Economia (Moedas)]] |
 | `ServerScriptService/EconomyServer` | Script | Servidor | Liga o EconomyService | [[14 - Projetos/Base Invaders/Sistemas/HUD e Partida/Sistema - Economia (Moedas)]] |
-| `StarterPlayer/StarterPlayerScripts/ShopClient` | LocalScript | Cliente | Aba SHOP: cartões dos itens reais, detalhes e BUY de verdade (D-231); bundle na linha inteira e itens abaixo dele, na ordem do ShopConfig (D-248) | [[14 - Projetos/Base Invaders/Sistemas/HUD e Partida/Sistema - Economia (Moedas)]] |
+| `StarterPlayer/StarterPlayerScripts/ShopClient` | LocalScript | Cliente | Aba SHOP: cartões dos itens reais, detalhes e BUY de verdade (D-231); bundle na linha inteira e itens abaixo dele, na ordem do ShopConfig (D-248); item vendido por produto mostra a imagem do produto (D-331); destaque de 3 pulsos ao chegar por um botão (D-340) | [[14 - Projetos/Base Invaders/Sistemas/HUD e Partida/Sistema - Economia (Moedas)]] |
 | `StarterGui/LobbyGui/CoinsDisplay` | LocalScript | Cliente | Lobby: escreve o saldo no campo de moedas do canto superior direito | [[14 - Projetos/Base Invaders/Sistemas/HUD e Partida/Sistema - Economia (Moedas)]] |
 | `ServerScriptService/MatchSkins` | ModuleScript | Servidor | Veste atacantes (vermelho) e defensores (azul) na partida com os moldes de `ServerStorage/MatchSkins` (D-315) | [[14 - Projetos/Base Invaders/Sistemas/HUD e Partida/Sistema - Skins dos Times (Partida)]] |
 | `ReplicatedStorage/ShopConfig` | ModuleScript | Cliente e Servidor | Itens reais da loja (6; o SurveillanceKit é o último: 1 estação e 2 câmeras por 'grants' e 'amounts', D-245), owned/isLocked/limitFor (D-231) | [[14 - Projetos/Base Invaders/Sistemas/HUD e Partida/Sistema - Economia (Moedas)]] |
@@ -55,61 +55,17 @@ Parte de [[14 - Projetos/Base Invaders/Sistemas/Mapa de Código]]. Área: organi
 | `ReplicatedStorage/UI/UiFit` | ModuleScript | Cliente | Mantém as telas em Scale com constraint quando algo muda em jogo: `watch`, `refresh`, `box`, `place`, `bar`, `fit`, `zoom` (D-275); tira janelas de baixo dos botões do Roblox: `below`, `lower`, `margin` (D-276) | [[14 - Projetos/Base Invaders/Sistemas/HUD e Partida/Sistema - Telas em Scale (UiFit)]] |
 | `ReplicatedStorage/UI/Retro` | ModuleScript | Cliente | Visual retrô (D-294): cores, letra pixelada, contornos e relevo; no lobby é ReplicatedStorage/Retro, cópia igual | [[14 - Projetos/Base Invaders/Sistemas/HUD e Partida/Sistema - UI em Elementos (Estrutura e Como Mexer)]] |
 | `StarterPlayer/StarterPlayerScripts/RetroClient` | LocalScript | Cliente | Ajusta contornos e letras de toda ScreenGui ao tamanho da tela e carrega a letra antes (D-294); cópia igual no lobby | [[14 - Projetos/Base Invaders/Sistemas/HUD e Partida/Sistema - UI em Elementos (Estrutura e Como Mexer)]] |
+| `StarterPlayer/StarterPlayerScripts/ZoomKeysClient` | LocalScript | Cliente | Teclas I e O do zoom só na construção: desligadas no teste e na partida (D-332) |  |
+| `ServerStorage/RobuxImages/CoverMaker` | ModuleScript | Studio | Desenha as capas de doação; só ferramenta, não roda no jogo (D-333) | [[14 - Projetos/Base Invaders/Sistemas/HUD e Partida/Sistema - Imagens dos Itens de Robux]] |
+| `Workspace/VitrineSonsGlobal/PlayOnPrompt` | Script | Servidor | Vitrine: toca as 5 opções de som de compra nova no GLOBAL (D-334) |  |
+| `ServerStorage/RobuxImages/RobuxCoverMaker` | ModuleScript | Edit | Desenha as 10 capas de doação de Robux (D-338) e as 6 finais (D-340) | [[14 - Projetos/Base Invaders/Sistemas/HUD e Partida/Sistema - Imagens dos Itens de Robux]] |
+| `ReplicatedStorage/UiSound` | ModuleScript | Cliente (igual nos dois lugares) | Sons das telas: 9 tipos com variantes; `CHOICE` diz qual vale (D-337; escolhidos na D-340) | [[14 - Projetos/Base Invaders/Sistemas/Itens e Combate/Sistema - Sons]] |
 
-## Remotos (`ReplicatedStorage/MatchRemotes`, criados pelo MatchSetupServer)
-| Remoto | Direção | Parâmetros | Para quê |
-|---|---|---|---|
-| `RequestStart` | cliente -> servidor | nenhum | membro pede ao dono para começar |
-| `StartRequested` | servidor -> dono | `(nome do membro)` | pop-up na tela do dono |
-| `SaveSetup` | cliente -> servidor | `(night, min, max)` | dono salva a configuração |
-| `Notice` | servidor -> cliente | `(texto)` | resposta curta |
-| `StartTest` | cliente -> servidor | nenhum | o dono pede o teste da base (D-127) |
-| `TestEvent` | servidor -> cliente | `("Started", fimDoTeste)`, `"Validated"`, `"Failed"` ou `"Stopped"` | contagem e resultado do teste |
+## Seções movidas para outras notas
 
-## Chegada do lobby e volta (place das ilhas, D-102 a D-109)
-
-Movido para [[14 - Projetos/Base Invaders/Sistemas/HUD e Partida/Mapa de Código - HUD e Partida - Lobby e Fila]] em 2026-12-18.
-
-## Mudanças em scripts de outras áreas (2026-12-12)
-
-Movido para [[14 - Projetos/Base Invaders/Sistemas/HUD e Partida/Mapa de Código - HUD e Partida - Histórico]] em 2026-12-17.
-
-## Fila de pareamento: lado do defensor e da partida (Fase 7, D-131 a D-133)
-
-Movido para [[14 - Projetos/Base Invaders/Sistemas/HUD e Partida/Mapa de Código - HUD e Partida - Histórico]] em 2026-12-17.
-
-## Ajustes da lista de teste no celular (D-134, 2026-12-12; testado no Studio, celular ainda não)
-
-Movido para [[14 - Projetos/Base Invaders/Sistemas/HUD e Partida/Mapa de Código - HUD e Partida (Ajustes de D-134 a D-137)]] em 2026-12-12.
-
-## Letras e botões maiores, janelas que se fecham (D-136, 2026-12-12; testado no Studio, celular real não)
-
-Movido para [[14 - Projetos/Base Invaders/Sistemas/HUD e Partida/Mapa de Código - HUD e Partida (Ajustes de D-134 a D-137)]] em 2026-12-12.
-
-## Botões de arma só no celular e candidatos de hold (D-137, 2026-12-12)
-
-Movido para [[14 - Projetos/Base Invaders/Sistemas/HUD e Partida/Mapa de Código - HUD e Partida (Ajustes de D-134 a D-137)]] em 2026-12-12.
-
-## Trava na busca e fim da partida (D-149 a D-151, 2026-12-12)
-
-Movido para [[14 - Projetos/Base Invaders/Sistemas/HUD e Partida/Mapa de Código - HUD e Partida - Histórico]] em 2026-12-25.
-
-## Trava na busca e fim da partida (D-149 a D-151)
-
-Movido para [[14 - Projetos/Base Invaders/Sistemas/HUD e Partida/Mapa de Código - HUD e Partida - Histórico]] em 2026-12-28.
-
-## Ajustes de 2026-12-16 (D-191, D-192)
-
-Movido para [[14 - Projetos/Base Invaders/Sistemas/HUD e Partida/Mapa de Código - HUD e Partida - Histórico]] em 2026-12-28.
-
-## Espera dos atacantes e Cancel Test (D-196, D-197)
-
-Movido para [[14 - Projetos/Base Invaders/Sistemas/HUD e Partida/Mapa de Código - HUD e Partida - Mudanças]] em 2026-12-25.
-
-## Migração da UI para elementos (D-204)
-
-Movido para [[14 - Projetos/Base Invaders/Sistemas/HUD e Partida/Sistema - Migração da UI para Elementos]] em 2026-12-17.
-
-## Mudanças de 2026-12-17 (D-207)
-
-Movido para [[14 - Projetos/Base Invaders/Sistemas/HUD e Partida/Mapa de Código - HUD e Partida - Mudanças]] em 2026-12-25.
+- [[14 - Projetos/Base Invaders/Sistemas/HUD e Partida/Mapa de Código - HUD e Partida (Doações e Tradução)]]: Scripts de doações e tradução (D-326, D-327); Remotos (`ReplicatedStorage/MatchRemotes`, criados pelo MatchSetupServer).
+- [[14 - Projetos/Base Invaders/Sistemas/HUD e Partida/Mapa de Código - HUD e Partida - Lobby e Fila]]: Chegada do lobby e volta (place das ilhas, D-102 a D-109).
+- [[14 - Projetos/Base Invaders/Sistemas/HUD e Partida/Mapa de Código - HUD e Partida - Histórico]]: Mudanças em scripts de outras áreas (2026-12-12); Fila de pareamento: lado do defensor e da partida (Fase 7, D-131 a D-133); Trava na busca e fim da partida (D-149 a D-151, 2026-12-12); Trava na busca e fim da partida (D-149 a D-151); Ajustes de 2026-12-16 (D-191, D-192).
+- [[14 - Projetos/Base Invaders/Sistemas/HUD e Partida/Mapa de Código - HUD e Partida (Ajustes de D-134 a D-137)]]: Ajustes da lista de teste no celular (D-134, 2026-12-12; testado no Studio, celular ainda não); Letras e botões maiores, janelas que se fecham (D-136, 2026-12-12; testado no Studio, celular real não); Botões de arma só no celular e candidatos de hold (D-137, 2026-12-12).
+- [[14 - Projetos/Base Invaders/Sistemas/HUD e Partida/Mapa de Código - HUD e Partida - Mudanças]]: Espera dos atacantes e Cancel Test (D-196, D-197); Mudanças de 2026-12-17 (D-207).
+- [[14 - Projetos/Base Invaders/Sistemas/HUD e Partida/Sistema - Migração da UI para Elementos]]: Migração da UI para elementos (D-204).

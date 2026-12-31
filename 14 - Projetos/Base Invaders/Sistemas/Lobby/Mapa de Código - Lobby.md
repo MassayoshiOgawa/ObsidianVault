@@ -3,7 +3,7 @@ tipo: referência
 status: ativo
 verificacao: lido do Studio do lobby em 2026-12-12
 criado: 2026-12-12
-atualizado: 2026-12-30
+atualizado: 2026-12-31
 resumo: Scripts e objetos do place do lobby (placeId 78887852201083): LobbyGui, LobbyBackground, LobbyUIConfig, LobbyUIController
 tags: [roblox, referencia, base-invaders]
 ---
@@ -33,6 +33,15 @@ Place do lobby: **placeId 78887852201083** (mesma experiência das ilhas, univer
 | `StarterGui/TutorialGui` | ScreenGui |  | Tela do tutorial no lobby (DisplayOrder 60): luz, paredes de toque, escuro e caixa da frase, iguais aos do lugar das ilhas |
 | `StarterGui/TutorialGui/TutorialGuide` | LocalScript |  | Os dois passos do lobby: apresentação de 3 s e a luz no BUILD BASE com o resto travado; some enquanto há tela de loading e volta se a viagem falhar |
 | `ReplicatedStorage/Retro` | ModuleScript |  | Visual retrô (D-294): cópia igual ao ReplicatedStorage/UI/Retro da partida |
+| `ServerScriptService/LoadoutService` | ModuleScript |  | Lobby: guarda a arma de cada slot, salva em PlayerLoadout_v1, trava e envia no teleporte (D-322) |
+| `ServerScriptService/LoadoutServer` | Script |  | Lobby: liga o LoadoutService |
+| `LobbyGui/LoadoutClient` | LocalScript |  | Tela LOADOUT: cortinas, câmera de cima, arrastar a arma até a maleta, troca rifle/pistola (D-322) |
+| `StarterPlayerScripts/SettingsClient` | LocalScript |  | Aba AJUSTES do lobby e o botão SETTINGS (D-342) |
+| `StarterPlayerScripts/ShopClient` | LocalScript |  | Aba SHOP; igual ao da partida menos o texto de bases perdidas (D-342) |
+| `StarterPlayerScripts/RedeemClient` | LocalScript |  | Bloco RESGATAR CÓDIGO (D-342) |
+| `StarterPlayerScripts/KeybindMenu` | LocalScript |  | Tela PERSONALIZAR TECLAS (D-342) |
+| `StarterPlayerScripts/HudEditorClient` | LocalScript |  | Editor dos botões do celular (D-342) |
+| `StarterPlayerScripts/HudSamples` | LocalScript |  | Botões de exemplo e lugares padrão para o editor (D-342) |
 
 **Limpeza (2026-12-12, D-096):** o place do lobby era cópia do das ilhas; foi limpo (mapa, vitrines, scripts de construção, armas, saves, `BuildGui`, `SaveGui`, ferramentas). Sobraram `Terrain` vazio, `LobbyBackground`, `LobbyGui` e `LobbyServer`. `Players.CharacterAutoLoads = false`; `StarterPlayer.DevTouchMovementMode` e `DevComputerMovementMode = Scriptable` (sem joystick nem andar, D-095). **Em 2026-12-25 (D-271) havia de novo uma cópia antiga do mapa neste lugar:** `MapIsland` (10.914 objetos), `Trees`, `TreesAroundBig`, `BushesAroundMap` e 126 scripts de cor de folha e flor. Não chega ao jogador (o cliente recebe 1 peça) e não custa fps; não apaguei nada, o usuário decide.
 
@@ -46,7 +55,7 @@ Ilhas (outro place): `ReplicatedStorage/SettingsConfig` (id do lobby), `Settings
 | `ReplicatedStorage/QueueConfig` | ModuleScript | Só valores da fila (nomes dos mapas do MemoryStore, ids dos dois lugares, tempos). **Cópia idêntica** no lugar das Ilhas: manter as duas iguais |
 | `ServerScriptService/QueueStore` | ModuleScript | Única porta da fila no MemoryStore (anúncio da base, reserva atômica de vagas, desistir). Sem acesso à API no Studio usa um substituto em memória. **Cópia idêntica** nas Ilhas |
 | `ServerScriptService/AttackServer` | Script | Botão ATTACK: procura base na fila, reserva vaga e teleporta (D-113, D-116, D-132, D-133); D-238: a cada 5 s conta as bases abertas com vaga e publica em ReplicatedStorage.BasesSearching; D-308: publica `BasesFor`; só o líder cancela |
-| `StarterGui/LobbyGui/AttackClient` | LocalScript | Cliente do botão ATTACK: filtro de defensores, busca, cancelar, mensagens; D-238: selo com o número de bases esperando (BasesBadge); D-308: porcentagens, busca começa minimizada, X do trapézio |
+| `StarterGui/LobbyGui/AttackClient` | LocalScript | Cliente do botão ATTACK: filtro de defensores, busca, cancelar, mensagens; D-238: selo com o número de bases esperando (BasesBadge; só lupa e número desde a D-341); D-308: porcentagens, busca começa minimizada, X do trapézio |
 | `PartyServer` (mudança) | Script | BUILD BASE grava o código do servidor reservado na fila (`QueueStore.setCode`) e expõe `ServerStorage/PartyOf` (BindableFunction: líder e membros) |
 
 
@@ -57,5 +66,26 @@ Ilhas (outro place): `ReplicatedStorage/SettingsConfig` (id do lobby), `Settings
 ## Mudanças de 2026-12-30 (D-299, D-300)
 
 `AttackClient` passou a barra e o texto da busca para o `SearchView` e ganhou a lupa com a bolinha que pulsa (`BasesBadge/Lens`, `Dot`, `Halo`); `AttackServer` manda o filtro de defensores no evento `Searching` e grava a espera pelo `SearchWaits`; `LobbyUIController` e `PartyClient` deixaram a animação dos botões pequenos com o `UiMotion`; `CoinsDisplay` conta as moedas. Detalhes: [[Sistema - Animações da Interface]].
+
+## Doações e tradução (D-326, D-327)
+
+O lobby tem cópias próprias de `DonationConfig`, `DonationService` (iguais às da base) e do `TranslationWords` (só as frases do lobby). O `PartyServer` avisa a compra do passe. Ver [[Mapa de Código - HUD e Partida (Doações e Tradução)]].
+
+## Menu SETTINGS: cópias da partida (D-342, 2026-12-31)
+
+Detalhes e diferenças em [[Sistema - Menu no Lobby (SETTINGS)]].
+
+| Caminho no lobby | Tipo | O que faz aqui |
+|---|---|---|
+| `ServerScriptService/ShopServer` | Script | Compra com moedas |
+| `ServerScriptService/RobuxServer` | Script | Passes e produtos; único `ProcessReceipt` do lobby |
+| `ServerScriptService/KillSoundServer` | Script | Só guarda a escolha do som de abate |
+| `ServerScriptService/CreatorServer` | Script | Testes do criador: loja, passes, tutorial, Robux |
+| `ServerScriptService/CodeServer`, `TestMode`, `EconomyService` | Script, ModuleScripts | Iguais aos da partida |
+| `ServerScriptService/HudLayoutServer`, `KeybindServer`, `PlayerSettingsServer` | Scripts | Guardam botões, teclas e opções 1 s depois da mudança |
+| `StarterPlayerScripts/KillSoundClient` | LocalScript | Bloco SOM DE ABATE |
+| `ReplicatedStorage/UI/MenuShell` | ModuleScript | Janela do menu e fundo escuro; os outros módulos de `UI` são cópias |
+| `StarterGui/MenuWindowGui`, `MenuDimGui`, `HudEditorGui` | ScreenGui | Menu (56), fundo escuro (55), editor de botões (58) |
+| `StarterGui/BuildGui`, `CombatPad`, `MenuGui` | ScreenGui | Só botões de exemplo invisíveis para o editor |
 
 Relacionados: [[14 - Projetos/Base Invaders/Sistemas/_Índice dos Sistemas]]

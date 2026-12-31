@@ -3,7 +3,7 @@ tipo: decisões
 status: ativo
 verificacao: n/a
 criado: 2026-12-10
-atualizado: 2026-12-30
+atualizado: 2026-12-31
 resumo: Índice das decisões D-001 em diante do Base Invaders (título, data e onde está o texto completo)
 tags: [roblox, decisões, base-invaders]
 ---
@@ -34,5 +34,31 @@ tags: [roblox, decisões, base-invaders]
 | D-315 | 2026-12-30 | Skins dos times: atacante vermelho, defensor azul | [[14 - Projetos/Base Invaders/Decisões/Decisões D-311 a D-320\|D-311 a D-320]] |
 | D-316 | 2026-12-30 | Indicador de dano em volta da mira | [[14 - Projetos/Base Invaders/Decisões/Decisões D-311 a D-320\|D-311 a D-320]] |
 | D-317 | 2026-12-30 | Imagens dos 5 itens de Robux na Vitrine | [[14 - Projetos/Base Invaders/Decisões/Decisões D-311 a D-320\|D-311 a D-320]] |
+| D-318 | 2026-12-31 | Loadout no lobby: respostas do usuário | [[14 - Projetos/Base Invaders/Decisões/Decisões D-311 a D-320\|D-311 a D-320]] |
+| D-319 | 2026-12-31 | Torreta fácil de acertar: qualquer pedaço visível | [[14 - Projetos/Base Invaders/Decisões/Decisões D-311 a D-320\|D-311 a D-320]] |
+| D-320 | 2026-12-31 | Lobby: subtítulos iguais e PARTY do tamanho de ONLINE | [[14 - Projetos/Base Invaders/Decisões/Decisões D-311 a D-320\|D-311 a D-320]] |
+| D-321 | 2026-12-31 | Almofada: 10 modelos e 5 sons na Vitrine; 15 sons do Loadout | [[14 - Projetos/Base Invaders/Decisões/Decisões D-321 a D-330\|D-321 a D-330]] |
+| D-322 | 2026-12-31 | Loadout: arma escolhida no lobby vale na partida | [[14 - Projetos/Base Invaders/Decisões/Decisões D-321 a D-330\|D-321 a D-330]] |
+| D-323 | 2026-12-31 | Som da queda mais forte e até 100 studs | [[14 - Projetos/Base Invaders/Decisões/Decisões D-321 a D-330\|D-321 a D-330]] |
+| D-324 | 2026-12-31 | Ranking de doações, global, tradução e almofadas: respostas do usuário | [[14 - Projetos/Base Invaders/Decisões/Decisões D-321 a D-330\|D-321 a D-330]] |
+| D-325 | 2026-12-31 | Quadro GLOBAL das compras: imagem e regras do usuário | [[14 - Projetos/Base Invaders/Decisões/Decisões D-321 a D-330\|D-321 a D-330]] |
+| D-326 | 2026-12-31 | Tradução em português pela tabela do Roblox | [[14 - Projetos/Base Invaders/Decisões/Decisões D-321 a D-330\|D-321 a D-330]] |
+| D-327 | 2026-12-31 | Doações, pódio, bot do top 1 e almofadas retas feitos | [[14 - Projetos/Base Invaders/Decisões/Decisões D-321 a D-330\|D-321 a D-330]] |
+| D-328 | 2026-12-31 | Almofada 9, sons do Loadout, capas de doação, outdoors claros e botão de limpar: escolhas do usuário | [[14 - Projetos/Base Invaders/Decisões/Decisões D-321 a D-330\|D-321 a D-330]] |
+| D-329 | 2026-12-31 | Almofada no jogo e sons escolhidos | [[14 - Projetos/Base Invaders/Decisões/Decisões D-321 a D-330\|D-321 a D-330]] |
+| D-330 | 2026-12-31 | Botão do dono CLEAR MY ROBUX | [[14 - Projetos/Base Invaders/Decisões/Decisões D-321 a D-330\|D-321 a D-330]] |
+| D-331 | 2026-12-31 | SHOP usa a imagem do produto quando o item é vendido por produto | [[14 - Projetos/Base Invaders/Decisões/Decisões D-331 a D-340\|D-331 a D-340]] |
+| D-332 | 2026-12-31 | Teclas I e O só na construção | [[14 - Projetos/Base Invaders/Decisões/Decisões D-331 a D-340\|D-331 a D-340]] |
+| D-333 | 2026-12-31 | Capas de doação novas e estilo das imagens guardado | [[14 - Projetos/Base Invaders/Decisões/Decisões D-331 a D-340\|D-331 a D-340]] |
+| D-334 | 2026-12-31 | Outdoors em madeira clara, pódio 1 e suporte do GLOBAL refeitos | [[14 - Projetos/Base Invaders/Decisões/Decisões D-331 a D-340\|D-331 a D-340]] |
+| D-335 | 2026-12-31 | 8 armas de teste, sons das telas, capas de Robux e edição do save: respostas do usuário | [[14 - Projetos/Base Invaders/Decisões/Decisões D-331 a D-340\|D-331 a D-340]] |
+| D-336 | 2026-12-31 | Padrão para toda arma nova: pedestal de teste na Vitrine | [[14 - Projetos/Base Invaders/Decisões/Decisões D-331 a D-340\|D-331 a D-340]] |
+| D-337 | 2026-12-31 | Sons das telas, da busca e da régua | [[14 - Projetos/Base Invaders/Decisões/Decisões D-331 a D-340\|D-331 a D-340]] |
+| D-338 | 2026-12-31 | 10 capas de doação só com símbolos de Robux | [[14 - Projetos/Base Invaders/Decisões/Decisões D-331 a D-340\|D-331 a D-340]] |
+| D-339 | 2026-12-31 | 8 armas novas na Vitrine e motor de armas ampliado | [[14 - Projetos/Base Invaders/Decisões/Decisões D-331 a D-340\|D-331 a D-340]] |
+| D-340 | 2026-12-31 | Balanceamento das armas, bonecos de dano, sons escolhidos, capa final e SAVES | [[14 - Projetos/Base Invaders/Decisões/Decisões D-331 a D-340\|D-331 a D-340]] |
+| D-341 | 2026-12-31 | Pilha de Robux por valor, barra de vida dos bonecos, CARREGAR e ATTACK | [[14 - Projetos/Base Invaders/Decisões/Decisões D-341 a D-350\|D-341 a D-350]] |
+| D-342 | 2026-12-31 | Sons das armas escolhidos, FAMAS nova, SETTINGS no lobby | [[14 - Projetos/Base Invaders/Decisões/Decisões D-341 a D-350\|D-341 a D-350]] |
+| D-343 | 2026-12-31 | 8 armas no LOADOUT, FAMAS 2, menu do lobby, Vitrine limpa e otimização | [[14 - Projetos/Base Invaders/Decisões/Decisões D-341 a D-350\|D-341 a D-350]] |
 
 Relacionados: [[14 - Projetos/Base Invaders/05 - Mapa do Projeto]], [[14 - Projetos/Base Invaders/Perguntas e Pendências]]

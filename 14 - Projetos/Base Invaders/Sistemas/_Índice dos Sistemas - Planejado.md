@@ -3,7 +3,7 @@ tipo: índice
 status: ativo
 verificacao: n/a
 criado: 2026-12-27
-atualizado: 2026-12-30
+atualizado: 2026-12-31
 resumo: Parte de _Índice dos Sistemas: Planejado (ainda não implementado; vindo das ideias)
 tags: [roblox, sistemas, índice, base-invaders]
 ---
@@ -31,3 +31,8 @@ Os sistemas abaixo saem das ideias do usuário; nenhum foi pedido ainda. Criar a
 - [[14 - Projetos/Base Invaders/Sistemas/HUD e Partida/Sistema - Imagens dos Itens de Robux]]: 10 imagens redondas na Vitrine para o usuário fotografar e usar nos itens de Robux (D-317)
 - [[14 - Projetos/Base Invaders/Sistemas/Itens e Combate/Sistema - Indicador de Dano]]: Meia-lua vermelha com ponta em volta da mira, uma por fonte de dano (D-316)
 - [[14 - Projetos/Base Invaders/Sistemas/Construção/Sistema - Ordem dos Saves]]: Setas que mudam o save de lugar na lista, sem copiar a base (D-313)
+- [[14 - Projetos/Base Invaders/Sistemas/Construção/Vitrine - Almofadas e Sons do Loadout]]: Catálogo numerado: 10 almofadas, 5 sons de tecido e 15 sons do Loadout para o usuário escolher
+- [[14 - Projetos/Base Invaders/Sistemas/Lobby/Sistema - Loadout]]: Escolha de rifle e pistola no lobby (maletas vistas de cima, arrastar para equipar) e como a escolha chega à partida
+- [[14 - Projetos/Base Invaders/Sistemas/Lobby/Sistema - Menu no Lobby (SETTINGS)]]: Botão SETTINGS do lobby (era RANKED): menu da base com SHOP e AJUSTES, fundo escuro, o que é cópia da partida e o que muda
+- [[14 - Projetos/Base Invaders/Sistemas/Combate/Combate - Armas em Teste (D-339)]]: As 8 armas novas da Vitrine: números, mecânicas, como pegar, como aprovar e o que o motor de armas ganhou
+- [[14 - Projetos/Base Invaders/Sistemas/Combate/Combate - Modelar Arma Detalhada (Guia)]]: Padrão obrigatório de modelo de arma: o nível de detalhe das duas FAMAS (lisa, redonda, polida) e a técnica passo a passo com peças do Roblox

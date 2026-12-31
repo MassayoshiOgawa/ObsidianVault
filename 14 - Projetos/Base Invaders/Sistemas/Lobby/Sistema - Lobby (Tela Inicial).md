@@ -3,7 +3,7 @@ tipo: sistema
 status: implementado
 verificacao: parcial
 criado: 2026-12-12
-atualizado: 2026-12-30
+atualizado: 2026-12-31
 resumo: Tela do lobby (só interface, sem funções): ATTACK, BUILD BASE, LOADOUT, RANKED, painel da party, lista de jogadores, barra de status; copiada da imagem de referência; hover, intro e layout de celular com abas
 tags: [roblox, sistema, base-invaders]
 ---
@@ -105,5 +105,9 @@ Cores, fontes e listras descritas acima são do visual antigo. O atual está em 
 - O losango do fundo saiu. Os quatro botões são paralelogramos com 20° para a direita: `Body/Fill` girado dentro de `Body`, que corta em cima e embaixo; `Shadow/Fill` igual.
 - Relevo em `Body/Edge` (`Top`, `Sides`, `Bottom`, com peças `Light` e `Dark`); ao apertar, claro e escuro trocam.
 - Testado no PC (parado e apertado) e no celular simulado (A16). O passe Bigger Party é reconhecido no lobby.
+
+## Botões (D-342, 2026-12-31)
+
+RANKED virou SETTINGS: [[Sistema - Menu no Lobby (SETTINGS)]]. No ATTACK, número à esquerda e lupa à direita (testado com 0, 7 e 50+).
 
 Relacionados: [[14 - Projetos/Base Invaders/Sistemas/_Índice dos Sistemas]]

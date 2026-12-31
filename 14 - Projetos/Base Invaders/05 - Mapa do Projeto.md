@@ -3,7 +3,7 @@ tipo: roadmap
 status: ativo
 verificacao: n/a
 criado: 2026-12-10
-atualizado: 2026-12-30
+atualizado: 2026-12-31
 resumo: Roteiro linear das fases 0 a 11 até o lançamento, com o próximo passo
 tags: [roblox, roadmap, base-invaders]
 ---
@@ -15,8 +15,8 @@ tags: [roblox, roadmap, base-invaders]
 | Item | Valor |
 |---|---|
 | **Fase atual** | **Fase 5B · Teste de validação da base** (subiu de prioridade e vem antes do pareamento, D-115; Fases 0, 1, 3 e 5 concluídas; a Fase 4 espera a partida completa, D-077) |
-| **Próximo passo** | Usuário: Ctrl+S e publicar os dois lugares e reiniciar os servidores (os antigos não conhecem a ordem nova dos saves); tirar print das 10 imagens; UIAspectRatioConstraint nos elementos novos. Depois: testar skins, revanche, party e amigos com pessoas de verdade |
-| Atualizado em | 2026-12-30 |
+| **Próximo passo** | Usuário: Ctrl+S e publicar os dois lugares; escolher os sons (29 caixas), a capa de doação (10) e aprovar as armas (8 pedestais); UIAspectRatioConstraint nos elementos novos. Depois: testar skins, revanche, party e amigos com pessoas de verdade |
+| Atualizado em | 2026-12-31 |
 
 ## Como usar e atualizar
 1. **Ao terminar qualquer passo:** marque `[x]`, escreva a data entre parênteses e atualize a tabela "Onde estamos" e o [[14 - Projetos/Base Invaders/01 - Estado Atual]] ([[00 - Guias/05 - Como Atualizar a Documentação]]).
