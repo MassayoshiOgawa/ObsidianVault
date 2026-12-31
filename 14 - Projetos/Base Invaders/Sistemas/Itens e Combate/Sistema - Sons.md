@@ -3,7 +3,7 @@ tipo: sistema
 status: em-desenvolvimento
 verificacao: n/a
 criado: 2026-12-24
-atualizado: 2026-12-27
+atualizado: 2026-12-30
 resumo: Todos os sons do jogo (menos a interface): onde ficam os ids, quem toca, quem ouve, dano de queda e o que falta
 tags: [roblox, sistema, base-invaders]
 ---
@@ -52,5 +52,9 @@ Toda vez que entrar algo novo que possa ter som (item, mecânica, efeito, botão
 ## Morte e final suave (D-284, D-285)
 
 A morte toca o OOF oficial do Roblox (79348298352567). Um conjunto do `SoundConfig` pode ter `fade = segundos`: o `SoundKit` desce o volume até zero nesse tempo final. Testado no Play (1 jogador): um OOF por morte, sem som em dobro; coleta do medkit toca e desce no fim. **Não testado:** ouvido pelo usuário, 2 jogadores, celular.
+
+## Som de colocar blocos (D-310, 2026-12-30)
+
+Um som só para todos os itens (Soft pop, 132078503796732), ouvido apenas por quem coloca. Som novo do jogo toca por `AudioPlayer`, não por `Sound`: para conferir num teste, procure o AudioPlayer com o ID. Testado: o pedido chega ao cliente e o áudio está carregado; ouvir é com o usuário.
 
 Relacionados: [[Mapa de Código - Itens e Combate]]

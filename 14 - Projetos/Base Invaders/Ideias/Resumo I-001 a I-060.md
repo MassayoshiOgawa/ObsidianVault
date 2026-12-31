@@ -3,7 +3,7 @@ tipo: índice
 status: ativo
 verificacao: n/a
 criado: 2026-12-16
-atualizado: 2026-12-27
+atualizado: 2026-12-30
 resumo: Parte antiga do índice: ideias I-001 a I-060 do Base Invaders
 tags: [roblox, ideias, índice, base-invaders]
 ---
@@ -31,7 +31,7 @@ Parte antiga de [[14 - Projetos/Base Invaders/Ideias/Ideias]] (separada para o �
 | I-036 | Maestria e árvore de habilidades (skills) | 💡 ideia (desenvolver conforme o projeto avançar) | 2026-12-11 | |
 | I-037 | Indicador visual de cone na torreta mostrando a área de perigo enquanto gira | 💡 ideia | 2026-12-11 | |
 | I-038 | Recomprar com dinheiro o item especial destruído na invasão (economia) | 💡 ideia (por enquanto vale a vaga voltar de graça, D-063) | 2026-12-11 | |
-| I-039 | Skins pré-definidas para atacantes e defensores na partida (evitar skin preta invisível no escuro) | 💡 ideia | 2026-12-11 | |
+| I-039 | Skins pré-definidas para atacantes e defensores na partida (evitar skin preta invisível no escuro) | ✅ feita (D-315) | 2026-12-11 | 2026-12-30 |
 | I-043 | Defensores causam menos dano nos atacantes (jogo tático: aparecer, dar tiros, reposicionar) | 💡 ideia | 2026-12-11 | |
 | I-044 | Skins de blocos e itens (portas, torretas, etc.) para diferenciar | 💡 ideia | 2026-12-11 | |
 | I-045 | Decorações para a base (vasos de planta, quadros, etc.) | 💡 ideia | 2026-12-11 | |

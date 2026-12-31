@@ -3,7 +3,7 @@ tipo: sistema
 status: implementado
 verificacao: parcial
 criado: 2026-12-12
-atualizado: 2026-12-28
+atualizado: 2026-12-30
 resumo: Tela do lobby (só interface, sem funções): ATTACK, BUILD BASE, LOADOUT, RANKED, painel da party, lista de jogadores, barra de status; copiada da imagem de referência; hover, intro e layout de celular com abas
 tags: [roblox, sistema, base-invaders]
 ---
@@ -89,5 +89,21 @@ Na primeira vez, o lobby mostra uma frase de apresentação e depois só o BUILD
 ## Visual atual: retrô (D-294, 2026-12-28)
 
 Cores, fontes e listras descritas acima são do visual antigo. O atual está em [[Sistema - UI em Elementos (Estrutura e Como Mexer)]], seção 8: 4 botões do mesmo tamanho (ATTACK amarelo, BUILD BASE verde, LOADOUT azul, RANKED cinza com COMING SOON), nome BASE INVADERS com borda vermelha, letra pixelada, listras paradas e escondidas.
+
+## Busca sem janela e porcentagens (D-308, 2026-12-30)
+
+- **SEARCH** fecha o filtro e deixa só o trapézio e a barra de baixo. **ATTACK** (ou a barra) durante a busca abre `SearchPanel`: CANCEL no meio e a linha de minimizar em `Band/Minimize`.
+- **X vermelho:** `SearchBanner/Stop`. Só o líder cancela; os outros veem ONLY THE PARTY LEADER CAN CANCEL.
+- **Porcentagens:** `FilterPanel/Slider/Chance1..4`. O `AttackServer` publica a cada 5 s o atributo `BasesFor` (para cada tamanho de party, quantas bases abertas com 1, 2, 3 e 4 defensores têm vaga para todos); o `AttackClient` transforma em números inteiros que somam 100.
+- **Barra em Scale:** os puxadores eram em pixels e cobriam os números no celular.
+- **Sombra:** `UIShadow` (elemento `Shadow`) em `FilterPanel`, `SearchPanel` e `InvitePrompt`.
+- **Amigos em verde** na lista ONLINE (`LobbyUIController`, `IsFriendsWithAsync`, resposta guardada).
+- **Testado** no PC e no Galaxy A16 simulado, com números de bases simulados. **Não testado:** um amigo de verdade na lista, base de verdade na fila.
+
+## Fundo preto e paralelogramos (D-314, 2026-12-30)
+
+- O losango do fundo saiu. Os quatro botões são paralelogramos com 20° para a direita: `Body/Fill` girado dentro de `Body`, que corta em cima e embaixo; `Shadow/Fill` igual.
+- Relevo em `Body/Edge` (`Top`, `Sides`, `Bottom`, com peças `Light` e `Dark`); ao apertar, claro e escuro trocam.
+- Testado no PC (parado e apertado) e no celular simulado (A16). O passe Bigger Party é reconhecido no lobby.
 
 Relacionados: [[14 - Projetos/Base Invaders/Sistemas/_Índice dos Sistemas]]

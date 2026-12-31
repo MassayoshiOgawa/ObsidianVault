@@ -1,0 +1,22 @@
+---
+tipo: decisões
+status: ativo
+verificacao: n/a
+criado: 2026-12-30
+atualizado: 2026-12-30
+resumo: Texto completo das decisões D-311 a D-320 do Base Invaders (data, decisão, motivo, notas afetadas)
+tags: [roblox, decisões, base-invaders]
+---
+# Decisões D-311 a D-320 · Base Invaders
+
+Índice com todas as decisões: [[14 - Projetos/Base Invaders/03 - Decisões]]. **Não reabra uma decisão sem o usuário pedir.** Mais recente embaixo.
+
+| ID | Data | Decisão | Motivo | Notas afetadas |
+|---|---|---|---|---|
+| D-311 | 2026-12-30 | **Usuário disse:** tirar a caixa de moedas do modo de construção e da partida; o saldo se vê no MENU. **Eu fiz:** apaguei a tela `CoinHud` e o script `CoinHud` e as referências (`BuildGuiController`, `HudConfig.TouchCoins`). O atributo `CoinsExpected` continua, usado pela barra do menu (`MenuShell`). | Usuário | [[14 - Projetos/Base Invaders/Sistemas/HUD e Partida/Sistema - Economia (Moedas)]] |
+| D-312 | 2026-12-30 | **Usuário disse:** ordem SHOP, SAVES, SETTINGS e o menu abre no SHOP; preços: Surveillance Kit 800, Breakable Block 80, Truss 80, Trapdoor 120, Security Door 1000, Dispenser 400, Medkit 150; Z solta o mouse assim que o jogador entra em primeira pessoa; Game Pass Bigger Party 2135427622. **Eu fiz:** `LayoutOrder`/ordem das abas, `ShopConfig`, `MouseUnlockClient` (detecta câmera travada ou zoom todo para dentro; Ctrl+Z continua sendo desfazer) e o ID em `RobuxConfig` (R$ 149) e no `PartyConfig` do lobby. Os IDs dos produtos 3752322666 e 3752322317 foram conferidos no Roblox: nome, preço e venda certos. | Usuário | [[14 - Projetos/Base Invaders/Sistemas/HUD e Partida/Sistema - Economia (Moedas)]], [[14 - Projetos/Base Invaders/Sistemas/Lobby/Sistema - Party de 4 e Códigos de Resgate]] |
+| D-313 | 2026-12-30 | **Usuário disse:** ao editar um save, na linha das 8 cores, à direita: seta para baixo e seta para cima, que mudam o save de lugar na lista, inclusive para vagas vazias, com animação lisa de troca. **Eu fiz:** a base de cada save fica num arquivo com número próprio (campo `f` da entrada); mudar a ordem só troca as entradas, nunca copia a base; ação `Move` no `SaveServer`; cliques seguidos viram um pedido só; o painel do criador agora também restaura os saves 6 a 20 (antes só 1 a 5). **Atenção:** servidor antigo não conhece o campo `f`: reiniciar os servidores ao publicar. | Usuário | [[14 - Projetos/Base Invaders/Sistemas/Construção/Sistema - Salvar e Carregar Bases]] |
+| D-314 | 2026-12-30 | **Usuário disse:** tirar o losango do fundo (preto total); ATTACK, BUILD BASE, LOADOUT e RANKED como paralelogramos inclinados para a direita, com o relevo de hoje e as mesmas letras. **Eu fiz:** `Diamond` apagado com o código dele; inclinação de 20° igual nos quatro; relevo em camadas (`Body/Edge`: Light e Dark), porque o UIStroke não acompanha a borda inclinada; ao apertar, a luz inverte. | Usuário | [[14 - Projetos/Base Invaders/Sistemas/Lobby/Sistema - Lobby (Tela Inicial)]] |
+| D-315 | 2026-12-30 | **Usuário disse:** todo atacante usa o personagem `Atacante` da Vitrine (peito vermelho) desde que chega; o defensor mantém o visual dele construindo e esperando e recebe o `Defensor` (peito azul) quando a partida começa; só na partida de verdade. **Eu fiz:** módulo `MatchSkins` com cópias em `ServerStorage/MatchSkins`; vale em todo corpo novo; depois da partida volta o visual do jogador; braços da primeira pessoa são refeitos. | Usuário | [[14 - Projetos/Base Invaders/Sistemas/HUD e Partida/Sistema - Skins dos Times (Partida)]] |
+| D-316 | 2026-12-30 | **Usuário disse:** meia-lua vermelha com ponta, em volta da mira, apontando de onde veio o dano; gira com a câmera; tamanho do círculo de mirar, igual sem mirar; todo dano com direção, menos queda; uma seta para cada fonte. **Eu fiz:** `DamageFrom` (servidor) manda só o lugar do golpe; `DamageFromClient` desenha; 1,7 s inteira e 0,35 s sumindo; a mesma fonte renova a própria seta. | Usuário | [[14 - Projetos/Base Invaders/Sistemas/Itens e Combate/Sistema - Indicador de Dano]] |
+| D-317 | 2026-12-30 | **Usuário disse:** 2 telas para cada item (10), círculo perfeito com 85% da altura da tela, borda igual (cinza, azul, amarelo dourado), só o ícone muda, no mínimo 30 elementos, sem animação e sem texto; pedestais com E e um X pequeno na direita. **Eu fiz:** desenhos em pixel em `ServerStorage/RobuxImages`, copiados só para quem aperta E. | Usuário | [[14 - Projetos/Base Invaders/Sistemas/HUD e Partida/Sistema - Imagens dos Itens de Robux]] |

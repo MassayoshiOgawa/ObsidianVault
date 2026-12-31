@@ -13,6 +13,8 @@ Linhas que saíram da seção Histórico de [[14 - Projetos/Base Invaders/01 - E
 
 | Data | O que mudou |
 |---|---|
+| 2026-12-28 | Botão SKIP TUTORIAL só para o criador, na base e no lobby (D-293); feito no Studio, falta publicar |
+| 2026-12-27 | Tutorial ajustado no Studio (D-292): cenário do usuário, ATTACK travado até terminar, bot reage em 1,8 s recuando, 5 s de leitura no diamante e mira instantânea; falta publicar os dois lugares |
 | 2026-12-27 | 2026-12-27: botão FORFEIT do dono da base quando todos os defensores morrem (D-291), testado com um jogador no PC e celular simulado; falta testar com mais de um e publicar o lugar da partida |
 | 2026-12-27 | 2026-12-27: tutorial agora obrigatório para todos (modo treino para quem já tinha base) e botão RESET TUTORIAL do dono (D-290); causa muito provável de o tutorial não abrir: Noob e Paredes Iniciais faltando no lugar publicado, recuperados em ServerStorage; testado em memória, falta publicar os dois lugares |
 | 2026-12-27 | 2026-12-27: tutorial obrigatório pronto no Studio nos dois lugares: 2 passos no lobby, 22 na base e a luta contra o bot Noob; mínimo de 15 blocos para a partida; save automático do iniciante (D-288, D-289); falta publicar os dois lugares e testar no jogo de verdade |

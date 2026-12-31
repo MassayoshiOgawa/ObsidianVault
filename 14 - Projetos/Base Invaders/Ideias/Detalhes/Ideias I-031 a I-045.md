@@ -3,7 +3,7 @@ tipo: ideias-detalhes
 status: ativo
 verificacao: n/a
 criado: 2026-12-11
-atualizado: 2026-12-22
+atualizado: 2026-12-30
 resumo: Texto completo das ideias I-031 a I-045 do Base Invaders (tabela de campos de cada uma)
 tags: [roblox, ideias, base-invaders]
 ---
@@ -118,10 +118,10 @@ Resumo de todas as ideias (ID, título, status): [[14 - Projetos/Base Invaders/I
 ### I-039 · Skins pré-definidas de atacante e defensor
 | Campo | Valor |
 |---|---|
-| Status | 💡 ideia |
+| Status | ✅ feita (D-315) |
 | Origem | usuário |
 | Registrada | 2026-12-11 |
-| Concluída | |
+| Concluída | 2026-12-30 |
 | Relacionada a | D-062 (noite), I-031 (times), I-013 (visão noturna) |
 
 **Descrição:** Quando a partida começar e houver **defensores e atacantes**, a **skin de ambos deve ser pré-definida** pelo jogo, para evitar que alguém use uma skin muito escura (preta) e fique **difícil de enxergar no escuro**, já que o dono pode escolher a noite.

@@ -19,5 +19,10 @@ tags: [roblox, referencia, base-invaders]
 | `StarterPlayer/StarterPlayerScripts/UiMotionClient` | LocalScript |  | Liga o UiMotion; o mesmo script nos dois lugares | [[14 - Projetos/Base Invaders/Sistemas/Interface/Sistema - Animações da Interface]] |
 | `StarterGui/LobbyGui/SearchView` | ModuleScript |  | Lobby: barra que pulsa, segundos, trapézio com a luz e estimativa de uma busca (D-300) | [[14 - Projetos/Base Invaders/Sistemas/Interface/Sistema - Animações da Interface]] |
 | `ServerScriptService/SearchWaits` | ModuleScript |  | Lobby: guarda as últimas 21 esperas reais e publica a do meio em SearchEstimate (D-300) | [[14 - Projetos/Base Invaders/Sistemas/Interface/Sistema - Animações da Interface]] |
+| `ReplicatedStorage/Settings/Keybinds` | ModuleScript | Cliente | Todas as teclas do PC: lista de ações, padrões, conflitos, on/isDown/label (D-305) | [[14 - Projetos/Base Invaders/Sistemas/HUD e Partida/Sistema - Teclas Personalizáveis]] |
+| `StarterPlayer/StarterPlayerScripts/KeybindMenu` | LocalScript | Cliente | Tela CUSTOMIZE KEYBINDS da aba SETTINGS (D-305) | [[14 - Projetos/Base Invaders/Sistemas/HUD e Partida/Sistema - Teclas Personalizáveis]] |
+| `ServerScriptService/KeybindServer` | Script | Servidor | Confere e grava as teclas de cada jogador (Keybinds_v1) | [[14 - Projetos/Base Invaders/Sistemas/HUD e Partida/Sistema - Teclas Personalizáveis]] |
+| `ServerScriptService/CodeServer` | Script | Servidor | Códigos de resgate: lista, uma vez por conta, Codes_v1 (D-306) | [[14 - Projetos/Base Invaders/Sistemas/Lobby/Sistema - Party de 4 e Códigos de Resgate]] |
+| `StarterPlayer/StarterPlayerScripts/RedeemClient` | LocalScript | Cliente | Bloco REDEEM CODE, último das SETTINGS (D-306) | [[14 - Projetos/Base Invaders/Sistemas/Lobby/Sistema - Party de 4 e Códigos de Resgate]] |
 
 Relacionados: [[14 - Projetos/Base Invaders/Sistemas/_Índice dos Sistemas - Planejado]]

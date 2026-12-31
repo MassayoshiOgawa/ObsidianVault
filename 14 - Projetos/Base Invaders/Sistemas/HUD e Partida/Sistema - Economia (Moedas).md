@@ -3,7 +3,7 @@ tipo: sistema
 status: em-desenvolvimento
 verificacao: n/a
 criado: 2026-12-16
-atualizado: 2026-12-28
+atualizado: 2026-12-30
 resumo: Moedas dos jogadores: recompensa por partida, armazenamento e exibição (D-200)
 tags: [roblox, sistema, base-invaders]
 ---
@@ -90,5 +90,11 @@ Testado no Studio (com prefixo de banco de teste, depois restaurado): 10 cliques
 - **Eu fiz:** o `EconomyService` corta no limite ao carregar, ao somar e ao gravar. Quem tem mais fica com 999.999 na próxima vez que entrar (hoje só o criador, com os 5.000.000 de teste).
 - **Testado (só memória):** 5.000.000 virou 999.999; com o saldo no limite, a vitória de +120 deixou 999.999 na tela e no registro.
 - **Atenção:** no limite, a tela de vitória ainda mostra `+120 COINS`, mesmo sem somar.
+
+## Saldo só no menu e preços novos (D-311, D-312, 2026-12-30)
+
+- A caixa de moedas do canto (`CoinHud`) saiu da tela; o saldo aparece só na barra do MENU.
+- Preços: Surveillance Kit 800, Security Door 1000, Dispenser 400, Medkit 150, Trapdoor 120, Breakable Block 80, Truss 80.
+- Bigger Party: Game Pass 2135427622, R$ 149. Developer Products conferidos: More Recovery Storage 3752322666 e Extra Save Slot 3752322317.
 
 Relacionados: [[14 - Projetos/Base Invaders/Sistemas/_Índice dos Sistemas]]

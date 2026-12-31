@@ -3,7 +3,7 @@ tipo: referência
 status: ativo
 verificacao: lido diretamente do Studio em 2026-12-11 (lista de scripts, pastas, tags e remotos conferida por código)
 criado: 2026-12-11
-atualizado: 2026-12-27
+atualizado: 2026-12-30
 resumo: Mapa de código, área Itens e Combate: porta, mina, arame farpado, torreta, lâmpada, estilo do prompt e armas (caminho, tipo, onde roda, o que faz, nota)
 tags: [roblox, arquitetura, mapa-de-código, consulta, base-invaders]
 ---
@@ -61,6 +61,8 @@ Parte de [[14 - Projetos/Base Invaders/Sistemas/Mapa de Código]] (dividido por 
 | `ServerScriptService/MedkitServer` | Script | Servidor | Coleta e cura do medkit na partida; a maleta volta no fim (D-278) | [[14 - Projetos/Base Invaders/Sistemas/Itens e Combate/Sistema - Medkit]] |
 | `StarterPlayer/StarterPlayerScripts/MedkitClient` | LocalScript | Cliente | Só a imagem: maleta do medkit flutuando e girando (D-278) | [[14 - Projetos/Base Invaders/Sistemas/Itens e Combate/Sistema - Medkit]] |
 | `Workspace/VitrineSonsMedkit/PlayOnPrompt` | Script | Servidor | Só na Vitrine e só no Studio: apertar E toca o candidato a som do medkit (D-278) | [[14 - Projetos/Base Invaders/Sistemas/Itens e Combate/Sistema - Medkit]] |
+| `ServerScriptService/DamageFrom` | ModuleScript | Servidor | Conta ao jogador atingido de onde veio o dano: `tell(personagem, fonte, lugar)` (D-316) | [[14 - Projetos/Base Invaders/Sistemas/Itens e Combate/Sistema - Indicador de Dano]] |
+| `StarterPlayerScripts/DamageFromClient` | LocalScript | Cliente | Desenha a meia-lua vermelha em volta da mira, uma por fonte, girando com a câmera; tela `DamageGui` (D-316) | [[14 - Projetos/Base Invaders/Sistemas/Itens e Combate/Sistema - Indicador de Dano]] |
 
 - **Armadilhas inertes (D-129):** `MineServer`, `WireServer` e `TurretServer` só agem quando `ReplicatedStorage:GetAttribute("TrapsLive")` é verdadeiro (teste da base e partida). Na construção a torreta só gira, a mina não explode e o arame não dá dano (a lentidão do arame continua). Durante o teste `MineBlast.isDefender` devolve falso para todos (`BaseTestActive`).
 

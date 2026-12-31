@@ -3,7 +3,7 @@ tipo: referência
 status: ativo
 verificacao: n/a
 criado: 2026-12-12
-atualizado: 2026-12-28
+atualizado: 2026-12-30
 resumo: Scripts da organização da tela (menu com abas, Start Match, configuração da partida) no place das ilhas
 tags: [roblox, referencia, base-invaders]
 ---
@@ -29,11 +29,11 @@ Parte de [[14 - Projetos/Base Invaders/Sistemas/Mapa de Código]]. Área: organi
 | `ServerScriptService/EconomyServer` | Script | Servidor | Liga o EconomyService | [[14 - Projetos/Base Invaders/Sistemas/HUD e Partida/Sistema - Economia (Moedas)]] |
 | `StarterPlayer/StarterPlayerScripts/ShopClient` | LocalScript | Cliente | Aba SHOP: cartões dos itens reais, detalhes e BUY de verdade (D-231); bundle na linha inteira e itens abaixo dele, na ordem do ShopConfig (D-248) | [[14 - Projetos/Base Invaders/Sistemas/HUD e Partida/Sistema - Economia (Moedas)]] |
 | `StarterGui/LobbyGui/CoinsDisplay` | LocalScript | Cliente | Lobby: escreve o saldo no campo de moedas do canto superior direito | [[14 - Projetos/Base Invaders/Sistemas/HUD e Partida/Sistema - Economia (Moedas)]] |
-| `StarterPlayer/StarterPlayerScripts/CoinHud` | LocalScript | Cliente | Saldo de moedas no canto inferior direito, escondido na partida | [[14 - Projetos/Base Invaders/Sistemas/HUD e Partida/Sistema - Economia (Moedas)]] |
+| `ServerScriptService/MatchSkins` | ModuleScript | Servidor | Veste atacantes (vermelho) e defensores (azul) na partida com os moldes de `ServerStorage/MatchSkins` (D-315) | [[14 - Projetos/Base Invaders/Sistemas/HUD e Partida/Sistema - Skins dos Times (Partida)]] |
 | `ReplicatedStorage/ShopConfig` | ModuleScript | Cliente e Servidor | Itens reais da loja (6; o SurveillanceKit é o último: 1 estação e 2 câmeras por 'grants' e 'amounts', D-245), owned/isLocked/limitFor (D-231) | [[14 - Projetos/Base Invaders/Sistemas/HUD e Partida/Sistema - Economia (Moedas)]] |
 | `ReplicatedStorage/UI/CoinIcon` | ModuleScript | Cliente | Moeda (imagem ou desenhada) e formato com vírgulas | [[14 - Projetos/Base Invaders/Sistemas/HUD e Partida/Sistema - Economia (Moedas)]] |
 | `ServerStorage/UIMigrationBackup/UISnapshot` | ModuleScript | Edit | Ferramenta da migração da UI (D-204), guardada fora do jogo depois do fim da migração (2026-12-17): copia a UI feita por código para elementos e mede antes e depois | [[14 - Projetos/Base Invaders/Sistemas/HUD e Partida/Mapa de Código - HUD e Partida]] |
-| `StarterGui/CoinHud` | ScreenGui | Cliente | Elementos do saldo de moedas (D-204); o script CoinHud só preenche | [[14 - Projetos/Base Invaders/Sistemas/HUD e Partida/Sistema - Economia (Moedas)]] |
+| `ServerScriptService/RobuxImagesServer` | Script | Servidor | Abre as imagens dos itens de Robux nos pedestais da Vitrine; fora do jogo (D-317) | [[14 - Projetos/Base Invaders/Sistemas/HUD e Partida/Sistema - Imagens dos Itens de Robux]] |
 | `StarterGui/MenuGui` | ScreenGui | Cliente | Elementos do botão MENU (D-204); MenuShell só liga | [[14 - Projetos/Base Invaders/Sistemas/HUD e Partida/Sistema - Migração da UI para Elementos]] |
 | `StarterGui/MenuWindowGui` | ScreenGui | Cliente | Elementos da janela do menu: abas, faixas, fechar e páginas (D-204) | [[14 - Projetos/Base Invaders/Sistemas/HUD e Partida/Sistema - Migração da UI para Elementos]] |
 | `StarterGui/SaveGui/Templates` | Folder | Cliente | Moldes das linhas da aba SAVES, clonados pelo SaveGuiController (D-204) | [[14 - Projetos/Base Invaders/Sistemas/HUD e Partida/Sistema - Migração da UI para Elementos]] |
@@ -49,8 +49,8 @@ Parte de [[14 - Projetos/Base Invaders/Sistemas/Mapa de Código]]. Área: organi
 | `ServerScriptService/ShopServer` | Script | Servidor | Compra da loja: RemoteFunction ShopBuy, acha o item em ShopConfig e chama EconomyService.buy (D-231) | [[14 - Projetos/Base Invaders/Sistemas/HUD e Partida/Sistema - Economia (Moedas)]] |
 | `StarterPlayer/StarterPlayerScripts/FootprintClient` | LocalScript | Cliente | Pegadas da partida (D-237): lê Footprints (JSON a = ida, b = volta) e FootprintPhase (1 ida, 2 volta) do ReplicatedStorage; defensor vê todas, atacante só até FootprintSeeRange (20); apaga o caminho velho aos poucos (D-249) | [[14 - Projetos/Base Invaders/Sistemas/HUD e Partida/Sistema - Partida (Papéis, Timer e Fim)]] |
 | `ReplicatedStorage/Build/FootprintLook` | ModuleScript | Cliente | Pegadas (D-237, imagem do usuário): 8 quadradinhos verdes de borda preta em anel; vizinhas do mesmo piso dividem uma folha (SurfaceGui em peça invisível, D-249); make, sheets, mark; apply liga a folha se pode ver e não está tampada (D-271) | [[14 - Projetos/Base Invaders/Sistemas/HUD e Partida/Sistema - Partida (Papéis, Timer e Fim)]] |
-| `StarterPlayerScripts/MouseUnlockClient` | LocalScript | Cliente | Z solta e prende o mouse no teste da base, na partida e na tela de vitória ou derrota, com aviso no canto (D-255, D-265); tela MouseGui | [[14 - Projetos/Base Invaders/Sistemas/HUD e Partida/Sistema - Partida (Papéis, Timer e Fim)]] |
-| `ReplicatedStorage/RobuxConfig` | ModuleScript | Ambos | Tudo o que se vende por Robux: IDs de passe e de produto, limites de slots e capacidade (D-269) | [[14 - Projetos/Base Invaders/Sistemas/HUD e Partida/Sistema - Economia (Moedas)]] |
+| `StarterPlayerScripts/MouseUnlockClient` | LocalScript | Cliente | Z solta e prende o mouse em toda primeira pessoa e na tela de vitória ou derrota, com aviso no canto (D-265, D-312); tela MouseGui | [[14 - Projetos/Base Invaders/Sistemas/HUD e Partida/Sistema - Partida (Papéis, Timer e Fim)]] |
+| `ReplicatedStorage/RobuxConfig` | ModuleScript | Ambos | Tudo o que se vende por Robux: IDs de passe e de produto, limites de slots e capacidade (D-269); D-307: item `PartySlot`, `onSale` falso enquanto o passe não existe | [[14 - Projetos/Base Invaders/Sistemas/HUD e Partida/Sistema - Economia (Moedas)]] |
 | `ServerScriptService/RobuxServer` | Script | Servidor | Confere os passes ao entrar, processa os recibos de produtos (D-269) | [[14 - Projetos/Base Invaders/Sistemas/HUD e Partida/Sistema - Economia (Moedas)]] |
 | `ReplicatedStorage/UI/UiFit` | ModuleScript | Cliente | Mantém as telas em Scale com constraint quando algo muda em jogo: `watch`, `refresh`, `box`, `place`, `bar`, `fit`, `zoom` (D-275); tira janelas de baixo dos botões do Roblox: `below`, `lower`, `margin` (D-276) | [[14 - Projetos/Base Invaders/Sistemas/HUD e Partida/Sistema - Telas em Scale (UiFit)]] |
 | `ReplicatedStorage/UI/Retro` | ModuleScript | Cliente | Visual retrô (D-294): cores, letra pixelada, contornos e relevo; no lobby é ReplicatedStorage/Retro, cópia igual | [[14 - Projetos/Base Invaders/Sistemas/HUD e Partida/Sistema - UI em Elementos (Estrutura e Como Mexer)]] |

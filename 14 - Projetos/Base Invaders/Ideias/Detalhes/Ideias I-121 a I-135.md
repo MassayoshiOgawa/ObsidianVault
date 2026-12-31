@@ -3,7 +3,7 @@ tipo: ideias-detalhes
 status: ativo
 verificacao: n/a
 criado: 2026-12-27
-atualizado: 2026-12-27
+atualizado: 2026-12-30
 resumo: Texto completo das ideias I-121 a I-135 do Base Invaders (tabela de campos de cada uma)
 tags: [roblox, ideias, base-invaders]
 ---
@@ -72,3 +72,29 @@ Luz = tela escura com o círculo claro no alvo; Livre = tela normal, com frase n
 **Fora de propósito:** portas (no teste não abrem, D-237), STRETCH, EDIT, torreta, lâmpada, loja, dia/noite e os itens que o usuário excluiu.
 
 **Para a hora de programar (lido no Studio em 2026-12-27):** não existe bot, NPC nem tutorial no código. Mina e torreta só enxergam jogadores de verdade (`MineServer.onTouched`, laço de `TurretServer`), e `MatchQueueServer.checkEnd` só conta jogadores: o bot precisa entrar nos três. `CombatServer.damageScale` já devolve dano cheio para quem não é jogador. As pegadas só são publicadas na partida (`FootprintPhase`). `BuildState.setHighlight` já faz um item piscar no painel. Caminho medido: 129 studs do spawn fundo até o spawn geral e mais 25 até a base, cerca de 14 s a 11,2. O tutorial passa por dois lugares (lobby e ilhas): marca de "concluído" lida nos dois, teste de verdade só com os dois publicados. O mesmo bot serve para a I-110. Lembrar o usuário dos sons e da `UIAspectRatioConstraint` (D-273).
+
+### I-123 · Skins para os personagens
+| Campo | Valor |
+|---|---|
+| Status | 💡 ideia |
+| Origem | usuário |
+| Registrada | 2026-12-30 |
+| Concluída | |
+| Relacionada a | I-039, I-044 |
+
+**Descrição:** Criar skins para os personagens.
+
+**Notas:** 2026-12-30: Não dito: quais, para quem e como se ganha.
+
+### I-124 · Recompensas de ranqueada
+| Campo | Valor |
+|---|---|
+| Status | 💡 ideia |
+| Origem | usuário |
+| Registrada | 2026-12-30 |
+| Concluída | |
+| Relacionada a |  |
+
+**Descrição:** Recompensas de ranqueada, tipo blocos de decoração, por exemplo, um troféu.
+
+**Notas:** 2026-12-30: Não dito: quais blocos e em que posição se ganha.

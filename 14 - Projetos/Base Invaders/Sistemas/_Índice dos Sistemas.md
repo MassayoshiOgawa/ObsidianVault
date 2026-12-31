@@ -3,7 +3,7 @@ tipo: índice
 status: ativo
 verificacao: n/a
 criado: 2026-12-10
-atualizado: 2026-12-27
+atualizado: 2026-12-30
 resumo: Lista dos sistemas do Base Invaders, seus status e dependências
 tags: [roblox, sistemas, índice, base-invaders]
 ---
@@ -75,19 +75,12 @@ Cada área tem as notas dos seus sistemas, as partes e o seu Mapa de Código. Es
 | [[14 - Projetos/Base Invaders/Sistemas/Tutorial/Sistema - Bot Atacante (Noob)\|Bot Atacante (Noob)]] | em-desenvolvimento (2026-12-27) |  | Bot que ataca a base como um jogador; serve de base para a I-110 |
 | [[14 - Projetos/Base Invaders/Sistemas/Tutorial/Mapa de Código - Tutorial\|Mapa de Código - Tutorial]] | ativo (2026-12-27) |  | Scripts do tutorial e do bot, e o que mudou em outras áreas |
 | [[14 - Projetos/Base Invaders/Sistemas/Interface/Sistema - Animações da Interface\|Animações da Interface]] | em-desenvolvimento (2026-12-30) |  | Animação de telas e botões e a busca do lobby (D-299 a D-301) |
+| [[14 - Projetos/Base Invaders/Sistemas/HUD e Partida/Sistema - Teclas Personalizáveis\|Teclas Personalizáveis]] | em-desenvolvimento (2026-12-30) |  | CUSTOMIZE KEYBINDS, só no PC (D-305) |
+| [[14 - Projetos/Base Invaders/Sistemas/Lobby/Sistema - Party de 4 e Códigos de Resgate\|Party de 4 e Códigos de Resgate]] | em-desenvolvimento (2026-12-30) |  | Vaga extra por passe ou código (D-306, D-307) |
 
-## Planejado (ainda não implementado; vindo das ideias)
+## Planejado, dependências e resumo dos sistemas de 2026-12-30
 
-Movido para [[14 - Projetos/Base Invaders/Sistemas/_Índice dos Sistemas - Planejado]] em 2026-12-27.
-
-## Dependências
-| Sistema | Depende de (dura) | Depende de (opcional) | Usado por |
-|---|---|---|---|
-| Construção | Input Action System, modelos em `Templates` | (nenhuma) | (porta, mina, arame e torreta, quando tiverem script) |
-| Mapa - Ilha Flutuante | (nenhuma) | (nenhuma) | Construção (o chão onde se constrói; topo em y = 1) |
-| Árvores | (nenhuma) | (nenhuma) | Mapa - Ilha Flutuante (quando forem colocadas) |
-| Arbustos | (nenhuma) | (nenhuma) | Mapa - Ilha Flutuante (quando forem espalhados) |
-| Vitrine de Modelos | (nenhuma) | (nenhuma) | Arbustos e todo modelo novo (ficam em cima dela) |
+Em [[14 - Projetos/Base Invaders/Sistemas/_Índice dos Sistemas - Planejado]]. Sistemas novos: [[14 - Projetos/Base Invaders/Sistemas/HUD e Partida/Sistema - Skins dos Times (Partida)]], [[14 - Projetos/Base Invaders/Sistemas/HUD e Partida/Sistema - Imagens dos Itens de Robux]], [[14 - Projetos/Base Invaders/Sistemas/Itens e Combate/Sistema - Indicador de Dano]], [[14 - Projetos/Base Invaders/Sistemas/Construção/Sistema - Ordem dos Saves]].
 
 ## Notas de Combate e de Otimização
 

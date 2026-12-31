@@ -16,7 +16,7 @@ tags: [roblox, sistema, base-invaders]
 ### Lugar principal (`StarterGui`, salvo no lugar)
 | Tela | Elementos | Script que liga | Notas |
 |---|---|---|---|
-| Moedas | `CoinHud` | `StarterPlayerScripts/CoinHud` | a moeda usa `EconomyConfig.CoinImage` |
+| Indicador de dano | `DamageGui` | `StarterPlayerScripts/DamageFromClient` | molde `Arrow`; a caixa de moedas `CoinHud` saiu (D-311) |
 | Menu (botão e janela) | `MenuGui`, `MenuWindowGui` (`WindowFrame/Window/Pages/Inner/...`) | `ReplicatedStorage/UI/MenuShell` | a faixa MENU só fica azul com o menu aberto (normal); moedas e foto em `TabBar/Wallet` (D-294) |
 | Aba SETTINGS | `MenuWindowGui/.../Settings/SettingsBody` (Block2, Block3) | `SettingsClient` | a tela de viagem usa o `LoadingScreenUI` |
 | Aba SAVES | `SaveGui` (`Saves/SavesBody`), moldes em `SaveGui/Templates` (SlotRow, EmptyRow, Editor, Toggle, Entry, EmptyList) | `SaveGui/SaveGuiController` | função `clone(mould,name,order)` |
@@ -91,6 +91,7 @@ Celular (toque), uma partida real de ponta a ponta, o teleporte entre os dois lu
 - **Aviso de tecla (`PromptClient`):** a letra nova dá erro em `GetTextSize`; a largura agora é calculada (0,362 do tamanho por letra) e as letras subiram para 24 e 26.
 - **Testado (Studio, só memória):** menu, saves, loja, construção, partida curta com o fim VICTORY, tutorial e lobby no computador e no Galaxy A16 simulado; aviso de tecla nos dois. **Só vistas ligando à mão:** Spectate, LeaveToLobby, Forfeit, câmera, MATCH SETUP e RECOVERY no celular, READY, LOG (vazia), escolha do fim do tutorial e o monitor da Estação de Câmeras. **Não testado:** aparelho real, dois jogadores, viagem do lobby para a partida já publicada.
 - **Falta de propósito:** animação e som das telas (o usuário pede depois). Constraint a pôr pelo usuário: as 4 peças da `Wallet` e a própria `Wallet`, e `Canvas/Coin/Picture` no lobby.
+- **É o padrão fixo (D-309, usuário, 2026-12-30):** a interface atual foi aprovada ("muito boa") e toda tela nova ou mudada segue este visual e as animações do `UiMotion`.
 
 ## Celular: borda da tela e letras (D-296, D-298)
 

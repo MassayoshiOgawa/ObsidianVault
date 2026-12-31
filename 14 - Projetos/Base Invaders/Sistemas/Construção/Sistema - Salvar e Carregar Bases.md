@@ -3,7 +3,7 @@ tipo: sistema
 status: implementado
 verificacao: parcial
 criado: 2026-12-12
-atualizado: 2026-12-28
+atualizado: 2026-12-30
 resumo: Salvar e carregar bases (Fase 5): 5 saves por jogador com nome e cor, autosave, DataStore, janela SAVES, portas fechadas e armas recarregadas ao carregar
 tags: [roblox, sistema, base-invaders]
 ---
@@ -105,5 +105,9 @@ Quem aprendeu a salvar no tutorial tem `meta.auto`: a base é gravada a cada 60 
 - **Usuário disse:** SAVE vira CONFIRM; ao confirmar aparece SAVED na hora, mesmo que ainda esteja gravando. Igual para o DEL.
 - **Eu fiz (`SaveGuiController`):** a janela mostra o resultado antes da resposta do servidor; pedidos rápidos entram em fila (o servidor recusa dois seguidos sem intervalo). Se o servidor recusar, a tela volta ao que era e o botão mostra FAILED por 3 s. Sem resposta, avisa para conferir a lista antes de sair.
 - **Testado (só memória):** SAVED no mesmo instante, apagar, dois NEW SAVE seguidos, recusa simulada com FAILED e volta para SAVE.
+
+## Ordem dos saves (D-313)
+
+Ver [[14 - Projetos/Base Invaders/Sistemas/Construção/Sistema - Ordem dos Saves]]: a posição na lista não é mais o número do arquivo da base.
 
 Relacionados: [[14 - Projetos/Base Invaders/Sistemas/Construção/Construção - Regras e Dados]], [[14 - Projetos/Base Invaders/Sistemas/Construção/Sistema - Construção]]

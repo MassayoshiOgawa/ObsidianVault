@@ -3,7 +3,7 @@ tipo: boas-práticas
 status: ativo
 verificacao: verificado (aprendido testando no Studio em 2026-12-11)
 criado: 2026-12-11
-atualizado: 2026-12-27
+atualizado: 2026-12-30
 resumo: Armadilhas ao testar no Studio com as ferramentas MCP: mouse com desvio de 58 px, require separado, captura sem adornos, sintaxe
 tags: [roblox, boas-práticas, testes, studio]
 ---
@@ -96,3 +96,18 @@ Relacionadas: [[12 - Boas Práticas/Peças Sem Sobreposição (Z-Fighting)]], [[
 ## Teste com vários jogadores derruba este PC
 
 - `StudioTestService:ExecuteMultiplayerTestAsync(3, ...)` com o lobby e a base já abertos derrubou o driver de vídeo (erro `0x887a0020`) e fechou o Studio de edição. **Não repetir** neste computador sem o usuário pedir e fechar antes o que puder. As edições não se perderam (Team Create). Para reabrir: `RobloxStudioBeta.exe -task EditPlace -placeId <lugar> -universeId <jogo>`.
+
+## Teclas, avisos e câmeras (2026-12-30, D-305)
+
+- Apertar Shift num teste liga o Shift Lock do Roblox e prende o mouse no centro.
+- `ProximityPrompt` com tecla `Unknown` engole os cliques dos botões da tela: use uma tecla que ninguém aperta (F15).
+- Depois de sair das câmeras a arma volta sozinha; apertar E de novo a guarda (parece defeito, não é).
+- `_G.play()` logo depois de parar não começa: espere 3 s.
+- `UseBeforeLocal`: módulo lido antes do `local` vira `nil` e só quebra quando a função roda; confira a ordem ao acrescentar um `require`.
+
+## Play com saves na memória e prompts (2026-12-30)
+
+- No Play com `SaveInMemory`, um `GetAsync` feito por fora (`execute_luau`) ainda lê o DataStore **de verdade**: só leia, nunca grave. Para ver o que o jogo guardou na memória, exponha temporariamente a tabela do `TestMode` num `StringValue` e tire depois.
+- Prompt de proximidade: a tecla simulada precisa ficar apertada uns 200 ms; para vários, use `prompt:InputHoldBegin()` e `InputHoldEnd()` no Cliente.
+- As armadilhas ignoram o dono da base: ligue `TestOwnerIsAttacker` só em runtime.
+- O `screen_capture` não desenha o nosso prompt (Reticle, um `CanvasGroup` num `BillboardGui`), mesmo aparecendo para o jogador: para ver o prompt, tire a foto da janela do Studio.

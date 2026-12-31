@@ -15,3 +15,19 @@ Parte de [[14 - Projetos/Base Invaders/Sistemas/_Índice dos Sistemas]] (separad
 Os sistemas abaixo saem das ideias do usuário; nenhum foi pedido ainda. Criar a nota de sistema só quando for implementar ([[00 - Guias/04 - Como Adicionar um Sistema]]).
 - Matchmaking e party (I-010, I-006), papéis de atacante e defensor (I-011), ~~construção e blocos (I-002)~~ (implementado, ver tabela acima; falta remover bloco e formatos I-017), armadilhas e armas defensivas (I-003), invasão e defesa (I-004), granadas e flashbang (I-005), party (I-006), saque (I-007), salvar e carregar bases entre servidores (I-009), bloco de luz (I-012), óculos de visão noturna (I-013), classes e habilidades (I-014 a I-016), formatos de bloco (I-017), porta (I-018; modelo pronto, sem script).
 - ~~Grade de construção 4x4~~ (2026-12-10): feita dentro do sistema de construção, com grade própria por item (D-014, D-018). A nota antiga dos testes continua só como referência: [[99 - Arquivo/Place2 (fase de testes)/01 - Estado Atual|arquivo]].
+
+## Dependências
+| Sistema | Depende de (dura) | Depende de (opcional) | Usado por |
+|---|---|---|---|
+| Construção | Input Action System, modelos em `Templates` | (nenhuma) | (porta, mina, arame e torreta, quando tiverem script) |
+| Mapa - Ilha Flutuante | (nenhuma) | (nenhuma) | Construção (o chão onde se constrói; topo em y = 1) |
+| Árvores | (nenhuma) | (nenhuma) | Mapa - Ilha Flutuante (quando forem colocadas) |
+| Arbustos | (nenhuma) | (nenhuma) | Mapa - Ilha Flutuante (quando forem espalhados) |
+| Vitrine de Modelos | (nenhuma) | (nenhuma) | Arbustos e todo modelo novo (ficam em cima dela) |
+
+
+## Sistemas prontos em 2026-12-30 (a tabela principal está no limite de tamanho)
+- [[14 - Projetos/Base Invaders/Sistemas/HUD e Partida/Sistema - Skins dos Times (Partida)]]: Na partida todo atacante é o personagem vermelho e todo defensor o azul (D-315)
+- [[14 - Projetos/Base Invaders/Sistemas/HUD e Partida/Sistema - Imagens dos Itens de Robux]]: 10 imagens redondas na Vitrine para o usuário fotografar e usar nos itens de Robux (D-317)
+- [[14 - Projetos/Base Invaders/Sistemas/Itens e Combate/Sistema - Indicador de Dano]]: Meia-lua vermelha com ponta em volta da mira, uma por fonte de dano (D-316)
+- [[14 - Projetos/Base Invaders/Sistemas/Construção/Sistema - Ordem dos Saves]]: Setas que mudam o save de lugar na lista, sem copiar a base (D-313)
