@@ -49,4 +49,8 @@ Escolhida a nº 4 (torres) com o fundo da nº 5 e bordas lisas. Seis imagens `Do
 
 **D-341:** aprovada, com a pilha crescendo por valor: 10 = 2 moedas, 50 = 4, 250 = 7, 1.000 = 14, 25.000 = 20, 100.000 = 28. Tabela `PILES` no `RobuxCoverMaker`; `draw(círculo, 11, "250", 3)`: o último número é o tamanho da pilha (1 a 6).
 
+## Arquivado (D-343, 2026-12-31)
+
+As imagens saíram da Vitrine para `ServerStorage/OldTemplates_Backup/Vitrine_antes_D343`, com o `RobuxImagesServer`. As capas guardadas em `ServerStorage/RobuxImages` continuam lá.
+
 Relacionados: [[14 - Projetos/Base Invaders/Sistemas/_Índice dos Sistemas - Planejado]]

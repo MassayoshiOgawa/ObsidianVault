@@ -26,5 +26,6 @@ tags: [roblox, referencia, base-invaders]
 | `ReplicatedStorage/Optimization/Modules/GroundShadows` | ModuleScript |  | Módulo (D-249): na partida, para quem está vivo, a terra e a pedra embaixo da grama (52 peças) deixam de projetar sombra nesta tela; a grama continua (Keep); volta tudo no fim, na morte ou ao desligar a opção. |
 | `ReplicatedStorage/Optimization/Modules/HiddenGround` | ModuleScript |  | Módulo (D-271): as uniões de pedra e terra de dentro da ilha saem desta tela enquanto a câmera (e o personagem) não pode vê-las e voltam no mesmo quadro em que poderiam aparecer; mapa das células sem grama, sem raios; na dúvida a peça fica. |
 | `ReplicatedStorage/Optimization/Modules/HiddenFootprints` | ModuleScript |  | Módulo (D-271): na partida, desliga a folha de pegadas que está atrás de um bloco sólido da base (as linhas da câmera aos 4 cantos cruzam o mesmo bloco); volta antes de aparecer e quando o bloco quebra, some ou anda. |
+| `ReplicatedStorage/Optimization/Modules/FlatBoards` | ModuleScript |  | Módulo (D-343): de longe, cada placar de doação vira uma imagem só (CanvasGroup); de perto ou pela luneta volta ao normal. |
 
 Relacionados: [[14 - Projetos/Base Invaders/Sistemas/_Índice dos Sistemas]]

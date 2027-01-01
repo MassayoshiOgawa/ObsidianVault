@@ -3,7 +3,7 @@ tipo: técnica
 status: ativo
 verificacao: n/a
 criado: 2026-12-23
-atualizado: 2026-12-25
+atualizado: 2026-12-31
 resumo: Funções Luau prontas para medir fps, placa de vídeo, travadas e ordem de desenho no Studio, com o roteiro da prova antes x agora em Plays novos (D-249)
 tags: [roblox, tecnica]
 ---
@@ -63,3 +63,11 @@ No cliente, esperar o atributo `TESTE_PRONTO` do `ReplicatedStorage`, `_G.P = re
 | `P.tropecos()` e `P.tropecosFim()`, `P.travadas(ligado, seg)` | Quadros lentos com o motivo; travadas com o otimizador ligado ou não |
 | `P.provaPegadas(seg)`, `P.corte(...)` | Provas de que nada sumiu da tela |
 | `P.fotos(nomes, nivel, espera)` | Fotos sem e com o otimizador, para o `comparar_fotos.py` |
+
+## Lições da D-343
+
+- **O `_G.play` precisa do `Seed`**: `args.Seed = HttpService:JSONEncode(_G.sementes)`, que marca o tutorial como feito. Sem ele o Play abre no tutorial e a partida não começa.
+- O Studio recusa `http://127.0.0.1`: o kit não pode ser baixado do próprio PC; criar o `TEMP_KIT` pelo `execute_luau`.
+- **Rótulos dentro de um script:** `debug.profilebegin("T_nome")` numa cópia (`Troca = {Script = "TEMP_Copia"}`) e `P.scripts` mostra cada pedaço.
+- **Muitos desenhos e poucas peças** = desconfiar das telas do mundo (`SurfaceGui`): desligar uma de cada vez e ler `Stats.SceneDrawcallCount`.
+- PC ocupado mexe muito no número: uma diferença menor que o erro (±) não conta.

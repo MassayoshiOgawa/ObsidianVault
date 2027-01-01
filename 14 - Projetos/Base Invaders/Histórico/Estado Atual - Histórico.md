@@ -13,6 +13,7 @@ Linhas que saíram da seção Histórico de [[14 - Projetos/Base Invaders/01 - E
 
 | Data | O que mudou |
 |---|---|
+| 2026-12-31 | Almofada 9, sons do Loadout, 5 capas de doação novas, outdoors claros, pódio 1, suporte do GLOBAL, botão CLEAR MY ROBUX, imagens dos passes na SHOP e teclas I/O feitos e testados no Studio (D-329 a D-334). Falta o usuário escolher a capa e o som do GLOBAL, salvar e publicar. |
 | 2026-12-31 | Doações com pódio, tradução em português e almofadas retas feitas e testadas no Studio (D-326, D-327); falta publicar e escolher imagem, almofada e sons |
 | 2026-12-31 | Loadout testado no lobby (PC e celular simulado) e na partida; falta publicar e o usuário escolher almofada e sons |
 | 2026-12-31 | Loadout no lobby feito (tela não testada) e valendo na partida (testado); torreta fácil de acertar; almofadas e sons na Vitrine esperando a escolha |

@@ -3,7 +3,7 @@ tipo: sistema
 status: em-desenvolvimento
 verificacao: n/a
 criado: 2026-12-17
-atualizado: 2026-12-17
+atualizado: 2026-12-31
 resumo: Quatro estilos alternativos de Match Setup, Menu e Lobby na Vitrine, alternados por ProximityPrompt (só UI)
 tags: [roblox, sistema, base-invaders]
 ---
@@ -29,5 +29,9 @@ Play (2026-12-17): os 4 temas abrem Match Setup, Menu e Lobby; abas Settings, Sa
 
 ## Não dito
 Qual estilo (se algum) será aplicado ao jogo real; manter ou apagar os showcases depois da escolha. Lembrar: a UI real segue o estilo D-069.
+
+## Arquivado (D-343, 2026-12-31)
+
+As telas e o script saíram do jogo para `ServerStorage/OldTemplates_Backup/UIShowcases_antes_D343`: eram 3.334 objetos mandados a todo jogador, e os pedestais já não existem. Nada foi apagado.
 
 Relacionados: [[14 - Projetos/Base Invaders/Sistemas/_Índice dos Sistemas]]

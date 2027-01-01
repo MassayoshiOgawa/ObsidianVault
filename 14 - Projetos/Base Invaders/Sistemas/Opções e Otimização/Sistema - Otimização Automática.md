@@ -3,7 +3,7 @@ tipo: sistema
 status: em-desenvolvimento
 verificacao: n/a
 criado: 2026-12-17
-atualizado: 2026-12-25
+atualizado: 2026-12-31
 resumo: Otimização do jogo inteiro (D-210, D-246, D-249, D-271): o que roda sozinho, onde fica cada coisa, o que NÃO ajuda, cuidados ao mexer e como criar um módulo novo; as rodadas estão em notas próprias.
 tags: [roblox, sistema, base-invaders]
 ---
@@ -14,6 +14,7 @@ tags: [roblox, sistema, base-invaders]
 - **2026-12-22 (D-246):** o fps cai bastante dependendo da situação; estudar o jogo e aprimorar o sistema atual. **O jogador só pode notar diferença no desempenho, nunca na gameplay.**
 - **2026-12-23 (D-249):** melhorar a otimização **ao máximo**, aumentar o fps **durante as partidas** sem mudar mais nada, sem perguntas e com registro no Vault. O usuário avisou que vai **repetir este pedido de tempos em tempos**: começar pela lista "O que NÃO ajuda" e pelo [[Kit de Medição de FPS (Luau)]].
 - **2026-12-25 (D-271):** otimizar mais e aumentar **bastante** o fps, sem alterar nada na gameplay; medir como está e comparar com depois. Resultado, números e testes: [[Otimização - Rodada D-271 (2026-12-25)]].
+- **2026-12-31 (D-343):** depois de muita coisa nova, mais fps sem mudar nada na gameplay. Placares de doação, nuvens e amostras antigas: [[Otimização - Rodada D-343 (2026-12-31)]].
 
 ## O que pesava e o que foi feito (D-246)
 
@@ -32,6 +33,7 @@ Movido para [[14 - Projetos/Base Invaders/Sistemas/Opções e Otimização/Otimi
 - **Pegadas, todas as variações:** borda por `BorderSizePixel` (pior), fileiras com degradê (bem pior), quadrados sem giro (igual), 49, 16, 4 ou 1 folha (igual), uma imagem por pegada (~0,3 ms melhor, não vale). Deixar como está.
 - **`GlobalShadows = false` e `PrioritizeLightingQuality = false`** dão fps da qualidade 10 para cima, mas mudam o visual: não usar sem o usuário pedir (números na [[Otimização - Rodada D-271 (2026-12-25)]]; ideia I-116).
 - **Medido na D-271, sem ganho:** placas do chão saindo junto com a pedra, fundir ou esconder plantas, aparar sombras por grupo, mexer nos miolos, guardar o HUD, manter as duas armas prontas, nuvens, grama do terreno, lobby. O que ainda dá para ganhar está espalhado em pedaços de 1,4 ms ou menos (`P.limite`): antes de criar outro módulo, ler a nota da rodada.
+- **Medido na D-343, sem ganho:** arbustos e a sombra deles, bonecos de teste, arma na mão e arma de fora.
 
 ## Mapa rápido (onde está cada coisa)
 | O quê | Onde |
@@ -43,6 +45,7 @@ Movido para [[14 - Projetos/Base Invaders/Sistemas/Opções e Otimização/Otimi
 | Sombra do chão na partida (D-249) | `Modules/GroundShadows`; números em `OptimizerConfig.GroundShadows` |
 | Pedra e terra de dentro da ilha (D-271) | `Modules/HiddenGround`; números em `OptimizerConfig.HiddenGround` |
 | Pegadas atrás das paredes (D-271) | `Modules/HiddenFootprints`; números em `OptimizerConfig.HiddenFootprints`; quem liga e desliga a folha é `FootprintLook.apply` |
+| Placares de doação de longe (D-343) | `Modules/FlatBoards`; números em `OptimizerConfig.FlatBoards` |
 | Placas dentro da grama (D-249) | `Workspace/MapIsland/HiddenFloor` (78 peças), feitas por `ServerStorage/MapTools/HiddenFloor` |
 | Cópias de antes da D-249 | `ServerStorage/OldTemplates_Backup`: `*_D249_before` e a pasta `Map_D249_before` (não apagar) |
 | Cópias de antes da D-271 | mesma pasta: `*_D271_before`, com o atributo `Alvo` = caminho do script (não apagar) |
@@ -56,6 +59,7 @@ Movido para [[14 - Projetos/Base Invaders/Sistemas/Opções e Otimização/Otimi
 - **GroundShadows** (D-249): só na partida e só para quem está vivo. As 52 peças de terra e pedra de `MapIsland/MainIsland` ficam com `CastShadow = false` nesta tela e voltam no fim da partida, na morte ou ao desligar a opção. **A grama continua projetando sombra de propósito** (`OptimizerConfig.GroundShadows.Keep`): quase não custa, e o motor precisa do chão atrás de uma sombra para suavizar a beirada dela. Nunca na construção: visto de fora, o alto do paredão fica um pouco mais claro.
 - **HiddenGround** (D-271): sempre, também na construção. As uniões de pedra e terra de `MapIsland/MainIsland` que a câmera não pode ver ficam fora desta tela (`Parent = nil`), 4 por passo, e voltam **todas no mesmo quadro** em que alguma poderia aparecer. Olha o mapa das células com grama, da câmera e do personagem (a colisão da parede do poço nunca some). Hoje saem 18 das 43 de cima da ilha.
 - **HiddenFootprints** (D-271): na partida, a folha de pegadas atrás de um bloco sólido de `PlacedItems` fica desligada nesta tela e volta antes de o bloco descobri-la, ou no mesmo quadro se ele quebra, some ou anda.
+- **FlatBoards** (D-343): os três placares de doação a mais de 45 studs viram uma imagem só cada um (`CanvasGroup`), e voltam ao normal a menos de 35 ou pela luneta.
 - **Nível adaptativo**: abaixo de 45 fps por 3 s sobe um nível (distâncias x 0,8, 0,62, 0,45); acima de 57 fps por 8 s desce. Celular começa no nível 2. Travada acima de 0,5 s (`FreezeSeconds`: carregamento, janela em segundo plano) não conta.
 - Desligar a opção chama `stop` de cada módulo e tudo volta na hora; `OptimizerStats` vira "off". O mapa fundido, as placas do chão, as pegadas, as plantas, a torreta e a mira valem sempre: não dependem da opção. Desde a D-249 a opção **faz diferença**: desligada, tira os miolos e devolve a sombra, a pedra, a terra e as pegadas escondidas.
 
