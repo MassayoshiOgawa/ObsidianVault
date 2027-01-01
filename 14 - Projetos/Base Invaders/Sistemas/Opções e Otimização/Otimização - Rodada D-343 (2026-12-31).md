@@ -18,7 +18,7 @@ Já que o jogo ganhou muita coisa, estudar, melhorar e acrescentar ao sistema de
 | O que pesava | Solução | Medido |
 |---|---|---|
 | **Placares de doação** (`DonationGive`, `DonationRanking`, `DonationGlobal`): cada rosto, texto e contorno é um pedido separado à placa de vídeo | Módulo novo **`FlatBoards`**: a mais de 45 studs o conteúdo (`Back`) entra num `CanvasGroup` (a tela vira **uma imagem só**); a menos de 35, ou olhando pela luneta, volta ao normal | Olhando para eles: 145 desenhos viram 60. Ligado e desligado no mesmo Play, qualidade 10: placa −0,81 ± 0,23 ms, processador −1,09 ± 0,22 ms; na qualidade 1, cerca de −0,3 ms de cada (perto da margem de erro) |
-| **Nuvens**: 132 peças movidas uma a uma, 15 vezes por segundo | Todas soldadas a uma peça invisível (`Carrier`), e só ela anda; a que dá a volta troca a própria solda | 9,8 → 4,3 ms por segundo |
+| **Nuvens**: 132 peças movidas uma a uma, 15 vezes por segundo | Todas soldadas a uma peça invisível (`Carrier`), e só ela anda; a que dá a volta troca a própria solda. A peça invisível **nunca volta ao começo**: se voltasse, as 132 soldas mudariam no mesmo quadro, um tranco de 17 ms a cada 8 minutos e meio (medido). Assim, no máximo 5 mudam juntas (8 juntas: 1,7 ms) | 9,8 → 4,3 ms por segundo |
 | **Barra de vida dos 2 bonecos**: procurava tudo a cada quadro | Procura 5 vezes por segundo; a vida continua lida a cada quadro | 3,5 → 1,6 ms por segundo |
 | **Telas de amostra antigas** (`UIShowcases`, 3.334 objetos mandados a todo jogador, de pedestais que já não existem) | Arquivadas em `ServerStorage/OldTemplates_Backup/UIShowcases_antes_D343`, com o `UIShowcaseClient` | Menos coisa para baixar e guardar na memória; não medi o tempo de entrada |
 | **Vitrine cheia** | Esvaziada a pedido (`Vitrine_antes_D343`) | Entra na tabela abaixo |
@@ -47,8 +47,8 @@ Antes = com a Vitrine cheia, no mesmo dia. As duas medidas são de Plays diferen
 - **`CombatClient`**: 0,7 ms por quadro, espalhado; a maior parte isolada é a busca do alvo no círculo, 0,18 ms. Não mexi: é a mira.
 
 ## Testado (Play, 1 jogador)
-Placares iguais na foto ampliada 3 vezes a 70 studs; rolagem da lista guardada na ida e volta; 1 clique = 1 som depois de várias trocas; nenhum tranco na troca; opção desligada devolve tudo; nuvens na mesma faixa do céu e a 3 studs por segundo; barra dos bonecos; tutorial no Galaxy A16 simulado; FAMAS na mão; lobby abre o menu; 0 erros no console.
+Placares iguais na foto ampliada 3 vezes a 70 studs; rolagem da lista guardada na ida e volta; 1 clique = 1 som depois de várias trocas; nenhum tranco na troca; opção desligada devolve tudo; nuvens no lugar da fórmula antiga (até 0,25 stud de atraso, o passo do movimento) e a 3 studs por segundo; a conta das voltas comparada com a antiga em 7 momentos, até 10 horas depois, sem diferença; barra dos bonecos; tutorial no Galaxy A16 simulado; FAMAS na mão; lobby abre o menu; 0 erros no console.
 
-**Não testado:** celular de verdade, jogo publicado, 2 jogadores, compra real, e a volta completa das nuvens (uma vez a cada 8 minutos e meio).
+**Não testado:** celular de verdade, jogo publicado, 2 jogadores, compra real e teste da base com as armas novas.
 
 Relacionados: [[14 - Projetos/Base Invaders/Sistemas/_Índice dos Sistemas - Planejado]]
