@@ -45,5 +45,6 @@ tags: [roblox, decisões, base-invaders]
 | D-386 | 2027-01-01 | Sons escolhidos: hover 2 e compra 1 | [[14 - Projetos/Base Invaders/Decisões/Decisões D-381 a D-390\|D-381 a D-390]] |
 | D-387 | 2027-01-01 | Tempo de jogo contado e escondido | [[14 - Projetos/Base Invaders/Decisões/Decisões D-381 a D-390\|D-381 a D-390]] |
 | D-388 | 2027-01-01 | Bots mais espertos, Difícil mais forte, ajustes de tela e Vitrine vazia | [[14 - Projetos/Base Invaders/Decisões/Decisões D-381 a D-390\|D-381 a D-390]] |
+| D-389 | 2027-01-01 | Bots colidem entre si na partida | [[14 - Projetos/Base Invaders/Decisões/Decisões D-381 a D-390\|D-381 a D-390]] |
 
 Relacionados: [[14 - Projetos/Base Invaders/05 - Mapa do Projeto]], [[14 - Projetos/Base Invaders/Perguntas e Pendências]]

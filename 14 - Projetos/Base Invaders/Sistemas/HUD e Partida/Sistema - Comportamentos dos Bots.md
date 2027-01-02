@@ -31,7 +31,8 @@ Nenhum bot fica mais de `MaxOutside` (30 s) fora da plataforma. Perto do limite 
 
 ## Arame farpado e minas
 - Os caminhos contornam arame e mina (zonas de custo); cada passo é conferido de novo (`Bot:guard`).
-- Na linha das pegadas de quem validou a base ele passa ao lado da mina, porque ali ninguém a disparou.
+- Só passa ao lado de uma mina onde quem validou a base andou no chão (pegadas gravadas, mesma altura). Onde o validador pulou, o bot não pula: contorna; sem outro caminho, fica parado ali.
+- Os bots colidem entre si (D-389).
 
 ## Torreta (só Difícil)
 Ouviu o TEC da mira (`HearsTurret`, 110 studs): procura a torreta e atira. Sem linha de visão, anda até o som olhando para os lados e abre portas. Destruída, volta ao normal. Desiste em 20 s e ignora aquela por 30 s.
@@ -44,14 +45,17 @@ Ouviu o TEC da mira (`HearsTurret`, 110 studs): procura a torreta e atira. Sem l
 | Difícil | 125 | 150% | sim | sim |
 
 ## Testado no Studio (2027-01-01)
-- OneByOne: entradas aos 14, 18, 22 e 26 s; Pairs: 16, 17, 26 e 27 s; Chaos: 16 a 21 s; Ambush: juntos aos 24 s; Scout no Difícil: 18 a 23 s.
+- Com o ajuste final: Chaos 16 a 21 s; Scout (Difícil) 18 a 23 s; Rush com colisão 15 a 17 s; Straggler 14, 15, 15 e 23 s.
+- Antes do último ajuste de tempo: OneByOne 14, 18, 22 e 26 s; Pairs 16 a 27 s; Ambush juntos aos 24 s.
+- Colisão ligada (D-389): ninguém parado mais de 3 s, diamante pego aos 47 s.
 - Aviso no Médio e no Difícil; no Fácil ninguém é avisado. Caça: olhou para o ponto (erro de 10 a 20 graus) e andou até ele.
-- Limite de 30 s com o jogador fora e levando tiros: entraram aos 26 e 27 s; bot posto para fora voltou em 0,9 s.
+- Limite de 30 s no Difícil, jogador fora e tiros a cada 3 s por 90 s: maior tempo fora 26,6 s, todos entraram.
+- Dano no Difícil: 27 por tiro (18 da pistola x 1,5).
 - Nenhum toque em arame nem mina explodida nas rodadas.
 - Torretas à vista: ouvidas por todos e destruídas.
 
 ## Não testado
-- Straggler; torreta atrás de porta e a desistência aos 20 s; bot que sai sozinho várias vezes numa partida longa; partida no lugar publicado.
+- Corredor estreito com mina que o validador pulou; torreta atrás de porta e a desistência aos 20 s; bot que sai sozinho várias vezes numa partida longa; partida no lugar publicado.
 - O texto das dificuldades no Match Setup não cita o aviso entre bots nem a caça à torreta.
 
 Relacionados: [[Sistema - Partidas contra Bots e Amigos]]
