@@ -3,7 +3,7 @@ tipo: ideias-detalhes
 status: ativo
 verificacao: n/a
 criado: 2026-12-27
-atualizado: 2026-12-31
+atualizado: 2027-01-01
 resumo: Texto completo das ideias I-121 a I-135 do Base Invaders (tabela de campos de cada uma)
 tags: [roblox, ideias, base-invaders]
 ---
@@ -124,3 +124,29 @@ Luz = tela escura com o círculo claro no alvo; Livre = tela normal, com frase n
 **Descrição:** Se o jogador gastar qualquer quantia de Robux no jogo, ganha um item decorativo para colocar na base e mostrar que gastou Robux no jogo.
 
 **Notas:** 2026-12-31: Não dito: qual é o item, se cresce com o valor gasto, se quem já gastou ganha também, limite por base
+
+### I-127 · Leaderboard de moedas e de vitórias
+| Campo | Valor |
+|---|---|
+| Status | 💡 ideia |
+| Origem | usuário |
+| Registrada | 2027-01-01 |
+| Concluída | |
+| Relacionada a | I-124 |
+
+**Descrição:** **Usuário disse:** um leaderboard (placar de classificação) de quantidade de moedas e um de quantidade de vitórias.
+
+**Notas:** 2027-01-01: Não dito: onde fica (lobby, base ou os dois), se moedas conta o saldo atual ou o total já ganho, se vitórias conta atacante e defensor juntos, quantos jogadores aparecem, se zera por período e se dá prêmio. Já existe o ranking de doações, que pode servir de modelo: Sistema - Doações em Robux (Ranking e Pódio).
+
+### I-128 · Aba no Match Setup: contra bots, jogadores reais ou só amigos
+| Campo | Valor |
+|---|---|
+| Status | 💡 ideia |
+| Origem | usuário |
+| Registrada | 2027-01-01 |
+| Concluída | |
+| Relacionada a |  |
+
+**Descrição:** No Match Setup vai ter uma aba em que o jogador escolhe se quer jogar contra bot, contra jogador real ou só com amigos; depois ele inicia o matchmaking conforme a escolha. O bot aparece com o apelido (nome de exibição, não o @) do maior doador global seguido de [Bot] e com a skin dele.
+
+**Notas:** 2027-01-01: Não dito: como é cada modo, quantos bots, recompensa contra bot. Só ideia por enquanto (usuário, 2027-01-01).

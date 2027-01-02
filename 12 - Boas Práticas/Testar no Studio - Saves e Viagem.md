@@ -3,7 +3,7 @@ tipo: boas-práticas
 status: ativo
 verificacao: verificado (aprendido testando no Studio em 2026-12-11)
 criado: 2026-12-31
-atualizado: 2026-12-31
+atualizado: 2027-01-01
 resumo: Testar sem tocar nos saves e a viagem entre lugares no Studio
 tags: [roblox, boas-práticas, testes, studio]
 ---
@@ -24,3 +24,11 @@ Parte de [[12 - Boas Práticas/Testar no Studio (Dicas e Armadilhas)]] (separada
 ## Teleporte entre lugares no Studio (2026-12-31)
 
 O Play do lobby viaja de verdade para a base (cópia da nuvem, versão 0). `SaveInMemory` só protege a base (quem lê é o `TestMode` dela); no lobby as escolhas gravam no cofre com prefixo `Studio_`. Ao chegar na base, ligar `MatchDirty` em runtime. Depois de parar um Play, esperar 4 s antes de começar outro.
+
+## Dicas de 2027-01-01
+
+- **Lobby:** comece o Play em memória (`StudioTestService:ExecutePlayModeAsync({SaveInMemory = true})`); o Play comum manda o criador com tutorial para a Base. Base achada na busca viaja de verdade: para só testar a busca, use uma base falsa com mínimo 4 e apague depois.
+- **Base:** `Slot = n` e `Seed` (cópia dos saves em JSON) abrem um save escolhido sem tocar no real; `Step = "Find"` começa o tutorial naquele passo.
+- `loadstring` só existe no Edit: no servidor do Play use um ModuleScript temporário e apague no fim.
+- **Celular emulado:** `StudioDeviceSimulatorService:SetDeviceAsync("samsung_galaxy_a16")`; o clique precisa de +47 no x (área segura), com o y igual ao `AbsolutePosition`. Volte com `StopSimulationAsync()`.
+- **Dano e passos sem câmera:** dispare `Combat/Remotes/Fire` mirando num alvo de peças; conte os `AudioPlayer` que tocam clipes `Step`.

@@ -28,7 +28,7 @@ Ver [[14 - Projetos/Base Invaders/03 - Decisões|D-318]]: maleta verde militar v
 ## Para acrescentar uma arma
 1. Definição e modelo na partida (guia [[Combate - Como Fazer (Procedimento)]]), sem mexer em `CombatConfig.Order` (é a lista de slots).
 2. Cópia do modelo em `WeaponModels` no lobby.
-3. Uma linha em `LoadoutConfig`, nos dois lugares.
+3. Uma linha em `LoadoutConfig`, nos dois lugares, com `Price` (sem `Price` a arma é livre, D-348).
 4. Modelo feito de uniões: atributos `BoxCentre` e `BoxSize` (ver [[Combate - Modelar Arma Detalhada (Guia)]]), senão a arma sai pequena e torta no cartão e na maleta. O tutorial já aceita qualquer rifle (D-343).
 
 ## Testado no Studio (2026-12-31)
@@ -72,5 +72,12 @@ Ao acrescentar armas, o modelo é o do `Workspace/VitrineArmas/<arma>/Gun` da pa
 ## Dez armas (D-343, 2026-12-31)
 
 5 rifles e 5 pistolas, todas livres. **Testado** no PC e no Galaxy A16 simulado: lista rola até a última arma, nomes e números cabem, arrastar equipa e salva, FAMAS bem enquadrada no cartão e na maleta; arma do tipo errado ou inventada é recusada pelo servidor. Sem som para o brilho amarelo (ele não quis).
+
+## Armas à venda (D-348, 2026-12-31)
+
+- 200 moedas cada, AWM 750; M4A1 e Glock livres. Cartão com cadeado e preço (`List.Card.Locked`).
+- Arma trancada pode ir à maleta: botão `Canvas.Buy` com moeda e preço; primeiro clique CONFIRM (3 s), segundo compra. Sem comprar, volta a anterior ao trocar de maleta, sair ou começar a busca.
+- O servidor recusa equipar sem ter (`LoadoutService`); na partida, `PlayerLoadout` só aceita arma comprada.
+- Testado: compra, falta de moedas, reset, recusas, PC e Galaxy A16 simulado. Não testado: arma comprada chegando a uma partida real.
 
 Relacionados: [[14 - Projetos/Base Invaders/Sistemas/_Índice dos Sistemas - Planejado]]

@@ -3,7 +3,7 @@ tipo: sistema
 status: em-desenvolvimento
 verificacao: n/a
 criado: 2026-12-27
-atualizado: 2026-12-27
+atualizado: 2027-01-01
 resumo: Parte de Sistema - Partida (Papéis, Timer e Fim): Brechas anti-jogo e pegadas (D-237)
 tags: [roblox, sistema, base-invaders]
 ---
@@ -22,3 +22,12 @@ Usuário escolheu as correções da análise de brechas (decisão D-237). Como f
 - **Porta quebrável na partida.** Atacante que tenta abrir uma porta trancada marca `LockKnown`; a partir daí os atacantes atiram nela (mesma mira e mesmos 8 tiros do Breakable Block) e ela se desfaz. Destrancar limpa `LockKnown`. Tirei a luz verde/vermelha (`LockLight`) do molde (backup em `ServerStorage/OldTemplates_Backup/Door_D237_withLockLight`). Testado: sem `LockKnown` não dá tiro; com ele, quebra no 8º tiro. NÃO testado: o aperto de E do atacante numa partida de verdade (na simulação o E não chegou ao servidor com `MatchPlaying` ligado sem a partida real; a regra foi conferida ligando `LockKnown`).
 - **Aviso do diamante** sempre aparece (`Exclusivity = AlwaysShow`).
 - Ficam abertas por escolha do usuário: 6 (tamanho da equipe), 13 (frestas com blocos esticados), 14 (outras peças embaixo da ilha) e 16 (corpo do defensor no corredor). Desfazer/refazer (`BuildHistory.swap`) não passa pelas regras novas do diamante e dos spawns.
+
+## Pegadas e porta (D-346, D-347, 2026-12-31)
+
+As pegadas aparecem aos poucos em 0,7 s (`FootprintClient.FADE`, medido). A porta trancada quebra com 3 tiros, não mais 8.
+
+## Porta trancada sem apertar E (D-359, 2027-01-01)
+
+- O atacante a até 11 studs (`ShotTargets.Config.DoorFindDistance`) de uma porta trancada já pode atirar nela, sem tentar abrir antes. Cai com 3 tiros (D-346). O primeiro tiro marca `LockKnown`.
+- **Testado em partida sozinho:** dos dois lados ela cai; a 20 studs, sem ser descoberta, a arma não atira.

@@ -3,7 +3,7 @@ tipo: sistema
 status: em-desenvolvimento
 verificacao: n/a
 criado: 2026-12-27
-atualizado: 2026-12-31
+atualizado: 2027-01-01
 resumo: Tutorial da primeira vez, com 24 passos (2 no lobby e 22 na base): quem faz, como a tela funciona, o que o servidor trava, save automático do iniciante, mínimo de 15 blocos, como testar como jogador novo
 tags: [roblox, sistema, base-invaders]
 ---
@@ -121,5 +121,17 @@ Ver a pergunta P-044.
 ## Tecla do jogador nos textos (D-335)
 
 Os textos "PRESS KEY FOR THE RIFLE" e "HOLD KEY TO TAKE THE DIAMOND" usam a tecla de CUSTOMIZE KEYBINDS. **Testado (2026-12-31):** com o rifle em G e depois em K, o texto mudou na hora ("PRESS K", "APERTE G"); com OPEN / USE em H, "HOLD H".
+
+## Passo 18 travado (D-345, 2026-12-31)
+
+Com a M4A1, o aviso ficava em TROCAR e o alvo não perdia vida: desde a D-343 o passo procura `def.Slot == "Rifle"`, e `Weapons/Rifle` e `Weapons/Pistol` não tinham `Slot`. Toda arma precisa do campo `Slot`. Testado no Galaxy A16 simulado: troca, tiros e passo 19.
+
+## Passo 18 refeito e nome do bot (D-373, D-374, 2027-01-01)
+
+- **Por que travava no jogo publicado:** a versão publicada ainda tem o erro da D-345 (armas sem `Slot`), então o piso de vida do segundo alvo nunca saía. A correção só chega aos jogadores depois de publicar.
+- **Agora (`TutorialFight:rifleTarget`):** o alvo tem vida enorme e um `HitBy`; o `CombatServer` avisa cada bala e o alvo conta. Valores no `TutorialConfig`: `RifleTargetHits = 3`, `RifleTargetAnyHits = 30`, `RifleStuckSeconds = 60`. Nos alvos de madeira, acerto na perna também conta.
+- O aviso e o som de abate do último tiro saem do próprio `TutorialFight` (os sinais do lugar são atrasados).
+- **Nome do bot:** `DonationServer` grava o apelido + `DonationConfig.BotNameSuffix` no molde `TopDonorR6` (atributo `DisplayName`); sem doador, `BotConfig.DisplayName = "Noob [Bot]"`.
+- **Testado no Studio:** rifle, só pistola (9,9 s), sem acertar (60,1 s), bot em campo "builderman [Bot]" com doador de teste no ranking em memória. **Não testado:** celular, jogo publicado.
 
 Relacionados: [[Sistema - Bot Atacante (Noob)]] · [[Mapa de Código - Tutorial]] · [[14 - Projetos/Base Invaders/Sistemas/_Índice dos Sistemas]]

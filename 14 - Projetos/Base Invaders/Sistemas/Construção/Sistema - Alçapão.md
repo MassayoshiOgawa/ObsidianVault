@@ -3,7 +3,7 @@ tipo: sistema
 status: em-desenvolvimento
 verificacao: n/a
 criado: 2026-12-17
-atualizado: 2026-12-17
+atualizado: 2026-12-31
 resumo: Item Trapdoor (alçapão 1 da Vitrine): E abre e fecha a tampa 90 graus, suave, sem trava ainda (D-209).
 tags: [roblox, sistema, base-invaders]
 ---
@@ -28,5 +28,9 @@ Se terá trava como a porta; footprint e limites finais; se o prompt deve ficar 
 
 - A tampa só colide fechada; aberta, nenhuma peça colide (testado: 45 sólidas fechada, 0 de 47 aberta).
 - Prompt personalizado (Style Custom, escala 0,8) com o texto em cima do quadrado (`LabelAbove`); mesma estética nas minas.
+
+## Teste da base (D-346, 2026-12-31)
+
+O jogador abre e fecha o alçapão também no teste da base (`TrapdoorServer`, `BaseTestServer`). Testado.
 
 Relacionados: [[Mapa de Código - Construção]], [[Sistema - Porta de Segurança Deslizante]], [[Sistema - Modelos Guardados (SavedModels)]]

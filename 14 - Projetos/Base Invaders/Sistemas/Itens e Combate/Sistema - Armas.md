@@ -3,7 +3,7 @@ tipo: sistema
 status: arquivado
 verificacao: parcial (testado por mim no Play, PC, com um boneco de teste; o jogo em si, o celular e o visual de perto só o usuário confere)
 criado: 2026-12-11
-atualizado: 2026-12-27
+atualizado: 2027-01-01
 resumo: Armas da Fase 3 (D-071 a D-074): pistola e rifle, primeira pessoa, tiro automático com círculo no centro, 100 de vida sem regeneração
 tags: [roblox, sistema, armas, combate, base-invaders]
 ---
@@ -59,3 +59,7 @@ Dois jogadores de verdade (times, dano entre eles, o traço visto por outro), ce
 ## Testes da D-280 (2026-12-27, Studio, 1 jogador)
 
 Tampa aberta do alçapão: antes o tiro atravessava e acertava o boneco, agora não, nem com a arma encostada; torreta e dispenser também não veem através dela. Com a mira de verdade, seguem levando tiro a porta trancada, a mina, o bloco quebrável e a torreta. **Não testado:** 2 jogadores, celular, lugar publicado.
+
+## Pistola do atacante (D-381)
+
+`CombatConfig.AttackerPistol = 0.8`, aplicado no `CombatServer`. Medido no Studio: 18 normal, 14,4 para o atacante; fuzil continua 11.

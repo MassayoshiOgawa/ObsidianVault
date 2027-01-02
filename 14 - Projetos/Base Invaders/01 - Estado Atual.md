@@ -3,7 +3,7 @@ tipo: estado
 status: ativo
 verificacao: parcial (Studio conferido em 2026-12-10: sistema de construção com scripts, testado no PC por mim)
 criado: 2026-12-10
-atualizado: 2026-12-31
+atualizado: 2027-01-01
 resumo: Onde o Base Invaders está agora: o que funciona, o que falta, problemas e últimas mudanças
 tags: [roblox, estado, continuidade, base-invaders]
 ---
@@ -72,11 +72,11 @@ Projeto novo, no começo: o conceito foi descrito (e mudou para **matchmaking** 
 ## Histórico
 | Data | O que mudou |
 |---|---|
-| 2026-12-31 | D-343 completa: 8 armas no LOADOUT, lobby ajustado, Vitrine vazia (só os 2 bonecos) e 4ª rodada de otimização (placares de doação em imagem única de longe, nuvens numa peça só). Falta o usuário salvar e publicar a Base e depois o lobby. |
-| 2026-12-31 | D-343: as 8 armas novas entraram no LOADOUT (10 no total, livres), FAMAS 2 oficial, medidas dele aplicadas; menu do lobby 80% escuro, AJUSTES à esquerda, SETTINGS sem engrenagem |
-| 2026-12-31 | D-342: lobby com SETTINGS (menu com SHOP e AJUSTES, fundo escuro), sons das 10 armas e bipe escolhidos, brilho suave no LOADOUT, 2 FAMAS + Glock + M4A1 em pedestais; roteiro fixo de arma nova na nota Combate - Como Fazer. Espera o usuário: FAMAS 1 ou 2, armas do LOADOUT, medidas da Glock e da M4A1. |
-| 2026-12-31 | D-341 feito e testado: capas de doação com pilha por valor, barra de vida nos bonecos, CARREGAR mais largo, ATTACK sem a bolinha. Falta o usuário salvar, publicar e escolher os sons. |
-| 2026-12-31 | D-340 feito e testado no Studio (PC e Galaxy A16 simulado): armas equilibradas, 2 bonecos especiais, AWM especial, 237 sons de arma e 5 bipes na Vitrine para escolher, capas finais, SAVES e SHOP. Falta o usuário salvar, publicar e escolher os sons. |
-| 2026-12-31 | 8 armas novas em teste na Vitrine, 10 capas de doação, sons em todas as telas, códigos, edição de save e tecla do jogador no tutorial feitos e testados no Studio (D-335 a D-339). Falta: Ctrl+S e publicar os dois lugares; o usuário escolher sons, capa e armas |
+| 2027-01-01 | D-388: bots com cenários de entrada, limite de 30 s, aviso, caça, desvio de arame/mina e caça à torreta no Difícil; Difícil 125 de vida e 50% de dano; Vitrine vazia. Falta Ctrl+S e publicar. |
+| 2027-01-01 | D-377 a D-384 feitas: bots, só amigos com código, escolher save no lobby, bonecos do cenário, pistola do atacante, passos só do atacante e botões do celular. Testadas no Studio, com exceções anotadas nas notas; falta Ctrl+S e publicar os dois lugares. |
+| 2027-01-01 | 2027-01-01: passo 18 do tutorial refeito, bot com o apelido do top doador, entrar por amigo leva ao lobby e cancelar rematch (D-373 a D-376), testados no Studio; falta Ctrl+S e publicar os dois lugares. |
+| 2027-01-01 | 2027-01-01: D-367 a D-369 feitas e testadas no Studio (atacante só com SETTINGS, Player Showcase em toda revanche, segundo áudio 0,9 s antes, START MATCH com as espadas, Vitrine só com os botões de play). Falta salvar e publicar. |
+| 2027-01-01 | 2027-01-01: D-359 a D-366 feitas e testadas no Studio (porta, mina, pedacinhos, dispenser com 2 tiros, e no celular emulado PARTY/ONLINE, imagem da loja e pulo automático). Falta o usuário salvar e publicar os dois lugares. |
+| 2027-01-01 | Lobby com fundo girando (ilha e base), áudios do usuário na tela de versus, código 5000gimmecoins, dummies guardados e 5 botões START MATCH na Vitrine esperando escolha (D-355 a D-357) |
 
 Linhas mais antigas: [[14 - Projetos/Base Invaders/Histórico/Estado Atual - Histórico]]. Regra: aqui ficam só as 6 últimas.

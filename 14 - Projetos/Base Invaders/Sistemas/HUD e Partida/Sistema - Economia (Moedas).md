@@ -3,7 +3,7 @@ tipo: sistema
 status: em-desenvolvimento
 verificacao: n/a
 criado: 2026-12-16
-atualizado: 2026-12-31
+atualizado: 2027-01-01
 resumo: Moedas dos jogadores: recompensa por partida, armazenamento e exibição (D-200)
 tags: [roblox, sistema, base-invaders]
 ---
@@ -104,5 +104,13 @@ Testado no Studio (com prefixo de banco de teste, depois restaurado): 10 cliques
 ## Destaque da Game Pass na SHOP (D-340)
 
 Quando um botão leva à SHOP para mostrar uma Game Pass, o cartão e o botão de compra pulsam e piscam 3 vezes (0,5 s cada). Trocar de item ou de aba para na hora. `flashItem` no `ShopClient`. Testado no PC e no Galaxy A16 simulado.
+
+## Armas à venda (D-348, 2026-12-31)
+
+Cada arma é o item `Weapon_<Id>` (atributo `Owned_Weapon_<Id>`), comprado por `EconomyService.buy`. Preços em `LoadoutConfig`. O reset do criador devolve as moedas e tranca as armas.
+
+## Imagem do item na loja do celular (D-364, 2027-01-01)
+
+`ShopClient` (base e lobby), só em tela de toque: imagem com `DH` 130, quantidade `DText` 28, descrição 30. Testado no iPhone 17 Pro emulado: a imagem aparece nos dois lugares e as 14 descrições em português cabem (a maior usa 232 de 258 pixels).
 
 Relacionados: [[14 - Projetos/Base Invaders/Sistemas/_Índice dos Sistemas]]

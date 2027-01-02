@@ -3,7 +3,7 @@ tipo: sistema
 status: implementado
 verificacao: parcial
 criado: 2026-12-12
-atualizado: 2026-12-31
+atualizado: 2027-01-01
 resumo: Tela do lobby (só interface, sem funções): ATTACK, BUILD BASE, LOADOUT, RANKED, painel da party, lista de jogadores, barra de status; copiada da imagem de referência; hover, intro e layout de celular com abas
 tags: [roblox, sistema, base-invaders]
 ---
@@ -109,5 +109,34 @@ Cores, fontes e listras descritas acima são do visual antigo. O atual está em 
 ## Botões (D-342, 2026-12-31)
 
 RANKED virou SETTINGS: [[Sistema - Menu no Lobby (SETTINGS)]]. No ATTACK, número à esquerda e lupa à direita (testado com 0, 7 e 50+).
+
+## Ordem dos painéis no celular (D-361, 2027-01-01)
+
+No celular: PARTY no meio e ONLINE na direita (`LobbyUIController.layout`). Testado no iPhone 17 Pro emulado do Studio, com abrir e fechar o LOADOUT. Aparelho de verdade não testado.
+
+## Quem entra pelo amigo vai para o lobby (D-375, 2027-01-01)
+
+- Entrar por um amigo que está em servidor reservado (construindo ou em partida) abria um servidor público do lugar da base e carregava a base do próprio jogador.
+- Todo caminho certo até a base teleporta com `mode = "build"` (PartyServer) ou `"attack"` (AttackServer). Sem isso (`ServerScriptService/DirectArrival`), o `DirectArrivalServer` mostra "BACK TO THE LOBBY", teleporta (4 tentativas) e, se não der, expulsa com aviso. `SaveServer` não pega a trava nem carrega a base; `TutorialServer` não começa.
+- No Studio só vale com `ExecutePlayModeAsync({ DirectArrival = true, ... })`.
+- **Testado:** chegada simulada (nenhuma peça carregada, sem tutorial, tela, 0 erros). **Não testado:** entrar por um amigo de verdade no jogo publicado.
+
+## BUILD BASE escolhe o save (D-379)
+
+- `SavePanel` mostra os 6 espaços; vazio aparece como NEW BASE. A escolha vai no teleporte como `slot` e o `SaveServer` da Base abre aquele save ou uma base vazia.
+- Testado no Studio com uma cópia em memória dos saves do usuário: a vaga 2 abriu a base certa com 192 itens; a vaga 3 abriu uma base vazia, sem save em uso e com os outros dois intactos. Falta testar a viagem entre os dois lugares publicados.
+
+## Conferências de 2027-01-01
+
+- Salvar numa NEW BASE (vaga 3): pelo botão e pelo salvamento automático, grava só na vaga 3; as vagas 1 e 2 ficaram iguais (cópia em memória).
+- Som ao passar o mouse e som de dinheiro na compra com moedas tocam (`UiSound`, tipos Hover e Cash). Compra com Robux não testada.
+- Editor de botões do celular abre no lobby, com a seta de recolher.
+- Não testado: END MATCH de ponta a ponta (só a tela com o aviso foi vista) e AUTOMATIC OPTIMIZATION com outra conta.
+
+## Tempo de jogo escondido (D-387)
+
+- `PlayTimeServer`, igual no lobby e na Base. Registro `PlayTime_v1` (no Studio, `Studio_PlayTime_v1`), chave `u<UserId>`, total em segundos.
+- Para usar depois: `ServerStorage.PlayTimeOf:Invoke(userId)`. Nada vai para o cliente.
+- Testado em memória nos dois lugares (soma sobre o valor anterior, grava em 60 s e ao sair). Não testado: fechamento do servidor e registro real do jogo publicado. Queda do servidor perde no máximo 60 s.
 
 Relacionados: [[14 - Projetos/Base Invaders/Sistemas/_Índice dos Sistemas]]

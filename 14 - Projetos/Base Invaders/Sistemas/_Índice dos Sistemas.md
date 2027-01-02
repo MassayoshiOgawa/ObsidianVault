@@ -71,6 +71,7 @@ Cada área tem as notas dos seus sistemas, as partes e o seu Mapa de Código. Es
 | [[14 - Projetos/Base Invaders/Sistemas/HUD e Partida/Sistema - Telas em Scale (UiFit)\|Telas em Scale (UiFit)]] | em-desenvolvimento (2026-12-25) |  | Como as telas do lugar principal ficam proporcionais em qualquer aparelho: Scale, constraint em cada peça e o módulo UiFit (D-275) |
 | [[14 - Projetos/Base Invaders/Sistemas/HUD e Partida/Sistema - Desistência (Forfeit)\|Desistência (Forfeit)]] | em-desenvolvimento (2026-12-27) |  | Botão FORFEIT do dono da base para encerrar a partida quando todos os defensores já morreram (D-291). |
 | [[14 - Projetos/Base Invaders/Sistemas/HUD e Partida/Sistema - Partida (Anti-jogo e Pegadas)\|Partida (Anti-jogo e Pegadas)]] | implementado |  | Brechas anti-jogo fechadas e pegadas (D-237). |
+| [[Sistema - Fim de Partida (EXIT e END MATCH)\|Fim de Partida]] | implementado |  | D-347. |
 | [[14 - Projetos/Base Invaders/Sistemas/Tutorial/Sistema - Tutorial Obrigatório\|Tutorial Obrigatório]] | em-desenvolvimento (2026-12-27) |  | Primeira vez do jogador: 2 passos no lobby e 22 na base, até vencer o bot (D-288, D-289) |
 | [[14 - Projetos/Base Invaders/Sistemas/Tutorial/Sistema - Bot Atacante (Noob)\|Bot Atacante (Noob)]] | em-desenvolvimento (2026-12-27) |  | Bot que ataca a base como um jogador; serve de base para a I-110 |
 | [[14 - Projetos/Base Invaders/Sistemas/Tutorial/Mapa de Código - Tutorial\|Mapa de Código - Tutorial]] | ativo (2026-12-27) |  | Scripts do tutorial e do bot, e o que mudou em outras áreas |
@@ -80,9 +81,12 @@ Cada área tem as notas dos seus sistemas, as partes e o seu Mapa de Código. Es
 
 ## Planejado, dependências e resumo dos sistemas de 2026-12-30
 
-Em [[14 - Projetos/Base Invaders/Sistemas/_Índice dos Sistemas - Planejado]]. Sistemas novos: [[Sistema - Menu no Lobby (SETTINGS)]], [[Sistema - Skins dos Times (Partida)]], [[Sistema - Imagens dos Itens de Robux]], [[Sistema - Indicador de Dano]], [[Sistema - Ordem dos Saves]], [[Sistema - Loadout]].
-- [[14 - Projetos/Base Invaders/Sistemas/HUD e Partida/Sistema - Tradução para Português]]
-- [[14 - Projetos/Base Invaders/Sistemas/HUD e Partida/Sistema - Doações em Robux (Ranking e Pódio)]]
+Em [[14 - Projetos/Base Invaders/Sistemas/_Índice dos Sistemas - Planejado]]. Sistemas novos: [[Sistema - Fundo do Lobby]], [[Sistema - Menu no Lobby (SETTINGS)]], [[Sistema - Skins dos Times (Partida)]], [[Sistema - Imagens dos Itens de Robux]], [[Sistema - Indicador de Dano]], [[Sistema - Ordem dos Saves]], [[Sistema - Loadout]].
+- [[Sistema - Tradução para Português]]
+- [[Sistema - Doações em Robux (Ranking e Pódio)]]
+- [[Sistema - Tela de Versus]]
+- [[Sistema - Partidas contra Bots e Amigos]]
+- [[Sistema - Comportamentos dos Bots]]
 
 ## Notas de Combate e de Otimização
 

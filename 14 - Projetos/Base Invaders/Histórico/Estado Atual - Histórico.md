@@ -3,7 +3,7 @@ tipo: histórico
 status: ativo
 verificacao: n/a
 criado: 2026-12-11
-atualizado: 2026-12-31
+atualizado: 2027-01-01
 resumo: Linhas antigas do histórico do Estado Atual do Base Invaders (mais recente em cima)
 tags: [roblox, estado, histórico, base-invaders]
 ---
@@ -13,6 +13,16 @@ Linhas que saíram da seção Histórico de [[14 - Projetos/Base Invaders/01 - E
 
 | Data | O que mudou |
 |---|---|
+| 2027-01-01 | D-349 a D-352: tela de versus, arma sempre na mão, recargas e sons próprios. Falta enviar os sons (usuário libera a pasta) e testar com 2 jogadores. |
+| 2026-12-31 | D-346 a D-348: armas em 3ª pessoa iguais à 1ª, EXIT e END MATCH, carregamento suave e as 8 armas à venda (testado no Studio, sozinho; falta party e teleporte reais) |
+| 2026-12-31 | D-345: portas abrem no teste da base, avatar sem cabeça pequena depois do teste, passo 18 do tutorial, loja e barra de carregamento corrigidos. |
+| 2026-12-31 | D-344: códigos do criador escondidos atrás de SHOW CODE e BUY no quarto espaço da party, levando à SHOP do lobby. |
+| 2026-12-31 | D-343 completa: 8 armas no LOADOUT, lobby ajustado, Vitrine vazia (só os 2 bonecos) e 4ª rodada de otimização (placares de doação em imagem única de longe, nuvens numa peça só). Falta o usuário salvar e publicar a Base e depois o lobby. |
+| 2026-12-31 | D-343: as 8 armas novas entraram no LOADOUT (10 no total, livres), FAMAS 2 oficial, medidas dele aplicadas; menu do lobby 80% escuro, AJUSTES à esquerda, SETTINGS sem engrenagem |
+| 2026-12-31 | D-342: lobby com SETTINGS (menu com SHOP e AJUSTES, fundo escuro), sons das 10 armas e bipe escolhidos, brilho suave no LOADOUT, 2 FAMAS + Glock + M4A1 em pedestais; roteiro fixo de arma nova na nota Combate - Como Fazer. Espera o usuário: FAMAS 1 ou 2, armas do LOADOUT, medidas da Glock e da M4A1. |
+| 2026-12-31 | D-341 feito e testado: capas de doação com pilha por valor, barra de vida nos bonecos, CARREGAR mais largo, ATTACK sem a bolinha. Falta o usuário salvar, publicar e escolher os sons. |
+| 2026-12-31 | D-340 feito e testado no Studio (PC e Galaxy A16 simulado): armas equilibradas, 2 bonecos especiais, AWM especial, 237 sons de arma e 5 bipes na Vitrine para escolher, capas finais, SAVES e SHOP. Falta o usuário salvar, publicar e escolher os sons. |
+| 2026-12-31 | 8 armas novas em teste na Vitrine, 10 capas de doação, sons em todas as telas, códigos, edição de save e tecla do jogador no tutorial feitos e testados no Studio (D-335 a D-339). Falta: Ctrl+S e publicar os dois lugares; o usuário escolher sons, capa e armas |
 | 2026-12-31 | Almofada 9, sons do Loadout, 5 capas de doação novas, outdoors claros, pódio 1, suporte do GLOBAL, botão CLEAR MY ROBUX, imagens dos passes na SHOP e teclas I/O feitos e testados no Studio (D-329 a D-334). Falta o usuário escolher a capa e o som do GLOBAL, salvar e publicar. |
 | 2026-12-31 | Doações com pódio, tradução em português e almofadas retas feitas e testadas no Studio (D-326, D-327); falta publicar e escolher imagem, almofada e sons |
 | 2026-12-31 | Loadout testado no lobby (PC e celular simulado) e na partida; falta publicar e o usuário escolher almofada e sons |

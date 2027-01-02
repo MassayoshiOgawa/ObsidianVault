@@ -3,7 +3,7 @@ tipo: referência
 status: ativo
 verificacao: n/a
 criado: 2026-12-27
-atualizado: 2026-12-28
+atualizado: 2027-01-01
 resumo: Scripts do tutorial obrigatório e do bot atacante no lugar das ilhas, atributos, remotos e o que mudou em scripts de outras áreas, desde 2026-12-27 (D-288)
 tags: [roblox, referencia, base-invaders]
 ---
@@ -25,6 +25,9 @@ tags: [roblox, referencia, base-invaders]
 | `ReplicatedStorage/UI/TutorialView` | ModuleScript |  | Desenha a tela do tutorial: luz, escuro, paredes de toque, frase, barra, janela da escolha e as marcas no mundo (caixa amarela e seta) | [[14 - Projetos/Base Invaders/Sistemas/Tutorial/Sistema - Tutorial Obrigatório]] |
 | `StarterPlayer/StarterPlayerScripts/TutorialClient` | LocalScript |  | A cada quadro olha o jogo (ferramenta, aba, janela, bot) e responde o que acender e dizer agora em cada passo | [[14 - Projetos/Base Invaders/Sistemas/Tutorial/Sistema - Tutorial Obrigatório]] |
 | `StarterGui/CreatorSkipGui/CreatorSkip` | LocalScript |  | Botão SKIP TUTORIAL do criador, na base e no lobby (D-293) | [[14 - Projetos/Base Invaders/Sistemas/Tutorial/Sistema - Tutorial Obrigatório]] |
+| `ServerScriptService/MatchBots` | ModuleScript |  | D-377: a equipe de bots de uma partida: cria, solta um por vez, escolhe quem pega o diamante, limpa no fim | [[14 - Projetos/Base Invaders/Sistemas/HUD e Partida/Sistema - Partidas contra Bots e Amigos]] |
+| `ServerScriptService/BotBodies` | ModuleScript |  | D-377: o corpo do bot (aparência, arma, colisão) e usar portas | [[14 - Projetos/Base Invaders/Sistemas/HUD e Partida/Sistema - Partidas contra Bots e Amigos]] |
+| `ServerScriptService/BotWay` | ModuleScript |  | D-377: caminho do bot: linha das pegadas da validação ou rota calculada pelo Roblox | [[14 - Projetos/Base Invaders/Sistemas/HUD e Partida/Sistema - Partidas contra Bots e Amigos]] |
 
 ## Ligações
 - **Atributos do jogador:** `Tutorial` (passo; `nil` = livre), `TutorialChecked` (já decidido, a tela de loading pode sair), `TutorialCarry` (leva o diamante no teste), `TutorialAgain` (o teste falhou), `TutorialLosses` (derrotas para o bot), `TutorialHide` (onde se esconder).
@@ -52,5 +55,9 @@ tags: [roblox, referencia, base-invaders]
 | `SaveGuiController` | Aviso `YOUR BASE ALSO SAVES BY ITSELF` para quem tem o automático |
 
 Cópia dos scripts de antes da mudança: `ServerStorage/OldTemplates_Backup/Scripts_antes_D288` (34 cópias desligadas).
+
+## Scripts mudados em D-388
+
+- `BotBrain`: aviso entre bots, caça de 6 s, limite de 30 s, desvio de arame e mina (`guard`, `onPrints`) e torreta (`listen`). `MatchBots`: cenários (`PLANS`, `draw`). `BotWay`: `dangers`, `zones`, `insideBase`. `BotConfig`: `Scenarios` e números novos; Difícil 125 de vida e 1,5 de dano.
 
 Relacionados: [[14 - Projetos/Base Invaders/Sistemas/Mapa de Código]] · [[14 - Projetos/Base Invaders/Sistemas/_Índice dos Sistemas]]

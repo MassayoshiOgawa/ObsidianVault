@@ -3,7 +3,7 @@ tipo: sistema
 status: em-desenvolvimento
 verificacao: n/a
 criado: 2026-12-17
-atualizado: 2026-12-31
+atualizado: 2027-01-01
 resumo: Opções do jogador na aba Settings: Optimization e MobileBuild (Legacy/Default); PlayerSettings, PlayerSettingsServer, construção no celular com CONFIRM (D-212).
 tags: [roblox, sistema, base-invaders]
 ---
@@ -40,5 +40,9 @@ No código o comentário diz D-207 (o pacote do dia); a decisão é a D-212.
 ## Também no lobby (D-342)
 
 O lobby abre as mesmas opções pelo botão SETTINGS, menos voltar ao lobby, hora do dia e sair da base: [[Sistema - Menu no Lobby (SETTINGS)]].
+
+## Botões do celular (D-383)
+
+O padrão de todos é a posição montada pelo usuário (`HudLayout`). O editor não tem mais LAYOUT 1 e 2 e ganhou a seta que recolhe o painel. No PC, com o painel de construir aberto, START MATCH desliza para a esquerda dele; clicar guarda a ferramenta (visto no Studio).
 
 Relacionados: [[Sistema - Otimização Automática]], [[Mapa de Código - Opções e Otimização]]

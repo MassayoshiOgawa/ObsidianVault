@@ -3,7 +3,7 @@ tipo: sistema
 status: em-desenvolvimento
 verificacao: n/a
 criado: 2026-12-18
-atualizado: 2026-12-18
+atualizado: 2027-01-01
 resumo: Item hostil da loja: bloco 2x2x2 escondido que atira 10% da vida em quem ficar 1 s na sua linha (D-232)
 tags: [roblox, sistema, base-invaders]
 ---
@@ -36,5 +36,16 @@ tags: [roblox, sistema, base-invaders]
 ## Não dito (perguntar na hora de mexer)
 - Som do tiro e efeito de dano para quem leva; se o tiro deve poder quebrar vidro; se a linha deve aparecer para o atacante.
 - Variação de lentidão (I-104): ainda não feita.
+
+## Duas vezes mais rápido (D-347, 2026-12-31)
+
+`DispenserConfig.Cooldown` de 5 para 2,5 s. Medido: 2,55 a 2,60 s entre tiros.
+
+## Destruir o dispenser (D-365, D-366, 2027-01-01)
+
+- **Usuário disse:** o atacante destrói o dispenser com 2 tiros, de até 20 studs além do alcance dele, e acertar tem de ser fácil como na torreta.
+- **Como ficou:** `ShotTargets.Config.DispenserShots = 2` e `DispenserExtraRange = 20`, somados a `DispenserConfig.Range` (90): 110 studs. `ShotTargets.pulls(tipo)` diz quem usa a mira fácil (torreta e dispenser); `CombatClient` e `CombatServer` perguntam a ela. Ao quebrar: 10 pedacinhos de pedra e o som `BreakRubble`, que já existia (eu escolhi).
+- **Testado (sozinho, partida em memória):** a 112 studs não atira; a 108, 60 e 30 quebra com 2 tiros, mesmo com o ponto fora dele e só o círculo encostando; longe do círculo não atira; defensor não atira; torreta continua caindo com 5. Sem erros no servidor e no cliente.
+- **Não testado:** dois jogadores de verdade, celular, dispenser no teto ou dentro de parede, volta do dispenser no teste da base.
 
 Relacionados: [[14 - Projetos/Base Invaders/Sistemas/_Índice dos Sistemas]]

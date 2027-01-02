@@ -3,7 +3,7 @@ tipo: referência
 status: ativo
 verificacao: lido diretamente do Studio em 2026-12-11 (lista de scripts, pastas, tags e remotos conferida por código)
 criado: 2026-12-11
-atualizado: 2026-12-31
+atualizado: 2027-01-01
 resumo: Mapa de código, área Construção: BuildServer, módulos `Build*`, ferramentas (Build, Delete, Stretch, Move), interface e a Vitrine (caminho, tipo, onde roda, o que faz, nota)
 tags: [roblox, arquitetura, mapa-de-código, consulta, base-invaders]
 ---
@@ -49,6 +49,7 @@ Parte de [[14 - Projetos/Base Invaders/Sistemas/Mapa de Código]] (dividido por 
 | `ReplicatedStorage/Build/CameraArrow` | ModuleScript | Cliente | Seta laranja de onde a câmera mira (colocação e EDIT) | [[14 - Projetos/Base Invaders/Sistemas/Itens e Combate/Sistema - Câmeras de Vigilância]] |
 | `ServerScriptService/GuestSpawns` | ModuleScript | Servidor | Spawns azuis (MySpawn) dos convidados: separa do save, guarda os de quem está ausente e constrói os de quem está presente (D-267) | [[14 - Projetos/Base Invaders/Sistemas/Construção/Sistema - Salvar e Carregar Bases]] |
 | `ReplicatedStorage/Build/CushionConfig` | ModuleScript | Cliente e Servidor | Almofada: diz se há uma embaixo dos pés e qual o som do pouso (D-329) | [[14 - Projetos/Base Invaders/Sistemas/Construção/Vitrine - Almofadas e Sons do Loadout]] |
+| `StarterPlayerScripts/AutoJumpClient` | LocalScript | Cliente | Desliga o pulo automático do celular enquanto a base é construída; liga na partida e no teste da base (D-363) | [[14 - Projetos/Base Invaders/Sistemas/Construção/Sistema - Construção]] |
 
 - **Travas (D-128, corrigido em D-149):** `BuildServer` ignora colocar, apagar, esticar, mover e girar enquanto o jogador tem o atributo `BuildLocked` (teste da base, busca, contagem, partida) ou `MatchPlaying` está ligado; o `BuildHistory` (desfazer, refazer, REMOVE ALL) e o `SaveServer` (LOAD e NEW, mensagem `SaveConfig.Messages.Locked`) também. Até D-149 eles liam o nome antigo `InBaseTest`, que nada ligava. `BuildGuiController`: `buildLocked()` esconde a hotbar (`ToolBar`), ignora as teclas 1 a 9 e guarda a ferramenta de construção (`applyLock`, ouve `BuildLocked` e `MatchPlaying`).
 

@@ -3,7 +3,7 @@ tipo: sistema
 status: em-desenvolvimento
 verificacao: n/a
 criado: 2026-12-24
-atualizado: 2026-12-31
+atualizado: 2027-01-01
 resumo: Todos os sons do jogo (menos a interface): onde ficam os ids, quem toca, quem ouve, dano de queda e o que falta
 tags: [roblox, sistema, base-invaders]
 ---
@@ -29,7 +29,7 @@ Sons para tudo, menos a interface. Conjuntos de 5 sons parecidos, sem repetir o 
 
 ## Limites de hoje
 - A porta de segurança só tem som de fechar (ela só reabre no reinício, que é silencioso).
-- Dispenser e câmera não podem ser destruídos por nada no jogo hoje, então não têm som de destruição.
+- Câmera não pode ser destruída por nada no jogo hoje, então não tem som de destruição. O dispenser pode (D-365) e usa o som BreakRubble, sem som próprio.
 - Recarga de outro jogador não é ouvida (só os tiros).
 
 ## Testado no Studio (2026-12-24, sozinho)

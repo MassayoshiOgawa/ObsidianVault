@@ -3,7 +3,7 @@ tipo: referência
 status: ativo
 verificacao: lido do Studio do lobby em 2026-12-12
 criado: 2026-12-12
-atualizado: 2026-12-31
+atualizado: 2027-01-01
 resumo: Scripts e objetos do place do lobby (placeId 78887852201083): LobbyGui, LobbyBackground, LobbyUIConfig, LobbyUIController
 tags: [roblox, referencia, base-invaders]
 ---
@@ -42,6 +42,15 @@ Place do lobby: **placeId 78887852201083** (mesma experiência das ilhas, univer
 | `StarterPlayerScripts/KeybindMenu` | LocalScript |  | Tela PERSONALIZAR TECLAS (D-342) |
 | `StarterPlayerScripts/HudEditorClient` | LocalScript |  | Editor dos botões do celular (D-342) |
 | `StarterPlayerScripts/HudSamples` | LocalScript |  | Botões de exemplo e lugares padrão para o editor (D-342) |
+| `StarterPlayer/StarterPlayerScripts/LobbyView` | LocalScript |  | Gira a câmera em volta de LobbyScenery atrás do lobby (D-356) |
+| `ServerScriptService/DirectArrival` | ModuleScript |  | diz se o jogador chegou direto, sem vir do lobby (D-375) |
+| `ServerScriptService/DirectArrivalServer` | Script |  | manda ao lobby quem chegou direto no lugar da base (D-375) |
+| `ServerScriptService/BaseSaves` | Script |  | D-379: lê os saves do jogador para a tela BUILD BASE do lobby (só leitura) |
+| `StarterGui/LobbyGui/BuildBaseClient` | LocalScript |  | D-379: tela BUILD BASE: escolher um save ou NEW BASE, CANCEL e BUILD |
+| `ReplicatedStorage/SceneryRoutes` | ModuleScript |  | D-380: as 5 rotas dos bonecos do cenário do lobby |
+| `ServerScriptService/SceneryLooks` | Script |  | D-380: aparência dos 5 bonecos: maiores doadores ou skins prontas |
+| `StarterPlayer/StarterPlayerScripts/SceneryBots` | LocalScript |  | D-380: anda com os 5 bonecos pelas rotas, 10 s dentro e 10 s fora da base, sem colisão |
+| `ServerScriptService/PlayTimeServer` | Script |  | D-387: conta e grava os segundos de jogo de cada jogador (nos dois lugares, código igual); escondido; ServerStorage/PlayTimeOf lê o total |
 
 **Limpeza (2026-12-12, D-096):** o place do lobby era cópia do das ilhas; foi limpo (mapa, vitrines, scripts de construção, armas, saves, `BuildGui`, `SaveGui`, ferramentas). Sobraram `Terrain` vazio, `LobbyBackground`, `LobbyGui` e `LobbyServer`. `Players.CharacterAutoLoads = false`; `StarterPlayer.DevTouchMovementMode` e `DevComputerMovementMode = Scriptable` (sem joystick nem andar, D-095). **Em 2026-12-25 (D-271) havia de novo uma cópia antiga do mapa neste lugar:** `MapIsland` (10.914 objetos), `Trees`, `TreesAroundBig`, `BushesAroundMap` e 126 scripts de cor de folha e flor. Não chega ao jogador (o cliente recebe 1 peça) e não custa fps; não apaguei nada, o usuário decide.
 

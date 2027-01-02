@@ -58,6 +58,8 @@ Parte de [[14 - Projetos/Base Invaders/Sistemas/Mapa de Código]]. Área: o comb
 | `Workspace/VitrineArmas/OnlyCreator` | Script | Cliente (RunContext) | Esconde o botão dos pedestais de armas de quem não é o criador |
 | `ServerStorage/CombatTools/TrialModels` | ModuleScript | Edit | Constrói os modelos das 8 armas em teste e os pentes (`build(nome)`) |
 | `ServerStorage/CombatTools/FamasModels` | ModuleScript | Edit (ferramenta) | Constrói as duas FAMAS detalhadas a partir de contornos em pixels da foto; molde para as próximas armas (D-342, D-343) |
+| `ReplicatedStorage/Combat/Lib/WorldHold` | ModuleScript | Cliente | Pose e recarga da 1ª pessoa aplicadas ao corpo visto pelos outros (D-346) |
+| `ReplicatedStorage/Combat/Lib/WorldGun` | ModuleScript | Servidor | Arma do mundo presa ao tronco, com as peças que o WorldHold move (D-346) |
 
 ## Remotos (`ReplicatedStorage/Combat/Remotes`)
 | Remoto | Direção | Para quê |

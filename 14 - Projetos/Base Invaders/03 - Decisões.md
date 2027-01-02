@@ -3,7 +3,7 @@ tipo: decisões
 status: ativo
 verificacao: n/a
 criado: 2026-12-10
-atualizado: 2026-12-31
+atualizado: 2027-01-01
 resumo: Índice das decisões D-001 em diante do Base Invaders (título, data e onde está o texto completo)
 tags: [roblox, decisões, base-invaders]
 ---
@@ -13,52 +13,37 @@ tags: [roblox, decisões, base-invaders]
 
 **Como usar:** ache o ID ou o título aqui e abra **só** o arquivo da coluna "Texto". **Nova decisão:** `vault decisao` (escreve a linha completa no arquivo da faixa, cria a faixa nova de 10 se precisar e põe **uma linha** neste índice; as linhas antigas saem em blocos de 60 para `Decisões/Índice ...` quando este índice passa de 12 KB). **Perguntas em aberto (P-xxx):** [[14 - Projetos/Base Invaders/Perguntas e Pendências]].
 
-**Índices antigos:** [[14 - Projetos/Base Invaders/Decisões/Índice D-001 a D-060|D-001 a D-060]] · [[14 - Projetos/Base Invaders/Decisões/Índice D-061 a D-120|D-061 a D-120]] · [[14 - Projetos/Base Invaders/Decisões/Índice D-121 a D-180|D-121 a D-180]] · [[14 - Projetos/Base Invaders/Decisões/Índice D-181 a D-240|D-181 a D-240]] · [[14 - Projetos/Base Invaders/Decisões/Índice D-241 a D-300|D-241 a D-300]]
+**Índices antigos:** [[14 - Projetos/Base Invaders/Decisões/Índice D-001 a D-060|D-001 a D-060]] · [[14 - Projetos/Base Invaders/Decisões/Índice D-061 a D-120|D-061 a D-120]] · [[14 - Projetos/Base Invaders/Decisões/Índice D-121 a D-180|D-121 a D-180]] · [[14 - Projetos/Base Invaders/Decisões/Índice D-181 a D-240|D-181 a D-240]] · [[14 - Projetos/Base Invaders/Decisões/Índice D-241 a D-300|D-241 a D-300]] · [[14 - Projetos/Base Invaders/Decisões/Índice D-301 a D-360|D-301 a D-360]]
 
 | ID | Data | Título | Texto |
 |---|---|---|---|
-| D-301 | 2026-12-30 | Botão redondo com relevo próprio | [[14 - Projetos/Base Invaders/Decisões/Decisões D-301 a D-310\|D-301 a D-310]] |
-| D-302 | 2026-12-30 | Teclas personalizáveis, party 3/4 e código de resgate: respostas do usuário | [[14 - Projetos/Base Invaders/Decisões/Decisões D-301 a D-310\|D-301 a D-310]] |
-| D-303 | 2026-12-30 | Saque do fuzil, painel DELETE e dupla START MATCH e MENU | [[14 - Projetos/Base Invaders/Decisões/Decisões D-301 a D-310\|D-301 a D-310]] |
-| D-304 | 2026-12-30 | 10 sons de colocar para escolher, na Vitrine | [[14 - Projetos/Base Invaders/Decisões/Decisões D-301 a D-310\|D-301 a D-310]] |
-| D-305 | 2026-12-30 | CUSTOMIZE KEYBINDS: todas as teclas do PC mudáveis | [[14 - Projetos/Base Invaders/Decisões/Decisões D-301 a D-310\|D-301 a D-310]] |
-| D-306 | 2026-12-30 | REDEEM CODE: códigos de resgate | [[14 - Projetos/Base Invaders/Decisões/Decisões D-301 a D-310\|D-301 a D-310]] |
-| D-307 | 2026-12-30 | Party de 3, ou 4 com Game Pass ou código | [[14 - Projetos/Base Invaders/Decisões/Decisões D-301 a D-310\|D-301 a D-310]] |
-| D-308 | 2026-12-30 | Lobby: busca sem janela, X no trapézio, porcentagens, sombra e amigos em verde | [[14 - Projetos/Base Invaders/Decisões/Decisões D-301 a D-310\|D-301 a D-310]] |
-| D-309 | 2026-12-30 | O visual retrô atual é o padrão de todas as telas | [[14 - Projetos/Base Invaders/Decisões/Decisões D-301 a D-310\|D-301 a D-310]] |
-| D-310 | 2026-12-30 | Som de colocar blocos: opção 7, só para quem coloca | [[14 - Projetos/Base Invaders/Decisões/Decisões D-301 a D-310\|D-301 a D-310]] |
-| D-311 | 2026-12-30 | Caixa de moedas fora da tela | [[14 - Projetos/Base Invaders/Decisões/Decisões D-311 a D-320\|D-311 a D-320]] |
-| D-312 | 2026-12-30 | Menu abre no SHOP, preços novos, Z em toda primeira pessoa e passe Bigger Party | [[14 - Projetos/Base Invaders/Decisões/Decisões D-311 a D-320\|D-311 a D-320]] |
-| D-313 | 2026-12-30 | Mudar a ordem dos saves com setas | [[14 - Projetos/Base Invaders/Decisões/Decisões D-311 a D-320\|D-311 a D-320]] |
-| D-314 | 2026-12-30 | Lobby: fundo preto e botões em paralelogramo | [[14 - Projetos/Base Invaders/Decisões/Decisões D-311 a D-320\|D-311 a D-320]] |
-| D-315 | 2026-12-30 | Skins dos times: atacante vermelho, defensor azul | [[14 - Projetos/Base Invaders/Decisões/Decisões D-311 a D-320\|D-311 a D-320]] |
-| D-316 | 2026-12-30 | Indicador de dano em volta da mira | [[14 - Projetos/Base Invaders/Decisões/Decisões D-311 a D-320\|D-311 a D-320]] |
-| D-317 | 2026-12-30 | Imagens dos 5 itens de Robux na Vitrine | [[14 - Projetos/Base Invaders/Decisões/Decisões D-311 a D-320\|D-311 a D-320]] |
-| D-318 | 2026-12-31 | Loadout no lobby: respostas do usuário | [[14 - Projetos/Base Invaders/Decisões/Decisões D-311 a D-320\|D-311 a D-320]] |
-| D-319 | 2026-12-31 | Torreta fácil de acertar: qualquer pedaço visível | [[14 - Projetos/Base Invaders/Decisões/Decisões D-311 a D-320\|D-311 a D-320]] |
-| D-320 | 2026-12-31 | Lobby: subtítulos iguais e PARTY do tamanho de ONLINE | [[14 - Projetos/Base Invaders/Decisões/Decisões D-311 a D-320\|D-311 a D-320]] |
-| D-321 | 2026-12-31 | Almofada: 10 modelos e 5 sons na Vitrine; 15 sons do Loadout | [[14 - Projetos/Base Invaders/Decisões/Decisões D-321 a D-330\|D-321 a D-330]] |
-| D-322 | 2026-12-31 | Loadout: arma escolhida no lobby vale na partida | [[14 - Projetos/Base Invaders/Decisões/Decisões D-321 a D-330\|D-321 a D-330]] |
-| D-323 | 2026-12-31 | Som da queda mais forte e até 100 studs | [[14 - Projetos/Base Invaders/Decisões/Decisões D-321 a D-330\|D-321 a D-330]] |
-| D-324 | 2026-12-31 | Ranking de doações, global, tradução e almofadas: respostas do usuário | [[14 - Projetos/Base Invaders/Decisões/Decisões D-321 a D-330\|D-321 a D-330]] |
-| D-325 | 2026-12-31 | Quadro GLOBAL das compras: imagem e regras do usuário | [[14 - Projetos/Base Invaders/Decisões/Decisões D-321 a D-330\|D-321 a D-330]] |
-| D-326 | 2026-12-31 | Tradução em português pela tabela do Roblox | [[14 - Projetos/Base Invaders/Decisões/Decisões D-321 a D-330\|D-321 a D-330]] |
-| D-327 | 2026-12-31 | Doações, pódio, bot do top 1 e almofadas retas feitos | [[14 - Projetos/Base Invaders/Decisões/Decisões D-321 a D-330\|D-321 a D-330]] |
-| D-328 | 2026-12-31 | Almofada 9, sons do Loadout, capas de doação, outdoors claros e botão de limpar: escolhas do usuário | [[14 - Projetos/Base Invaders/Decisões/Decisões D-321 a D-330\|D-321 a D-330]] |
-| D-329 | 2026-12-31 | Almofada no jogo e sons escolhidos | [[14 - Projetos/Base Invaders/Decisões/Decisões D-321 a D-330\|D-321 a D-330]] |
-| D-330 | 2026-12-31 | Botão do dono CLEAR MY ROBUX | [[14 - Projetos/Base Invaders/Decisões/Decisões D-321 a D-330\|D-321 a D-330]] |
-| D-331 | 2026-12-31 | SHOP usa a imagem do produto quando o item é vendido por produto | [[14 - Projetos/Base Invaders/Decisões/Decisões D-331 a D-340\|D-331 a D-340]] |
-| D-332 | 2026-12-31 | Teclas I e O só na construção | [[14 - Projetos/Base Invaders/Decisões/Decisões D-331 a D-340\|D-331 a D-340]] |
-| D-333 | 2026-12-31 | Capas de doação novas e estilo das imagens guardado | [[14 - Projetos/Base Invaders/Decisões/Decisões D-331 a D-340\|D-331 a D-340]] |
-| D-334 | 2026-12-31 | Outdoors em madeira clara, pódio 1 e suporte do GLOBAL refeitos | [[14 - Projetos/Base Invaders/Decisões/Decisões D-331 a D-340\|D-331 a D-340]] |
-| D-335 | 2026-12-31 | 8 armas de teste, sons das telas, capas de Robux e edição do save: respostas do usuário | [[14 - Projetos/Base Invaders/Decisões/Decisões D-331 a D-340\|D-331 a D-340]] |
-| D-336 | 2026-12-31 | Padrão para toda arma nova: pedestal de teste na Vitrine | [[14 - Projetos/Base Invaders/Decisões/Decisões D-331 a D-340\|D-331 a D-340]] |
-| D-337 | 2026-12-31 | Sons das telas, da busca e da régua | [[14 - Projetos/Base Invaders/Decisões/Decisões D-331 a D-340\|D-331 a D-340]] |
-| D-338 | 2026-12-31 | 10 capas de doação só com símbolos de Robux | [[14 - Projetos/Base Invaders/Decisões/Decisões D-331 a D-340\|D-331 a D-340]] |
-| D-339 | 2026-12-31 | 8 armas novas na Vitrine e motor de armas ampliado | [[14 - Projetos/Base Invaders/Decisões/Decisões D-331 a D-340\|D-331 a D-340]] |
-| D-340 | 2026-12-31 | Balanceamento das armas, bonecos de dano, sons escolhidos, capa final e SAVES | [[14 - Projetos/Base Invaders/Decisões/Decisões D-331 a D-340\|D-331 a D-340]] |
-| D-341 | 2026-12-31 | Pilha de Robux por valor, barra de vida dos bonecos, CARREGAR e ATTACK | [[14 - Projetos/Base Invaders/Decisões/Decisões D-341 a D-350\|D-341 a D-350]] |
-| D-342 | 2026-12-31 | Sons das armas escolhidos, FAMAS nova, SETTINGS no lobby | [[14 - Projetos/Base Invaders/Decisões/Decisões D-341 a D-350\|D-341 a D-350]] |
-| D-343 | 2026-12-31 | 8 armas no LOADOUT, FAMAS 2, menu do lobby, Vitrine limpa e otimização | [[14 - Projetos/Base Invaders/Decisões/Decisões D-341 a D-350\|D-341 a D-350]] |
+| D-361 | 2027-01-01 | Lobby no celular: PARTY no meio, ONLINE na direita | [[14 - Projetos/Base Invaders/Decisões/Decisões D-361 a D-370\|D-361 a D-370]] |
+| D-362 | 2027-01-01 | Pedacinhos ficam no chão e somem transparentes | [[14 - Projetos/Base Invaders/Decisões/Decisões D-361 a D-370\|D-361 a D-370]] |
+| D-363 | 2027-01-01 | Sem pulo automático no celular ao construir | [[14 - Projetos/Base Invaders/Decisões/Decisões D-361 a D-370\|D-361 a D-370]] |
+| D-364 | 2027-01-01 | Imagem do item volta na loja do celular | [[14 - Projetos/Base Invaders/Decisões/Decisões D-361 a D-370\|D-361 a D-370]] |
+| D-365 | 2027-01-01 | Dispenser pode ser destruído com 2 tiros | [[14 - Projetos/Base Invaders/Decisões/Decisões D-361 a D-370\|D-361 a D-370]] |
+| D-366 | 2027-01-01 | Dispenser fácil de acertar, como a torreta | [[14 - Projetos/Base Invaders/Decisões/Decisões D-361 a D-370\|D-361 a D-370]] |
+| D-367 | 2027-01-01 | Atacante sem START MATCH, SHOP e SAVES | [[14 - Projetos/Base Invaders/Decisões/Decisões D-361 a D-370\|D-361 a D-370]] |
+| D-368 | 2027-01-01 | Player Showcase também na revanche | [[14 - Projetos/Base Invaders/Decisões/Decisões D-361 a D-370\|D-361 a D-370]] |
+| D-369 | 2027-01-01 | Segundo áudio do Player Showcase mais cedo | [[14 - Projetos/Base Invaders/Decisões/Decisões D-361 a D-370\|D-361 a D-370]] |
+| D-370 | 2027-01-01 | Segundo áudio do Player Showcase mais 0,4 s antes | [[14 - Projetos/Base Invaders/Decisões/Decisões D-361 a D-370\|D-361 a D-370]] |
+| D-371 | 2027-01-01 | START MATCH é o número 2, espadas | [[14 - Projetos/Base Invaders/Decisões/Decisões D-371 a D-380\|D-371 a D-380]] |
+| D-372 | 2027-01-01 | Vitrine de Modelos limpa, só os botões de play | [[14 - Projetos/Base Invaders/Decisões/Decisões D-371 a D-380\|D-371 a D-380]] |
+| D-373 | 2027-01-01 | Passo 18 do tutorial refeito: o alvo cai por acertos | [[14 - Projetos/Base Invaders/Decisões/Decisões D-371 a D-380\|D-371 a D-380]] |
+| D-374 | 2027-01-01 | Bot com o apelido do maior doador e [Bot] | [[14 - Projetos/Base Invaders/Decisões/Decisões D-371 a D-380\|D-371 a D-380]] |
+| D-375 | 2027-01-01 | Quem entra pelo amigo vai para o lobby | [[14 - Projetos/Base Invaders/Decisões/Decisões D-371 a D-380\|D-371 a D-380]] |
+| D-376 | 2027-01-01 | Botão de cancelar o rematch | [[14 - Projetos/Base Invaders/Decisões/Decisões D-371 a D-380\|D-371 a D-380]] |
+| D-377 | 2027-01-01 | Partida contra bots, com três dificuldades | [[14 - Projetos/Base Invaders/Decisões/Decisões D-371 a D-380\|D-371 a D-380]] |
+| D-378 | 2027-01-01 | Match Setup: jogadores reais, bots ou só amigos | [[14 - Projetos/Base Invaders/Decisões/Decisões D-371 a D-380\|D-371 a D-380]] |
+| D-379 | 2027-01-01 | BUILD BASE abre a escolha do save | [[14 - Projetos/Base Invaders/Decisões/Decisões D-371 a D-380\|D-371 a D-380]] |
+| D-380 | 2027-01-01 | Cinco bonecos andando na base do lobby | [[14 - Projetos/Base Invaders/Decisões/Decisões D-371 a D-380\|D-371 a D-380]] |
+| D-381 | 2027-01-01 | Pistolas dos atacantes com 20% menos dano | [[14 - Projetos/Base Invaders/Decisões/Decisões D-381 a D-390\|D-381 a D-390]] |
+| D-382 | 2027-01-01 | Passos só dos atacantes durante a partida | [[14 - Projetos/Base Invaders/Decisões/Decisões D-381 a D-390\|D-381 a D-390]] |
+| D-383 | 2027-01-01 | Botões do celular: padrão do usuário, painel que recolhe e esticar dos dois lados | [[14 - Projetos/Base Invaders/Decisões/Decisões D-381 a D-390\|D-381 a D-390]] |
+| D-384 | 2027-01-01 | Lobby e fim de partida: avisos, sons e câmera | [[14 - Projetos/Base Invaders/Decisões/Decisões D-381 a D-390\|D-381 a D-390]] |
+| D-385 | 2027-01-01 | Foto do doador ao lado do nome do bot | [[14 - Projetos/Base Invaders/Decisões/Decisões D-381 a D-390\|D-381 a D-390]] |
+| D-386 | 2027-01-01 | Sons escolhidos: hover 2 e compra 1 | [[14 - Projetos/Base Invaders/Decisões/Decisões D-381 a D-390\|D-381 a D-390]] |
+| D-387 | 2027-01-01 | Tempo de jogo contado e escondido | [[14 - Projetos/Base Invaders/Decisões/Decisões D-381 a D-390\|D-381 a D-390]] |
+| D-388 | 2027-01-01 | Bots mais espertos, Difícil mais forte, ajustes de tela e Vitrine vazia | [[14 - Projetos/Base Invaders/Decisões/Decisões D-381 a D-390\|D-381 a D-390]] |
 
 Relacionados: [[14 - Projetos/Base Invaders/05 - Mapa do Projeto]], [[14 - Projetos/Base Invaders/Perguntas e Pendências]]

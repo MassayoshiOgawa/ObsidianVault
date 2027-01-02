@@ -3,7 +3,7 @@ tipo: referência
 status: ativo
 verificacao: n/a
 criado: 2026-12-12
-atualizado: 2026-12-31
+atualizado: 2027-01-01
 resumo: Scripts da organização da tela (menu com abas, Start Match, configuração da partida) no place das ilhas
 tags: [roblox, referencia, base-invaders]
 ---
@@ -60,12 +60,16 @@ Parte de [[14 - Projetos/Base Invaders/Sistemas/Mapa de Código]]. Área: organi
 | `Workspace/VitrineSonsGlobal/PlayOnPrompt` | Script | Servidor | Vitrine: toca as 5 opções de som de compra nova no GLOBAL (D-334) |  |
 | `ServerStorage/RobuxImages/RobuxCoverMaker` | ModuleScript | Edit | Desenha as 10 capas de doação de Robux (D-338) e as 6 finais (D-340) | [[14 - Projetos/Base Invaders/Sistemas/HUD e Partida/Sistema - Imagens dos Itens de Robux]] |
 | `ReplicatedStorage/UiSound` | ModuleScript | Cliente (igual nos dois lugares) | Sons das telas: 9 tipos com variantes; `CHOICE` diz qual vale (D-337; escolhidos na D-340) | [[14 - Projetos/Base Invaders/Sistemas/Itens e Combate/Sistema - Sons]] |
+| `ReplicatedStorage/Versus/VersusBolts` | ModuleScript | Cliente | Os 5 raios novos da tela de versus (D-353) | [[14 - Projetos/Base Invaders/Sistemas/HUD e Partida/Sistema - Tela de Versus]] |
+| `ReplicatedStorage/UI/UiMorph` | ModuleScript | Cliente | Anima a troca de layout do Match Setup (D-388) | [[14 - Projetos/Base Invaders/Sistemas/HUD e Partida/Sistema - Partidas contra Bots e Amigos]] |
+| `StarterPlayer/StarterPlayerScripts/ShowcasePreviewClient` | LocalScript | Cliente | Só o criador: prévia do Player Showcase em Ajustes (D-388) | [[14 - Projetos/Base Invaders/Sistemas/HUD e Partida/Sistema - Partidas contra Bots e Amigos]] |
 
 ## Seções movidas para outras notas
 
-- [[14 - Projetos/Base Invaders/Sistemas/HUD e Partida/Mapa de Código - HUD e Partida (Doações e Tradução)]]: Scripts de doações e tradução (D-326, D-327); Remotos (`ReplicatedStorage/MatchRemotes`, criados pelo MatchSetupServer).
-- [[14 - Projetos/Base Invaders/Sistemas/HUD e Partida/Mapa de Código - HUD e Partida - Lobby e Fila]]: Chegada do lobby e volta (place das ilhas, D-102 a D-109).
-- [[14 - Projetos/Base Invaders/Sistemas/HUD e Partida/Mapa de Código - HUD e Partida - Histórico]]: Mudanças em scripts de outras áreas (2026-12-12); Fila de pareamento: lado do defensor e da partida (Fase 7, D-131 a D-133); Trava na busca e fim da partida (D-149 a D-151, 2026-12-12); Trava na busca e fim da partida (D-149 a D-151); Ajustes de 2026-12-16 (D-191, D-192).
-- [[14 - Projetos/Base Invaders/Sistemas/HUD e Partida/Mapa de Código - HUD e Partida (Ajustes de D-134 a D-137)]]: Ajustes da lista de teste no celular (D-134, 2026-12-12; testado no Studio, celular ainda não); Letras e botões maiores, janelas que se fecham (D-136, 2026-12-12; testado no Studio, celular real não); Botões de arma só no celular e candidatos de hold (D-137, 2026-12-12).
-- [[14 - Projetos/Base Invaders/Sistemas/HUD e Partida/Mapa de Código - HUD e Partida - Mudanças]]: Espera dos atacantes e Cancel Test (D-196, D-197); Mudanças de 2026-12-17 (D-207).
-- [[14 - Projetos/Base Invaders/Sistemas/HUD e Partida/Sistema - Migração da UI para Elementos]]: Migração da UI para elementos (D-204).
+- [[Mapa de Código - HUD e Partida (Tela de Versus)]]: Scripts da tela de versus (D-349).
+- [[Mapa de Código - HUD e Partida (Doações e Tradução)]]: Scripts de doações e tradução (D-326, D-327); Remotos (`ReplicatedStorage/MatchRemotes`, criados pelo MatchSetupServer).
+- [[Mapa de Código - HUD e Partida - Lobby e Fila]]: Chegada do lobby e volta (place das ilhas, D-102 a D-109).
+- [[Mapa de Código - HUD e Partida - Histórico]]: mudanças antigas (D-131 a D-192).
+- [[Mapa de Código - HUD e Partida (Ajustes de D-134 a D-137)]]: ajustes de D-134 a D-137.
+- [[Mapa de Código - HUD e Partida - Mudanças]]: Espera dos atacantes e Cancel Test (D-196, D-197); Mudanças de 2026-12-17 (D-207).
+- [[Sistema - Migração da UI para Elementos]]: Migração da UI para elementos (D-204).

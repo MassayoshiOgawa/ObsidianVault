@@ -3,7 +3,7 @@ tipo: sistema
 status: implementado
 verificacao: parcial (PC testado por mim no Studio com mouse real e RemoteEvent; celular NÃO testado em dispositivo; o usuário ainda não validou)
 criado: 2026-12-10
-atualizado: 2026-12-24
+atualizado: 2027-01-01
 dependências: [Input Action System]
 resumo: Sistema de construção do Base Invaders: colocar, apagar e esticar blocos na plataforma, grade, ferramentas, menu e validação no servidor
 tags: [roblox, sistema, construção, grade, base-invaders]
@@ -132,5 +132,9 @@ Alçapão (substitui D-220): todos usam, mas não fecha com alguém no vão emba
 ## Testes de D-256 (2026-12-24)
 
 No Play, pelo servidor: Stone e Glass no mesmo lugar de um Wood e Wood em cima do próprio jogador aceitos; peça idêntica e Breakable Block recusados; desfazer tirou a peça certa; a conferência do save não acusou sobreposição. A torreta movida com o mouse no EDIT andou inteira (base e arma).
+
+## Pulo automático desligado ao construir (D-363, 2027-01-01)
+
+`StarterPlayerScripts/AutoJumpClient` liga `AutoJumpEnabled` só com `MatchPlaying` ou `BaseTestActive`. Testado no iPhone emulado: andando contra um bloco de 3 studs, desligado o boneco não sobe; ligado, sobe. No PC não muda nada.
 
 Relacionados: [[00 - Guias/04 - Como Adicionar um Sistema]], [[99 - Arquivo/Place2 (fase de testes)/Sistemas/Sistema - Construção em Grid]] (referência antiga, não é este sistema)

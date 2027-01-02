@@ -3,7 +3,7 @@ tipo: sistema
 status: em-desenvolvimento
 verificacao: parcial (testado por mim no Play, PC, sozinho; celular, 2 jogadores e mouse real só o usuário confere)
 criado: 2026-12-13
-atualizado: 2026-12-24
+atualizado: 2026-12-31
 resumo: Combate em 1ª pessoa da partida: viewmodel com os braços do jogador, torso ao olhar para baixo, mira livre, recuo, recarga, momentum, poses em 3ª pessoa, tecla Y de teste
 tags: [roblox, sistema, base-invaders]
 ---
@@ -60,5 +60,12 @@ Vale no lugar do que a D-180 dizia sobre PISTOL e RIFLE: há **um só botão de 
 
 - A caixa de munição (nome da arma, contagem e barra de recarga) só aparece atacando: partida (`MatchPlaying`) ou teste da base (`BaseTestActive`). Na construção, com a arma na mão, fica escondida (pedido do usuário; o teste da base contar como ataque foi escolha minha).
 - Testado no Play no PC: na construção com arma, escondida; partida e teste simulados ligando os atributos no cliente (não joguei uma partida real). Celular não testado.
+
+## Terceira pessoa igual à primeira e mira (D-346, D-347, 2026-12-31)
+
+- `Combat/Lib/WorldGun` (servidor) prende a arma ao tronco; `Combat/Lib/WorldHold` (cliente) aplica a pose e a recarga da primeira pessoa no corpo visto pelos outros. Vale para as 10 armas e para o robô do tutorial (testado: atira e recarrega, 0 erros).
+- Rifles miram inclinados como a M4A1 (`WeaponMoves`); pistolas retas. A AWM usa a luneta e a bala sai do olho: o ponto vermelho fica no centro da cruz (conferido na foto; tiro em alvo pela luneta não testado).
+- Seta de dano (`DamageGui.Arrow`) 50% transparente, uma peça só.
+- Porta trancada: `ShotTargets.DoorShots = 3`.
 
 Relacionados: [[14 - Projetos/Base Invaders/Sistemas/_Índice dos Sistemas]]

@@ -3,7 +3,7 @@ tipo: referência
 status: ativo
 verificacao: n/a
 criado: 2026-12-30
-atualizado: 2026-12-31
+atualizado: 2027-01-01
 resumo: Scripts das animações da interface, nos dois lugares (D-299)
 tags: [roblox, referencia, base-invaders]
 ---
@@ -24,5 +24,7 @@ tags: [roblox, referencia, base-invaders]
 | `ServerScriptService/KeybindServer` | Script | Servidor | Confere e grava as teclas de cada jogador (Keybinds_v1) | [[14 - Projetos/Base Invaders/Sistemas/HUD e Partida/Sistema - Teclas Personalizáveis]] |
 | `ServerScriptService/CodeServer` | Script | Servidor | Códigos de resgate: lista, uma vez por conta, Codes_v1 (D-306) | [[14 - Projetos/Base Invaders/Sistemas/Lobby/Sistema - Party de 4 e Códigos de Resgate]] |
 | `StarterPlayer/StarterPlayerScripts/RedeemClient` | LocalScript | Cliente | Bloco REDEEM CODE, último das SETTINGS (D-306) | [[14 - Projetos/Base Invaders/Sistemas/Lobby/Sistema - Party de 4 e Códigos de Resgate]] |
+| `ReplicatedStorage/UI/StartIcons` | ModuleScript |  | Os 5 desenhos novos do START MATCH, para escolha (D-356) | [[14 - Projetos/Base Invaders/Sistemas/Lobby/Sistema - Fundo do Lobby]] |
+| `Workspace/VitrineStartMatch/StartStands` | Script |  | Pedestais da Vitrine que experimentam o START MATCH novo (D-356) | [[14 - Projetos/Base Invaders/Sistemas/Lobby/Sistema - Fundo do Lobby]] |
 
 Relacionados: [[14 - Projetos/Base Invaders/Sistemas/_Índice dos Sistemas - Planejado]]

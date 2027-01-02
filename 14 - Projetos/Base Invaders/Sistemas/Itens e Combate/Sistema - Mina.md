@@ -3,7 +3,7 @@ tipo: sistema
 status: implementado
 verificacao: parcial (testado por mim no Play, PC, com o jogador e medições; visual, som, celular e o usuário ainda não)
 criado: 2026-12-11
-atualizado: 2026-12-24
+atualizado: 2027-01-01
 resumo: Mina (Landmine): explode ao pisar, raio 18, dano 50 linear, raycast, quebra vidro, defensores levam 25% (D-059)
 tags: [roblox, sistema, mina, explosão, base-invaders]
 ---
@@ -41,7 +41,7 @@ Visual e som da explosão, atraso ao pisar (se o usuário quiser), mina visível
 ## Tiro, desativar e vida (D-205, D-206)
 
 **Pedido do usuário (2026-12-17) e feito:**
-- Mina: um tiro a faz explodir; qualquer jogador (inclusive defensor) pode atirar nela. Para começar a atirar o ponto central da mira tem de ficar na mina por 3 s: círculo e ponto fecham e vão suavemente de branco a vermelho (`Hud:setLock`); ao tirar, volta a branco em 0,5 s. Desativada: ao ser destruída a tiro não explode nem fere, só some.
+- Mina: um tiro a faz explodir; só atacantes podem atirar nela (D-360; antes, qualquer jogador). Para começar a atirar o ponto central da mira tem de ficar na mina por 3 s: círculo e ponto fecham e vão suavemente de branco a vermelho (`Hud:setLock`); ao tirar, volta a branco em 0,5 s. Desativada: ao ser destruída a tiro não explode nem fere, só some.
 - Prompt de ligar/desligar (tecla E): para todos os jogadores, cooldown de 1 s, sem ver através de parede (RequiresLineOfSight; o prompt fica num `Attachment` `PromptPoint` 0,9 stud acima da placa para o corpo da mina não escondê-lo). Atributo `Disabled` na mina; o `StatusLED` fica cinza. Mina desativada não explode ao pisar. Só vale com `TrapsLive`.
 - Torreta: 5 tiros (rifle ou pistola igual), sem os 3 s: o círculo a puxa como a um inimigo (ponto de mira = peça `Hub`). Só atacantes. Efeitos: faíscas por tiro, fumaça a partir do 3º, explosão visual ao cair. Sem barra de vida.
 - Bloco quebrável: mesma mira de 3 s; a cada 2 tiros muda o estágio (rachaduras `Cracks` geradas no bloco, atributo `CrackStage`), no 8º tiro quebra com entulho. Só atacantes. O `BreakableBlock` de areia já tinha a cor do conjunto Adobe escolhido; os estágios são rachaduras por cima.
@@ -60,3 +60,9 @@ Visual e som da explosão, atraso ao pisar (se o usuário quiser), mina visível
 ## Defensor não dispara nem leva dano (D-253)
 
 Na partida o defensor (e o dono) não dispara a mina nem leva dano dela ou do arame (o arame ainda deixa lento). No teste da base todos contam como atacantes e levam dano normal. Testado no Play.
+
+## Só atacantes atiram na mina (D-360) e pedacinhos (D-362), 2027-01-01
+
+- Defensor não atira mais na mina; atacante sim. Substitui a linha "qualquer jogador (inclusive defensor)" acima.
+- Pedacinhos do que quebra a tiro: função `rubble` do `ShotTargetsServer`, 10 peças, `DEBRIS_STAY` 5 s e `DEBRIS_FADE` 3 s, grupo de colisão `Debris` (não colide com `PlayerBodies`).
+- **Testado:** mina de pé com defensor mirando e destruída com atacante; pedaços da porta, do bloco e do dispenser; transparência 0 aos 4,5 s, 0,34 aos 6 s, 0,67 aos 7 s, apagados aos 8 s; nenhum sobra.

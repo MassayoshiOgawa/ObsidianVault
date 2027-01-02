@@ -3,7 +3,7 @@ tipo: sistema
 status: em-desenvolvimento
 verificacao: n/a
 criado: 2026-12-12
-atualizado: 2026-12-27
+atualizado: 2027-01-01
 resumo: A partida de ataque: papéis, timer, diamante (pegar, carregar, soltar), mortes, espectador, vitória e derrota e volta ao Lobby (Fase 7B)
 tags: [roblox, sistema, base-invaders]
 ---
@@ -104,3 +104,25 @@ Relógio de 1:30; Z solta o mouse, clique em START MATCH e em CANCEL TEST reais;
 ## Z solta o mouse na partida e no fim (D-265, 2026-12-24)
 
 Movido para [[14 - Projetos/Base Invaders/Sistemas/HUD e Partida/Sistema - Organização da Tela (HUD)]] em 2026-12-24.
+
+## Portas e skin no teste da base (D-345, 2026-12-31)
+
+- **Portas** (`DoorServer`): abrem e fecham no teste; a trancada continua fechada. A folha fica sem colisão enquanto gira e só volta a ser sólida sem corpo dentro (`setGhost`, `solidWhenFree`). `BaseTestServer.finish` chama `ServerStorage/RestoreTestDoors`, e as portas voltam sem recarregar a base.
+- **Cabeça pequena e cabelo alto:** o teste aumenta o corpo 1,3x; cabelo que chegava depois vinha no tamanho normal e encolhia para 77% no fim. Agora o corpo só cresce depois do `CharacterAppearanceLoaded` daquele corpo (ou 10 s). `HasAppearanceLoaded` não serve: fica verdadeiro depois do primeiro corpo.
+- **Efeito na partida:** a rota validada pode ter portas fechadas, e um defensor pode trancá-las; cada uma cai com 3 tiros (D-346) de um atacante que chega a 11 studs dela (D-359).
+- **Barra da volta ao lobby:** `LoadingScreenUI/LoadingScreen/Root/Track/Fill` tinha proporção 34,56; o certo é 9,14.
+- **Loja:** `RobuxCard/Inner/Strip/Price` com `Grow` e `Inset 6,6` (dois lugares); `ShopDetail/Buy` com margem.
+- Cópias de antes: `OldTemplates_Backup/Tutorial_Loja_Portas_antes_D345`.
+- **Testado (Play, 1 jogador):** abrir, passar e validar pela porta; porta trancada; ficar no caminho da folha; renascer no teste com cabelo; cancelar. **Não testado:** avatar do amigo, 2 testadores, celular de verdade.
+
+## START MATCH e menu na partida (D-367, 2027-01-01)
+
+- `MenuShell.onlySettings()`: verdadeiro para quem tem `MatchAttacker` ou com `MatchPlaying`. Esconde START MATCH, SHOP e SAVES; se a loja estava aberta, passa para SETTINGS. O servidor marca `MatchAttacker` assim que o atacante chega.
+- **Testado sozinho:** construindo (tudo aparece), atacante antes e durante a partida, defensor durante e depois. **Não testado:** chegada de atacante de verdade pelo lobby.
+
+## Cancelar o rematch (D-376, 2027-01-01)
+
+- Depois de aceitar, o botão vira **CANCEL REMATCH** (`MatchClient`, com 0,5 s contra toque duplo). O cliente manda `RematchVote:FireServer("cancel")` e o `MatchQueueServer` apaga o voto.
+- Teste sozinho: atributo `TestRematchExtraVoter` no `ReplicatedStorage` (só no Studio, em runtime) soma um votante que nunca responde.
+- **Testado no Studio:** aceitar (1 de 2), cancelar (0 de 2), tempo acabar sem rodada nova. **Não testado:** dois jogadores de verdade, celular.
+- **Caminho normal depois da mudança:** aceitar, cancelar e aceitar de novo inicia a rodada nova (0 erros no cliente e no servidor).

@@ -1,0 +1,25 @@
+---
+tipo: decisões
+status: ativo
+verificacao: n/a
+criado: 2027-01-01
+atualizado: 2027-01-01
+resumo: Texto completo das decisões D-371 a D-380 do Base Invaders (data, decisão, motivo, notas afetadas)
+tags: [roblox, decisões, base-invaders]
+---
+# Decisões D-371 a D-380 · Base Invaders
+
+Índice com todas as decisões: [[14 - Projetos/Base Invaders/03 - Decisões]]. **Não reabra uma decisão sem o usuário pedir.** Mais recente embaixo.
+
+| ID | Data | Decisão | Motivo | Notas afetadas |
+|---|---|---|---|---|
+| D-371 | 2027-01-01 | Dos 5 desenhos da Vitrine, o usuário escolheu o 2 (SWORDS) para o botão START MATCH (MatchConfig.StartButtonStyle = 2). | Usuário | [[14 - Projetos/Base Invaders/Sistemas/HUD e Partida/Sistema - Partida (Papéis, Timer e Fim)]], [[14 - Projetos/Base Invaders/Sistemas/HUD e Partida/Sistema - Partida (Papéis, Timer e Fim)]] |
+| D-372 | 2027-01-01 | Tudo o que estava em cima da Vitrine de Modelos saiu, menos os dois botões de play do Player Showcase (1 contra 4 e 1 contra 1). O Claude não apagou: moveu para ServerStorage/Vitrine_Arquivada (bonecos das poses, caixas de som, os 5 botões START MATCH e a parede preta). A pasta VitrineArmas ficou porque o script das armas em teste espera por ela (não tem nenhuma peça). | Usuário | [[14 - Projetos/Base Invaders/Sistemas/HUD e Partida/Sistema - Tela de Versus]] |
+| D-373 | 2027-01-01 | O segundo alvo (rifle) não depende mais do dano, do Slot da arma nem de piso de vida. O servidor só conta as balas que acertam: 3 de rifle derrubam; 30 de qualquer arma também; e depois de 60 s ele cai sozinho. Vale em qualquer parte do corpo. Testado: rifle, só pistola (9,9 s) e sem acertar nada (60,1 s). | Usuário (o passo travava no jogo publicado); os números 3, 30 e 60 o Claude escolheu | [[14 - Projetos/Base Invaders/Sistemas/Tutorial/Sistema - Tutorial Obrigatório]] |
+| D-374 | 2027-01-01 | O bot do tutorial (e os futuros) usa o apelido (nome de exibição, não o @) do maior doador global, espaço e [Bot]. Sem doador: Noob [Bot]. Vale na tela de versus e sobre a cabeça. | Usuário | [[14 - Projetos/Base Invaders/Sistemas/Tutorial/Sistema - Tutorial Obrigatório]] |
+| D-375 | 2027-01-01 | Quem chega ao lugar da base sem vir do lobby (entrou por um amigo que está construindo ou em partida) é mandado para o lobby com a tela de carregamento, sem carregar a base dele e sem tutorial (DirectArrival: TeleportData sem mode build nem attack). Testado só com a chegada simulada no Studio. | Usuário | [[14 - Projetos/Base Invaders/Sistemas/Lobby/Sistema - Lobby (Tela Inicial)]] |
+| D-376 | 2027-01-01 | Depois de aceitar a revanche, o mesmo botão vira CANCEL REMATCH. Cancelar retira o aceite (não é um não): pode aceitar de novo; se o tempo acabar sem aceite, a revanche não começa para quem cancelou. | Usuário; o mesmo botão virar cancelar é escolha do Claude | [[14 - Projetos/Base Invaders/Sistemas/HUD e Partida/Sistema - Partida (Papéis, Timer e Fim)]], [[14 - Projetos/Base Invaders/Sistemas/HUD e Partida/Sistema - Partida (Papéis, Timer e Fim)]] |
+| D-377 | 2027-01-01 | O usuário disse: o dono escolhe de 1 a 4 bots e a dificuldade. Fácil: 75 de vida, 20% menos dano, demora 15% a mais para virar a câmera e atirar. Médio: 100 de vida, sem redução de dano. Difícil: 110 de vida, 25% mais dano, metade do tempo para virar a mira e recua metade do que recuaria nas outras. A base precisa estar validada (os bots seguem as pegadas). Não dá moedas. Eu escolhi: arma dos bots = pistola, sem somar a regra dos 20% a menos das pistolas dos atacantes. | Usuário | [[14 - Projetos/Base Invaders/Sistemas/HUD e Partida/Sistema - Matchmaking (Pareamento)]] |
+| D-378 | 2027-01-01 | O usuário disse: três modos no MATCH SETUP; o padrão é jogadores reais que NÃO são amigos (o jogo nunca junta amigos na fila pública). Só amigos: aparece um código novo a cada visita; quem tiver o código entra, mesmo sem ser amigo no Roblox; amigos e bots não dão moedas. No lobby, o ATTACK ganha a opção de cair contra amigos digitando o código. Limite do Roblox: um jogo não copia sozinho para a área de transferência; clicar no código deixa o texto selecionado para copiar. | Usuário | [[14 - Projetos/Base Invaders/Sistemas/HUD e Partida/Sistema - Matchmaking (Pareamento)]] |
+| D-379 | 2027-01-01 | O usuário disse: antes de ir para a base aparece uma tela no estilo da do ATTACK, com o último save trabalhado já escolhido, CANCEL à esquerda e BUILD à direita. Cada espaço vazio aparece como NEW BASE e começa uma base vazia, sem mexer nos saves. | Usuário | [[14 - Projetos/Base Invaders/Sistemas/Lobby/Sistema - Lobby (Tela Inicial)]] |
+| D-380 | 2027-01-01 | O usuário disse: 5 bonecos com a aparência dos 5 maiores doadores de Robux; enquanto faltar doador, as skins prontas do versus (Builderman, John Doe, Jane Doe...). 10 s dentro e 10 s fora, 2 começam dentro e 3 fora, alternando; sempre andando, curvas suaves, sem pulo e sem colisão entre eles. | Usuário | [[14 - Projetos/Base Invaders/Sistemas/Lobby/Sistema - Lobby (Tela Inicial)]] |
